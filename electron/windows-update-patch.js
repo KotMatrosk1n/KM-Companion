@@ -7,7 +7,6 @@ var fs = require("fs/promises");
 var os = require("os");
 var path = require("path");
 var pipeline = require("stream/promises").pipeline;
-var createWriteStream = require("fs").createWriteStream;
 
 var releaseRoot = "https://github.com/KotMatrosk1n/KM-Companion/releases/download/";
 var registryKey = "HKLM\\Software\\KM Calculator";
@@ -99,6 +98,32 @@ async function discard(download) {
 	await fs.rmdir(path.dirname(download.file)).catch(function () {});
 }
 
+function isPatchUrl(url) {
+	if (!URL.canParse(url)) return false;
+	var parsed = new URL(url);
+	return parsed.protocol === "https:" && !parsed.username && !parsed.password &&
+		(parsed.host === "github.com" || parsed.host === "release-assets.githubusercontent.com");
+}
+
+async function fetchPatch(session, url, signal) {
+	// Electron can leave Response.url empty. Check each request, including redirects,
+	// on the dedicated patch session before allowing it to leave the app.
+	var lastUrl = "";
+	session.webRequest.onBeforeRequest(function (details, callback) {
+		lastUrl = details.url;
+		callback({cancel: !isPatchUrl(lastUrl)});
+	});
+	try {
+		var response = await session.fetch(url, {signal: signal, credentials: "omit"});
+		if (!response.ok || !response.body || !isPatchUrl(response.url || lastUrl)) {
+			throw new Error("The release patch download could not be opened.");
+		}
+		return response.body;
+	} finally {
+		session.webRequest.onBeforeRequest(null);
+	}
+}
+
 async function downloadPatch(info, options) {
 	if (process.platform !== "win32" || process.arch !== "x64") return null;
 	var patch = getPatch(info, options.version);
@@ -110,18 +135,15 @@ async function downloadPatch(info, options) {
 	options.token.onCancel(cancel);
 	var downloaded;
 	try {
-		var response = await options.fetch(patch.url, {signal: controller.signal, credentials: "omit"});
-		var actualUrl = new URL(response.url);
-		if (!response.ok || !response.body || actualUrl.protocol !== "https:" ||
-			!["github.com", "release-assets.githubusercontent.com"].includes(actualUrl.hostname)) {
-			throw new Error("The release patch download could not be opened.");
-		}
+		var body = await fetchPatch(options.session, patch.url, controller.signal);
 		var folder = await fs.mkdtemp(path.join(os.tmpdir(), "km-companion-patch-"));
 		downloaded = {file: path.join(folder, "update.msp"), patch: patch, systemDirectory: systemDirectory};
+		// Finish opening the file before a rejected first chunk can trigger cleanup.
+		var output = await fs.open(downloaded.file, "wx");
 		var hash = crypto.createHash("sha512");
 		var transferred = 0;
 		var started = Date.now();
-		await pipeline(response.body, async function* (chunks) {
+		await pipeline(body, async function* (chunks) {
 			for await (var chunk of chunks) {
 				transferred += chunk.length;
 				if (transferred > patch.size) throw new Error("The patch exceeded its expected size.");
@@ -134,12 +156,13 @@ async function downloadPatch(info, options) {
 				});
 				yield chunk;
 			}
-		}, createWriteStream(downloaded.file, {flags: "wx"}), {signal: controller.signal});
+		}, output.createWriteStream(), {signal: controller.signal});
 		if (transferred !== patch.size || hash.digest("base64") !== patch.sha512) {
 			throw new Error("The patch did not match the release checksum or size.");
 		}
 		return downloaded;
 	} catch (error) {
+		if (output) await output.close().catch(function () {});
 		if (downloaded) await discard(downloaded);
 		throw error;
 	} finally {

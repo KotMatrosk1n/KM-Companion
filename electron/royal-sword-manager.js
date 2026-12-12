@@ -43,14 +43,16 @@ function registerRoyalSwordManager(options) {
 		const result = await options.dialog.showOpenDialog(parent, settings);
 		return {folder: result.canceled ? null : result.filePaths[0]};
 	});
-	register("check", (sender, request) => operation(sender, request, async (source, progress) => {
+	function requestedFolders(request) {
 		const destinations = request?.destinations;
 		if (!Array.isArray(destinations) || !destinations.length || destinations.length > KINDS.length ||
 			destinations.some(destination => !KINDS.includes(destination?.kind))) {
 			throw new Error("Choose a Royal Sword folder.");
 		}
-		const catalog = await source.latest();
-		progress({phase: "scan"});
+		return destinations;
+	}
+
+	async function inspectFolders(destinations, inspect) {
 		const results = [];
 		const checked = new Map();
 		for (const destination of destinations) {
@@ -58,20 +60,48 @@ function registerRoyalSwordManager(options) {
 			try {
 				const root = install.destinationPath(destination);
 				const key = process.platform === "win32" ? root.toLowerCase() : root;
-				if (!checked.has(key)) checked.set(key, await install.checkInstall(root, catalog));
+				if (!checked.has(key)) {
+					const summary = await inspect(root, destination.kind);
+					// The same folder can be selected under more than one destination.
+					checked.set(key, {...summary, checkedFolder: destination.kind});
+				}
 				result = checked.get(key);
 			} catch (error) {
 				result = {error: install.printError(error)};
 			}
 			results.push({kind: destination.kind, ...result});
 		}
+		return results;
+	}
+
+	// Startup reads receipts only. Keep the interactive checker and downloader free for the user.
+	register("check-versions", async (_sender, request) => {
+		const folders = await inspectFolders(requestedFolders(request), async root => ({
+			receipt: await install.readInstalledVersion(root)
+		}));
+		const installed = folders.filter(folder => folder.receipt);
+		if (!installed.length) return {results: []};
+		const commits = new Set(installed.map(folder => folder.receipt.commit));
+		const source = createSource(options.fetch, "");
+		const catalog = await source.latest(commits.size === 1 ? installed[0].receipt.commit : undefined);
+		if (!catalog) return {results: []};
+		const results = installed.filter(folder => install.compareRelease(folder.receipt, catalog).versionChanged)
+			.map(folder => ({kind: folder.kind, checkedFolder: folder.checkedFolder, status: "update", version: catalog.version}));
+		return {results};
+	});
+
+	register("check", (sender, request) => operation(sender, request, async (source, progress) => {
+		const destinations = requestedFolders(request);
+		const catalog = await source.latest();
+		const results = await inspectFolders(destinations, (root, kind) =>
+			install.checkInstall(root, catalog, state => progress({...state, kind})));
 		return {results};
 	}));
 	register("download", (sender, request) => operation(sender, request, async (source, progress) => {
 		const destination = request?.destination;
 		if (!KINDS.includes(destination?.kind)) throw new Error("Choose a Royal Sword folder.");
 		const root = install.destinationPath(destination);
-		return install.applyInstall(source, root, progress);
+		return install.applyInstall(source, root, state => progress({...state, kind: destination.kind}));
 	}));
 }
 

@@ -18425,7 +18425,7 @@ var TRAINERDEX = [
 	{
 		"id": "trainer-sword-304",
 		"area": "Wild Area",
-		"trainer": "Pokémon Breeder Chloe (before Motostoke)",
+		"trainer": "Pokemon Breeder Chloe (before Motostoke)",
 		"battleType": "Single",
 		"pokemon": [
 			{
@@ -18996,7 +18996,7 @@ var TRAINERDEX = [
 	{
 		"id": "trainer-sword-305",
 		"area": "Wild Area",
-		"trainer": "Pokémon Breeder Chloe (after Kabu)",
+		"trainer": "Pokemon Breeder Chloe (after Kabu)",
 		"battleType": "Single",
 		"pokemon": [
 			{

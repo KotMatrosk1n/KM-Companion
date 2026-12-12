@@ -203,7 +203,7 @@ body.km-app .doubles-slot-menu .team-box-menu-action-danger:is(:hover, :focus) {
 body.km-app #tooltipText { color: var(--km-text); background: var(--km-panel); border: 1px solid var(--km-control-line); box-shadow: var(--km-elevation); }
 body.km-app #tooltipText::after { border-top-color: var(--km-control-line); }
 
-/* Pokémon state colors remain intact; theme selection uses a separate inset marker. */
+/* Pokemon state colors remain intact; theme selection uses a separate inset marker. */
 body.km-app .doubles-slot-card,
 body.km-app #player-team .player-team-pokemon,
 body.km-app #trainer-team .trainer-pokemon { background: var(--km-inset); border-color: var(--km-line); box-shadow: none; }

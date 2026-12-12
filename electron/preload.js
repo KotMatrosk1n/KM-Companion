@@ -98,6 +98,7 @@ function createDesktopBridge() {
 		royalSwordManager: {
 			find: function (kind) { return ipcRenderer.invoke("km-royal-sword-find", kind); },
 			browse: function (folder) { return ipcRenderer.invoke("km-royal-sword-browse", folder); },
+			checkVersions: function (request) { return ipcRenderer.invoke("km-royal-sword-check-versions", request); },
 			check: function (request) { return ipcRenderer.invoke("km-royal-sword-check", request); },
 			download: function (request) { return ipcRenderer.invoke("km-royal-sword-download", request); },
 			subscribe: function (listener) {

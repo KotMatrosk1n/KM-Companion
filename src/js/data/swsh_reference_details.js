@@ -2,7 +2,7 @@
 /*
 Sword/Shield reference text and move details. Asset and text credits: CREDITS.md.
 Official game text and PokéSprite artwork: Nintendo / Creatures Inc. / GAME FREAK inc.
-Move effect text and accuracy adapted from Pokémon Showdown, with Generation 8 overrides.
+Move effect text and accuracy adapted from Pokemon Showdown, with Generation 8 overrides.
 
 The MIT License (MIT)
 
@@ -36,23 +36,23 @@ window.KMCalculatorTooltipData.swsh = {
 	"abilities": {
 		"adaptability": {
 			"name": "Adaptability",
-			"description": "Powers up moves of the same type as the Pokémon."
+			"description": "Powers up moves of the same type as the Pokemon."
 		},
 		"aftermath": {
 			"name": "Aftermath",
-			"description": "Damages the attacker if it contacts the Pokémon with a finishing hit."
+			"description": "Damages the attacker if it contacts the Pokemon with a finishing hit."
 		},
 		"analytic": {
 			"name": "Analytic",
-			"description": "Boosts move power when the Pokémon moves last."
+			"description": "Boosts move power when the Pokemon moves last."
 		},
 		"angerpoint": {
 			"name": "Anger Point",
-			"description": "The Pokémon is angered when it takes a critical hit, and that maxes its Attack stat."
+			"description": "The Pokemon is angered when it takes a critical hit, and that maxes its Attack stat."
 		},
 		"arenatrap": {
 			"name": "Arena Trap",
-			"description": "Prevents opposing Pokémon from fleeing."
+			"description": "Prevents opposing Pokemon from fleeing."
 		},
 		"aromaveil": {
 			"name": "Aroma Veil",
@@ -72,35 +72,35 @@ window.KMCalculatorTooltipData.swsh = {
 		},
 		"battlearmor": {
 			"name": "Battle Armor",
-			"description": "Hard armor protects the Pokémon from critical hits."
+			"description": "Hard armor protects the Pokemon from critical hits."
 		},
 		"beastboost": {
 			"name": "Beast Boost",
-			"description": "The Pokémon boosts its most proficient stat each time it knocks out a Pokémon."
+			"description": "The Pokemon boosts its most proficient stat each time it knocks out a Pokemon."
 		},
 		"berserk": {
 			"name": "Berserk",
-			"description": "Boosts the Pokémon’s Sp. Atk stat when it takes a hit that causes its HP to become half or less."
+			"description": "Boosts the Pokemon’s Sp. Atk stat when it takes a hit that causes its HP to become half or less."
 		},
 		"bigpecks": {
 			"name": "Big Pecks",
-			"description": "Protects the Pokémon from Defense-lowering effects."
+			"description": "Protects the Pokemon from Defense-lowering effects."
 		},
 		"bulletproof": {
 			"name": "Bulletproof",
-			"description": "Protects the Pokémon from some ball and bomb moves."
+			"description": "Protects the Pokemon from some ball and bomb moves."
 		},
 		"cheekpouch": {
 			"name": "Cheek Pouch",
-			"description": "Restores HP as well when the Pokémon eats a Berry."
+			"description": "Restores HP as well when the Pokemon eats a Berry."
 		},
 		"chlorophyll": {
 			"name": "Chlorophyll",
-			"description": "Boosts the Pokémon’s Speed stat in harsh sunlight."
+			"description": "Boosts the Pokemon’s Speed stat in harsh sunlight."
 		},
 		"clearbody": {
 			"name": "Clear Body",
-			"description": "Prevents other Pokémon’s moves or Abilities from lowering the Pokémon’s stats."
+			"description": "Prevents other Pokemon’s moves or Abilities from lowering the Pokemon’s stats."
 		},
 		"competitive": {
 			"name": "Competitive",
@@ -108,7 +108,7 @@ window.KMCalculatorTooltipData.swsh = {
 		},
 		"compoundeyes": {
 			"name": "Compound Eyes",
-			"description": "The Pokémon’s compound eyes boost its accuracy."
+			"description": "The Pokemon’s compound eyes boost its accuracy."
 		},
 		"contrary": {
 			"name": "Contrary",
@@ -116,51 +116,51 @@ window.KMCalculatorTooltipData.swsh = {
 		},
 		"corrosion": {
 			"name": "Corrosion",
-			"description": "The Pokémon can poison the target even if it’s a Steel or Poison type."
+			"description": "The Pokemon can poison the target even if it’s a Steel or Poison type."
 		},
 		"cottondown": {
 			"name": "Cotton Down",
-			"description": "When the Pokémon is hit by an attack, it scatters cotton fluff around and lowers the Speed stat of all Pokémon except itself."
+			"description": "When the Pokemon is hit by an attack, it scatters cotton fluff around and lowers the Speed stat of all Pokemon except itself."
 		},
 		"cursedbody": {
 			"name": "Cursed Body",
-			"description": "May disable a move used on the Pokémon."
+			"description": "May disable a move used on the Pokemon."
 		},
 		"cutecharm": {
 			"name": "Cute Charm",
-			"description": "Contact with the Pokémon may cause infatuation."
+			"description": "Contact with the Pokemon may cause infatuation."
 		},
 		"darkaura": {
 			"name": "Dark Aura",
-			"description": "Powers up each Pokémon’s Dark-type moves."
+			"description": "Powers up each Pokemon’s Dark-type moves."
 		},
 		"dauntlessshield": {
 			"name": "Dauntless Shield",
-			"description": "Boosts the Pokémon’s Defense stat when the Pokémon enters a battle."
+			"description": "Boosts the Pokemon’s Defense stat when the Pokemon enters a battle."
 		},
 		"defeatist": {
 			"name": "Defeatist",
-			"description": "Halves the Pokémon’s Attack and Sp. Atk stats when its HP becomes half or less."
+			"description": "Halves the Pokemon’s Attack and Sp. Atk stats when its HP becomes half or less."
 		},
 		"defiant": {
 			"name": "Defiant",
-			"description": "Boosts the Pokémon’s Attack stat sharply when its stats are lowered."
+			"description": "Boosts the Pokemon’s Attack stat sharply when its stats are lowered."
 		},
 		"deltastream": {
 			"name": "Delta Stream",
-			"description": "The Pokémon changes the weather to eliminate all of the Flying type’s weaknesses."
+			"description": "The Pokemon changes the weather to eliminate all of the Flying type’s weaknesses."
 		},
 		"desolateland": {
 			"name": "Desolate Land",
-			"description": "The Pokémon changes the weather to nullify Water-type attacks."
+			"description": "The Pokemon changes the weather to nullify Water-type attacks."
 		},
 		"disguise": {
 			"name": "Disguise",
-			"description": "Once per battle, the shroud that covers the Pokémon can protect it from an attack."
+			"description": "Once per battle, the shroud that covers the Pokemon can protect it from an attack."
 		},
 		"download": {
 			"name": "Download",
-			"description": "Compares an opposing Pokémon’s Defense and Sp. Def stats before raising its own Attack or Sp. Atk stat—whichever will be more effective."
+			"description": "Compares an opposing Pokemon’s Defense and Sp. Def stats before raising its own Attack or Sp. Atk stat—whichever will be more effective."
 		},
 		"dragonsmaw": {
 			"name": "Dragon’s Maw",
@@ -168,11 +168,11 @@ window.KMCalculatorTooltipData.swsh = {
 		},
 		"drizzle": {
 			"name": "Drizzle",
-			"description": "The Pokémon makes it rain when it enters a battle."
+			"description": "The Pokemon makes it rain when it enters a battle."
 		},
 		"drought": {
 			"name": "Drought",
-			"description": "Turns the sunlight harsh when the Pokémon enters a battle."
+			"description": "Turns the sunlight harsh when the Pokemon enters a battle."
 		},
 		"dryskin": {
 			"name": "Dry Skin",
@@ -180,19 +180,19 @@ window.KMCalculatorTooltipData.swsh = {
 		},
 		"effectspore": {
 			"name": "Effect Spore",
-			"description": "Contact with the Pokémon may inflict poison, sleep, or paralysis on its attacker."
+			"description": "Contact with the Pokemon may inflict poison, sleep, or paralysis on its attacker."
 		},
 		"electricsurge": {
 			"name": "Electric Surge",
-			"description": "Turns the ground into Electric Terrain when the Pokémon enters a battle."
+			"description": "Turns the ground into Electric Terrain when the Pokemon enters a battle."
 		},
 		"emergencyexit": {
 			"name": "Emergency Exit",
-			"description": "The Pokémon, sensing danger, switches out when its HP becomes half or less."
+			"description": "The Pokemon, sensing danger, switches out when its HP becomes half or less."
 		},
 		"fairyaura": {
 			"name": "Fairy Aura",
-			"description": "Powers up each Pokémon’s Fairy-type moves."
+			"description": "Powers up each Pokemon’s Fairy-type moves."
 		},
 		"filter": {
 			"name": "Filter",
@@ -200,11 +200,11 @@ window.KMCalculatorTooltipData.swsh = {
 		},
 		"flamebody": {
 			"name": "Flame Body",
-			"description": "Contact with the Pokémon may burn the attacker."
+			"description": "Contact with the Pokemon may burn the attacker."
 		},
 		"flashfire": {
 			"name": "Flash Fire",
-			"description": "Powers up the Pokémon’s Fire-type moves if it’s hit by one."
+			"description": "Powers up the Pokemon’s Fire-type moves if it’s hit by one."
 		},
 		"flowergift": {
 			"name": "Flower Gift",
@@ -216,7 +216,7 @@ window.KMCalculatorTooltipData.swsh = {
 		},
 		"frisk": {
 			"name": "Frisk",
-			"description": "When it enters a battle, the Pokémon can check an opposing Pokémon’s held item."
+			"description": "When it enters a battle, the Pokemon can check an opposing Pokemon’s held item."
 		},
 		"furcoat": {
 			"name": "Fur Coat",
@@ -224,31 +224,31 @@ window.KMCalculatorTooltipData.swsh = {
 		},
 		"galewings": {
 			"name": "Gale Wings",
-			"description": "Gives priority to Flying-type moves when the Pokémon’s HP is full."
+			"description": "Gives priority to Flying-type moves when the Pokemon’s HP is full."
 		},
 		"gluttony": {
 			"name": "Gluttony",
-			"description": "Makes the Pokémon eat a held Berry when its HP drops to half or less, which is sooner than usual."
+			"description": "Makes the Pokemon eat a held Berry when its HP drops to half or less, which is sooner than usual."
 		},
 		"gooey": {
 			"name": "Gooey",
-			"description": "Contact with the Pokémon lowers the attacker’s Speed stat."
+			"description": "Contact with the Pokemon lowers the attacker’s Speed stat."
 		},
 		"grassysurge": {
 			"name": "Grassy Surge",
-			"description": "Turns the ground into Grassy Terrain when the Pokémon enters a battle."
+			"description": "Turns the ground into Grassy Terrain when the Pokemon enters a battle."
 		},
 		"grimneigh": {
 			"name": "Grim Neigh",
-			"description": "When the Pokémon knocks out a target, it utters a terrifying neigh, which boosts its Sp. Atk stat."
+			"description": "When the Pokemon knocks out a target, it utters a terrifying neigh, which boosts its Sp. Atk stat."
 		},
 		"gulpmissile": {
 			"name": "Gulp Missile",
-			"description": "When the Pokémon uses Surf or Dive, it will come back with prey. When it takes damage, it will spit out the prey to attack."
+			"description": "When the Pokemon uses Surf or Dive, it will come back with prey. When it takes damage, it will spit out the prey to attack."
 		},
 		"guts": {
 			"name": "Guts",
-			"description": "It’s so gutsy that having a status condition boosts the Pokémon’s Attack stat."
+			"description": "It’s so gutsy that having a status condition boosts the Pokemon’s Attack stat."
 		},
 		"harvest": {
 			"name": "Harvest",
@@ -260,19 +260,19 @@ window.KMCalculatorTooltipData.swsh = {
 		},
 		"heatproof": {
 			"name": "Heatproof",
-			"description": "The heatproof body of the Pokémon halves the damage from Fire-type moves that hit it."
+			"description": "The heatproof body of the Pokemon halves the damage from Fire-type moves that hit it."
 		},
 		"heavymetal": {
 			"name": "Heavy Metal",
-			"description": "Doubles the Pokémon’s weight."
+			"description": "Doubles the Pokemon’s weight."
 		},
 		"hugepower": {
 			"name": "Huge Power",
-			"description": "Doubles the Pokémon’s Attack stat."
+			"description": "Doubles the Pokemon’s Attack stat."
 		},
 		"hungerswitch": {
 			"name": "Hunger Switch",
-			"description": "The Pokémon changes its form, alternating between its Full Belly Mode and Hangry Mode after the end of each turn."
+			"description": "The Pokemon changes its form, alternating between its Full Belly Mode and Hangry Mode after the end of each turn."
 		},
 		"hustle": {
 			"name": "Hustle",
@@ -284,27 +284,27 @@ window.KMCalculatorTooltipData.swsh = {
 		},
 		"icebody": {
 			"name": "Ice Body",
-			"description": "The Pokémon gradually regains HP in a hailstorm."
+			"description": "The Pokemon gradually regains HP in a hailstorm."
 		},
 		"iceface": {
 			"name": "Ice Face",
-			"description": "The Pokémon’s ice head can take a physical attack as a substitute, but the attack also changes the Pokémon’s appearance. The ice will be restored when it hails."
+			"description": "The Pokemon’s ice head can take a physical attack as a substitute, but the attack also changes the Pokemon’s appearance. The ice will be restored when it hails."
 		},
 		"icescales": {
 			"name": "Ice Scales",
-			"description": "The Pokémon is protected by ice scales, which halve the damage taken from special moves."
+			"description": "The Pokemon is protected by ice scales, which halve the damage taken from special moves."
 		},
 		"illusion": {
 			"name": "Illusion",
-			"description": "Comes out disguised as the Pokémon in the party’s last spot."
+			"description": "Comes out disguised as the Pokemon in the party’s last spot."
 		},
 		"imposter": {
 			"name": "Imposter",
-			"description": "The Pokémon transforms itself into the Pokémon it’s facing."
+			"description": "The Pokemon transforms itself into the Pokemon it’s facing."
 		},
 		"infiltrator": {
 			"name": "Infiltrator",
-			"description": "Passes through the opposing Pokémon’s barrier, substitute, and the like and strikes."
+			"description": "Passes through the opposing Pokemon’s barrier, substitute, and the like and strikes."
 		},
 		"innardsout": {
 			"name": "Innards Out",
@@ -312,15 +312,15 @@ window.KMCalculatorTooltipData.swsh = {
 		},
 		"innerfocus": {
 			"name": "Inner Focus",
-			"description": "The Pokémon’s intensely focused, and that protects the Pokémon from flinching."
+			"description": "The Pokemon’s intensely focused, and that protects the Pokemon from flinching."
 		},
 		"intimidate": {
 			"name": "Intimidate",
-			"description": "The Pokémon intimidates opposing Pokémon upon entering battle, lowering their Attack stat."
+			"description": "The Pokemon intimidates opposing Pokemon upon entering battle, lowering their Attack stat."
 		},
 		"intrepidsword": {
 			"name": "Intrepid Sword",
-			"description": "Boosts the Pokémon’s Attack stat when the Pokémon enters a battle."
+			"description": "Boosts the Pokemon’s Attack stat when the Pokemon enters a battle."
 		},
 		"ironbarbs": {
 			"name": "Iron Barbs",
@@ -332,11 +332,11 @@ window.KMCalculatorTooltipData.swsh = {
 		},
 		"justified": {
 			"name": "Justified",
-			"description": "Being hit by a Dark-type move boosts the Attack stat of the Pokémon, for justice."
+			"description": "Being hit by a Dark-type move boosts the Attack stat of the Pokemon, for justice."
 		},
 		"klutz": {
 			"name": "Klutz",
-			"description": "The Pokémon can’t use any held items."
+			"description": "The Pokemon can’t use any held items."
 		},
 		"leafguard": {
 			"name": "Leaf Guard",
@@ -344,23 +344,23 @@ window.KMCalculatorTooltipData.swsh = {
 		},
 		"levitate": {
 			"name": "Levitate",
-			"description": "By floating in the air, the Pokémon receives full immunity to all Ground-type moves."
+			"description": "By floating in the air, the Pokemon receives full immunity to all Ground-type moves."
 		},
 		"libero": {
 			"name": "Libero",
-			"description": "Changes the Pokémon’s type to the type of the move it’s about to use."
+			"description": "Changes the Pokemon’s type to the type of the move it’s about to use."
 		},
 		"lightmetal": {
 			"name": "Light Metal",
-			"description": "Halves the Pokémon’s weight."
+			"description": "Halves the Pokemon’s weight."
 		},
 		"lightningrod": {
 			"name": "Lightning Rod",
-			"description": "The Pokémon draws in all Electric-type moves. Instead of being hit by Electric-type moves, it boosts its Sp. Atk."
+			"description": "The Pokemon draws in all Electric-type moves. Instead of being hit by Electric-type moves, it boosts its Sp. Atk."
 		},
 		"limber": {
 			"name": "Limber",
-			"description": "Its limber body protects the Pokémon from paralysis."
+			"description": "Its limber body protects the Pokemon from paralysis."
 		},
 		"liquidooze": {
 			"name": "Liquid Ooze",
@@ -376,11 +376,11 @@ window.KMCalculatorTooltipData.swsh = {
 		},
 		"magicguard": {
 			"name": "Magic Guard",
-			"description": "The Pokémon only takes damage from attacks."
+			"description": "The Pokemon only takes damage from attacks."
 		},
 		"marvelscale": {
 			"name": "Marvel Scale",
-			"description": "The Pokémon’s marvelous scales boost the Defense stat if it has a status condition."
+			"description": "The Pokemon’s marvelous scales boost the Defense stat if it has a status condition."
 		},
 		"megalauncher": {
 			"name": "Mega Launcher",
@@ -388,19 +388,19 @@ window.KMCalculatorTooltipData.swsh = {
 		},
 		"mimicry": {
 			"name": "Mimicry",
-			"description": "Changes the Pokémon’s type depending on the terrain."
+			"description": "Changes the Pokemon’s type depending on the terrain."
 		},
 		"minus": {
 			"name": "Minus",
-			"description": "Boosts the Sp. Atk stat of the Pokémon if an ally with the Plus or Minus Ability is also in battle."
+			"description": "Boosts the Sp. Atk stat of the Pokemon if an ally with the Plus or Minus Ability is also in battle."
 		},
 		"mirrorarmor": {
 			"name": "Mirror Armor",
-			"description": "Bounces back only the stat-lowering effects that the Pokémon receives."
+			"description": "Bounces back only the stat-lowering effects that the Pokemon receives."
 		},
 		"mistysurge": {
 			"name": "Misty Surge",
-			"description": "Turns the ground into Misty Terrain when the Pokémon enters a battle."
+			"description": "Turns the ground into Misty Terrain when the Pokemon enters a battle."
 		},
 		"moldbreaker": {
 			"name": "Mold Breaker",
@@ -412,35 +412,35 @@ window.KMCalculatorTooltipData.swsh = {
 		},
 		"moxie": {
 			"name": "Moxie",
-			"description": "The Pokémon shows moxie, and that boosts the Attack stat after knocking out any Pokémon."
+			"description": "The Pokemon shows moxie, and that boosts the Attack stat after knocking out any Pokemon."
 		},
 		"multiscale": {
 			"name": "Multiscale",
-			"description": "Reduces the amount of damage the Pokémon takes while its HP is full."
+			"description": "Reduces the amount of damage the Pokemon takes while its HP is full."
 		},
 		"mummy": {
 			"name": "Mummy",
-			"description": "Contact with the Pokémon changes the attacker’s Ability to Mummy."
+			"description": "Contact with the Pokemon changes the attacker’s Ability to Mummy."
 		},
 		"naturalcure": {
 			"name": "Natural Cure",
-			"description": "All status conditions heal when the Pokémon switches out."
+			"description": "All status conditions heal when the Pokemon switches out."
 		},
 		"neutralizinggas": {
 			"name": "Neutralizing Gas",
-			"description": "If the Pokémon with Neutralizing Gas is in the battle, the effects of all Pokémon’s Abilities will be nullified or will not be triggered."
+			"description": "If the Pokemon with Neutralizing Gas is in the battle, the effects of all Pokemon’s Abilities will be nullified or will not be triggered."
 		},
 		"noguard": {
 			"name": "No Guard",
-			"description": "The Pokémon employs no-guard tactics to ensure incoming and outgoing attacks always land."
+			"description": "The Pokemon employs no-guard tactics to ensure incoming and outgoing attacks always land."
 		},
 		"overcoat": {
 			"name": "Overcoat",
-			"description": "Protects the Pokémon from things like sand, hail, and powder."
+			"description": "Protects the Pokemon from things like sand, hail, and powder."
 		},
 		"owntempo": {
 			"name": "Own Tempo",
-			"description": "This Pokémon has its own tempo, and that prevents it from becoming confused."
+			"description": "This Pokemon has its own tempo, and that prevents it from becoming confused."
 		},
 		"parentalbond": {
 			"name": "Parental Bond",
@@ -448,7 +448,7 @@ window.KMCalculatorTooltipData.swsh = {
 		},
 		"pastelveil": {
 			"name": "Pastel Veil",
-			"description": "Protects the Pokémon and its ally Pokémon from being poisoned."
+			"description": "Protects the Pokemon and its ally Pokemon from being poisoned."
 		},
 		"pickpocket": {
 			"name": "Pickpocket",
@@ -460,15 +460,15 @@ window.KMCalculatorTooltipData.swsh = {
 		},
 		"plus": {
 			"name": "Plus",
-			"description": "Boosts the Sp. Atk stat of the Pokémon if an ally with the Plus or Minus Ability is also in battle."
+			"description": "Boosts the Sp. Atk stat of the Pokemon if an ally with the Plus or Minus Ability is also in battle."
 		},
 		"poisonpoint": {
 			"name": "Poison Point",
-			"description": "Contact with the Pokémon may poison the attacker."
+			"description": "Contact with the Pokemon may poison the attacker."
 		},
 		"powerspot": {
 			"name": "Power Spot",
-			"description": "Just being next to the Pokémon powers up moves."
+			"description": "Just being next to the Pokemon powers up moves."
 		},
 		"prankster": {
 			"name": "Prankster",
@@ -476,11 +476,11 @@ window.KMCalculatorTooltipData.swsh = {
 		},
 		"pressure": {
 			"name": "Pressure",
-			"description": "By putting pressure on the opposing Pokémon, it raises their PP usage."
+			"description": "By putting pressure on the opposing Pokemon, it raises their PP usage."
 		},
 		"primordialsea": {
 			"name": "Primordial Sea",
-			"description": "The Pokémon changes the weather to nullify Fire-type attacks."
+			"description": "The Pokemon changes the weather to nullify Fire-type attacks."
 		},
 		"prismarmor": {
 			"name": "Prism Armor",
@@ -488,27 +488,27 @@ window.KMCalculatorTooltipData.swsh = {
 		},
 		"psychicsurge": {
 			"name": "Psychic Surge",
-			"description": "Turns the ground into Psychic Terrain when the Pokémon enters a battle."
+			"description": "Turns the ground into Psychic Terrain when the Pokemon enters a battle."
 		},
 		"punkrock": {
 			"name": "Punk Rock",
-			"description": "Boosts the power of sound-based moves. The Pokémon also takes half the damage from these kinds of moves."
+			"description": "Boosts the power of sound-based moves. The Pokemon also takes half the damage from these kinds of moves."
 		},
 		"queenlymajesty": {
 			"name": "Queenly Majesty",
-			"description": "Its majesty pressures the opposing Pokémon, making it unable to attack using priority moves."
+			"description": "Its majesty pressures the opposing Pokemon, making it unable to attack using priority moves."
 		},
 		"quickdraw": {
 			"name": "Quick Draw",
-			"description": "Enables the Pokémon to move first occasionally."
+			"description": "Enables the Pokemon to move first occasionally."
 		},
 		"quickfeet": {
 			"name": "Quick Feet",
-			"description": "Boosts the Speed stat if the Pokémon has a status condition."
+			"description": "Boosts the Speed stat if the Pokemon has a status condition."
 		},
 		"raindish": {
 			"name": "Rain Dish",
-			"description": "The Pokémon gradually regains HP in rain."
+			"description": "The Pokemon gradually regains HP in rain."
 		},
 		"refrigerate": {
 			"name": "Refrigerate",
@@ -524,11 +524,11 @@ window.KMCalculatorTooltipData.swsh = {
 		},
 		"rockhead": {
 			"name": "Rock Head",
-			"description": "Protects the Pokémon from recoil damage."
+			"description": "Protects the Pokemon from recoil damage."
 		},
 		"roughskin": {
 			"name": "Rough Skin",
-			"description": "This Pokémon inflicts damage with its rough skin to the attacker on contact."
+			"description": "This Pokemon inflicts damage with its rough skin to the attacker on contact."
 		},
 		"sandforce": {
 			"name": "Sand Force",
@@ -536,15 +536,15 @@ window.KMCalculatorTooltipData.swsh = {
 		},
 		"sandrush": {
 			"name": "Sand Rush",
-			"description": "Boosts the Pokémon’s Speed stat in a sandstorm."
+			"description": "Boosts the Pokemon’s Speed stat in a sandstorm."
 		},
 		"sandspit": {
 			"name": "Sand Spit",
-			"description": "The Pokémon creates a sandstorm when it’s hit by an attack."
+			"description": "The Pokemon creates a sandstorm when it’s hit by an attack."
 		},
 		"sandstream": {
 			"name": "Sand Stream",
-			"description": "The Pokémon summons a sandstorm when it enters a battle."
+			"description": "The Pokemon summons a sandstorm when it enters a battle."
 		},
 		"sapsipper": {
 			"name": "Sap Sipper",
@@ -552,15 +552,15 @@ window.KMCalculatorTooltipData.swsh = {
 		},
 		"schooling": {
 			"name": "Schooling",
-			"description": "When it has a lot of HP, the Pokémon forms a powerful school. It stops schooling when its HP is low."
+			"description": "When it has a lot of HP, the Pokemon forms a powerful school. It stops schooling when its HP is low."
 		},
 		"scrappy": {
 			"name": "Scrappy",
-			"description": "The Pokémon can hit Ghost-type Pokémon with Normal- and Fighting-type moves."
+			"description": "The Pokemon can hit Ghost-type Pokemon with Normal- and Fighting-type moves."
 		},
 		"screencleaner": {
 			"name": "Screen Cleaner",
-			"description": "When the Pokémon enters a battle, the effects of Light Screen, Reflect, and Aurora Veil are nullified for both opposing and ally Pokémon."
+			"description": "When the Pokemon enters a battle, the effects of Light Screen, Reflect, and Aurora Veil are nullified for both opposing and ally Pokemon."
 		},
 		"serenegrace": {
 			"name": "Serene Grace",
@@ -568,11 +568,11 @@ window.KMCalculatorTooltipData.swsh = {
 		},
 		"shadowtag": {
 			"name": "Shadow Tag",
-			"description": "This Pokémon steps on the opposing Pokémon’s shadow to prevent it from escaping."
+			"description": "This Pokemon steps on the opposing Pokemon’s shadow to prevent it from escaping."
 		},
 		"shedskin": {
 			"name": "Shed Skin",
-			"description": "The Pokémon may heal its own status conditions by shedding its skin."
+			"description": "The Pokemon may heal its own status conditions by shedding its skin."
 		},
 		"sheerforce": {
 			"name": "Sheer Force",
@@ -580,15 +580,15 @@ window.KMCalculatorTooltipData.swsh = {
 		},
 		"shellarmor": {
 			"name": "Shell Armor",
-			"description": "A hard shell protects the Pokémon from critical hits."
+			"description": "A hard shell protects the Pokemon from critical hits."
 		},
 		"shielddust": {
 			"name": "Shield Dust",
-			"description": "This Pokémon’s dust blocks the additional effects of attacks taken."
+			"description": "This Pokemon’s dust blocks the additional effects of attacks taken."
 		},
 		"simple": {
 			"name": "Simple",
-			"description": "The stat changes the Pokémon receives are doubled."
+			"description": "The stat changes the Pokemon receives are doubled."
 		},
 		"skilllink": {
 			"name": "Skill Link",
@@ -596,11 +596,11 @@ window.KMCalculatorTooltipData.swsh = {
 		},
 		"slowstart": {
 			"name": "Slow Start",
-			"description": "For five turns, the Pokémon’s Attack and Speed stats are halved."
+			"description": "For five turns, the Pokemon’s Attack and Speed stats are halved."
 		},
 		"slushrush": {
 			"name": "Slush Rush",
-			"description": "Boosts the Pokémon’s Speed stat in a hailstorm."
+			"description": "Boosts the Pokemon’s Speed stat in a hailstorm."
 		},
 		"sniper": {
 			"name": "Sniper",
@@ -612,7 +612,7 @@ window.KMCalculatorTooltipData.swsh = {
 		},
 		"snowwarning": {
 			"name": "Snow Warning",
-			"description": "The Pokémon summons a hailstorm when it enters a battle."
+			"description": "The Pokemon summons a hailstorm when it enters a battle."
 		},
 		"solarpower": {
 			"name": "Solar Power",
@@ -624,11 +624,11 @@ window.KMCalculatorTooltipData.swsh = {
 		},
 		"soulheart": {
 			"name": "Soul-Heart",
-			"description": "Boosts its Sp. Atk stat every time a Pokémon faints."
+			"description": "Boosts its Sp. Atk stat every time a Pokemon faints."
 		},
 		"soundproof": {
 			"name": "Soundproof",
-			"description": "Soundproofing gives the Pokémon full immunity to all sound-based moves."
+			"description": "Soundproofing gives the Pokemon full immunity to all sound-based moves."
 		},
 		"speedboost": {
 			"name": "Speed Boost",
@@ -640,7 +640,7 @@ window.KMCalculatorTooltipData.swsh = {
 		},
 		"stalwart": {
 			"name": "Stalwart",
-			"description": "Ignores the effects of opposing Pokémon’s Abilities and moves that draw in moves."
+			"description": "Ignores the effects of opposing Pokemon’s Abilities and moves that draw in moves."
 		},
 		"stamina": {
 			"name": "Stamina",
@@ -648,19 +648,19 @@ window.KMCalculatorTooltipData.swsh = {
 		},
 		"stancechange": {
 			"name": "Stance Change",
-			"description": "The Pokémon changes its form to Blade Forme when it uses an attack move and changes to Shield Forme when it uses King’s Shield."
+			"description": "The Pokemon changes its form to Blade Forme when it uses an attack move and changes to Shield Forme when it uses King’s Shield."
 		},
 		"static": {
 			"name": "Static",
-			"description": "The Pokémon is charged with static electricity, so contact with it may cause paralysis."
+			"description": "The Pokemon is charged with static electricity, so contact with it may cause paralysis."
 		},
 		"steadfast": {
 			"name": "Steadfast",
-			"description": "The Pokémon’s determination boosts the Speed stat each time the Pokémon flinches."
+			"description": "The Pokemon’s determination boosts the Speed stat each time the Pokemon flinches."
 		},
 		"steamengine": {
 			"name": "Steam Engine",
-			"description": "Boosts the Pokémon’s Speed stat drastically if hit by a Fire- or Water-type move."
+			"description": "Boosts the Pokemon’s Speed stat drastically if hit by a Fire- or Water-type move."
 		},
 		"steelworker": {
 			"name": "Steelworker",
@@ -668,7 +668,7 @@ window.KMCalculatorTooltipData.swsh = {
 		},
 		"steelyspirit": {
 			"name": "Steely Spirit",
-			"description": "Powers up ally Pokémon’s Steel-type moves."
+			"description": "Powers up ally Pokemon’s Steel-type moves."
 		},
 		"stormdrain": {
 			"name": "Storm Drain",
@@ -676,7 +676,7 @@ window.KMCalculatorTooltipData.swsh = {
 		},
 		"strongjaw": {
 			"name": "Strong Jaw",
-			"description": "The Pokémon’s strong jaw boosts the power of its biting moves."
+			"description": "The Pokemon’s strong jaw boosts the power of its biting moves."
 		},
 		"sturdy": {
 			"name": "Sturdy",
@@ -684,35 +684,35 @@ window.KMCalculatorTooltipData.swsh = {
 		},
 		"superluck": {
 			"name": "Super Luck",
-			"description": "The Pokémon is so lucky that the critical-hit ratios of its moves are boosted."
+			"description": "The Pokemon is so lucky that the critical-hit ratios of its moves are boosted."
 		},
 		"surgesurfer": {
 			"name": "Surge Surfer",
-			"description": "Doubles the Pokémon’s Speed stat on Electric Terrain."
+			"description": "Doubles the Pokemon’s Speed stat on Electric Terrain."
 		},
 		"swarm": {
 			"name": "Swarm",
-			"description": "Powers up Bug-type moves when the Pokémon’s HP is low."
+			"description": "Powers up Bug-type moves when the Pokemon’s HP is low."
 		},
 		"sweetveil": {
 			"name": "Sweet Veil",
-			"description": "Prevents itself and ally Pokémon from falling asleep."
+			"description": "Prevents itself and ally Pokemon from falling asleep."
 		},
 		"swiftswim": {
 			"name": "Swift Swim",
-			"description": "Boosts the Pokémon’s Speed stat in rain."
+			"description": "Boosts the Pokemon’s Speed stat in rain."
 		},
 		"synchronize": {
 			"name": "Synchronize",
-			"description": "The attacker will receive the same status condition if it inflicts a burn, poison, or paralysis to the Pokémon."
+			"description": "The attacker will receive the same status condition if it inflicts a burn, poison, or paralysis to the Pokemon."
 		},
 		"tanglinghair": {
 			"name": "Tangling Hair",
-			"description": "Contact with the Pokémon lowers the attacker’s Speed stat."
+			"description": "Contact with the Pokemon lowers the attacker’s Speed stat."
 		},
 		"technician": {
 			"name": "Technician",
-			"description": "Powers up the Pokémon’s weaker moves."
+			"description": "Powers up the Pokemon’s weaker moves."
 		},
 		"telepathy": {
 			"name": "Telepathy",
@@ -720,15 +720,15 @@ window.KMCalculatorTooltipData.swsh = {
 		},
 		"thickfat": {
 			"name": "Thick Fat",
-			"description": "The Pokémon is protected by a layer of thick fat, which halves the damage taken from Fire- and Ice-type moves."
+			"description": "The Pokemon is protected by a layer of thick fat, which halves the damage taken from Fire- and Ice-type moves."
 		},
 		"tintedlens": {
 			"name": "Tinted Lens",
-			"description": "The Pokémon can use “not very effective” moves to deal regular damage."
+			"description": "The Pokemon can use “not very effective” moves to deal regular damage."
 		},
 		"torrent": {
 			"name": "Torrent",
-			"description": "Powers up Water-type moves when the Pokémon’s HP is low."
+			"description": "Powers up Water-type moves when the Pokemon’s HP is low."
 		},
 		"toughclaws": {
 			"name": "Tough Claws",
@@ -736,7 +736,7 @@ window.KMCalculatorTooltipData.swsh = {
 		},
 		"trace": {
 			"name": "Trace",
-			"description": "When it enters a battle, the Pokémon copies an opposing Pokémon’s Ability."
+			"description": "When it enters a battle, the Pokemon copies an opposing Pokemon’s Ability."
 		},
 		"transistor": {
 			"name": "Transistor",
@@ -748,23 +748,23 @@ window.KMCalculatorTooltipData.swsh = {
 		},
 		"truant": {
 			"name": "Truant",
-			"description": "The Pokémon can’t use a move if it had used a move on the previous turn."
+			"description": "The Pokemon can’t use a move if it had used a move on the previous turn."
 		},
 		"unaware": {
 			"name": "Unaware",
-			"description": "When attacking, the Pokémon ignores the target Pokémon’s stat changes."
+			"description": "When attacking, the Pokemon ignores the target Pokemon’s stat changes."
 		},
 		"unburden": {
 			"name": "Unburden",
-			"description": "Boosts the Speed stat if the Pokémon’s held item is used or lost."
+			"description": "Boosts the Speed stat if the Pokemon’s held item is used or lost."
 		},
 		"unnerve": {
 			"name": "Unnerve",
-			"description": "Unnerves opposing Pokémon and makes them unable to eat Berries."
+			"description": "Unnerves opposing Pokemon and makes them unable to eat Berries."
 		},
 		"unseenfist": {
 			"name": "Unseen Fist",
-			"description": "If the Pokémon uses moves that make direct contact, it can attack the target even if the target protects itself."
+			"description": "If the Pokemon uses moves that make direct contact, it can attack the target even if the target protects itself."
 		},
 		"victorystar": {
 			"name": "Victory Star",
@@ -776,7 +776,7 @@ window.KMCalculatorTooltipData.swsh = {
 		},
 		"wanderingspirit": {
 			"name": "Wandering Spirit",
-			"description": "The Pokémon exchanges Abilities with a Pokémon that hits it with a move that makes direct contact."
+			"description": "The Pokemon exchanges Abilities with a Pokemon that hits it with a move that makes direct contact."
 		},
 		"waterabsorb": {
 			"name": "Water Absorb",
@@ -784,27 +784,27 @@ window.KMCalculatorTooltipData.swsh = {
 		},
 		"waterbubble": {
 			"name": "Water Bubble",
-			"description": "Lowers the power of Fire-type moves done to the Pokémon and prevents the Pokémon from getting a burn."
+			"description": "Lowers the power of Fire-type moves done to the Pokemon and prevents the Pokemon from getting a burn."
 		},
 		"watercompaction": {
 			"name": "Water Compaction",
-			"description": "Boosts the Pokémon’s Defense stat sharply when hit by a Water-type move."
+			"description": "Boosts the Pokemon’s Defense stat sharply when hit by a Water-type move."
 		},
 		"waterveil": {
 			"name": "Water Veil",
-			"description": "The Pokémon is covered with a water veil, which prevents the Pokémon from getting a burn."
+			"description": "The Pokemon is covered with a water veil, which prevents the Pokemon from getting a burn."
 		},
 		"weakarmor": {
 			"name": "Weak Armor",
-			"description": "Physical attacks to the Pokémon lower its Defense stat but sharply raise its Speed stat."
+			"description": "Physical attacks to the Pokemon lower its Defense stat but sharply raise its Speed stat."
 		},
 		"whitesmoke": {
 			"name": "White Smoke",
-			"description": "The Pokémon is protected by its white smoke, which prevents other Pokémon from lowering its stats."
+			"description": "The Pokemon is protected by its white smoke, which prevents other Pokemon from lowering its stats."
 		},
 		"wonderguard": {
 			"name": "Wonder Guard",
-			"description": "Its mysterious power only lets supereffective moves hit the Pokémon."
+			"description": "Its mysterious power only lets supereffective moves hit the Pokemon."
 		}
 	},
 	"items": {
@@ -820,107 +820,107 @@ window.KMCalculatorTooltipData.swsh = {
 		},
 		"airballoon": {
 			"name": "Air Balloon",
-			"description": "An item to be held by a Pokémon. The holder will float in the air until hit. Once the holder is hit, this item will burst.",
+			"description": "An item to be held by a Pokemon. The holder will float in the air until hit. Once the holder is hit, this item will burst.",
 			"sprite": "airballoon"
 		},
 		"assaultvest": {
 			"name": "Assault Vest",
-			"description": "An item to be held by a Pokémon. This offensive vest raises Sp. Def but prevents the use of status moves.",
+			"description": "An item to be held by a Pokemon. This offensive vest raises Sp. Def but prevents the use of status moves.",
 			"sprite": "assaultvest"
 		},
 		"babiriberry": {
 			"name": "Babiri Berry",
-			"description": "If held by a Pokémon, this Berry will lessen the damage taken from one supereffective Steel-type attack.",
+			"description": "If held by a Pokemon, this Berry will lessen the damage taken from one supereffective Steel-type attack.",
 			"sprite": "babiriberry"
 		},
 		"berryjuice": {
 			"name": "Berry Juice",
-			"description": "A 100 percent pure juice made of Berries. It can be used to restore 20 HP to a single Pokémon.",
+			"description": "A 100 percent pure juice made of Berries. It can be used to restore 20 HP to a single Pokemon.",
 			"sprite": "berryjuice"
 		},
 		"bigroot": {
 			"name": "Big Root",
-			"description": "An item to be held by a Pokémon. It boosts the amount of HP the holder restores from HP-stealing moves.",
+			"description": "An item to be held by a Pokemon. It boosts the amount of HP the holder restores from HP-stealing moves.",
 			"sprite": "bigroot"
 		},
 		"bindingband": {
 			"name": "Binding Band",
-			"description": "An item to be held by a Pokémon. It’s a band that increases the power of binding moves used by the holder.",
+			"description": "An item to be held by a Pokemon. It’s a band that increases the power of binding moves used by the holder.",
 			"sprite": "bindingband"
 		},
 		"blackbelt": {
 			"name": "Black Belt",
-			"description": "An item to be held by a Pokémon. This belt helps the wearer to focus and boosts the power of Fighting-type moves.",
+			"description": "An item to be held by a Pokemon. This belt helps the wearer to focus and boosts the power of Fighting-type moves.",
 			"sprite": "blackbelt"
 		},
 		"blackglasses": {
 			"name": "Black Glasses",
-			"description": "An item to be held by a Pokémon. It’s a pair of shady-looking glasses that boost the power of Dark-type moves.",
+			"description": "An item to be held by a Pokemon. It’s a pair of shady-looking glasses that boost the power of Dark-type moves.",
 			"sprite": "blackglasses"
 		},
 		"blacksludge": {
 			"name": "Black Sludge",
-			"description": "An item to be held by a Pokémon. It gradually restores HP to Poison-type Pokémon. It damages any other type.",
+			"description": "An item to be held by a Pokemon. It gradually restores HP to Poison-type Pokemon. It damages any other type.",
 			"sprite": "blacksludge"
 		},
 		"brightpowder": {
 			"name": "Bright Powder",
-			"description": "An item to be held by a Pokémon. It casts a tricky glare that lowers the opposing Pokémon’s accuracy.",
+			"description": "An item to be held by a Pokemon. It casts a tricky glare that lowers the opposing Pokemon’s accuracy.",
 			"sprite": "brightpowder"
 		},
 		"charcoal": {
 			"name": "Charcoal",
-			"description": "An item to be held by a Pokémon. It’s a combustible fuel that boosts the power of Fire-type moves.",
+			"description": "An item to be held by a Pokemon. It’s a combustible fuel that boosts the power of Fire-type moves.",
 			"sprite": "charcoal"
 		},
 		"chartiberry": {
 			"name": "Charti Berry",
-			"description": "If held by a Pokémon, this Berry will lessen the damage taken from one supereffective Rock-type attack.",
+			"description": "If held by a Pokemon, this Berry will lessen the damage taken from one supereffective Rock-type attack.",
 			"sprite": "chartiberry"
 		},
 		"chestoberry": {
 			"name": "Chesto Berry",
-			"description": "A Berry to be consumed by Pokémon. If a Pokémon holds one, it can recover from sleep on its own in battle.",
+			"description": "A Berry to be consumed by Pokemon. If a Pokemon holds one, it can recover from sleep on its own in battle.",
 			"sprite": "chestoberry"
 		},
 		"choiceband": {
 			"name": "Choice Band",
-			"description": "An item to be held by a Pokémon. This curious headband boosts Attack but only allows the use of one move.",
+			"description": "An item to be held by a Pokemon. This curious headband boosts Attack but only allows the use of one move.",
 			"sprite": "choiceband"
 		},
 		"choicescarf": {
 			"name": "Choice Scarf",
-			"description": "An item to be held by a Pokémon. This curious scarf boosts Speed but only allows the use of one move.",
+			"description": "An item to be held by a Pokemon. This curious scarf boosts Speed but only allows the use of one move.",
 			"sprite": "choicescarf"
 		},
 		"choicespecs": {
 			"name": "Choice Specs",
-			"description": "An item to be held by a Pokémon. These curious glasses boost Sp. Atk but only allow the use of one move.",
+			"description": "An item to be held by a Pokemon. These curious glasses boost Sp. Atk but only allow the use of one move.",
 			"sprite": "choicespecs"
 		},
 		"chopleberry": {
 			"name": "Chople Berry",
-			"description": "If held by a Pokémon, this Berry will lessen the damage taken from one supereffective Fighting-type attack.",
+			"description": "If held by a Pokemon, this Berry will lessen the damage taken from one supereffective Fighting-type attack.",
 			"sprite": "chopleberry"
 		},
 		"cobaberry": {
 			"name": "Coba Berry",
-			"description": "If held by a Pokémon, this Berry will lessen the damage taken from one supereffective Flying-type attack.",
+			"description": "If held by a Pokemon, this Berry will lessen the damage taken from one supereffective Flying-type attack.",
 			"sprite": "cobaberry"
 		},
 		"colburberry": {
 			"name": "Colbur Berry",
-			"description": "If held by a Pokémon, this Berry will lessen the damage taken from one supereffective Dark-type attack.",
+			"description": "If held by a Pokemon, this Berry will lessen the damage taken from one supereffective Dark-type attack.",
 			"sprite": "colburberry"
 		},
 		"custapberry": {
 			"name": "Custap Berry",
-			"description": "A Berry to be consumed by Pokémon. If a Pokémon holds one, it will be able to move first just once when it’s in a pinch.",
+			"description": "A Berry to be consumed by Pokemon. If a Pokemon holds one, it will be able to move first just once when it’s in a pinch.",
 			"sprite": "custapberry"
 		},
 		"damprock": {
 			"name": "Damp Rock",
-			"description": "An item to be held by a Pokémon. It extends the duration of the move Rain Dance when used by the holder.",
+			"description": "An item to be held by a Pokemon. It extends the duration of the move Rain Dance when used by the holder.",
 			"sprite": "damprock"
 		},
 		"dousedrive": {
@@ -930,12 +930,12 @@ window.KMCalculatorTooltipData.swsh = {
 		},
 		"dracoplate": {
 			"name": "Draco Plate",
-			"description": "An item to be held by a Pokémon. It’s a stone tablet that boosts the power of Dragon-type moves.",
+			"description": "An item to be held by a Pokemon. It’s a stone tablet that boosts the power of Dragon-type moves.",
 			"sprite": "dracoplate"
 		},
 		"dragonfang": {
 			"name": "Dragon Fang",
-			"description": "An item to be held by a Pokémon. This hard and sharp fang boosts the power of Dragon-type moves.",
+			"description": "An item to be held by a Pokemon. This hard and sharp fang boosts the power of Dragon-type moves.",
 			"sprite": "dragonfang"
 		},
 		"dragongem": {
@@ -945,37 +945,37 @@ window.KMCalculatorTooltipData.swsh = {
 		},
 		"ejectbutton": {
 			"name": "Eject Button",
-			"description": "An item to be held by a Pokémon. If the holder is hit by an attack, it will be switched out of battle.",
+			"description": "An item to be held by a Pokemon. If the holder is hit by an attack, it will be switched out of battle.",
 			"sprite": "ejectbutton"
 		},
 		"ejectpack": {
 			"name": "Eject Pack",
-			"description": "An item to be held by a Pokémon. When the holder’s stats are lowered, it will be switched out of battle.",
+			"description": "An item to be held by a Pokemon. When the holder’s stats are lowered, it will be switched out of battle.",
 			"sprite": "ejectpack"
 		},
 		"electricseed": {
 			"name": "Electric Seed",
-			"description": "An item to be held by a Pokémon. It boosts Defense on Electric Terrain. It can only be used once.",
+			"description": "An item to be held by a Pokemon. It boosts Defense on Electric Terrain. It can only be used once.",
 			"sprite": "electricseed"
 		},
 		"eviolite": {
 			"name": "Eviolite",
-			"description": "A mysterious evolutionary lump. When held by a Pokémon that can still evolve, it raises both Defense and Sp. Def.",
+			"description": "A mysterious evolutionary lump. When held by a Pokemon that can still evolve, it raises both Defense and Sp. Def.",
 			"sprite": "eviolite"
 		},
 		"expertbelt": {
 			"name": "Expert Belt",
-			"description": "An item to be held by a Pokémon. It’s a well-worn belt that slightly boosts the power of supereffective moves.",
+			"description": "An item to be held by a Pokemon. It’s a well-worn belt that slightly boosts the power of supereffective moves.",
 			"sprite": "expertbelt"
 		},
 		"figyberry": {
 			"name": "Figy Berry",
-			"description": "If held by a Pokémon, it restores the user’s HP in a pinch, but it will cause confusion if the user hates the taste.",
+			"description": "If held by a Pokemon, it restores the user’s HP in a pinch, but it will cause confusion if the user hates the taste.",
 			"sprite": "figyberry"
 		},
 		"flameorb": {
 			"name": "Flame Orb",
-			"description": "An item to be held by a Pokémon. It’s a bizarre orb that will afflict the holder with a burn during battle.",
+			"description": "An item to be held by a Pokemon. It’s a bizarre orb that will afflict the holder with a burn during battle.",
 			"sprite": "flameorb"
 		},
 		"flyinggem": {
@@ -985,7 +985,7 @@ window.KMCalculatorTooltipData.swsh = {
 		},
 		"focussash": {
 			"name": "Focus Sash",
-			"description": "An item to be held by a Pokémon. If the holder has full HP, it will endure a potential KO attack with 1 HP. The item then disappears.",
+			"description": "An item to be held by a Pokemon. If the holder has full HP, it will endure a potential KO attack with 1 HP. The item then disappears.",
 			"sprite": "focussash"
 		},
 		"garchompite": {
@@ -995,12 +995,12 @@ window.KMCalculatorTooltipData.swsh = {
 		},
 		"grassyseed": {
 			"name": "Grassy Seed",
-			"description": "An item to be held by a Pokémon. It boosts Defense on Grassy Terrain. It can only be used once.",
+			"description": "An item to be held by a Pokemon. It boosts Defense on Grassy Terrain. It can only be used once.",
 			"sprite": "grassyseed"
 		},
 		"gripclaw": {
 			"name": "Grip Claw",
-			"description": "An item to be held by a Pokémon. It extends the duration of multi-turn attacks, such as Bind and Wrap.",
+			"description": "An item to be held by a Pokemon. It extends the duration of multi-turn attacks, such as Bind and Wrap.",
 			"sprite": "gripclaw"
 		},
 		"griseousorb": {
@@ -1020,12 +1020,12 @@ window.KMCalculatorTooltipData.swsh = {
 		},
 		"hardstone": {
 			"name": "Hard Stone",
-			"description": "An item to be held by a Pokémon. It’s a durable stone that boosts the power of Rock-type moves.",
+			"description": "An item to be held by a Pokemon. It’s a durable stone that boosts the power of Rock-type moves.",
 			"sprite": "hardstone"
 		},
 		"heatrock": {
 			"name": "Heat Rock",
-			"description": "An item to be held by a Pokémon. It extends the duration of the move Sunny Day when used by the holder.",
+			"description": "An item to be held by a Pokemon. It extends the duration of the move Sunny Day when used by the holder.",
 			"sprite": "heatrock"
 		},
 		"heavydutyboots": {
@@ -1035,22 +1035,22 @@ window.KMCalculatorTooltipData.swsh = {
 		},
 		"icyrock": {
 			"name": "Icy Rock",
-			"description": "An item to be held by a Pokémon. It extends the duration of the move Hail when used by the holder.",
+			"description": "An item to be held by a Pokemon. It extends the duration of the move Hail when used by the holder.",
 			"sprite": "icyrock"
 		},
 		"ironball": {
 			"name": "Iron Ball",
-			"description": "An item to be held by a Pokémon. It lowers Speed and allows Ground-type moves to hit Flying types and holders that are levitating.",
+			"description": "An item to be held by a Pokemon. It lowers Speed and allows Ground-type moves to hit Flying types and holders that are levitating.",
 			"sprite": "ironball"
 		},
 		"keeberry": {
 			"name": "Kee Berry",
-			"description": "If held by a Pokémon, this Berry will increase the holder’s Defense if it’s hit with a physical move.",
+			"description": "If held by a Pokemon, this Berry will increase the holder’s Defense if it’s hit with a physical move.",
 			"sprite": "keeberry"
 		},
 		"kingsrock": {
 			"name": "King’s Rock",
-			"description": "An item to be held by a Pokémon. When the holder successfully inflicts damage, the target may also flinch.",
+			"description": "An item to be held by a Pokemon. When the holder successfully inflicts damage, the target may also flinch.",
 			"sprite": "kingsrock"
 		},
 		"leek": {
@@ -1060,22 +1060,22 @@ window.KMCalculatorTooltipData.swsh = {
 		},
 		"leftovers": {
 			"name": "Leftovers",
-			"description": "An item to be held by a Pokémon. The holder’s HP is slowly but steadily restored throughout every battle.",
+			"description": "An item to be held by a Pokemon. The holder’s HP is slowly but steadily restored throughout every battle.",
 			"sprite": "leftovers"
 		},
 		"lifeorb": {
 			"name": "Life Orb",
-			"description": "An item to be held by a Pokémon. It boosts the power of moves but at the cost of some HP on each hit.",
+			"description": "An item to be held by a Pokemon. It boosts the power of moves but at the cost of some HP on each hit.",
 			"sprite": "lifeorb"
 		},
 		"lightclay": {
 			"name": "Light Clay",
-			"description": "An item to be held by a Pokémon. Protective moves like Light Screen and Reflect will be effective longer.",
+			"description": "An item to be held by a Pokemon. Protective moves like Light Screen and Reflect will be effective longer.",
 			"sprite": "lightclay"
 		},
 		"lumberry": {
 			"name": "Lum Berry",
-			"description": "A Berry to be consumed by Pokémon. If a Pokémon holds one, it can recover from any status condition during battle.",
+			"description": "A Berry to be consumed by Pokemon. If a Pokemon holds one, it can recover from any status condition during battle.",
 			"sprite": "lumberry"
 		},
 		"lustrousorb": {
@@ -1085,71 +1085,71 @@ window.KMCalculatorTooltipData.swsh = {
 		},
 		"magnet": {
 			"name": "Magnet",
-			"description": "An item to be held by a Pokémon. It’s a powerful magnet that boosts the power of Electric-type moves.",
+			"description": "An item to be held by a Pokemon. It’s a powerful magnet that boosts the power of Electric-type moves.",
 			"sprite": "magnet"
 		},
 		"mentalherb": {
 			"name": "Mental Herb",
-			"description": "An item to be held by a Pokémon. The holder shakes off move-binding effects to move freely. It can be used only once.",
+			"description": "An item to be held by a Pokemon. The holder shakes off move-binding effects to move freely. It can be used only once.",
 			"sprite": "mentalherb"
 		},
 		"metalcoat": {
 			"name": "Metal Coat",
-			"description": "An item to be held by a Pokémon. It’s a special metallic film that can boost the power of Steel-type moves.",
+			"description": "An item to be held by a Pokemon. It’s a special metallic film that can boost the power of Steel-type moves.",
 			"sprite": "metalcoat"
 		},
 		"miracleseed": {
 			"name": "Miracle Seed",
-			"description": "An item to be held by a Pokémon. It’s a seed imbued with life-force that boosts the power of Grass-type moves.",
+			"description": "An item to be held by a Pokemon. It’s a seed imbued with life-force that boosts the power of Grass-type moves.",
 			"sprite": "miracleseed"
 		},
 		"muscleband": {
 			"name": "Muscle Band",
-			"description": "An item to be held by a Pokémon. This headband exudes strength, slightly boosting the power of physical moves.",
+			"description": "An item to be held by a Pokemon. This headband exudes strength, slightly boosting the power of physical moves.",
 			"sprite": "muscleband"
 		},
 		"mysticwater": {
 			"name": "Mystic Water",
-			"description": "An item to be held by a Pokémon. This teardrop-shaped gem boosts the power of Water-type moves.",
+			"description": "An item to be held by a Pokemon. This teardrop-shaped gem boosts the power of Water-type moves.",
 			"sprite": "mysticwater"
 		},
 		"nevermeltice": {
 			"name": "Never-Melt Ice",
-			"description": "An item to be held by a Pokémon. It’s a heat- repelling piece of ice that boosts the power of Ice-type moves.",
+			"description": "An item to be held by a Pokemon. It’s a heat- repelling piece of ice that boosts the power of Ice-type moves.",
 			"sprite": "nevermeltice"
 		},
 		"none": {
 			"name": "No held item",
-			"description": "This Pokémon is not holding an item."
+			"description": "This Pokemon is not holding an item."
 		},
 		"occaberry": {
 			"name": "Occa Berry",
-			"description": "If held by a Pokémon, this Berry will lessen the damage taken from one supereffective Fire-type attack.",
+			"description": "If held by a Pokemon, this Berry will lessen the damage taken from one supereffective Fire-type attack.",
 			"sprite": "occaberry"
 		},
 		"oranberry": {
 			"name": "Oran Berry",
-			"description": "A Berry to be consumed by Pokémon. If a Pokémon holds one, it can restore its own HP by 10 points during battle.",
+			"description": "A Berry to be consumed by Pokemon. If a Pokemon holds one, it can restore its own HP by 10 points during battle.",
 			"sprite": "oranberry"
 		},
 		"passhoberry": {
 			"name": "Passho Berry",
-			"description": "If held by a Pokémon, this Berry will lessen the damage taken from one supereffective Water-type attack.",
+			"description": "If held by a Pokemon, this Berry will lessen the damage taken from one supereffective Water-type attack.",
 			"sprite": "passhoberry"
 		},
 		"pixieplate": {
 			"name": "Pixie Plate",
-			"description": "An item to be held by a Pokémon. It’s a stone tablet that boosts the power of Fairy-type moves.",
+			"description": "An item to be held by a Pokemon. It’s a stone tablet that boosts the power of Fairy-type moves.",
 			"sprite": "pixieplate"
 		},
 		"powerherb": {
 			"name": "Power Herb",
-			"description": "A single-use item to be held by a Pokémon. It allows the holder to immediately use a move that normally requires a turn to charge.",
+			"description": "A single-use item to be held by a Pokemon. It allows the holder to immediately use a move that normally requires a turn to charge.",
 			"sprite": "powerherb"
 		},
 		"protectivepads": {
 			"name": "Protective Pads",
-			"description": "An item to be held by a Pokémon. These pads protect the holder from effects caused by making direct contact with the target.",
+			"description": "An item to be held by a Pokemon. These pads protect the holder from effects caused by making direct contact with the target.",
 			"sprite": "protectivepads"
 		},
 		"psychicgem": {
@@ -1159,97 +1159,97 @@ window.KMCalculatorTooltipData.swsh = {
 		},
 		"quickclaw": {
 			"name": "Quick Claw",
-			"description": "An item to be held by a Pokémon. This light, sharp claw lets the bearer move first occasionally.",
+			"description": "An item to be held by a Pokemon. This light, sharp claw lets the bearer move first occasionally.",
 			"sprite": "quickclaw"
 		},
 		"razorclaw": {
 			"name": "Razor Claw",
-			"description": "An item to be held by a Pokémon. This sharply hooked claw increases the holder’s critical-hit ratio.",
+			"description": "An item to be held by a Pokemon. This sharply hooked claw increases the holder’s critical-hit ratio.",
 			"sprite": "razorclaw"
 		},
 		"redcard": {
 			"name": "Red Card",
-			"description": "An item to be held by a Pokémon. When the holder is hit by an attack, the attacker is removed from battle.",
+			"description": "An item to be held by a Pokemon. When the holder is hit by an attack, the attacker is removed from battle.",
 			"sprite": "redcard"
 		},
 		"rindoberry": {
 			"name": "Rindo Berry",
-			"description": "If held by a Pokémon, this Berry will lessen the damage taken from one supereffective Grass-type attack.",
+			"description": "If held by a Pokemon, this Berry will lessen the damage taken from one supereffective Grass-type attack.",
 			"sprite": "rindoberry"
 		},
 		"rockyhelmet": {
 			"name": "Rocky Helmet",
-			"description": "An item to be held by a Pokémon. If the holder is hit, the attacker will also be damaged upon contact.",
+			"description": "An item to be held by a Pokemon. If the holder is hit, the attacker will also be damaged upon contact.",
 			"sprite": "rockyhelmet"
 		},
 		"roomservice": {
 			"name": "Room Service",
-			"description": "An item to be held by a Pokémon. Lowers Speed when Trick Room takes effect.",
+			"description": "An item to be held by a Pokemon. Lowers Speed when Trick Room takes effect.",
 			"sprite": "roomservice"
 		},
 		"roseincense": {
 			"name": "Rose Incense",
-			"description": "An item to be held by a Pokémon. This exotic-smelling incense boosts the power of Grass-type moves.",
+			"description": "An item to be held by a Pokemon. This exotic-smelling incense boosts the power of Grass-type moves.",
 			"sprite": "roseincense"
 		},
 		"roseliberry": {
 			"name": "Roseli Berry",
-			"description": "If held by a Pokémon, this Berry will lessen the damage taken from one supereffective Fairy-type attack.",
+			"description": "If held by a Pokemon, this Berry will lessen the damage taken from one supereffective Fairy-type attack.",
 			"sprite": "roseliberry"
 		},
 		"safetygoggles": {
 			"name": "Safety Goggles",
-			"description": "An item to be held by a Pokémon. These goggles protect the holder from both weather-related damage and powder.",
+			"description": "An item to be held by a Pokemon. These goggles protect the holder from both weather-related damage and powder.",
 			"sprite": "safetygoggles"
 		},
 		"salacberry": {
 			"name": "Salac Berry",
-			"description": "A Berry to be consumed by Pokémon. If a Pokémon holds one, its Speed stat will increase when it’s in a pinch.",
+			"description": "A Berry to be consumed by Pokemon. If a Pokemon holds one, its Speed stat will increase when it’s in a pinch.",
 			"sprite": "salacberry"
 		},
 		"scopelens": {
 			"name": "Scope Lens",
-			"description": "An item to be held by a Pokémon. It’s a lens for scoping out weak points. It boosts the holder’s critical-hit ratio.",
+			"description": "An item to be held by a Pokemon. It’s a lens for scoping out weak points. It boosts the holder’s critical-hit ratio.",
 			"sprite": "scopelens"
 		},
 		"sharpbeak": {
 			"name": "Sharp Beak",
-			"description": "An item to be held by a Pokémon. It’s a long, sharp beak that boosts the power of Flying-type moves.",
+			"description": "An item to be held by a Pokemon. It’s a long, sharp beak that boosts the power of Flying-type moves.",
 			"sprite": "sharpbeak"
 		},
 		"shucaberry": {
 			"name": "Shuca Berry",
-			"description": "If held by a Pokémon, this Berry will lessen the damage taken from one supereffective Ground-type attack.",
+			"description": "If held by a Pokemon, this Berry will lessen the damage taken from one supereffective Ground-type attack.",
 			"sprite": "shucaberry"
 		},
 		"silkscarf": {
 			"name": "Silk Scarf",
-			"description": "An item to be held by a Pokémon. It’s a sumptuous scarf that boosts the power of Normal-type moves.",
+			"description": "An item to be held by a Pokemon. It’s a sumptuous scarf that boosts the power of Normal-type moves.",
 			"sprite": "silkscarf"
 		},
 		"silverpowder": {
 			"name": "Silver Powder",
-			"description": "An item to be held by a Pokémon. It’s a shiny silver powder that will boost the power of Bug-type moves.",
+			"description": "An item to be held by a Pokemon. It’s a shiny silver powder that will boost the power of Bug-type moves.",
 			"sprite": "silverpowder"
 		},
 		"sitrusberry": {
 			"name": "Sitrus Berry",
-			"description": "A Berry to be consumed by Pokémon. If a Pokémon holds one, it can restore its own HP by a small amount during battle.",
+			"description": "A Berry to be consumed by Pokemon. If a Pokemon holds one, it can restore its own HP by a small amount during battle.",
 			"sprite": "sitrusberry"
 		},
 		"smokeball": {
 			"name": "Smoke Ball",
-			"description": "An item to be held by a Pokémon. It enables the holder to flee from any wild Pokémon encounter without fail.",
+			"description": "An item to be held by a Pokemon. It enables the holder to flee from any wild Pokemon encounter without fail.",
 			"sprite": "smokeball"
 		},
 		"smoothrock": {
 			"name": "Smooth Rock",
-			"description": "An item to be held by a Pokémon. It extends the duration of the move Sandstorm when used by the holder.",
+			"description": "An item to be held by a Pokemon. It extends the duration of the move Sandstorm when used by the holder.",
 			"sprite": "smoothrock"
 		},
 		"softsand": {
 			"name": "Soft Sand",
-			"description": "An item to be held by a Pokémon. It’s a loose, silky sand that boosts the power of Ground-type moves.",
+			"description": "An item to be held by a Pokemon. It’s a loose, silky sand that boosts the power of Ground-type moves.",
 			"sprite": "softsand"
 		},
 		"souldew": {
@@ -1259,17 +1259,17 @@ window.KMCalculatorTooltipData.swsh = {
 		},
 		"spelltag": {
 			"name": "Spell Tag",
-			"description": "An item to be held by a Pokémon. It’s a sinister, eerie tag that boosts the power of Ghost-type moves.",
+			"description": "An item to be held by a Pokemon. It’s a sinister, eerie tag that boosts the power of Ghost-type moves.",
 			"sprite": "spelltag"
 		},
 		"stickybarb": {
 			"name": "Sticky Barb",
-			"description": "An item to be held by a Pokémon. It damages the holder every turn and may latch on to Pokémon that touch the holder.",
+			"description": "An item to be held by a Pokemon. It damages the holder every turn and may latch on to Pokemon that touch the holder.",
 			"sprite": "stickybarb"
 		},
 		"terrainextender": {
 			"name": "Terrain Extender",
-			"description": "An item to be held by a Pokémon. It extends the duration of the terrain caused by the holder’s move or Ability.",
+			"description": "An item to be held by a Pokemon. It extends the duration of the terrain caused by the holder’s move or Ability.",
 			"sprite": "terrainextender"
 		},
 		"thickclub": {
@@ -1279,47 +1279,47 @@ window.KMCalculatorTooltipData.swsh = {
 		},
 		"throatspray": {
 			"name": "Throat Spray",
-			"description": "Raises Sp. Atk when a Pokémon uses a sound-based move.",
+			"description": "Raises Sp. Atk when a Pokemon uses a sound-based move.",
 			"sprite": "throatspray"
 		},
 		"toxicorb": {
 			"name": "Toxic Orb",
-			"description": "An item to be held by a Pokémon. It’s a bizarre orb that will badly poison the holder during battle.",
+			"description": "An item to be held by a Pokemon. It’s a bizarre orb that will badly poison the holder during battle.",
 			"sprite": "toxicorb"
 		},
 		"twistedspoon": {
 			"name": "Twisted Spoon",
-			"description": "An item to be held by a Pokémon. This spoon is imbued with telekinetic power and boosts Psychic-type moves.",
+			"description": "An item to be held by a Pokemon. This spoon is imbued with telekinetic power and boosts Psychic-type moves.",
 			"sprite": "twistedspoon"
 		},
 		"wacanberry": {
 			"name": "Wacan Berry",
-			"description": "If held by a Pokémon, this Berry will lessen the damage taken from one supereffective Electric-type attack.",
+			"description": "If held by a Pokemon, this Berry will lessen the damage taken from one supereffective Electric-type attack.",
 			"sprite": "wacanberry"
 		},
 		"weaknesspolicy": {
 			"name": "Weakness Policy",
-			"description": "An item to be held by a Pokémon. Attack and Sp. Atk sharply increase if the holder is hit with a move it’s weak to.",
+			"description": "An item to be held by a Pokemon. Attack and Sp. Atk sharply increase if the holder is hit with a move it’s weak to.",
 			"sprite": "weaknesspolicy"
 		},
 		"whiteherb": {
 			"name": "White Herb",
-			"description": "An item to be held by a Pokémon. It will restore any lowered stat in battle. It can be used only once.",
+			"description": "An item to be held by a Pokemon. It will restore any lowered stat in battle. It can be used only once.",
 			"sprite": "whiteherb"
 		},
 		"widelens": {
 			"name": "Wide Lens",
-			"description": "An item to be held by a Pokémon. It’s a magnifying lens that slightly boosts the accuracy of moves.",
+			"description": "An item to be held by a Pokemon. It’s a magnifying lens that slightly boosts the accuracy of moves.",
 			"sprite": "widelens"
 		},
 		"wiseglasses": {
 			"name": "Wise Glasses",
-			"description": "An item to be held by a Pokémon. This thick pair of glasses slightly boosts the power of special moves.",
+			"description": "An item to be held by a Pokemon. This thick pair of glasses slightly boosts the power of special moves.",
 			"sprite": "wiseglasses"
 		},
 		"yacheberry": {
 			"name": "Yache Berry",
-			"description": "If held by a Pokémon, this Berry will lessen the damage taken from one supereffective Ice-type attack.",
+			"description": "If held by a Pokemon, this Berry will lessen the damage taken from one supereffective Ice-type attack.",
 			"sprite": "yacheberry"
 		}
 	},
@@ -5573,7 +5573,7 @@ window.KMCalculatorTooltipData.swsh = {
 		"disarmingvoice": {"name":"Disarming Voice","type":"Fairy","category":"Special","power":40,"accuracy":true,"effects":"This move does not check accuracy.","summary":"This move does not check accuracy. Hits foes."},
 		"craftyshield": {"name":"Crafty Shield","type":"Fairy","category":"Status","power":0,"accuracy":true,"effects":"The user and its party members are protected from non-damaging attacks made by other Pokemon, including allies, during this turn. Fails if the user moves last this turn or if this move is already in effect for the user's side.","summary":"Protects allies from Status moves this turn."},
 		"flowershield": {"name":"Flower Shield","type":"Fairy","category":"Status","power":0,"accuracy":true,"effects":"Raises the Defense of all active Grass-type Pokemon by 1 stage. Fails if there are no active Grass-type Pokemon.","summary":"Raises Defense by 1 of all active Grass types."},
-		"mistyterrain": {"name":"Misty Terrain","type":"Fairy","category":"Status","power":0,"accuracy":true,"effects":"For five turns, grounded Pokémon are protected from status conditions and confusion. Dragon moves deal half damage to grounded targets.","summary":"Protects grounded Pokémon from status and weakens Dragon moves."},
+		"mistyterrain": {"name":"Misty Terrain","type":"Fairy","category":"Status","power":0,"accuracy":true,"effects":"For five turns, grounded Pokemon are protected from status conditions and confusion. Dragon moves deal half damage to grounded targets.","summary":"Protects grounded Pokemon from status and weakens Dragon moves."},
 		"electrify": {"name":"Electrify","type":"Electric","category":"Status","power":0,"accuracy":true,"effects":"Causes the target's move to become Electric type this turn. Among effects that can change a move's type, this effect happens last. Fails if the target already moved this turn.","summary":"Changes the target's move to Electric this turn."},
 		"fairywind": {"name":"Fairy Wind","type":"Fairy","category":"Special","power":40,"accuracy":100,"effects":"No additional effect.","summary":"No additional effect."},
 		"fairylock": {"name":"Fairy Lock","type":"Fairy","category":"Status","power":0,"accuracy":true,"effects":"Prevents all active Pokemon from switching next turn. A Pokemon can still switch out if it is holding Shed Shell or uses Baton Pass, Flip Turn, Parting Shot, Teleport, U-turn, or Volt Switch. Fails if the effect is already active.","summary":"Prevents all Pokemon from switching next turn."},
@@ -5617,7 +5617,7 @@ window.KMCalculatorTooltipData.swsh = {
 		"spotlight": {"name":"Spotlight","type":"Normal","category":"Status","power":0,"accuracy":true,"effects":"Until the end of the turn, all single-target attacks from opponents of the target are redirected to the target. Such attacks are redirected to the target before they can be reflected by Magic Coat or the Magic Bounce Ability, or drawn in by the Lightning Rod or Storm Drain Abilities. Fails if it is not a Double Battle or Battle Royal.","summary":"Target's foes' moves are redirected to it this turn."},
 		"toxicthread": {"name":"Toxic Thread","type":"Poison","category":"Status","power":0,"accuracy":100,"effects":"Lowers the target's Speed by 1 stage and poisons it.","summary":"Lowers the target's Speed by 1 and poisons it."},
 		"gearup": {"name":"Gear Up","type":"Steel","category":"Status","power":0,"accuracy":true,"effects":"Raises the Attack and Special Attack of Pokemon on the user's side with the Plus or Minus Abilities by 1 stage.","summary":"Raises Atk, Sp. Atk of allies with Plus/Minus by 1."},
-		"psychicterrain": {"name":"Psychic Terrain","type":"Psychic","category":"Status","power":0,"accuracy":true,"effects":"For five turns, grounded Pokémon's Psychic moves are 30% stronger. Opposing priority moves cannot hit grounded Pokémon.","summary":"Boosts Psychic moves and blocks opposing priority moves for grounded Pokémon."},
+		"psychicterrain": {"name":"Psychic Terrain","type":"Psychic","category":"Status","power":0,"accuracy":true,"effects":"For five turns, grounded Pokemon's Psychic moves are 30% stronger. Opposing priority moves cannot hit grounded Pokemon.","summary":"Boosts Psychic moves and blocks opposing priority moves for grounded Pokemon."},
 		"powertrip": {"name":"Power Trip","type":"Dark","category":"Physical","power":20,"accuracy":100,"effects":"Power is equal to 20+(X × 20), where X is the user's total stat stage changes that are greater than 0.","summary":" + 20 power for each of the user's stat boosts."},
 		"burnup": {"name":"Burn Up","type":"Fire","category":"Special","power":130,"accuracy":100,"effects":"Fails unless the user is a Fire type. If this move is successful, the user's Fire type becomes typeless as long as it remains active.","summary":"User's Fire type becomes typeless; must be Fire."},
 		"purify": {"name":"Purify","type":"Poison","category":"Status","power":0,"accuracy":true,"effects":"Cures the target's status condition. If it succeeds, the user regains half its maximum HP.","summary":"Cures the target's status and heals the user."},

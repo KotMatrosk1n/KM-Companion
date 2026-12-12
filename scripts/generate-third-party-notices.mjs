@@ -306,7 +306,7 @@ ${renderCompleteInventory(groups)}
 - Generated save import data has source revision and license notices in [\`import/THIRD_PARTY_NOTICES.md\`](import/THIRD_PARTY_NOTICES.md).
 - The save importer's 127-byte Switch XOR constant uses PKHeX's GPLv3 terms; its pinned source and adaptation are identified in the same notice.
 - The separate Windows installer retains its MIT code license and WiX MS-RL components. WiX is not linked into the calculator. See [\`LICENSING.md\`](LICENSING.md).
-- Pokémon data, sprites, names, trademarks, artwork, ROM hack data, and other material outside npm are credited separately in [\`CREDITS.md\`](CREDITS.md); they are not relicensed by this file.
+- Pokemon data, sprites, names, trademarks, artwork, ROM hack data, and other material outside npm are credited separately in [\`CREDITS.md\`](CREDITS.md); they are not relicensed by this file.
 - Electron binary distributions include Electron's own \`LICENSE\` and \`LICENSES.chromium.html\`. The npm package's MIT declaration in this inventory is not a summary of every Chromium component license.
 - This inventory is generated from package metadata and is not a substitute for reading the license and notice files distributed by each upstream project.
 `;

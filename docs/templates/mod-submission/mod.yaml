@@ -10,7 +10,7 @@ project:
   version: 0.1.0
   summary: Describe your mod and the support your players need.
   homepage: https://example.com/your-project
-  baseGame: Pokémon Sword
+  baseGame: Pokemon Sword
   gameVersion: 1.3.2
   baseGeneration: 8
   languages:

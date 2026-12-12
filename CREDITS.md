@@ -8,7 +8,7 @@ The KM Companion name, desktop integration, ROM hack profile framework, trainer 
 
 ## Bundled ROM Hack Profiles
 
-### Pokémon Royal Sword
+### Pokemon Royal Sword
 
 - Profile, calculation overlay, mechanics integration, and bundled trainer data: Matroskin
 - Base calculation generation: Generation 8
@@ -18,7 +18,7 @@ Royal Sword is the first bundled profile. Its data is kept separate from canonic
 
 ## Damage Calculator Lineage
 
-KM Companion is built on the [Smogon Pokémon damage calculator](https://github.com/smogon/damage-calc), distributed under the MIT License.
+KM Companion is built on the [Smogon Pokemon damage calculator](https://github.com/smogon/damage-calc), distributed under the MIT License.
 
 - Original calculator: Honko
 - Primary upstream maintainers: Austin and jetou
@@ -27,18 +27,18 @@ KM Companion is built on the [Smogon Pokémon damage calculator](https://github.
 - Generation 7 update: Austin
 - Generation 8 update: Austin and Kris
 - Generation 9 update: Austin and Kris
-- Pokémon Showdown style CSS: Zarel
+- Pokemon Showdown style CSS: Zarel
 - Additional work: the broader [Smogon damage-calc contributor community](https://github.com/smogon/damage-calc/graphs/contributors)
 
 The canonical calculation engine currently tracks the upstream revision documented in [`calc/UPSTREAM.md`](calc/UPSTREAM.md). KM Companion's Royal Sword data overlay and compatibility shims are intentional local extensions.
 
 ## Data, Save Format, And Workflow Sources
 
-### Pokémon Showdown
+### Pokemon Showdown
 
-[Pokémon Showdown](https://github.com/smogon/pokemon-showdown), created by Guangcong Luo and maintained by its contributors, is used for permissively licensed name data and as the source of the Pokémon sprite directories available through the app's optional artwork download. Its source code and applicable data are distributed under the MIT License. Sprite artwork and other media remain subject to their own rights; see the [Pokémon Showdown credits](https://pokemonshowdown.com/credits).
+[Pokemon Showdown](https://github.com/smogon/pokemon-showdown), created by Guangcong Luo and maintained by its contributors, is used for permissively licensed name data and as the source of the Pokemon sprite directories available through the app's optional artwork download. Its source code and applicable data are distributed under the MIT License. Sprite artwork and other media remain subject to their own rights; see the [Pokemon Showdown credits](https://pokemonshowdown.com/credits).
 
-Move effect descriptions and trainer tooltip accuracy values are adapted from Pokémon Showdown's move data at revision `f0e61e58ad297885578231746036438e1b42f40a`, including Generation 8 overrides. The Dex and Trainers use the same move reference. The original MIT notice is included with the bundled text. Trainer move type, category, and base power use the active calculator generation, as does accuracy when supplied by its data provider.
+Move effect descriptions and trainer tooltip accuracy values are adapted from Pokemon Showdown's move data at revision `f0e61e58ad297885578231746036438e1b42f40a`, including Generation 8 overrides. The Dex and Trainers use the same move reference. The original MIT notice is included with the bundled text. Trainer move type, category, and base power use the active calculator generation, as does accuracy when supplied by its data provider.
 
 ### PokéSprite
 
@@ -46,9 +46,9 @@ The item artwork in `src/img/items/` and move category icons in `src/img/move-ca
 
 ### PokéAPI
 
-[PokéAPI](https://github.com/PokeAPI/pokeapi), by Paul Hallett and PokéAPI contributors, supplies factual game index and growth rate data for the generated save import lookup bundle, plus the National Dex index, names, and descriptive species metadata. Its data is used under the BSD 3-Clause License. Official Pokémon game descriptions retain their respective owners' rights.
+[PokéAPI](https://github.com/PokeAPI/pokeapi), by Paul Hallett and PokéAPI contributors, supplies factual game index and growth rate data for the generated save import lookup bundle, plus the National Dex index, names, and descriptive species metadata. Its data is used under the BSD 3-Clause License. Official Pokemon game descriptions retain their respective owners' rights.
 
-The pinned Pokémon Showdown and PokéAPI revisions and their complete license notices are recorded in [`import/THIRD_PARTY_NOTICES.md`](import/THIRD_PARTY_NOTICES.md).
+The pinned Pokemon Showdown and PokéAPI revisions and their complete license notices are recorded in [`import/THIRD_PARTY_NOTICES.md`](import/THIRD_PARTY_NOTICES.md).
 
 ### PKHeX
 
@@ -78,16 +78,16 @@ PKHeX is also an external compatibility reference for save families and entity l
 
 The package manifests and lockfiles record the installed dependency versions and transitive package graph. See [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) for the generated dependency license inventory; each distributed dependency remains subject to its own license and notice requirements.
 
-## Pokémon And Third Party Assets
+## Pokemon And Third Party Assets
 
-Official Dex illustrations, Legends: Z-A menu icons, and Legends: Z-A and Scarlet and Violet animated sprites come from the public [PokéAPI image repository](https://github.com/PokeAPI/sprites/tree/97a7832d307311c0e1c6ea9035308bf80cc94f81/sprites/pokemon) at revision `97a7832d307311c0e1c6ea9035308bf80cc94f81`. See the [PokéAPI contributor credits](https://github.com/PokeAPI/sprites/blob/97a7832d307311c0e1c6ea9035308bf80cc94f81/README.md#special-thanks). The repository notice is retained in [PokeAPI Artwork](LICENSES/PokeAPI-Artwork.txt). Pokémon artwork remains the property of its respective rights holders and is excluded from the software license. See [Dex data](docs/pokedex-data.md).
+Official Dex illustrations, Legends: Z-A menu icons, and Legends: Z-A and Scarlet and Violet animated sprites come from the public [PokéAPI image repository](https://github.com/PokeAPI/sprites/tree/97a7832d307311c0e1c6ea9035308bf80cc94f81/sprites/pokemon) at revision `97a7832d307311c0e1c6ea9035308bf80cc94f81`. See the [PokéAPI contributor credits](https://github.com/PokeAPI/sprites/blob/97a7832d307311c0e1c6ea9035308bf80cc94f81/README.md#special-thanks). The repository notice is retained in [PokeAPI Artwork](LICENSES/PokeAPI-Artwork.txt). Pokemon artwork remains the property of its respective rights holders and is excluded from the software license. See [Dex data](docs/pokedex-data.md).
 
-Trainer ability and held item descriptions use the official English Pokémon Sword and Shield game text. Game text and artwork remain the property of their respective rights holders.
+Trainer ability and held item descriptions use the official English Pokemon Sword and Shield game text. Game text and artwork remain the property of their respective rights holders.
 
 The Mega Stones guide uses item icons from the Royal Sword profile. These icons remain the property of their respective rights holders.
 
-The trainer portraits in `src/img/trainers/` are rendered from Pokémon Sword and Shield character models and poses. Model and texture reading uses [KM Editor](https://github.com/KotMatrosk1n/KM-Editor), and the portraits are rendered with [Blender](https://www.blender.org/). These rendered game assets are excluded from KM Companion's software license; their character designs, models, and textures remain the property of their respective rights holders.
+The trainer portraits in `src/img/trainers/` are rendered from Pokemon Sword and Shield character models and poses. Model and texture reading uses [KM Editor](https://github.com/KotMatrosk1n/KM-Editor), and the portraits are rendered with [Blender](https://www.blender.org/). These rendered game assets are excluded from KM Companion's software license; their character designs, models, and textures remain the property of their respective rights holders.
 
-Pokémon names, character names, game titles, trademarks, and artwork are owned by their respective rights holders. KM Companion is an unofficial fan made tool and is not affiliated with or endorsed by Nintendo, Creatures Inc., GAME FREAK inc., The Pokémon Company, or the creators of third party supported ROM hacks.
+Pokemon names, character names, game titles, trademarks, and artwork are owned by their respective rights holders. KM Companion is an unofficial fan made tool and is not affiliated with or endorsed by Nintendo, Creatures Inc., GAME FREAK inc., The Pokemon Company, or the creators of third party supported ROM hacks.
 
 The combined application uses [GPLv3](LICENSE), with the original [MIT attribution](LICENSES/MIT-legacy.txt) preserved. Separately licensed components, generated data, external references, and artwork retain their licenses and applicable rights. See [LICENSING.md](LICENSING.md).

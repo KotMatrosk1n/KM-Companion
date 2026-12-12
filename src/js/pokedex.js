@@ -43,19 +43,19 @@
 		var subtitle = el("p", "km-muted"); title.appendChild(subtitle); heading.appendChild(title);
 		var totals = el("div", "km-dex-totals"); heading.appendChild(totals); panel.appendChild(heading);
 		var filters = el("div", "km-dex-filters"); panel.appendChild(filters);
-		var search = field(filters, "Find a Pokémon", el("input")); search.type = "search"; search.placeholder = "Name or National Dex number"; search.autocomplete = "off";
-		search.setAttribute("aria-label", "Search Pokémon by name or National Dex number"); search.parentNode.classList.add("km-dex-search");
-		var type = field(filters, "Type", select([["", "All types"]].concat(["Normal", "Fire", "Water", "Electric", "Grass", "Ice", "Fighting", "Poison", "Ground", "Flying", "Psychic", "Bug", "Rock", "Ghost", "Dragon", "Dark", "Steel", "Fairy"].map(function (name) { return [name, name]; })), "Filter Pokémon by type"));
-		var gen = field(filters, "Introduced in", select([["", "All generations"]].concat([1, 2, 3, 4, 5, 6, 7, 8, 9].map(function (n) { return [n, "Generation " + n]; })), "Filter Pokémon by generation"));
-		var availability = field(filters, "Availability", select([["", "All National numbers"], ["present", "In the game data"], ["locations", "Encounter listed"], ["missing", "No profile data"]], "Filter Pokémon by availability"));
+		var search = field(filters, "Find a Pokemon", el("input")); search.type = "search"; search.placeholder = "Name or National Dex number"; search.autocomplete = "off";
+		search.setAttribute("aria-label", "Search Pokemon by name or National Dex number"); search.parentNode.classList.add("km-dex-search");
+		var type = field(filters, "Type", select([["", "All types"]].concat(["Normal", "Fire", "Water", "Electric", "Grass", "Ice", "Fighting", "Poison", "Ground", "Flying", "Psychic", "Bug", "Rock", "Ghost", "Dragon", "Dark", "Steel", "Fairy"].map(function (name) { return [name, name]; })), "Filter Pokemon by type"));
+		var gen = field(filters, "Introduced in", select([["", "All generations"]].concat([1, 2, 3, 4, 5, 6, 7, 8, 9].map(function (n) { return [n, "Generation " + n]; })), "Filter Pokemon by generation"));
+		var availability = field(filters, "Availability", select([["", "All National numbers"], ["present", "In the game data"], ["locations", "Encounter listed"], ["missing", "No profile data"]], "Filter Pokemon by availability"));
 		filters.appendChild(button("Reset filters", function () { search.value = type.value = gen.value = availability.value = ""; filter(); }));
 		var browser = el("div", "km-dex-browser"); panel.appendChild(browser);
 		var directory = el("aside", "km-dex-directory"); directory.setAttribute("aria-label", "National Dex"); browser.appendChild(directory);
 		var directoryHead = el("div", "km-dex-directory-heading"); directoryHead.appendChild(el("strong", "", "National order"));
 		var resultCount = el("span", "km-muted"); resultCount.setAttribute("role", "status"); directoryHead.appendChild(resultCount); directory.appendChild(directoryHead);
-		var list = el("div", "km-dex-list"); list.setAttribute("aria-label", "Pokémon results"); directory.appendChild(list);
+		var list = el("div", "km-dex-list"); list.setAttribute("aria-label", "Pokemon results"); directory.appendChild(list);
 		var listPager = el("div", "km-dex-pager"); directory.appendChild(listPager);
-		var detail = el("article", "km-dex-detail"); detail.setAttribute("aria-label", "Pokémon details"); browser.appendChild(detail);
+		var detail = el("article", "km-dex-detail"); detail.setAttribute("aria-label", "Pokemon details"); browser.appendChild(detail);
 		function filtersValue() { return {type: type.value, generation: gen.value, availability: availability.value}; }
 		function allForms(species) { return (index.forms[species.number] || []).filter(data.hasData); }
 		function defaultEntry(species) {
@@ -90,7 +90,7 @@
 		}
 		var perPage = listSize();
 		function renderList() {
-			list.textContent = ""; resultCount.textContent = results.length + " Pokémon";
+			list.textContent = ""; resultCount.textContent = results.length + " Pokemon";
 			state.page = Math.min(state.page, Math.max(0, Math.ceil(results.length / perPage) - 1));
 			results.slice(state.page * perPage, (state.page + 1) * perPage).forEach(function (species) {
 				var entry = defaultEntry(species);
@@ -104,8 +104,8 @@
 				name.appendChild(el("small", "km-muted", typeText));
 				list.appendChild(b);
 			});
-			if (!results.length) list.appendChild(el("p", "km-dex-empty", "No Pokémon match these filters."));
-			pager(listPager, state.page, results.length, perPage, function (page) { state.page = page; renderList(); list.querySelector("button").focus(); }, "Pokémon");
+			if (!results.length) list.appendChild(el("p", "km-dex-empty", "No Pokemon match these filters."));
+			pager(listPager, state.page, results.length, perPage, function (page) { state.page = page; renderList(); list.querySelector("button").focus(); }, "Pokemon");
 		}
 		function filter() {
 			if (!index) return;
@@ -210,8 +210,8 @@
 		}
 		function overview(parent, species, entry) {
 			var grid = el("div", "km-dex-info-grid"); parent.appendChild(grid);
-			var body = card(grid, "Pokémon data");
-			var values = [["Species", species.genus], ["Height", entry.height == null ? null : entry.height + " m"], ["Weight", entry.weight == null ? null : entry.weight + " kg"], ["Gender", data.gender(entry.gender)], ["Color", entry.color], ["Introduced", "Generation " + species.generation], ["Classification", species.mythical ? "Mythical" : species.legendary ? "Legendary" : species.baby ? "Baby Pokémon" : "Standard"]];
+			var body = card(grid, "Pokemon data");
+			var values = [["Species", species.genus], ["Height", entry.height == null ? null : entry.height + " m"], ["Weight", entry.weight == null ? null : entry.weight + " kg"], ["Gender", data.gender(entry.gender)], ["Color", entry.color], ["Introduced", "Generation " + species.generation], ["Classification", species.mythical ? "Mythical" : species.legendary ? "Legendary" : species.baby ? "Baby Pokemon" : "Standard"]];
 			Object.keys(entry.dexNumbers || {}).forEach(function (name) { if (entry.dexNumbers[name]) values.push([name, number(entry.dexNumbers[name])]); }); facts(body, values);
 			var training = card(grid, "Training and breeding");
 			var evs = entry.evYield.length === 6 ? entry.evYield.map(function (value, i) { return value ? value + " " + data.statNames[i] : ""; }).filter(Boolean).join(", ") || "None" : null;
@@ -350,13 +350,13 @@
 		function renderDetail() {
 			stopArtwork(); detail.textContent = "";
 			var species = selectedSpecies(), entry = selectedEntry();
-			if (!species) { detail.appendChild(el("p", "km-dex-empty", "Try another Pokémon name, number, or filter.")); return; }
+			if (!species) { detail.appendChild(el("p", "km-dex-empty", "Try another Pokemon name, number, or filter.")); return; }
 			var top = el("div", "km-dex-identity"); detail.appendChild(top);
 			var identity = el("div"); identity.appendChild(el("span", "km-dex-kicker", number(species.number) + " · " + profile.shortName)); identity.appendChild(el("h2", "", entry ? pokemonLabel(entry) : species.name));
 			var types = el("div", "km-dex-types"); if (data.hasData(entry)) entry.types.forEach(function (type) { types.appendChild(badge(type)); }); types.appendChild(el("span", "km-muted", species.genus)); identity.appendChild(types); top.appendChild(identity);
 			var nav = el("div", "km-dex-neighbors");
 			var position = results.indexOf(species);
-			[["Previous Pokémon", position - 1], ["Next Pokémon", position + 1]].forEach(function (pair) {
+			[["Previous Pokemon", position - 1], ["Next Pokemon", position + 1]].forEach(function (pair) {
 				var b = button(pair[0], function () { var species = results[pair[1]]; state.page = Math.floor(pair[1] / perPage); choose(species, defaultEntry(species)); }); b.disabled = !results[pair[1]]; nav.appendChild(b);
 			}); top.appendChild(nav);
 
@@ -367,7 +367,7 @@
 				if (ordinary.length > 1) {
 					var choices = ordinary.map(function (entry) { return [entry.key, entry.name + (entry.present ? "" : " (not in game)")]; });
 					if (megas.some(function (mega) { return mega.key === state.key; })) choices.unshift(["", "Choose another form"]);
-					var form = select(choices, "Pokémon form"); form.value = ordinary.some(function (entry) { return entry.key === state.key; }) ? state.key : "";
+					var form = select(choices, "Pokemon form"); form.value = ordinary.some(function (entry) { return entry.key === state.key; }) ? state.key : "";
 					if (form.options[0].value === "") form.options[0].disabled = true;
 					form.addEventListener("change", function () { state.key = form.value; state.movePage = 0; renderDetail(); }); field(formRow, "Form", form);
 				}
@@ -385,7 +385,7 @@
 				} detail.appendChild(formRow);
 			}
 			var hero = el("div", "km-dex-hero"); detail.appendChild(hero);
-			var artwork = el("figure", "km-dex-artwork-card"); artwork.setAttribute("aria-label", "Official Pokémon artwork"); hero.appendChild(artwork);
+			var artwork = el("figure", "km-dex-artwork-card"); artwork.setAttribute("aria-label", "Official Pokemon artwork"); hero.appendChild(artwork);
 			if (visible) renderArtwork(artwork, species, entry);
 			var summary = hero;
 			if (!data.hasData(entry)) {
@@ -395,7 +395,7 @@
 			renderStats(summary, entry); renderAbilities(summary, entry);
 			var sections = [["overview", "Overview"], ["evolution", "Evolution"], ["moves", "Moves"], ["locations", "Where to find"]];
 			if (!sections.some(function (section) { return section[0] === state.section; })) state.section = "overview";
-			var tabs = el("div", "km-dex-sections"); tabs.setAttribute("role", "tablist"); tabs.setAttribute("aria-label", "Pokémon information"); detail.appendChild(tabs);
+			var tabs = el("div", "km-dex-sections"); tabs.setAttribute("role", "tablist"); tabs.setAttribute("aria-label", "Pokemon information"); detail.appendChild(tabs);
 			var content = el("div", "km-dex-section-content"); content.id = "km-dex-section-content"; content.setAttribute("role", "tabpanel"); detail.appendChild(content);
 			sections.forEach(function (pair, i) {
 				var b = button(pair[1], function () { state.section = pair[0]; renderSection(); }, "km-dex-section-tab"); b.id = "km-dex-section-" + pair[0]; b.setAttribute("role", "tab"); b.setAttribute("aria-controls", content.id);
@@ -424,7 +424,7 @@
 			index = data.createIndex(window.KMPokedexCatalog, pack, (window.KMCalculatorReferenceData || {})[profile.id], generation);
 			state = saved[profile.id] || {number: 1, key: "1:0", page: 0, section: "overview", query: "", filters: {}, movePage: 0}; saved[profile.id] = state;
 			search.value = state.query; type.value = state.filters.type || ""; gen.value = state.filters.generation || ""; availability.value = state.filters.availability || "";
-			subtitle.textContent = profile.name + " · Pokémon, moves, evolutions, and encounter locations";
+			subtitle.textContent = profile.name + " · Pokemon, moves, evolutions, and encounter locations";
 			totals.textContent = "";
 			[[index.catalog.species.length, "National entries"], [Object.keys(index.forms).filter(function (number) { return index.forms[number].some(function (entry) { return entry.present && data.hasData(entry); }); }).length, "in the game data"]].forEach(function (pair) { var tile = el("div"); tile.appendChild(el("strong", "", pair[0])); tile.appendChild(el("span", "km-muted", pair[1])); totals.appendChild(tile); });
 			results = data.search(index, state.query, state.filters);

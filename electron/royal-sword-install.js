@@ -115,41 +115,68 @@ async function installedReceipt(root) {
 	return receipt;
 }
 
-async function planInstall(root, catalog) {
-	await directory(root);
-	const receipt = await installedReceipt(root);
+async function readInstalledVersion(root) {
+	if (!await directory(root) || await safeInfo(workPath(root))) return null;
+	return installedReceipt(root);
+}
+
+function compareRelease(receipt, catalog) {
 	const previous = new Map((receipt?.files || []).map(file => [file.path.toLowerCase(), file]));
-	const changes = [];
-	let existing = 0;
-	let obsolete = 0;
-	let kept = 0;
 	let versionChanged = !!receipt && receipt.version !== catalog.version;
 	for (const file of catalog.files) {
 		const key = file.path.toLowerCase();
 		const prior = previous.get(key);
 		previous.delete(key);
 		if (receipt && prior?.sha !== file.sha) versionChanged = true;
+	}
+	return {versionChanged: versionChanged || previous.size > 0, previous};
+}
+
+async function planInstall(root, catalog, progress = () => {}) {
+	await directory(root);
+	const receipt = await installedReceipt(root);
+	const release = compareRelease(receipt, catalog);
+	const previous = release.previous;
+	const changes = [];
+	let existing = 0;
+	let obsolete = 0;
+	let kept = 0;
+
+	// Paths left in the receipt also need checking before they can be removed.
+	const total = catalog.files.length + previous.size;
+	let completed = 0;
+	let lastUpdate = -Infinity;
+	function checking(file) {
+		const now = performance.now();
+		if (now - lastUpdate < 150) return;
+		progress({phase: "scan", completed, total, path: file.path});
+		lastUpdate = now;
+	}
+	for (const file of catalog.files) {
+		checking(file);
 		const info = await fileInfo(root, file.path);
 		if (info) existing++;
 		if (!await matches(root, file, info)) changes.push({path: file.path, snapshot: info, file});
+		completed++;
 	}
 	for (const file of previous.values()) {
-		versionChanged = true;
+		checking(file);
 		const info = await fileInfo(root, file.path);
-		if (!info) continue;
-		if (await matches(root, file, info)) {
+		if (info && await matches(root, file, info)) {
 			changes.push({path: file.path, snapshot: info, file: null});
 			obsolete++;
-		} else {
+		} else if (info) {
 			kept++;
 		}
+		completed++;
 	}
+	progress({phase: "scan", completed, total});
 	const files = changes.length - obsolete;
 	let status = "current";
-	if (versionChanged) status = "update";
+	if (release.versionChanged) status = "update";
 	else if (files) status = receipt || existing ? "repair" : "available";
 	return {status, version: catalog.version, installedVersion: receipt?.version || "", files, obsolete, kept,
-		changes, writeReceipt: !receipt || versionChanged};
+		changes, writeReceipt: !receipt || release.versionChanged};
 }
 
 function summary(plan) {
@@ -388,8 +415,7 @@ async function applyInstall(source, root, progress) {
 	let result;
 	try {
 		await writeDurable(path.join(work, "owner.json"), JSON.stringify({format: WORK_FORMAT, pid: process.pid}));
-		progress({phase: "scan"});
-		const plan = await planInstall(root, catalog);
+		const plan = await planInstall(root, catalog, progress);
 		if (!plan.changes.length && !plan.writeReceipt) {
 			await removeWork(work);
 			return summary(plan);
@@ -445,10 +471,10 @@ async function applyInstall(source, root, progress) {
 	return result;
 }
 
-async function checkInstall(root, catalog) {
+async function checkInstall(root, catalog, progress) {
 	await directory(root);
 	if (await safeInfo(workPath(root))) return {status: "pending", version: catalog.version};
-	return summary(await planInstall(root, catalog));
+	return summary(await planInstall(root, catalog, progress));
 }
 
-module.exports = {destinationPath, findEmulator, checkInstall, applyInstall, printError};
+module.exports = {destinationPath, findEmulator, readInstalledVersion, compareRelease, checkInstall, applyInstall, printError};

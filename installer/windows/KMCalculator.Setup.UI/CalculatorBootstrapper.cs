@@ -332,7 +332,7 @@ internal sealed class CalculatorBootstrapper : BootstrapperApplication
         if (ArtworkUninstallCleanup.ShouldRemove(action, command.Relation,
                 Numeric("KMUpdaterInvocation") != 0, installed, newerInstalled, applicationPackageRemoved, success))
         {
-            Post(() => { state.Detail = "Removing downloaded Pokémon artwork…"; state.Refresh(); });
+            Post(() => { state.Detail = "Removing downloaded Pokemon artwork…"; state.Refresh(); });
             try
             {
                 ArtworkUninstallCleanup.RemoveCurrentUserArtifacts();

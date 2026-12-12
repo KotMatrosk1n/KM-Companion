@@ -1,6 +1,6 @@
 # Submit A ROM Hack
 
-Use this format to send the information needed for a KM Companion profile: Pokémon, moves, abilities, items, trainers, encounters, item locations, and custom rules. Describe the exact version of your mod and the base game it extends. You can submit a draft when some information is still unavailable.
+Use this format to send the information needed for a KM Companion profile: Pokemon, moves, abilities, items, trainers, encounters, item locations, and custom rules. Describe the exact version of your mod and the base game it extends. You can submit a draft when some information is still unavailable.
 
 Start with the [starter folder](templates/mod-submission/README.md). The [filled example](examples/mod-submission/README.md) shows a fictional mod with linked records in every category. You do not need to write code or install development tools to fill the files.
 
@@ -109,7 +109,7 @@ The project source list applies to the submission as a whole. Use record `source
 
 Every record also supports `description`, `notes`, `unknowns`, and `extra`. Use `extra` for additional structured information that has no named field, and explain its meaning in notes. Unknown keys outside `extra` are rejected to catch spelling errors. `extra` is preserved review material, not executable behavior or an automatic feature request implementation.
 
-## Pokémon And Forms
+## Pokemon And Forms
 
 Additions need `types`, `baseStats`, and `abilities`. Include every base stat. Generations 2 through 9 use `hp`, `atk`, `def`, `spa`, `spd`, and `spe`; Generation 1 uses `spc` for Special. State absent secondary or hidden abilities as `None` when known.
 

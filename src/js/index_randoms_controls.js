@@ -363,7 +363,7 @@ function renderDoublesSlot2Results(playerInfo, opponentInfo) {
 		panels,
 		doublesSlot2ResultLocations,
 		["#resultHeaderLSlot2", "#resultHeaderRSlot2"],
-		["Choose Slot 2 Pokémon", "Choose Slot 2 Pokémon"]
+		["Choose Slot 2 Pokemon", "Choose Slot 2 Pokemon"]
 	);
 	chooseResultMove(bestResult, mainResultTargets.slot2, "Choose Slot 2 attackers and targets to calculate.");
 }
@@ -391,7 +391,7 @@ function performCalculations() {
 		panels,
 		resultLocations,
 		["#resultHeaderL", "#resultHeaderR"],
-		["Choose Slot 1 Pokémon", "Choose Slot 1 Pokémon"]
+		["Choose Slot 1 Pokemon", "Choose Slot 1 Pokemon"]
 	);
 	var lockedMove = $(".locked-move");
 	var lockedResult = lockedMove.length && findDamageResult(lockedMove);

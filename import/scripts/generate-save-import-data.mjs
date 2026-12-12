@@ -175,7 +175,9 @@ abilities[0] = "";
 
 const itemNames = new Map();
 for (const row of readCsv("item_names.csv")) {
-	if (Number(row.local_language_id) === 9) itemNames.set(Number(row.item_id), row.name);
+	if (Number(row.local_language_id) === 9) {
+		itemNames.set(Number(row.item_id), row.name.replace(/Pok(?:\u00e9|e\u0301)mon/g, "Pokemon"));
+	}
 }
 const legacyItems = {2: [], 3: []};
 const items = [];
