@@ -7,6 +7,10 @@
 		{kind: "local", label: "Local download"}
 	];
 
+	function megabytes(bytes) {
+		return bytes > 0 && bytes < 10000 ? "<0.01" : (bytes / 1000000).toFixed(2);
+	}
+
 	function create(bridge, storage) {
 		var panel = document.createElement("section");
 		panel.className = "km-royal-sword-manager";
@@ -21,6 +25,17 @@
 			'<div class="km-heading-actions"><button type="button" class="km-royal-sword-download">Download</button>' +
 			'<button type="button" class="km-royal-sword-check">Check for Updates</button></div>' +
 			'<p class="km-royal-sword-status" role="status" aria-atomic="true"></p>' +
+			'<div class="km-royal-sword-progress km-update-progress-panel" hidden>' +
+			'<div class="km-royal-sword-progress-row">' +
+			'<strong class="km-royal-sword-phase" role="status"></strong>' +
+			'<span class="km-royal-sword-metrics"><span class="km-royal-sword-speed"></span>' +
+			'<strong class="km-royal-sword-percent"></strong></span></div>' +
+			'<div class="km-update-progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100">' +
+			'<span class="km-update-progress-fill"></span></div>' +
+			'<div class="km-royal-sword-progress-row km-muted">' +
+			'<span class="km-royal-sword-filename"></span>' +
+			'<span class="km-royal-sword-metrics"><span class="km-royal-sword-size"></span>' +
+			'<span class="km-royal-sword-count"></span></span></div></div>' +
 			'<dialog class="km-dialog km-royal-sword-destination" aria-labelledby="km-royal-sword-destination-title">' +
 			'<div class="km-dialog-heading"><h2 id="km-royal-sword-destination-title">Download to which folder?</h2></div>' +
 			'<div class="km-royal-sword-choices"></div><button type="button" class="km-royal-sword-cancel">Cancel</button></dialog>';
@@ -29,12 +44,52 @@
 		var download = panel.querySelector(".km-royal-sword-download");
 		var check = panel.querySelector(".km-royal-sword-check");
 		var status = panel.querySelector(".km-royal-sword-status");
+		var transfer = panel.querySelector(".km-royal-sword-progress");
+		var phase = transfer.querySelector(".km-royal-sword-phase");
+		var track = transfer.querySelector(".km-update-progress-track");
+		var fill = transfer.querySelector(".km-update-progress-fill");
+		var percent = transfer.querySelector(".km-royal-sword-percent");
+		var speed = transfer.querySelector(".km-royal-sword-speed");
+		var size = transfer.querySelector(".km-royal-sword-size");
+		var count = transfer.querySelector(".km-royal-sword-count");
+		var filename = transfer.querySelector(".km-royal-sword-filename");
 		var access = panel.querySelector(".km-royal-sword-access");
 		var token = access.querySelector("input[type=password]");
 		var picker = panel.querySelector("dialog");
 		var choices = picker.querySelector(".km-royal-sword-choices");
 		var busy = false;
 		var fields = destinations.map(addFolder);
+
+		function showProgress(progress) {
+			var downloading = progress.phase === "download";
+			var complete = progress.completed === progress.total;
+			var fraction = downloading && progress.totalBytes ?
+				progress.bytes / progress.totalBytes : progress.completed / progress.total;
+			// A file still being verified must not show a completed download.
+			var value = complete ? 100 : Math.min(99.9, Math.floor(fraction * 1000) / 10);
+			var paths = downloading ? progress.activeFiles : [];
+			var path = downloading ? paths[paths.length - 1] : progress.path;
+			var label = downloading ? "Downloading Royal Sword" : "Applying changes";
+			var files = progress.completed.toLocaleString("en-US") + " of " + progress.total.toLocaleString("en-US") +
+				(progress.total === 1 ? " file" : " files");
+			if (phase.textContent !== label) phase.textContent = label;
+			percent.textContent = value + "%";
+			track.setAttribute("aria-label", label);
+			track.setAttribute("aria-valuenow", value);
+			track.setAttribute("aria-valuetext", value + "%, " + files);
+			fill.style.width = value + "%";
+			count.textContent = files;
+			speed.textContent = downloading ? megabytes(progress.bytesPerSecond) + " MB/s" : "";
+			size.textContent = downloading ? megabytes(progress.bytes) + " / " + megabytes(progress.totalBytes) + " MB" : "";
+			filename.textContent = path ? path.split("/").pop() : "";
+			filename.title = downloading ? paths.join("\n") : path || "";
+			if (downloading && !path && !complete) filename.textContent = "Waiting to retry";
+			status.textContent = "";
+			if (transfer.hidden) {
+				transfer.hidden = false;
+				if (transfer.scrollIntoView) transfer.scrollIntoView({block: "nearest"});
+			}
+		}
 
 		function addFolder(destination) {
 			var row = document.createElement("div");
@@ -121,6 +176,7 @@
 				status.textContent = "Royal Sword Manager could not finish. Try again.";
 			}).then(function () {
 				busy = false;
+				transfer.hidden = true;
 				updateButtons();
 			});
 		}
@@ -208,10 +264,8 @@
 			if (!busy) return;
 			if (progress.phase === "source") status.textContent = "Checking GitHub for Royal Sword…";
 			else if (progress.phase === "scan") status.textContent = "Checking the files in your folder…";
-			else if (progress.phase === "apply") status.textContent = "Applying verified Royal Sword files…";
-			else if (progress.phase === "download" && progress.total) {
-				status.textContent = "Downloaded " + progress.completed + " of " + progress.total + " files…";
-			}
+			else if ((progress.phase === "download" || progress.phase === "apply") && progress.total) showProgress(progress);
+			else if (progress.phase === "apply") status.textContent = "Saving Royal Sword installation details...";
 		});
 		updateButtons();
 		return panel;

@@ -81,9 +81,9 @@
                  Value="[KmUndefinedSearchValue]"
                  Sequence="execute"
                  Before="AppSearch" />
-    <!-- Legacy evidence is collected afresh in the server sequence, not transferred from UI. -->
+    <!-- Keep AppSearch in the execute sequence so it reads the registry after the property resets. -->
     <InstallUISequence>
-      <AppSearch Suppress="yes" />
+      <AppSearch Condition="0" Before="LaunchConditions" />
     </InstallUISequence>
 
     <SetProperty Action="SetKmCanonicalInstallFolder"

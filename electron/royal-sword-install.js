@@ -1,6 +1,7 @@
 const fs = require("node:fs/promises");
 const fsSync = require("node:fs");
 const path = require("node:path");
+const performance = require("node:perf_hooks").performance;
 const stream = require("node:stream");
 const pipeline = require("node:stream/promises").pipeline;
 const delay = require("node:timers/promises").setTimeout;
@@ -261,7 +262,7 @@ async function recoverPrevious(root) {
 	await rollback(root);
 }
 
-async function stageFile(source, catalog, file, destination) {
+async function stageFile(source, catalog, file, destination, onChunk) {
 	const response = await source.download(catalog.commit, file);
 	const hash = sourceFiles.gitBlobHash(file.size);
 	const preview = [];
@@ -271,6 +272,7 @@ async function stageFile(source, catalog, file, destination) {
 			bytes += chunk.length;
 			if (bytes > file.size) return callback(new Error("GitHub sent an unexpected file size for " + file.path + "."));
 			hash.update(chunk);
+			onChunk(chunk.length);
 			if (file.size <= 1024) preview.push(chunk);
 			callback(null, chunk);
 		}
@@ -290,16 +292,53 @@ async function stageFile(source, catalog, file, destination) {
 
 async function stageFiles(source, catalog, work, changes, progress) {
 	const tasks = changes.map((entry, index) => ({entry, index})).filter(task => task.entry.file);
+	if (!tasks.length) return;
+	const totalBytes = tasks.reduce((sum, task) => sum + task.entry.file.size, 0);
+	const active = new Map();
+	const samples = [];
 	let next = 0;
 	let completed = 0;
+	let verifiedBytes = 0;
+	let transferred = 0;
 	let failure;
+
+	function report() {
+		if (failure) return;
+		const now = performance.now();
+		samples.push({time: now, bytes: transferred});
+		while (samples.length > 1 && samples[1].time <= now - 3000) samples.shift();
+		const elapsed = now - samples[0].time;
+		let bytes = verifiedBytes;
+		for (const partial of active.values()) bytes += partial;
+		try {
+			progress({
+				phase: "download", completed, total: tasks.length, bytes, totalBytes,
+				bytesPerSecond: elapsed > 0 ? (transferred - samples[0].bytes) * 1000 / elapsed : 0,
+				activeFiles: [...active.keys()]
+			});
+		} catch (error) {
+			// Let in-flight writes settle before cleaning up if the renderer disconnects.
+			failure = error;
+		}
+	}
+
 	async function stageWithRetry(task) {
 		const destination = path.join(work, "new", String(task.index));
+		const file = task.entry.file;
 		for (let attempt = 0; ; attempt++) {
+			active.set(file.path, 0);
 			try {
-				await stageFile(source, catalog, task.entry.file, destination);
+				await stageFile(source, catalog, file, destination, size => {
+					// Retries consume bandwidth, but only the current attempt counts toward completion.
+					transferred += size;
+					active.set(file.path, active.get(file.path) + size);
+				});
+				active.delete(file.path);
+				verifiedBytes += file.size;
+				completed++;
 				return;
 			} catch (error) {
+				active.delete(file.path);
 				const code = error.cause?.code || error.code;
 				let wait = error.downloadRetryDelay;
 				if (["UND_ERR_SOCKET", "ECONNRESET", "EPIPE", "ETIMEDOUT"].includes(code) || error.name === "TimeoutError") wait ||= 1000;
@@ -314,14 +353,21 @@ async function stageFiles(source, catalog, work, changes, progress) {
 			const task = tasks[next++];
 			try {
 				await stageWithRetry(task);
-				progress({phase: "download", completed: ++completed, total: tasks.length});
 			} catch (error) {
 				failure ||= error;
 			}
 		}
 	}
-	progress({phase: "download", completed, total: tasks.length});
-	await Promise.all(Array.from({length: Math.min(8, tasks.length)}, worker));
+	const workers = Array.from({length: Math.min(8, tasks.length)}, worker);
+	report();
+	// Bound IPC traffic even when eight streams deliver chunks at once. Idle ticks let the rate drop to zero.
+	const timer = setInterval(report, 200);
+	try {
+		await Promise.all(workers);
+	} finally {
+		clearInterval(timer);
+	}
+	report();
 	if (failure) throw failure;
 }
 
@@ -361,13 +407,20 @@ async function applyInstall(source, root, progress) {
 		await writeDurable(path.join(work, "journal.tmp"), JSON.stringify(journal));
 		await fs.rename(path.join(work, "journal.tmp"), path.join(work, "journal.json"));
 		journalReady = true;
-		progress({phase: "apply"});
+		const total = plan.files + plan.obsolete;
+		progress({phase: "apply", completed: 0, total});
 		if (!await directory(root)) throw new Error("The Royal Sword folder moved during download.");
 		for (const entry of changes) {
 			if (!sameSnapshot(entry.snapshot, await fileInfo(root, entry.path))) throw new Error("A Royal Sword file changed during download. Try again.");
 		}
+		let lastUpdate = 0;
 		for (let index = 0; index < changes.length; index++) {
 			const entry = changes[index];
+			const now = performance.now();
+			if (index < total && (!index || now - lastUpdate >= 200)) {
+				progress({phase: "apply", completed: index, total, path: entry.path});
+				lastUpdate = now;
+			}
 			const target = path.join(root, entry.path);
 			if (!sameSnapshot(entry.snapshot, await fileInfo(root, entry.path))) throw new Error("A Royal Sword file changed during download. Try again.");
 			if (entry.snapshot) await fs.rename(target, path.join(work, "old", String(index)));
@@ -376,6 +429,7 @@ async function applyInstall(source, root, progress) {
 				await fs.rename(path.join(work, "new", String(index)), target);
 			}
 		}
+		if (total) progress({phase: "apply", completed: total, total});
 		await writeDurable(path.join(work, "committed"), "");
 		result = {...summary(plan), status: "done"};
 	} catch (error) {
