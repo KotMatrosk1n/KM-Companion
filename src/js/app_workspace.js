@@ -2,7 +2,7 @@
 /* The app shell keeps the live calculator mounted while profile reference views change. */
 (function () {
 	"use strict";
-	var tabs = ["Calculator", "Dex", "Encounters", "Trainers", "Route Items"];
+	var tabs = ["Calculator", "Dex", "Encounters", "Trainers", "Route Items", "Mega Stones"];
 	var panels = [];
 	var buttons = [];
 	var views = [];
@@ -20,6 +20,7 @@
 	var resetRunDialog;
 	var resizeWorkspace = function () {};
 	var pokedexView;
+	var megaStoneView;
 
 	function el(tag, className, text) {
 		var node = document.createElement(tag);
@@ -339,7 +340,7 @@
 		var properties = {"--km-box-columns": String(layout.columns), "--km-box-rows": String(layout.rows)};
 		if (view.zone.id === "team-poke-list") {
 			var cardWidth = Math.max(1, (rect.width / scale - 8 - 5 * 3) / 6);
-			properties["--km-team-card-height"] = Math.max(1, Math.min(rect.height / scale - 8, cardWidth + 18)) + "px";
+			properties["--km-team-card-height"] = Math.max(1, Math.min(rect.height / scale - 8, cardWidth)) + "px";
 		}
 		Object.keys(properties).forEach(function (key) {
 			if (view.zone.style.getPropertyValue(key) !== properties[key]) view.zone.style.setProperty(key, properties[key]);
@@ -517,35 +518,22 @@
 		var scale = Number(window.getComputedStyle(document.body).zoom) || 1;
 		var style = window.getComputedStyle(grid);
 		var gap = parseFloat(style.columnGap) || 0;
-		var minimumWidth = parseFloat(style.getPropertyValue("--km-encounter-min-width")) || 300;
+		var minimumWidth = parseFloat(style.getPropertyValue("--km-encounter-min-width"));
 		var nodes = Array.prototype.slice.call(grid.children);
-		var columns = Math.max(1, Math.min(4, nodes.length, Math.floor((width / scale + gap) / (minimumWidth + gap))));
-		var land = nodes.filter(function (node) { return node.getAttribute("data-encounter-section") === "land"; });
-		var other = nodes.filter(function (node) { return node.getAttribute("data-encounter-section") !== "land"; });
+		var columns = Math.max(1, Math.min(nodes.length, Math.floor((width / scale + gap) / (minimumWidth + gap))));
+		nodes.forEach(function (node) { node.style.gridColumn = ""; node.style.gridRow = ""; });
 		grid.style.gridTemplateColumns = "repeat(" + columns + ", minmax(0, 1fr))";
 		function arrange(compact) {
 			grid.classList.toggle("km-encounter-compact", compact);
 			var heights = new Array(columns).fill(0);
-			function placeLane(entries, firstColumn, count) {
-				entries.forEach(function (node) {
-					var column = firstColumn;
-					for (var i = firstColumn + 1; i < firstColumn + count; i++) if (heights[i] < heights[column]) column = i;
-					var cardHeight = Math.ceil(node.getBoundingClientRect().height / scale);
-					node.style.gridColumn = String(column + 1);
-					node.style.gridRow = (heights[column] + 1) + " / span " + cardHeight;
-					heights[column] += cardHeight + gap;
-				});
-			}
-			nodes.forEach(function (node, i) { node.style.gridColumn = String(i % columns + 1); node.style.gridRow = ""; });
-			if (land.length && other.length && columns > 1) {
-				var landColumns = Math.min(land.length, columns - 1);
-				var baseLand = land.filter(function (node) { return node.getAttribute("data-encounter-method") === "Land"; });
-				if (landColumns >= 3 && baseLand.length) {
-					placeLane(baseLand, 0, 1);
-					placeLane(land.filter(function (node) { return node.getAttribute("data-encounter-method") !== "Land"; }), 1, landColumns - 1);
-				} else placeLane(land, 0, landColumns);
-				placeLane(other, landColumns, columns - landColumns);
-			} else placeLane(nodes, 0, columns);
+			var cardHeights = nodes.map(function (node) { return Math.ceil(node.getBoundingClientRect().height / scale); });
+			nodes.forEach(function (node, index) {
+				var column = heights.indexOf(Math.min.apply(null, heights));
+				var cardHeight = cardHeights[index];
+				node.style.gridColumn = String(column + 1);
+				node.style.gridRow = (heights[column] + 1) + " / span " + cardHeight;
+				heights[column] += cardHeight + gap;
+			});
 			return (Math.max.apply(null, heights) - gap) * scale;
 		}
 		if (arrange(false) > available) arrange(true);
@@ -609,6 +597,7 @@
 	function reloadReferenceProgress(profile) {
 		loadTrainerProgress(profile);
 		loadItemProgress(profile);
+		megaStoneView.refreshProgress();
 		if (encounterTracker) encounterTracker.setProfile(profile, sourceData);
 		views.forEach(function (view) { render(view); });
 	}
@@ -627,7 +616,7 @@
 		var list = el("ul");
 		[
 			"All encounter records in Normal, Royalocke, and Nuzlocke, including catches, excluded families, and locations marked used, missed, or closed.",
-			"Every Route Items pickup check.",
+			"Every pickup check in Route Items and Mega Stones.",
 			"Every trainer's Beaten check."
 		].forEach(function (text) { list.appendChild(el("li", "", text)); });
 		description.appendChild(list);
@@ -662,7 +651,7 @@
 		document.body.appendChild(dialog); dialog.showModal(); decline.focus();
 	}
 	function buildReference(title, kind, subtitle) {
-		var panel = el("section", "km-reference-panel" + (kind === "encounters" ? " km-encounters-panel" : ""));
+		var panel = el("section", "km-reference-panel" + (kind === "encounters" ? " km-encounters-panel" : kind === "trainers" ? " km-trainers-panel" : ""));
 		var heading = el("div", "km-page-heading");
 		var copy = el("div");
 		copy.appendChild(el("span", "km-eyebrow", "PROFILE REFERENCE"));
@@ -689,6 +678,12 @@
 		navigation.setAttribute("aria-label", kind === "trainers" ? "Trainers" : "Locations");
 		var list = el("div", "km-location-options"); navigation.appendChild(list);
 		var detail = el("div", "km-reference-detail");
+		if (kind === "trainers") {
+			detail.classList.add("km-trainer-content");
+			detail.tabIndex = 0;
+			detail.setAttribute("role", "region");
+			detail.setAttribute("aria-label", "Trainer team");
+		}
 		browser.appendChild(navigation);
 		browser.appendChild(detail);
 		panel.appendChild(browser);
@@ -698,11 +693,11 @@
 			encounterTracker = window.KMEncounterTracker.create({panel: panel, heading: heading, note: note, onChange: function () { render(view); }});
 			var help = el("div");
 			help.appendChild(note);
-			help.appendChild(el("p", "km-muted", "Use Weather to select a complete Wild Area pool. Choose Visible encounters to see those pools and their level ranges. Fishing and berry tree tables are available in any weather."));
+			help.appendChild(el("p", "km-muted", "Shared land slots appear once in the Wild Area. Use Weather to show a complete pool. Choose Visible encounters for visible Pokémon, including surfing. Fishing and berry tree tables are available in any weather."));
 			help.appendChild(el("p", "km-muted", "Open Static spawns to see each Pokémon, its placements, and the badges required to catch it."));
 			referenceDetails("Encounter rules", help, heading.querySelector(".km-catch-summary"));
-			navigation.insertBefore(status, navigation.firstChild);
 		}
+		if (kind === "encounters" || kind === "trainers") navigation.insertBefore(status, navigation.firstChild);
 		var actions = kind === "encounters" ? heading.querySelector(".km-catch-summary") : el("div", "km-reference-actions");
 		if (kind !== "encounters") heading.appendChild(actions);
 		view.resetButton = button("Reset Run", function () { confirmResetRun(view.resetButton); }, "km-action km-danger-action");
@@ -723,7 +718,9 @@
 		return panel;
 	}
 	function encounterGuideGroups(area, showVisible) {
-		return window.KMPokedexData.activeEncounterGroups(area).filter(function (group) { return group.method !== "Overworld" || (showVisible && group.tableId); });
+		var groups = window.KMPokedexData.activeEncounterGroups(area);
+		var expansionWithoutLand = area.expansion && !groups.some(function (group) { return group.method === "Land"; });
+		return groups.filter(function (group) { return group.method !== "Overworld" || (group.tableId && (showVisible || expansionWithoutLand)); });
 	}
 	function encounterMethod(group) {
 		return group.tableId && group.weather && group.method !== "Overworld" ? "Land" : group.method;
@@ -781,11 +778,12 @@
 				var groups = sourceGroups.filter(function (group) {
 					return (!filter || encounterMethod(group) === filter) && (!weather || !group.weather || group.weather === weather);
 				}).flatMap(function (group) {
-					return splitLandByWeather(group, sourceGroups);
+					return weather ? [group] : splitLandByWeather(group, sourceGroups);
 				}).map(function (group) {
-					var all = !query || textMatch(area.name, query) || (group.label && textMatch(group.label, query));
+					var all = !query || textMatch(area.name, query) || textMatch(area.expansion, query) || (group.label && textMatch(group.label, query)) || (group.spot && textMatch(group.spot, query));
 					group.entries = group.entries.filter(function (entry) {
-						return all || textMatch(entry.pokemon, query) || textMatch(entry.requiredPokemon, query);
+						return all || textMatch(entry.pokemon, query) || textMatch(entry.requiredPokemon, query) ||
+							(entry.requiredItems && textMatch(window.KMPokedexData.encounterRequirement(entry), query));
 					});
 					return group;
 				}).filter(function (group) { return group.entries.length; });
@@ -795,13 +793,13 @@
 					if (base) group.entries = group.entries.filter(function (entry) { return group.sharedEntries.indexOf(entry) === -1 || base.indexOf(entry) === -1; });
 				});
 				groups = groups.filter(function (group) { return group.entries.length; }).map(groupStaticEntries);
-				return {id: area.id, name: area.name, groups: groups, count: groups.reduce(function (n, g) { return n + g.entries.length; }, 0)};
+				return {id: area.id, name: area.name, expansion: area.expansion, groups: groups, count: groups.reduce(function (n, g) { return n + g.entries.length; }, 0)};
 			}).filter(function (area) { return area.groups.length; });
 		}
 		if (view.kind === "trainers") return sourceData.trainers.filter(function (trainer) {
 			var format = trainerBattleType(trainer);
 			return (!filter || trainer.split === filter) && (!view.secondary.value || format === view.secondary.value) &&
-				(!query || textMatch([trainer.name, trainer.location, trainerSplitLabel(trainer.split), JSON.stringify(trainer.team)].join(" "), query));
+				(!query || textMatch([trainer.name, trainer.location, trainerSplitLabel(trainer.split), trainer.hopLead, trainer.wildLead, JSON.stringify(trainer.team)].join(" "), query));
 		});
 		var rows = sourceData.routeItems.filter(function (item) {
 			return (!filter || item.acquisition === filter) && (!query || textMatch([itemLocationName(item), item.location, item.items, item.directions].join(" "), query));
@@ -833,6 +831,7 @@
 	function renderEncounters(container, area, fixedExpanded, filtering) {
 		var heading = el("div", "km-encounter-area-header");
 		heading.appendChild(el("h2", "", area.name));
+		if (area.expansion) heading.appendChild(el("span", "km-muted", area.expansion + " · After Leon"));
 		encounterTracker.renderArea(heading, area);
 		container.appendChild(heading);
 		var content = el("div", "km-encounter-content");
@@ -870,53 +869,63 @@
 		}
 		var roaming = area.groups.filter(function (group) { return group.method === "Roamer"; });
 		var regular = area.groups.filter(function (group) { return group.method !== "Fixed overworld" && group.method !== "Roamer"; });
-		appendGroups(content, roaming.concat(regular));
+		appendGroups(content, regular.concat(roaming));
 		return resize;
 	}
 	function encounterCard(area, group) {
 		var card = el("section", "km-reference-card");
-		card.setAttribute("data-encounter-section", group.method === "Land" || group.weather ? "land" : "other");
 		card.setAttribute("data-encounter-method", group.method);
 		if (group.tableId) card.setAttribute("data-encounter-table", group.tableId);
 		if (group.weather) card.setAttribute("data-encounter-weather", group.weather);
 		var trade = group.method === "Trade";
+		var npcTrade = trade && group.firstAvailable;
 		var fixed = group.method === "Fixed overworld";
+		var requiresItems = group.totalEntries.some(function (entry) { return entry.requiredItems && entry.requiredItems.length; });
 		var hasRates = !trade && group.totalEntries.some(function (entry) { return entry.rate !== null; });
 		var level = !trade && group.totalEntries[0].level;
 		var sharedLevel = level && group.totalEntries.every(function (entry) { return entry.level === level; });
 		var cardHeading = el("div", "km-encounter-card-heading");
 		cardHeading.appendChild(el("h3", "", group.label || group.method));
 		if (sharedLevel) cardHeading.appendChild(el("span", "km-encounter-level", "Lv. " + String(level).replace(/(\d)\s*-\s*(?=\d)/g, "$1 to ")));
-		if (Number.isInteger(group.badges)) cardHeading.appendChild(el("span", "km-encounter-level", window.KMPokedexData.catchBadgeText(group.badges)));
+		if (group.firstAvailable) {
+			cardHeading.appendChild(el("span", "km-muted", window.KMPokedexData.encounterTiming(group)));
+		} else if (Number.isInteger(group.badges)) {
+			cardHeading.appendChild(el("span", "km-encounter-level", window.KMPokedexData.catchBadgeText(group.badges)));
+		}
 		card.appendChild(cardHeading);
+		if (group.spot && group.spot !== area.name) card.appendChild(el("p", "km-encounter-entry-note km-encounter-spot", group.spot));
 		var table = el("table", "km-data-table");
 		var head = el("thead");
 		var header = el("tr");
-		var columns = ["Caught", "Pokémon"].concat(sharedLevel ? [] : ["Level"]);
+		var columns = (npcTrade ? ["Traded", "Receive"] : ["Caught", "Pokémon"]).concat(sharedLevel ? [] : ["Level"]);
 		if (fixed) columns.push("Placements");
-		if (trade) columns.push("Required Pokémon");
-		if (hasRates) columns.push("Base", "Available");
-		var columnClasses = {"Base": "km-rate", "Available": "km-available-rate"};
+		if (trade) columns.push(npcTrade ? "Give" : "Required Pokémon");
+		if (requiresItems) columns.push("Requires both pieces");
+		if (hasRates) columns.push("Chance");
+		var columnClasses = {"Chance": "km-rate", "Level": "km-encounter-table-level"};
 		columns.forEach(function (text) { var th = el("th", columnClasses[text], text); th.scope = "col"; header.appendChild(th); });
 		head.appendChild(header); table.appendChild(head);
 		var body = el("tbody");
 		group.entries.forEach(function (entry) {
 			var row = el("tr");
-			encounterTracker.renderEntry(row, area, group, entry);
+			var status = encounterTracker.renderEntry(row, area, group, entry);
 			var pokemon = el("td", "km-pokemon-name", entry.pokemon);
 			if (entry.note) pokemon.appendChild(el("small", "km-encounter-entry-note", entry.note));
+			if (entry.abilityName) pokemon.appendChild(el("small", "km-encounter-entry-note", window.KMPokedexData.encounterRewardText(entry)));
 			row.appendChild(pokemon);
-			if (!sharedLevel) row.appendChild(el("td", "", entry.level ? String(entry.level).replace(/(\d)\s*-\s*(?=\d)/g, "$1 to ") : "Not listed"));
+			if (!sharedLevel) row.appendChild(el("td", "km-encounter-table-level", entry.level ? String(entry.level).replace(/(\d)\s*-\s*(?=\d)/g, "$1 to ") : "Not listed"));
 			if (fixed) {
 				var placement = el("td", "", Array.from(entry.placements.keys()).join(", "));
 				placement.title = Array.from(entry.placements, function (point) { return "Placement " + point[0] + " · " + point[1].join(", "); }).join("\n");
 				row.appendChild(placement);
 			}
-			if (trade) row.appendChild(el("td", "km-pokemon-name", entry.requiredPokemon || "Not listed"));
-			if (hasRates) {
-				row.appendChild(el("td", "km-rate", encounterTracker.baseRate(group, entry)));
-				row.appendChild(el("td", "km-available-rate", encounterTracker.rate(area, group, entry)));
+			if (trade) {
+				var required = el("td", "km-pokemon-name", entry.requiredPokemon || "Not listed");
+				if (status && status !== "Available" && status !== "Trade recorded") required.appendChild(el("small", "km-encounter-entry-note", status));
+				row.appendChild(required);
 			}
+			if (requiresItems) row.appendChild(el("td", "", window.KMPokedexData.encounterRequirement(entry)));
+			if (hasRates) row.appendChild(el("td", "km-rate", encounterTracker.rate(area, group, entry)));
 			body.appendChild(row);
 		});
 		table.appendChild(body); card.appendChild(table);
@@ -963,16 +972,32 @@
 		});
 		return true;
 	}
-	function trainerRewards(trainer) {
+	function trainerRewards(trainer, prizePool) {
 		var rewards = trainer.rewards || {};
 		var money = typeof rewards.money === "number" && isFinite(rewards.money) && rewards.money >= 0 ? "₽" + rewards.money.toLocaleString("en-US") : "Not recorded";
 		var validItems = Array.isArray(rewards.items) && rewards.items.every(function (item) {
 			return typeof item === "string" && item.trim() || item && typeof item.name === "string" && item.name.trim() && (item.quantity === undefined || typeof item.quantity === "number" && isFinite(item.quantity) && item.quantity > 0);
 		});
-		var items = validItems ? rewards.items.map(function (item) {
+		var items = prizePool ? "One random café prize per daily win" : validItems ? rewards.items.map(function (item) {
 			return typeof item === "string" ? item : item.name + (item.quantity > 1 ? " ×" + item.quantity : "");
 		}).join(", ") || "None" : "Not recorded";
 		return "Money: " + money + " · Items: " + items;
+	}
+	function renderTrainerPrizeOdds(parent, pool) {
+		var table = el("table", "km-data-table");
+		var heading = table.createTHead().insertRow();
+		["Item", "Chance"].forEach(function (label) {
+			var cell = el("th", label === "Chance" ? "km-rate" : "", label);
+			cell.scope = "col";
+			heading.appendChild(cell);
+		});
+		var body = table.createTBody();
+		pool.forEach(function (prize) {
+			var row = body.insertRow();
+			row.appendChild(el("td", "", prize.name));
+			row.appendChild(el("td", "km-rate", prize.chance + "%"));
+		});
+		referenceDetails("Café prize odds", table, parent);
 	}
 	function renderTrainerStats(card, pokemon) {
 		var text = pokemon.stats || "", values = {}, match;
@@ -1024,8 +1049,19 @@
 		}
 		return [];
 	}
+	function trainerParties(trainer) {
+		if (!trainer.parties) return [{team: trainer.team, leadCount: trainer.leadCount || 0}];
+		var start = 0;
+		return trainer.parties.map(function (party) {
+			var end = start + party.count;
+			var team = trainer.team.slice(start, end);
+			start = end;
+			return {name: party.name, team: team, leadCount: 1};
+		});
+	}
 	function renderTrainer(container, trainer) {
 		if (window.KMTrainerTooltips) window.KMTrainerTooltips.hide();
+		var selection = el("div", "km-trainer-selection");
 		function tooltip(target, kind, name, pokemon) {
 			if (!window.KMTrainerTooltips) return;
 			var label = el("span", "", target.textContent);
@@ -1050,9 +1086,23 @@
 		var capText = storyCap ? "Story level cap " + storyCap.level : trainer.levelCap ? "Level cap " + trainer.levelCap : "";
 		info.appendChild(el("p", "km-muted", [trainerSplitLabel(trainer.split), trainer.location, capText].filter(Boolean).join(" · ")));
 		if (notes.length) info.appendChild(el("p", "km-trainer-notes km-muted", notes.map(function (note) { return note.slice(1, -1); }).join(" · ")));
-		info.appendChild(el("p", "km-trainer-rewards km-muted", trainerRewards(trainer)));
+		var parties = trainerParties(trainer);
+		var leads = parties.flatMap(function (party) {
+			return party.team.slice(0, party.leadCount);
+		});
+		var opening = [];
+		if (leads.length) opening.push((trainer.ally ? "Ally lead " : leads.length === 1 ? "Lead " : "Leads ") +
+			leads.map(function (pokemon) { return pokemon.pokemon; }).join(" and "));
+		if (trainer.hopLead) opening.push("Hop leads with " + trainer.hopLead);
+		if (trainer.wildLead) opening.push("Wild Pokémon " + trainer.wildLead);
+		if (opening.length) info.appendChild(el("p", "km-trainer-leads km-muted", opening.join(" · ")));
+		var prizePool = trainer.rewards && sourceData.trainerPrizePools && sourceData.trainerPrizePools[trainer.rewards.prizePool];
+		info.appendChild(el("p", "km-trainer-rewards km-muted", trainerRewards(trainer, prizePool)));
+		if (prizePool) renderTrainerPrizeOdds(info, prizePool);
 		var addToCalculator = button("Add to Calculator", function () {
-			if (typeof window.selectCalculatorTrainer !== "function" || !window.selectCalculatorTrainer(sourceData.profileId, trainer.calculatorTrainerId)) {
+			var secondLeadIndex = leads.length > 1 ? trainer.team.indexOf(leads[1]) : undefined;
+			if (typeof window.selectCalculatorTrainer !== "function" ||
+				!window.selectCalculatorTrainer(sourceData.profileId, trainer.calculatorTrainerId, secondLeadIndex)) {
 				window.alert("This trainer is not available in the calculator for the current profile.");
 				return;
 			}
@@ -1060,12 +1110,28 @@
 		}, "km-action km-trainer-add");
 		addToCalculator.disabled = !trainer.calculatorTrainerId;
 		summary.appendChild(addToCalculator);
-		container.appendChild(summary);
+		selection.appendChild(summary);
 		var grid = el("div", "km-trainer-roster");
-		trainer.team.forEach(function (pokemon) {
+		var roster = parties.flatMap(function (party) {
+			var lastSlot = party.team.reduce(function (maximum, pokemon, index) {
+				return Math.max(maximum, pokemon.slot || index + 1);
+			}, 0);
+			return party.team.map(function (pokemon, index) {
+				return {pokemon: pokemon, slotNumber: pokemon.slot || index + 1, lastSlot: lastSlot, owner: party.name};
+			});
+		});
+		var columns = Math.max(1, Math.min(3, roster.length));
+		grid.style.setProperty("--km-trainer-columns", String(columns));
+		roster.forEach(function (member) {
+			var pokemon = member.pokemon;
 			var card = el("article", "km-reference-card km-trainer-card");
-			var top = el("div", "km-card-heading"); top.appendChild(el("h3", "", pokemon.pokemon));
+			var top = el("div", "km-card-heading");
+			var slot = el("span", "km-trainer-slot");
+			slot.appendChild(el("span", "sr-only", "Slot "));
+			slot.appendChild(document.createTextNode(String(member.slotNumber)));
+			top.appendChild(slot); top.appendChild(el("h3", "", pokemon.pokemon));
 			top.appendChild(el("span", "km-eyebrow", "LEVEL " + pokemon.level)); card.appendChild(top);
+			if (member.owner) card.appendChild(el("p", "km-trainer-party km-muted", member.owner));
 			var identity = el("div", "km-trainer-pokemon");
 			var portrait = el("div", "km-trainer-portrait");
 			if (typeof window.createPokemonSprite === "function") {
@@ -1074,7 +1140,8 @@
 			}
 			identity.appendChild(portrait);
 			var dl = el("dl", "km-pokemon-facts");
-			[["Ability", pokemon.ability], ["Item", pokemon.item || "None"], ["Nature", pokemon.nature], ["Gender", pokemon.gender]].forEach(function (pair) {
+			var facts = [["Ability", pokemon.ability], ["Item", pokemon.item || "None"], ["Nature", pokemon.nature], ["Gender", pokemon.gender]];
+			facts.forEach(function (pair) {
 				var value = el("dd", "", pair[1] || "Not listed");
 				if (pair[0] === "Ability") tooltip(value, "abilities", pair[1], pokemon);
 				if (pair[0] === "Item") tooltip(value, "items", pair[1]);
@@ -1082,14 +1149,20 @@
 			});
 			identity.appendChild(dl);
 			var types = trainerPokemonTypes(pokemon);
-			if (types.length) {
-				var badges = el("div", "km-trainer-types");
-				badges.setAttribute("role", "group"); badges.setAttribute("aria-label", "Pokémon types");
-				types.forEach(function (type) {
-					var badge = el("span", "km-type-badge", type);
-					badge.setAttribute("data-type", type); badges.appendChild(badge);
-				});
-				identity.appendChild(badges);
+			var maxForm = member.slotNumber === member.lastSlot && pokemon.dynamax;
+			if (types.length || maxForm) {
+				var markers = el("div", "km-trainer-markers");
+				if (types.length) {
+					var badges = el("div", "km-trainer-types");
+					badges.setAttribute("role", "group"); badges.setAttribute("aria-label", "Pokémon types");
+					types.forEach(function (type) {
+						var badge = el("span", "km-type-badge", type);
+						badge.setAttribute("data-type", type); badges.appendChild(badge);
+					});
+					markers.appendChild(badges);
+				}
+				if (maxForm) markers.appendChild(el("span", "km-trainer-max-form", maxForm));
+				identity.appendChild(markers);
 			}
 			card.appendChild(identity);
 			var moves = el("ul", "km-move-list");
@@ -1100,8 +1173,30 @@
 			renderTrainerStats(card, pokemon);
 			grid.appendChild(card);
 		});
-		container.appendChild(grid);
+		selection.appendChild(grid);
+		container.appendChild(selection);
+		function fitTrainerSelection() {
+			var availableHeight = container.getBoundingClientRect().height - 1;
+			if (availableHeight <= 0 || !container.clientWidth) return;
+			var gap = parseFloat(window.getComputedStyle(grid).columnGap);
+			var readableWidth = columns * 240 + (columns - 1) * gap;
+			var maximum = Math.min(1, container.clientWidth / readableWidth);
+			selection.style.zoom = String(maximum);
+			if (selection.getBoundingClientRect().height <= availableHeight) return;
+			// Use the largest scale that fits the rendered summary and both rows.
+			var minimum = 0;
+			for (var step = 0; step < 8; step++) {
+				var scale = (minimum + maximum) / 2;
+				selection.style.zoom = String(scale);
+				if (selection.getBoundingClientRect().height <= availableHeight) minimum = scale;
+				else maximum = scale;
+			}
+			selection.style.zoom = String(minimum || maximum);
+		}
+		selection.addEventListener("toggle", fitTrainerSelection, true);
+		return fitTrainerSelection;
 	}
+	function megaStonePickupId(stone) { return "mega-stone:" + stone.id; }
 	function loadItemProgress(profile) {
 		itemProfileId = profile && profile.id;
 		itemProgress = {version: 1, pickedUp: []};
@@ -1109,15 +1204,16 @@
 		try {
 			var saved = JSON.parse(window.kmCalculatorStorage.getItem("km-calculator.route-items.v1." + itemProfileId));
 			if (saved && saved.version === 1 && Array.isArray(saved.pickedUp)) {
-				itemProgress.pickedUp = saved.pickedUp.filter(function (id, index, ids) {
-					return typeof id === "string" && ids.indexOf(id) === index && sourceData.routeItems.some(function (item) { return item.id === id && item.liveSource !== "Shop"; });
-				});
+				var trackedIds = new Set(sourceData.routeItems.filter(function (item) { return item.liveSource !== "Shop"; })
+					.map(function (item) { return item.id; }));
+				if (sourceData.megaStones) sourceData.megaStones.entries.forEach(function (stone) { trackedIds.add(megaStonePickupId(stone)); });
+				itemProgress.pickedUp = Array.from(new Set(saved.pickedUp.filter(function (id) { return trackedIds.has(id); })));
 			}
 		} catch (error) { /* Missing or unreadable progress leaves item cards unchecked. */ }
 	}
-	function markItemPickedUp(item, checked) {
-		var next = {version: 1, pickedUp: itemProgress.pickedUp.filter(function (id) { return id !== item.id; })};
-		if (checked) next.pickedUp.push(item.id);
+	function markItemPickedUp(itemId, checked) {
+		var next = {version: 1, pickedUp: itemProgress.pickedUp.filter(function (id) { return id !== itemId; })};
+		if (checked) next.pickedUp.push(itemId);
 		var serialized = JSON.stringify(next), key = "km-calculator.route-items.v1." + itemProfileId;
 		try {
 			window.kmCalculatorStorage.setItem(key, serialized);
@@ -1127,13 +1223,33 @@
 			return false;
 		}
 		itemProgress = next;
+		return true;
+	}
+	function itemPickupControl(itemId, name, card, updateProgress) {
+		var label = el("label", "km-item-picked-control");
+		var check = el("input"); check.type = "checkbox";
+		check.setAttribute("aria-label", "Picked up: " + name);
+		check.checked = itemProgress.pickedUp.indexOf(itemId) !== -1;
+		card.classList.toggle("km-item-picked-up", check.checked);
+		check.addEventListener("change", function () {
+			if (!markItemPickedUp(itemId, check.checked)) {
+				check.checked = !check.checked;
+				return;
+			}
+			card.classList.toggle("km-item-picked-up", check.checked);
+			updateProgress();
+		});
+		label.appendChild(check);
+		label.appendChild(el("span", "km-item-name", name));
+		return label;
+	}
+	function refreshRouteItemCompletion() {
 		views.forEach(function (view) {
 			if (view.kind !== "items") return;
 			Array.prototype.forEach.call(view.list.children, function (node) { decorateItemLocation(node, node.getAttribute("data-page-key")); });
 			var heading = view.detail.querySelector(".km-item-location-heading");
 			if (heading) decorateItemLocation(heading, view.selected);
 		});
-		return true;
 	}
 	function decorateItemLocation(node, name) {
 		var items = sourceData.routeItems.filter(function (item) { return itemLocationName(item) === name && item.liveSource !== "Shop"; });
@@ -1166,18 +1282,7 @@
 				grid.appendChild(card);
 				return;
 			}
-			var label = el("label", "km-item-picked-control");
-			var check = el("input"); check.type = "checkbox";
-			check.setAttribute("aria-label", "Picked up: " + item.items);
-			check.checked = itemProgress.pickedUp.indexOf(item.id) !== -1;
-			card.classList.toggle("km-item-picked-up", check.checked);
-			check.addEventListener("change", function () {
-				if (!markItemPickedUp(item, check.checked)) check.checked = !check.checked;
-				card.classList.toggle("km-item-picked-up", check.checked);
-			});
-			label.appendChild(check);
-			label.appendChild(el("span", "km-item-name", item.items));
-			heading.appendChild(label);
+			heading.appendChild(itemPickupControl(item.id, item.items, card, refreshRouteItemCompletion));
 			top.appendChild(heading);
 			top.appendChild(el("span", "km-tag", item.acquisition));
 			card.appendChild(top);
@@ -1185,9 +1290,11 @@
 			card.appendChild(el("p", "km-item-directions", item.directions));
 			if (item.edition && item.edition !== "Both") card.appendChild(el("p", "km-edition", "Edition: " + item.edition));
 			var evidence = el("div", "km-item-evidence");
-			evidence.appendChild(el("p", "", item.liveSource === "Placement" ? "Verified in the Royal Sword placement data." : "Placement match: " + item.match + ". " + (item.reason || "")));
+			var verifiedPickup = item.liveSource === "Placement";
+			var verifiedGift = item.liveSource === "NpcGift";
+			evidence.appendChild(el("p", "", verifiedGift ? "Verified in the Royal Sword NPC gift scripts." : verifiedPickup ? "Verified in the Royal Sword placement data." : "Placement match: " + item.match + ". " + (item.reason || "")));
 			if (item.map) evidence.appendChild(el("p", "km-muted", "Map: " + item.map));
-			evidence.appendChild(el("p", "km-muted", "Guide entry " + item.id + ". Source: " + item.source + "." + (item.liveSource === "Placement" ? "" : " A data match does not confirm placement in the game.")));
+			evidence.appendChild(el("p", "km-muted", "Guide entry " + item.id + ". Source: " + item.source + "." + (verifiedPickup || verifiedGift ? "" : " A data match does not confirm placement in the game.")));
 			var location = (sourceData.itemLocations || []).filter(function (l) { return l.name === item.location; })[0];
 			if (location) [["GameWith guide", location.gameWith], ["Bulbapedia guide", location.bulbapedia]].forEach(function (pair) {
 				if (!/^https:\/\/(gamewith\.net|bulbapedia\.bulbagarden\.net)\//.test(pair[1] || "")) return;
@@ -1215,6 +1322,7 @@
 		if (previousSelection !== view.selected || view.filterKey !== filterKey) {
 			view.detailPage.anchor = null;
 			view.detailPage.page = 0;
+			if (view.kind === "trainers") view.detail.scrollTop = 0;
 			fixedExpanded = undefined;
 			scrollTop = 0;
 		}
@@ -1239,10 +1347,11 @@
 		});
 		if (view.kind === "encounters") {
 			view.resizeDetail = renderEncounters(view.detail, selected, fixedExpanded, !!(view.search.value.trim() || view.primary.value || view.secondary.value));
+		} else if (view.kind === "trainers") {
+			view.resizeDetail = renderTrainer(view.detail, selected);
 		} else {
-			if (view.kind === "trainers") renderTrainer(view.detail, selected);
-			else renderItems(view.detail, selected);
-			var grid = view.detail.querySelector(".km-trainer-roster, .km-item-grid");
+			renderItems(view.detail, selected);
+			var grid = view.detail.querySelector(".km-item-grid");
 			Array.prototype.forEach.call(grid.children, function (node, index) { node.setAttribute("data-page-key", String(index)); });
 			view.resizeDetail = referencePager(view.detail, grid, "Reference details", view.detailPage);
 		}
@@ -1253,6 +1362,93 @@
 			if (current && !current.hidden) current.focus({preventScroll: true});
 		}
 	}
+	function buildMegaStones() {
+		var panel = el("section", "km-reference-panel km-mega-stones-panel");
+		var heading = el("div", "km-page-heading");
+		heading.appendChild(el("h1", "", "Mega Stones"));
+		panel.appendChild(heading);
+		var filters = el("div", "km-reference-filters");
+		var label = el("label", "km-filter km-search");
+		label.appendChild(el("span", "", "Search Mega Stones"));
+		var search = el("input");
+		search.type = "search";
+		search.placeholder = "Stone, Pokémon, or location";
+		label.appendChild(search);
+		filters.appendChild(label);
+		panel.appendChild(filters);
+		var status = el("p", "km-result-count");
+		status.setAttribute("role", "status");
+		panel.appendChild(status);
+		var results = el("div", "km-mega-stone-results");
+		results.tabIndex = 0;
+		results.setAttribute("role", "region");
+		results.setAttribute("aria-label", "Mega Stone locations");
+		panel.appendChild(results);
+		var data;
+		function renderStones() {
+			results.textContent = "";
+			results.scrollTop = 0;
+			status.textContent = "";
+			search.disabled = !data;
+			if (!data) {
+				empty(results, "Mega Stones guide unavailable", "Switch to the Royal Sword profile to see its Mega Stones.");
+				return;
+			}
+			var query = search.value.trim().toLowerCase();
+			var groups = new Map();
+			var matches = data.entries.filter(function (entry) {
+				return [entry.name, entry.pokemon, entry.location, entry.method, entry.directions, entry.access].some(function (value) {
+					return textMatch(value, query);
+				});
+			});
+			function updateCount() {
+				var found = data.entries.filter(function (entry) {
+					return itemProgress.pickedUp.indexOf(megaStonePickupId(entry)) !== -1;
+				}).length;
+				var matchText = query ? matches.length + (matches.length === 1 ? " match" : " matches") + " · " : "";
+				status.textContent = matchText + found + " of " + data.entries.length + " found";
+			}
+			matches.forEach(function (entry) {
+				var location = entry.location || "Source not confirmed";
+				if (!groups.has(location)) {
+					var group = el("section", "km-mega-stone-group");
+					group.appendChild(el("h2", "", location));
+					var grid = el("div", "km-mega-stone-grid");
+					groups.set(location, grid);
+					group.appendChild(grid);
+					results.appendChild(group);
+				}
+				var card = el("article", "km-reference-card km-mega-stone-card");
+				var icon = el("span", "km-mega-stone-icon");
+				icon.setAttribute("aria-hidden", "true");
+				icon.style.backgroundSize = data.iconColumns * 100 + "% " + data.iconRows * 100 + "%";
+				icon.style.backgroundPosition = entry.icon % data.iconColumns * 100 / (data.iconColumns - 1) + "% " +
+					Math.floor(entry.icon / data.iconColumns) * 100 / (data.iconRows - 1) + "%";
+				card.appendChild(icon);
+				var details = el("div");
+				var name = el("h3");
+				name.appendChild(itemPickupControl(megaStonePickupId(entry), entry.name, card, updateCount));
+				details.appendChild(name);
+				details.appendChild(el("p", "km-muted", [entry.pokemon, entry.method].filter(Boolean).join(" · ")));
+				if (entry.directions) details.appendChild(el("p", "", entry.directions));
+				if (entry.access) details.appendChild(el("p", "km-mega-stone-access", entry.access));
+				card.appendChild(details);
+				groups.get(location).appendChild(card);
+			});
+			updateCount();
+			if (!matches.length) empty(results, "No Mega Stones found", "Try another stone, Pokémon, or location.");
+		}
+		search.addEventListener("input", renderStones);
+		return {
+			element: panel,
+			refreshProgress: renderStones,
+			setData: function (nextData) {
+				if (data !== nextData) search.value = "";
+				data = nextData;
+				renderStones();
+			}
+		};
+	}
 	function refreshProfile() {
 		if (resetRunDialog) resetRunDialog.close();
 		var profile = registry.getActiveProfile();
@@ -1261,6 +1457,7 @@
 		sourceData = profile && data && Object.prototype.hasOwnProperty.call(data, profile.id) ? data[profile.id] : null;
 		loadTrainerProgress(profile);
 		loadItemProgress(profile);
+		megaStoneView.setData(sourceData && sourceData.megaStones);
 		if (encounterTracker) encounterTracker.setProfile(profile, sourceData);
 		profileLabel.textContent = profile ? profile.shortName + " / Generation " + profile.baseGeneration : "Choose a ROM hack";
 		views.forEach(function (view) {
@@ -1323,6 +1520,13 @@
 		panels.push(buildReference("Encounters", "encounters", "Find Pokémon by location, encounter method, and weather."));
 		panels.push(buildReference("Trainers", "trainers", "Plan ahead with trainer teams, moves, and level caps."));
 		panels.push(buildReference("Route Items", "items", "Find pickups, gifts, shops, and berry trees by location."));
+		megaStoneView = buildMegaStones();
+		panels.push(megaStoneView.element);
+		var desktop = window.kmCalculatorDesktop || window.royalSwordDesktop;
+		if (desktop && desktop.royalSwordManager && window.KMRoyalSwordManager) {
+			tabs.push("Royal Sword Manager");
+			panels.push(window.KMRoyalSwordManager.create(desktop.royalSwordManager, window.getKMCalculatorStorage()));
+		}
 		tabs.forEach(function (label, i) {
 			var b = button(label, function () { activateTab(i, false); }, "km-app-tab");
 			b.id = "km-tab-" + i; b.setAttribute("role", "tab"); b.setAttribute("aria-controls", "km-panel-" + i);

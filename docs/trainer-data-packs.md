@@ -2,7 +2,7 @@
 
 KM Companion trainer packs let mod authors and community maintainers distribute trainer teams without editing the calculator's bundled data file.
 
-For a complete mod proposal, use [Mod Submissions](mod-submissions.md). That format also captures Pokémon changes, moves, abilities, items, encounters, item locations, and rules. Its `trainers.yaml` file is review material and cannot be selected in Import Trainer Data. The JSON format described here remains the app's direct trainer import contract. Resolve custom references, profile support, and any submission values beyond this contract before preparing an importable pack.
+For a complete mod proposal, use [Mod Submissions](mod-submissions.md). That format also captures Pokemon changes, moves, abilities, items, encounters, item locations, and rules. Its `trainers.yaml` file is review material and cannot be selected in Import Trainer Data. The JSON format described here remains the app's direct trainer import contract. Resolve custom references, profile support, and any submission values beyond this contract before preparing an importable pack.
 
 ## Format
 
@@ -38,7 +38,7 @@ Trainer packs are declarative data. The JSON format cannot choose, register, or 
 
 KM Companion validates the pack structure, generation boundaries, battle type, slots, and referenced species, forms, moves, abilities, items, and types before storing it. Imported packs are saved in the desktop app's local storage and filtered to their declared generation. Importing the same pack ID again replaces that imported version and refreshes an owned generated tile. Bundled packs and profiles cannot be overwritten by an imported file.
 
-Use **Remove Imported Trainer Data** to clear community packs without changing the bundled data.
+Open **Remove Imported Data** and select **All imported trainer packs** to clear community packs.
 
 ## Preparing Data For Bundling
 

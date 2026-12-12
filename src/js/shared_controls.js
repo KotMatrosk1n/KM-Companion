@@ -1,3 +1,4 @@
+/*global Map */
 function startsWith(string, target) {
 	return (string || '').slice(0, target.length) === target;
 }
@@ -289,7 +290,7 @@ $(".ability").bind("keyup change", function () {
 		$(this).closest(".poke-info").find(".alliesFainted").val('0');
 		$(this).closest(".poke-info").find(".alliesFainted").prop("hidden", true).hide();
 	}
-
+	updateEelevateControl($(this).closest(".poke-info"));
 });
 
 function autosetQP(pokemon) {
@@ -908,8 +909,20 @@ function getZeroEVs() {
 	return {hp: 0, atk: 0, def: 0, spa: 0, spd: 0, spe: 0};
 }
 
-function createProfilePokemon(name, options) {
-	if (areEVInputsDisabled()) options.evs = getZeroEVs();
+function hasLockedTrainerEVs(set) {
+	return !!(isRoyalSwordProfileActive() && set && set.isTrainerSet && set.evs);
+}
+
+function getOpponentTrainerEVs(poke) {
+	if (!poke.is("#p2") || !isRoyalSwordProfileActive()) return null;
+	var selected = poke.find("input.set-selector").val();
+	if (!selected) return null;
+	var set = getTeamBoxPokemonSetData(selected).set;
+	return hasLockedTrainerEVs(set) ? set.evs : null;
+}
+
+function createProfilePokemon(name, options, preserveTrainerEVs) {
+	if (areEVInputsDisabled() && !preserveTrainerEVs) options.evs = getZeroEVs();
 	return new calc.Pokemon(getActiveCalcGeneration(), name, options);
 }
 
@@ -925,6 +938,7 @@ window.areEVInputsDisabled = areEVInputsDisabled;
 
 function applyActiveRomHackProfile(context) {
 	var profile = context ? context.profile : null;
+	playerMegaForms.clear();
 	clearDoublesSlotSide("player");
 	clearDoublesSlotSide("opponent");
 	if (!profile) {
@@ -953,6 +967,8 @@ var customSetDexBackups = {};
 var TEAM_BOX_ZONE_IDS = ["team-poke-list", "box-poke-list", "box-poke-list2", "compost-poke-list", "trash-box"];
 var TEAM_BOX_SORT_ZONE_IDS = ["box-poke-list", "box-poke-list2"];
 var TEAM_BOX_TEAM_LIMIT = 6;
+var playerMegaForms = new Map();
+var royalSwordMegaCatalog;
 var TEAM_BOX_COLOR_CLASSES = [
 	"mon-speed-F", "mon-speed-T", "mon-speed-S", "mon-speed-none",
 	"mon-dmg-W", "mon-dmg-WMO", "mon-dmg-1", "mon-dmg-2", "mon-dmg-3", "mon-dmg-4",
@@ -1114,6 +1130,10 @@ function getDoublesSelectionKey(selection) {
 
 function setDoublesSlotSelection(side, slot, selection) {
 	if (!doublesSlotState[side] || (slot !== 1 && slot !== 2)) return;
+	if (side === "player" && selection && isRoyalSwordProfileActive()) {
+		var form = playerMegaForms.get(selection.fullSetName);
+		if (form) selection = $.extend({}, selection, {form: form, pokemonName: form.name, displayName: form.name, label: form.name});
+	}
 	var key = getDoublesSelectionKey(selection);
 	if (key) {
 		for (var otherSlot = 1; otherSlot <= 2; otherSlot++) {
@@ -1208,6 +1228,8 @@ function updateDoublesSlotSummaries() {
 		}
 	}
 	updateSelectedPokemonHighlights();
+	updateRoyalSwordBattleControls($("#p1"));
+	updateRoyalSwordBattleControls($("#p2"));
 }
 
 function updateSelectedPokemonHighlights() {
@@ -1250,6 +1272,16 @@ function activateDoublesSlot(side, slot) {
 			loadOpponentPokemonIntoEditor(selection.fullSetName, slot);
 		}
 	}
+}
+
+function clearDoublesSlot(side, slot) {
+	if (!getDoublesSlotSelection(side, slot)) return;
+	setDoublesSlotSelection(side, slot, null);
+	var otherSlot = slot === 1 ? 2 : 1;
+	if (getDoublesActiveSlot(side) === slot && getDoublesSlotSelection(side, otherSlot)) {
+		activateDoublesSlot(side, otherSlot);
+	}
+	if (typeof window.performCalculations === "function") window.performCalculations();
 }
 
 function swapDoublesSlots(side) {
@@ -1391,6 +1423,7 @@ function ensureDoublesSlotMenu() {
 	menu.append("<button type='button' role='menuitem' data-action='assign' data-slot='1'>Assign Slot 1</button>");
 	menu.append("<button type='button' role='menuitem' data-action='assign' data-slot='2'>Assign Slot 2</button>");
 	menu.append("<button type='button' role='menuitem' data-action='swap'>Swap Slots</button>");
+	menu.append("<button type='button' role='menuitem' class='team-box-menu-action' data-action='clear-slot'>Clear Slot</button>");
 	menu.append("<button type='button' role='menuitem' class='team-box-menu-action' data-action='move-box'>Send to Box</button>");
 	menu.append("<button type='button' role='menuitem' class='team-box-menu-action' data-action='move-box2'>Send to Box 2</button>");
 	menu.append("<button type='button' role='menuitem' class='team-box-menu-action' data-action='move-compost'>Move to Compost</button>");
@@ -1928,6 +1961,7 @@ function refreshSetSelectorsAfterTeamBoxChange(customsets) {
 }
 
 function clearTeamBoxState() {
+	playerMegaForms.clear();
 	clearDoublesSlotSide("player");
 	getRoyalSwordAppStorage().removeItem(getTeamBoxLayoutStorageKey());
 	$(".box-pokemon").remove();
@@ -2966,10 +3000,14 @@ function installTeamBoxControls() {
 		if (!isDoublesFormatSelected()) return;
 		event.preventDefault();
 		var side = $(this).attr("data-side");
+		var slot = Number($(this).attr("data-slot"));
+		var actions = {};
+		if (getDoublesSlotSelection(side, slot)) actions["clear-slot"] = function () { clearDoublesSlot(side, slot); };
 		showDoublesSlotMenu(event, null, {
 			swap: function () {
 				swapDoublesSlots(side);
-			}
+			},
+			actions: actions
 		});
 	});
 	$(document).on("contextmenu", ".box-pokemon", function (event) {
@@ -3026,6 +3064,15 @@ function installTeamBoxControls() {
 window.saveTeamBoxLayout = saveTeamBoxLayout;
 window.addCustomSetsToDex = addCustomSetsToDex;
 window.removeAllCustomSetsFromDex = removeAllCustomSetsFromDex;
+
+function getGigantamaxMove(pokemon, set) {
+	if (!pokemon) return;
+	if (pokemon.canGigantamax) return pokemon.canGigantamax;
+	if (isRoyalSwordProfileActive() && set && set.isTrainerSet && set.isGmax) {
+		var base = pokedex[pokemon.baseSpecies];
+		return base && base.canGigantamax;
+	}
+}
 
 // auto-update set details on select
 $("input.set-selector").change(function () {
@@ -3111,7 +3158,7 @@ $("input.set-selector").change(function () {
 			if (regSets) {
 				pokeObj.find(".teraType").val(set.teraType || getForcedTeraType(pokemonName) || pokemon.types[0]);
 			}
-			pokeObj.find(".gmaxToggle").prop("checked", !!(pokemon.canGigantamax && set.isGmax));
+			pokeObj.find(".gmaxToggle").prop("checked", !!(getGigantamaxMove(pokemon, set) && set.isGmax));
 			pokeObj.find(".level").val(set.level === undefined ? 100 : set.level);
 			var evsDefault = areEVInputsDisabled() ? 0 :
 				(gen < 3 ? 252 : ($("#randoms").prop("checked") ? 84 : 0));
@@ -3212,7 +3259,7 @@ $("input.set-selector").change(function () {
 		} else {
 			hideFormes(formeObj);
 		}
-		if (gen === 8 && pokemon.canGigantamax) {
+		if (gen === 8 && getGigantamaxMove(pokemon, set)) {
 			pokeObj.find(".gmaxToggle").parent().show();
 		} else {
 			pokeObj.find(".gmaxToggle").parent().hide();
@@ -3235,7 +3282,11 @@ $("input.set-selector").change(function () {
 		});
 		abilityObj.change();
 		itemObj.change();
+		if (pokeObj.is("#p1") && isRoyalSwordProfileActive()) {
+			applyRoyalSwordPlayerForm(pokeObj, playerMegaForms.get(fullSetName));
+		}
 	}
+	updateRoyalSwordBattleControls($(this).closest(".poke-info"));
 });
 
 function formatMovePool(moves) {
@@ -3384,7 +3435,7 @@ $(".teraToggle").change(function () {
 	}
 });
 
-$(".forme").change(function () {
+$(".forme").change(function (event) {
 	var pokeObj = $(this).closest(".poke-info"),
 		altForme = pokedex[$(this).val()],
 		container = pokeObj,
@@ -3438,6 +3489,141 @@ $(".forme").change(function () {
 	} else {
 		container.find(".item").prop("disabled", false);
 	}
+	if (event.originalEvent && pokeObj.is("#p1") && getRoyalSwordMegaCatalog()) {
+		var playerForm = playerMegaForms.get(fullSetName);
+		var mega = royalSwordMegaCatalog.byForm.get($(this).val());
+		if (playerForm || mega) {
+			rememberRoyalSwordPlayerForm(pokeObj, {
+				name: $(this).val(),
+				ability: pokeObj.find(".ability").val(),
+				base: mega ? mega.base : playerForm.base,
+				baseAbility: playerForm && playerForm.baseAbility,
+			});
+		}
+	}
+	updateRoyalSwordBattleControls(pokeObj);
+});
+
+function getRoyalSwordMegaCatalog() {
+	var profile = window.KMPokedexProfiles && window.KMPokedexProfiles["pokemon-royal-sword"];
+	if (!isRoyalSwordProfileActive() || !profile) return null;
+	if (!royalSwordMegaCatalog) {
+		var byKey = new Map(profile.entries.map(function (entry) { return [entry.key, entry]; }));
+		var byForm = new Map();
+		var byBase = new Map();
+		profile.entries.forEach(function (entry) {
+			if (!entry.present || entry.formKind !== "mega") return;
+			var base = byKey.get(entry.baseKey).name;
+			var mega = {name: entry.name, base: base, label: entry.buttonLabel || "Mega"};
+			if (!byBase.has(base)) byBase.set(base, []);
+			byBase.get(base).push(mega);
+			byForm.set(entry.name, mega);
+		});
+		royalSwordMegaCatalog = {byForm: byForm, byBase: byBase};
+	}
+	return royalSwordMegaCatalog;
+}
+
+function isBattleEditorAssigned(poke) {
+	if (!isDoublesFormatSelected()) return true;
+	var side = poke.is("#p1") ? "player" : "opponent";
+	return !!getDoublesSlotSelection(side, getDoublesActiveSlot(side));
+}
+
+function updateRoyalSwordBattleControls(poke) {
+	var controls = poke.find(".km-mega-controls");
+	var catalog = getRoyalSwordMegaCatalog();
+	var setName = poke.find("input.set-selector").val() || "";
+	var selected = getPokemonNameFromFullSetName(setName);
+	var forme = poke.find(".forme");
+	var current = isFormeControlHidden(forme) ? selected : forme.val() || selected;
+	var trainer = !poke.is("#p1");
+	var preset = trainer && catalog && catalog.byForm.get(selected);
+	var mega = catalog && catalog.byForm.get(current);
+	var choices = catalog && selected && pokedex[selected] && isBattleEditorAssigned(poke) ?
+		(trainer ? (preset ? [preset] : []) : catalog.byBase.get(mega ? mega.base : current) || []) : [];
+	forme.prop("disabled", !!preset);
+	controls.prop("hidden", !choices.length);
+	var key = choices.map(function (choice) { return choice.name; }).join("|");
+	if (controls.data("megaChoices") !== key) {
+		controls.empty().data("megaChoices", key);
+		choices.forEach(function (choice) {
+			controls.append($("<button type='button' class='km-action km-mega-button'></button>")
+				.attr("data-mega-form", choice.name).text(choice.label));
+		});
+	}
+	controls.children("button").each(function () {
+		$(this).attr("aria-pressed", String(trainer || this.getAttribute("data-mega-form") === current)).prop("disabled", trainer);
+	});
+	updateEelevateControl(poke);
+}
+
+function rememberRoyalSwordPlayerForm(poke, state) {
+	var setName = poke.find("input.set-selector").val();
+	playerMegaForms.set(setName, state);
+	var slot = getDoublesActiveSlot("player");
+	var selection = getDoublesSlotSelection("player", slot);
+	if (selection && selection.fullSetName === setName) setDoublesSlotSelection("player", slot, getSetSlotSelection(setName));
+}
+
+function applyRoyalSwordPlayerForm(poke, state) {
+	if (!state) return;
+	var selector = poke.find(".forme");
+	if (!selector.children().filter(function () { return this.value === state.name; }).length) return;
+	selector.val(state.name).change();
+	poke.find(".ability").val(state.ability).change();
+}
+
+$(document).on("click", "#p1 .km-mega-button", function () {
+	var catalog = getRoyalSwordMegaCatalog();
+	var choice = catalog && catalog.byForm.get(this.getAttribute("data-mega-form"));
+	var poke = $(this).closest(".poke-info");
+	if (!choice || !isBattleEditorAssigned(poke)) return;
+	var setName = poke.find("input.set-selector").val();
+	var form = poke.find(".forme").val();
+	var previous = playerMegaForms.get(setName);
+	var baseAbility = form === choice.base ? poke.find(".ability").val() :
+		(previous && previous.base === choice.base && previous.baseAbility) || pokedex[choice.base].abilities[0];
+	var enabled = form !== choice.name;
+	var state = {name: enabled ? choice.name : choice.base, base: choice.base, baseAbility: baseAbility,
+		ability: enabled ? pokedex[choice.name].abilities[0] : baseAbility};
+	rememberRoyalSwordPlayerForm(poke, state);
+	applyRoyalSwordPlayerForm(poke, state);
+});
+
+function getEelevateBoostStat(pokemon, powerTrick, wonderRoom) {
+	var stats = $.extend({}, pokemon.rawStats);
+	var defense = stats.def;
+	if (powerTrick) {
+		stats.def = stats.atk;
+		stats.atk = defense;
+	}
+	if (wonderRoom) {
+		defense = stats.def;
+		stats.def = stats.spd;
+		stats.spd = defense;
+	}
+	return ["atk", "def", "spa", "spd", "spe"].reduce(function (best, stat) {
+		return stats[stat] > stats[best] ? stat : best;
+	});
+}
+
+function updateEelevateControl(poke) {
+	poke.find(".km-eelevate-boost").prop("hidden",
+		!isRoyalSwordProfileActive() || !isBattleEditorAssigned(poke) ||
+		!poke.find("input.set-selector").val() || poke.find(".ability").val() !== "Eelevate");
+}
+
+$(document).on("click", ".km-eelevate-boost", function () {
+	var poke = $(this).closest(".poke-info");
+	if (!isRoyalSwordProfileActive() || !isBattleEditorAssigned(poke) || poke.find(".ability").val() !== "Eelevate") return;
+	var pokemon = createPokemon(poke);
+	if (!pokemon) return;
+	var field = createField();
+	var side = poke.is("#p1") ? field.attackerSide : field.defenderSide;
+	var stat = getEelevateBoostStat(pokemon, side.isPowerTrick, field.isWonderRoom);
+	var control = poke.find("." + calc.Stats.shortForm(stat) + " .boost");
+	control.val(Math.min(6, Number(control.val()) + 1)).change();
 });
 
 function correctHiddenPower(pokemon) {
@@ -3490,13 +3676,14 @@ function correctHiddenPower(pokemon) {
 	return pokemon;
 }
 
-function createPokemon(pokeInfo) {
+function createPokemon(pokeInfo, form) {
 	if (typeof pokeInfo === "string") { // in this case, pokeInfo is the id of an individual setOptions value whose moveset's tier matches the selected tier(s)
 		if (!pokeInfo) return null;
 		var name = pokeInfo.substring(0, pokeInfo.indexOf(" ("));
 		var setName = pokeInfo.substring(pokeInfo.indexOf("(") + 1, pokeInfo.lastIndexOf(")"));
 		var isRandoms = $("#randoms").prop("checked");
 		var set = isRandoms ? randdex[name] : setdex[name][setName];
+		var preserveTrainerEVs = hasLockedTrainerEVs(set);
 
 		var ivs = {};
 		var evs = {};
@@ -3515,7 +3702,7 @@ function createPokemon(pokeInfo) {
 					ivs[stat] = set.ivs[stat];
 				}
 			}
-			evs[stat] = areEVInputsDisabled() ? 0 :
+			evs[stat] = areEVInputsDisabled() && !preserveTrainerEVs ? 0 :
 				(set.evs && typeof set.evs[legacyStat] !== "undefined" ? set.evs[legacyStat] :
 					(set.evs && typeof set.evs[stat] !== "undefined" ? set.evs[stat] : (gen < 3 ? 252 : 0)));
 		}
@@ -3530,7 +3717,7 @@ function createPokemon(pokeInfo) {
 			}
 		}
 
-		var ability = set.ability || "";
+		var ability = form ? form.ability : (set.ability || "");
 		var item = set.item || "";
 		var pokemonMoves = [];
 		for (var i = 0; i < 4; i++) {
@@ -3544,17 +3731,17 @@ function createPokemon(pokeInfo) {
 			});
 		}
 
-		return createProfilePokemon(name, {
+		return createProfilePokemon(form ? form.name : name, {
 			level: set.level,
-			ability: set.ability,
+			ability: form ? ability : set.ability,
 			abilityOn: true,
-			item: set.item && typeof set.item !== "undefined" && (set.item === "Eviolite" || set.item === "White Herb" || set.item.indexOf("ite") < 0) ? set.item : "",
+			item: isRoyalSwordProfileActive() || item === "Eviolite" || item === "White Herb" || item.indexOf("ite") < 0 ? item : "",
 			gender: set.gender,
 			nature: set.nature,
 			ivs: ivs,
 			evs: evs,
 			moves: pokemonMoves
-		});
+		}, preserveTrainerEVs);
 	} else {
 		var setName = pokeInfo.find("input.set-selector").val();
 		if (!setName) return null;
@@ -3571,14 +3758,15 @@ function createPokemon(pokeInfo) {
 		var ivs = {};
 		var evs = {};
 		var boosts = {};
+		var trainerEVs = getOpponentTrainerEVs(pokeInfo);
 		for (var i = 0; i < LEGACY_STATS[gen].length; i++) {
 			var stat = legacyStatToStat(LEGACY_STATS[gen][i]);
 			baseStats[stat === 'spc' ? 'spa' : stat] = ~~pokeInfo.find("." + LEGACY_STATS[gen][i] + " .base").val();
 			ivs[stat] = gen > 2 ?
 				~~pokeInfo.find("." + LEGACY_STATS[gen][i] + " .ivs").val() :
 				~~pokeInfo.find("." + LEGACY_STATS[gen][i] + " .dvs").val() * 2 + 1;
-			evs[stat] = areEVInputsDisabled() ? 0 :
-				~~pokeInfo.find("." + LEGACY_STATS[gen][i] + " .evs").val();
+			evs[stat] = areEVInputsDisabled() ? 0 : ~~pokeInfo.find("." + LEGACY_STATS[gen][i] + " .evs").val();
+			if (trainerEVs) evs[stat] = trainerEVs[LEGACY_STATS[gen][i]] || 0;
 			boosts[stat] = ~~pokeInfo.find("." + LEGACY_STATS[gen][i] + " .boost").val();
 		}
 		if (gen === 1) baseStats.spd = baseStats.spa;
@@ -3589,8 +3777,8 @@ function createPokemon(pokeInfo) {
 		var isDynamaxed = pokeInfo.find(".max").prop("checked");
 		var overrideMove;
 		if (isDynamaxed && pokeInfo.find(".gmaxToggle").prop("checked")) {
-			isDynamaxed = "gmax";
-			overrideMove = (pokedex[name] || species).canGigantamax;
+			overrideMove = getGigantamaxMove(pokedex[name] || species, getTeamBoxPokemonSetData(setName).set);
+			if (overrideMove) isDynamaxed = "gmax";
 		}
 		var teraType = pokeInfo.find(".teraToggle").is(":checked") ? pokeInfo.find(".teraType").val() : undefined;
 		var opts = {
@@ -3636,7 +3824,7 @@ function createPokemon(pokeInfo) {
 				baseStats: baseStats,
 				types: types
 			}
-		});
+		}, !!trainerEVs);
 	}
 }
 
@@ -3874,7 +4062,9 @@ function calcStat(poke, StatID) {
 	var stat = poke.find("." + StatID);
 	var base = ~~stat.find(".base").val();
 	var level = ~~poke.find(".level").val();
+	var trainerEVs = getOpponentTrainerEVs(poke);
 	var evs = areEVInputsDisabled() ? 0 : ~~stat.find(".evs").val();
+	if (trainerEVs) evs = trainerEVs[StatID] || 0;
 	var nature, ivs;
 	if (gen < 3) {
 		ivs = ~~stat.find(".dvs").val() * 2;
@@ -3995,6 +4185,7 @@ var gen, genWasChanged, notation, pokedex, setdex, randdex, typeChart, moves, ab
 $(".gen").change(function () {
 	/*eslint-disable */
 	var previousGeneration = gen;
+	playerMegaForms.clear();
 	gen = ~~$(this).val() || 9;
 	if (gen < 3 && $("#doubles-format").prop("checked")) {
 		$("#singles-format").prop("checked", true).change();

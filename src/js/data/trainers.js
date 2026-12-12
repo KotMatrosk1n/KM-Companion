@@ -36,23 +36,24 @@ var TRAINERDEX = [
 		"pokemon": [
 			{
 				"slot": 1,
-				"species": "Chewtle",
+				"species": "Froakie",
 				"gender": "M",
 				"level": 8,
-				"ability": "Strong Jaw",
-				"nature": "Brave",
+				"ability": "Torrent",
+				"nature": "Calm",
 				"moves": [
-					"Protect",
-					"Tackle",
-					"Bite"
+					"Water Gun",
+					"Quick Attack",
+					"Growl",
+					"Protect"
 				],
 				"ivs": {
-					"hp": 15,
+					"hp": 31,
 					"at": 31,
-					"df": 15,
-					"sa": 15,
-					"sd": 15,
-					"sp": 0
+					"df": 31,
+					"sa": 31,
+					"sd": 31,
+					"sp": 31
 				}
 			}
 		]
@@ -64,45 +65,45 @@ var TRAINERDEX = [
 		"pokemon": [
 			{
 				"slot": 1,
-				"species": "Blipbug",
+				"species": "Surskit",
 				"gender": "M",
 				"level": 9,
-				"ability": "Compound Eyes",
-				"nature": "Quiet",
+				"ability": "Swift Swim",
+				"nature": "Modest",
 				"moves": [
-					"Infestation",
-					"Recover",
-					"Sticky Web",
-					"Supersonic"
+					"Water Gun",
+					"Struggle Bug",
+					"Quick Attack",
+					"Sticky Web"
 				],
 				"ivs": {
-					"hp": 15,
-					"at": 15,
-					"df": 15,
+					"hp": 31,
+					"at": 31,
+					"df": 31,
 					"sa": 31,
-					"sd": 15,
+					"sd": 31,
 					"sp": 31
 				}
 			},
 			{
 				"slot": 2,
-				"species": "Nickit",
+				"species": "Poochyena",
 				"gender": "M",
 				"level": 9,
-				"ability": "Stakeout",
-				"nature": "Modest",
+				"ability": "Quick Feet",
+				"nature": "Adamant",
 				"moves": [
-					"Fake Tears",
+					"Bite",
+					"Snarl",
 					"Howl",
-					"Swift",
-					"Snarl"
+					"Leer"
 				],
 				"ivs": {
-					"hp": 15,
-					"at": 15,
-					"df": 0,
+					"hp": 31,
+					"at": 31,
+					"df": 31,
 					"sa": 31,
-					"sd": 0,
+					"sd": 31,
 					"sp": 31
 				}
 			}
@@ -123,10 +124,10 @@ var TRAINERDEX = [
 				"item": "Oran Berry",
 				"nature": "Adamant",
 				"moves": [
+					"Headbutt",
 					"Thunder Wave",
-					"Attract",
 					"Counter",
-					"Headbutt"
+					"Attract"
 				],
 				"ivs": {
 					"hp": 31,
@@ -139,16 +140,17 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 2,
-				"species": "Rookidee",
+				"species": "Starly",
 				"gender": "M",
 				"level": 10,
-				"ability": "Unnerve",
+				"ability": "Keen Eye",
 				"item": "Lum Berry",
-				"nature": "Jolly",
+				"nature": "Careful",
 				"moves": [
-					"Roost",
-					"Peck",
-					"Hone Claws"
+					"Gust",
+					"Quick Attack",
+					"Growl",
+					"Roost"
 				],
 				"ivs": {
 					"hp": 31,
@@ -164,13 +166,14 @@ var TRAINERDEX = [
 				"species": "Popplio",
 				"gender": "F",
 				"level": 10,
-				"ability": "Liquid Voice",
-				"item": "Mystic Water",
+				"ability": "Torrent",
+				"item": "Berry Juice",
 				"nature": "Modest",
 				"moves": [
-					"Pound",
+					"Water Gun",
 					"Disarming Voice",
-					"Whirlpool"
+					"Pound",
+					"Growl"
 				],
 				"ivs": {
 					"hp": 31,
@@ -198,10 +201,10 @@ var TRAINERDEX = [
 				"item": "Oran Berry",
 				"nature": "Adamant",
 				"moves": [
+					"Headbutt",
 					"Thunder Wave",
-					"Attract",
 					"Counter",
-					"Headbutt"
+					"Attract"
 				],
 				"ivs": {
 					"hp": 31,
@@ -214,16 +217,17 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 2,
-				"species": "Rookidee",
+				"species": "Starly",
 				"gender": "M",
 				"level": 10,
-				"ability": "Unnerve",
+				"ability": "Keen Eye",
 				"item": "Lum Berry",
-				"nature": "Jolly",
+				"nature": "Careful",
 				"moves": [
-					"Roost",
-					"Peck",
-					"Hone Claws"
+					"Gust",
+					"Quick Attack",
+					"Growl",
+					"Roost"
 				],
 				"ivs": {
 					"hp": 31,
@@ -240,13 +244,13 @@ var TRAINERDEX = [
 				"gender": "M",
 				"level": 10,
 				"ability": "Shell Armor",
-				"item": "Miracle Seed",
+				"item": "Sitrus Berry",
 				"nature": "Adamant",
 				"moves": [
+					"Leafage",
+					"Bite",
 					"Tackle",
-					"Growl",
-					"Vine Whip",
-					"Leech Seed"
+					"Withdraw"
 				],
 				"ivs": {
 					"hp": 31,
@@ -274,10 +278,10 @@ var TRAINERDEX = [
 				"item": "Oran Berry",
 				"nature": "Adamant",
 				"moves": [
+					"Headbutt",
 					"Thunder Wave",
-					"Attract",
 					"Counter",
-					"Headbutt"
+					"Attract"
 				],
 				"ivs": {
 					"hp": 31,
@@ -290,16 +294,17 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 2,
-				"species": "Rookidee",
+				"species": "Starly",
 				"gender": "M",
 				"level": 10,
-				"ability": "Unnerve",
+				"ability": "Keen Eye",
 				"item": "Lum Berry",
-				"nature": "Jolly",
+				"nature": "Careful",
 				"moves": [
-					"Roost",
-					"Peck",
-					"Hone Claws"
+					"Gust",
+					"Quick Attack",
+					"Growl",
+					"Roost"
 				],
 				"ivs": {
 					"hp": 31,
@@ -315,14 +320,14 @@ var TRAINERDEX = [
 				"species": "Cyndaquil",
 				"gender": "M",
 				"level": 10,
-				"ability": "Flash Fire",
-				"item": "Charcoal",
-				"nature": "Mild",
+				"ability": "Blaze",
+				"item": "Sitrus Berry",
+				"nature": "Modest",
 				"moves": [
-					"Tackle",
-					"Growl",
 					"Ember",
-					"Fire Spin"
+					"Quick Attack",
+					"Tackle",
+					"Leer"
 				],
 				"ivs": {
 					"hp": 31,
@@ -342,17 +347,17 @@ var TRAINERDEX = [
 		"pokemon": [
 			{
 				"slot": 1,
-				"species": "Zigzagoon-Galar",
+				"species": "Poochyena",
 				"gender": "F",
 				"level": 14,
-				"ability": "Gluttony",
+				"ability": "Quick Feet",
 				"item": "Oran Berry",
 				"nature": "Adamant",
 				"moves": [
-					"Swagger",
-					"Lick",
-					"Charm",
-					"Extreme Speed"
+					"Bite",
+					"Howl",
+					"Quick Attack",
+					"Leer"
 				],
 				"ivs": {
 					"hp": 31,
@@ -375,14 +380,13 @@ var TRAINERDEX = [
 				"species": "Nickit",
 				"gender": "F",
 				"level": 14,
-				"ability": "Unburden",
-				"item": "Oran Berry",
+				"ability": "Run Away",
 				"nature": "Hasty",
 				"moves": [
-					"Torment",
-					"Taunt",
 					"Snarl",
-					"Quick Attack"
+					"Quick Attack",
+					"Hone Claws",
+					"Tail Whip"
 				],
 				"ivs": {
 					"hp": 31,
@@ -402,16 +406,15 @@ var TRAINERDEX = [
 		"pokemon": [
 			{
 				"slot": 1,
-				"species": "Zigzagoon-Galar",
+				"species": "Murkrow",
 				"gender": "M",
 				"level": 15,
-				"ability": "Quick Feet",
-				"item": "Black Glasses",
-				"nature": "Hasty",
+				"ability": "Insomnia",
+				"nature": "Jolly",
 				"moves": [
-					"Charm",
-					"Tickle",
-					"Extreme Speed",
+					"Peck",
+					"Assurance",
+					"Tailwind",
 					"Helping Hand"
 				],
 				"ivs": {
@@ -425,17 +428,17 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 2,
-				"species": "Nickit",
+				"species": "Houndour",
 				"gender": "F",
 				"level": 15,
-				"ability": "Unburden",
+				"ability": "Flash Fire",
 				"item": "Oran Berry",
-				"nature": "Rash",
+				"nature": "Modest",
 				"moves": [
-					"Nasty Plot",
-					"Attract",
+					"Ember",
 					"Snarl",
-					"Mud Shot"
+					"Smog",
+					"Protect"
 				],
 				"ivs": {
 					"hp": 31,
@@ -463,10 +466,10 @@ var TRAINERDEX = [
 				"item": "Leftovers",
 				"nature": "Adamant",
 				"moves": [
-					"Thunder Wave",
-					"Attract",
 					"Headbutt",
-					"Payback"
+					"Thunder Wave",
+					"Payback",
+					"Attract"
 				],
 				"ivs": {
 					"hp": 31,
@@ -479,17 +482,17 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 2,
-				"species": "Rookidee",
+				"species": "Staravia",
 				"gender": "M",
 				"level": 16,
-				"ability": "Unnerve",
+				"ability": "Intimidate",
 				"item": "Power Herb",
-				"nature": "Jolly",
+				"nature": "Adamant",
 				"moves": [
-					"Roost",
-					"Sand Attack",
+					"Sky Attack",
+					"Quick Attack",
 					"Thief",
-					"Sky Attack"
+					"Roost"
 				],
 				"ivs": {
 					"hp": 31,
@@ -502,17 +505,17 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 3,
-				"species": "Pincurchin",
+				"species": "Mareep",
 				"gender": "M",
 				"level": 16,
-				"ability": "Electric Surge",
-				"item": "Terrain Extender",
-				"nature": "Bold",
+				"ability": "Static",
+				"item": "Oran Berry",
+				"nature": "Modest",
 				"moves": [
-					"Electric Terrain",
-					"Recover",
-					"Assurance",
-					"Rising Voltage"
+					"Shock Wave",
+					"Thunder Wave",
+					"Tackle",
+					"Cotton Spore"
 				],
 				"ivs": {
 					"hp": 31,
@@ -571,17 +574,17 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 6,
-				"species": "Drizzile",
+				"species": "Brionne",
 				"gender": "M",
 				"level": 16,
-				"ability": "Sniper",
-				"item": "Scope Lens",
+				"ability": "Torrent",
+				"item": "Mystic Water",
 				"nature": "Modest",
 				"moves": [
-					"Rain Dance",
-					"Double Team",
-					"Mud Shot",
-					"Muddy Water"
+					"Bubble Beam",
+					"Aqua Jet",
+					"Disarming Voice",
+					"Baby-Doll Eyes"
 				],
 				"ivs": {
 					"hp": 31,
@@ -609,10 +612,10 @@ var TRAINERDEX = [
 				"item": "Leftovers",
 				"nature": "Adamant",
 				"moves": [
-					"Thunder Wave",
-					"Attract",
 					"Headbutt",
-					"Payback"
+					"Thunder Wave",
+					"Payback",
+					"Attract"
 				],
 				"ivs": {
 					"hp": 31,
@@ -625,17 +628,17 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 2,
-				"species": "Rookidee",
+				"species": "Staravia",
 				"gender": "M",
 				"level": 16,
-				"ability": "Unnerve",
+				"ability": "Intimidate",
 				"item": "Power Herb",
-				"nature": "Jolly",
+				"nature": "Adamant",
 				"moves": [
-					"Roost",
-					"Sand Attack",
+					"Sky Attack",
+					"Quick Attack",
 					"Thief",
-					"Sky Attack"
+					"Roost"
 				],
 				"ivs": {
 					"hp": 31,
@@ -648,17 +651,17 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 3,
-				"species": "Pincurchin",
+				"species": "Mareep",
 				"gender": "M",
 				"level": 16,
-				"ability": "Electric Surge",
-				"item": "Terrain Extender",
-				"nature": "Bold",
+				"ability": "Static",
+				"item": "Oran Berry",
+				"nature": "Modest",
 				"moves": [
-					"Electric Terrain",
-					"Recover",
-					"Assurance",
-					"Rising Voltage"
+					"Shock Wave",
+					"Thunder Wave",
+					"Tackle",
+					"Cotton Spore"
 				],
 				"ivs": {
 					"hp": 31,
@@ -679,8 +682,8 @@ var TRAINERDEX = [
 				"nature": "Timid",
 				"moves": [
 					"Aurora Veil",
-					"Toxic",
 					"Blizzard",
+					"Ancient Power",
 					"Thunderbolt"
 				],
 				"ivs": {
@@ -717,17 +720,17 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 6,
-				"species": "Thwackey",
+				"species": "Grotle",
 				"gender": "M",
 				"level": 16,
-				"ability": "Grassy Surge",
-				"item": "Grassy Seed",
-				"nature": "Jolly",
+				"ability": "Shell Armor",
+				"item": "Miracle Seed",
+				"nature": "Adamant",
 				"moves": [
-					"Screech",
-					"Branch Poke",
-					"Drain Punch",
-					"Knock Off"
+					"Razor Leaf",
+					"Leech Seed",
+					"Bite",
+					"Withdraw"
 				],
 				"ivs": {
 					"hp": 31,
@@ -755,10 +758,10 @@ var TRAINERDEX = [
 				"item": "Leftovers",
 				"nature": "Adamant",
 				"moves": [
-					"Thunder Wave",
-					"Attract",
 					"Headbutt",
-					"Payback"
+					"Thunder Wave",
+					"Payback",
+					"Attract"
 				],
 				"ivs": {
 					"hp": 31,
@@ -771,17 +774,17 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 2,
-				"species": "Rookidee",
+				"species": "Staravia",
 				"gender": "M",
 				"level": 16,
-				"ability": "Unnerve",
+				"ability": "Intimidate",
 				"item": "Power Herb",
-				"nature": "Jolly",
+				"nature": "Adamant",
 				"moves": [
-					"Roost",
-					"Sand Attack",
+					"Sky Attack",
+					"Quick Attack",
 					"Thief",
-					"Sky Attack"
+					"Roost"
 				],
 				"ivs": {
 					"hp": 31,
@@ -794,17 +797,17 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 3,
-				"species": "Pincurchin",
+				"species": "Mareep",
 				"gender": "M",
 				"level": 16,
-				"ability": "Electric Surge",
-				"item": "Terrain Extender",
-				"nature": "Bold",
+				"ability": "Static",
+				"item": "Oran Berry",
+				"nature": "Modest",
 				"moves": [
-					"Electric Terrain",
-					"Recover",
-					"Assurance",
-					"Rising Voltage"
+					"Shock Wave",
+					"Thunder Wave",
+					"Tackle",
+					"Cotton Spore"
 				],
 				"ivs": {
 					"hp": 31,
@@ -824,10 +827,10 @@ var TRAINERDEX = [
 				"item": "Heat Rock",
 				"nature": "Bold",
 				"moves": [
-					"Confuse Ray",
-					"Fire Spin",
 					"Incinerate",
-					"Extrasensory"
+					"Fire Spin",
+					"Extrasensory",
+					"Confuse Ray"
 				],
 				"ivs": {
 					"hp": 31,
@@ -863,17 +866,17 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 6,
-				"species": "Raboot",
+				"species": "Quilava",
 				"gender": "M",
 				"level": 16,
-				"ability": "Libero",
-				"item": "Life Orb",
-				"nature": "Jolly",
+				"ability": "Blaze",
+				"item": "Charcoal",
+				"nature": "Modest",
 				"moves": [
-					"Bulk Up",
-					"Sucker Punch",
-					"Flame Charge",
-					"Double Kick"
+					"Incinerate",
+					"Swift",
+					"Quick Attack",
+					"Smokescreen"
 				],
 				"ivs": {
 					"hp": 31,
@@ -893,17 +896,17 @@ var TRAINERDEX = [
 		"pokemon": [
 			{
 				"slot": 1,
-				"species": "Vulpix",
+				"species": "Numel",
 				"gender": "F",
 				"level": 18,
-				"ability": "Drought",
-				"item": "Shuca Berry",
-				"nature": "Modest",
+				"ability": "Oblivious",
+				"item": "Oran Berry",
+				"nature": "Naive",
 				"moves": [
-					"Encore",
-					"Nasty Plot",
-					"Incinerate",
-					"Morning Sun"
+					"Ember",
+					"Mud-Slap",
+					"Flame Charge",
+					"Amnesia"
 				],
 				"ivs": {
 					"hp": 31,
@@ -923,17 +926,17 @@ var TRAINERDEX = [
 		"pokemon": [
 			{
 				"slot": 1,
-				"species": "Pancham",
+				"species": "Makuhita",
 				"gender": "M",
 				"level": 18,
-				"ability": "Iron Fist",
-				"item": "Eviolite",
+				"ability": "Thick Fat",
+				"item": "Oran Berry",
 				"nature": "Adamant",
 				"moves": [
-					"Swords Dance",
-					"Drain Punch",
-					"Circle Throw",
-					"Substitute"
+					"Arm Thrust",
+					"Fake Out",
+					"Knock Off",
+					"Low Sweep"
 				],
 				"ivs": {
 					"hp": 31,
@@ -976,16 +979,16 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 2,
-				"species": "Gossifleur",
+				"species": "Tropius",
 				"gender": "M",
 				"level": 18,
-				"ability": "Cotton Down",
-				"item": "Leftovers",
-				"nature": "Timid",
+				"ability": "Chlorophyll",
+				"item": "Miracle Seed",
+				"nature": "Modest",
 				"moves": [
 					"Sunny Day",
-					"Pollen Puff",
-					"Leafage",
+					"Magical Leaf",
+					"Gust",
 					"Helping Hand"
 				],
 				"ivs": {
@@ -1029,17 +1032,17 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 2,
-				"species": "Greedent",
+				"species": "Teddiursa",
 				"gender": "M",
 				"level": 18,
-				"ability": "Cheek Pouch",
+				"ability": "Pickup",
 				"item": "Sitrus Berry",
-				"nature": "Brave",
+				"nature": "Adamant",
 				"moves": [
-					"Belly Drum",
-					"Facade",
-					"Assurance",
-					"Fire Fang"
+					"Covet",
+					"Fury Swipes",
+					"Baby-Doll Eyes",
+					"Bite"
 				],
 				"ivs": {
 					"hp": 31,
@@ -1059,17 +1062,17 @@ var TRAINERDEX = [
 		"pokemon": [
 			{
 				"slot": 1,
-				"species": "Delibird",
+				"species": "Pidgey",
 				"gender": "M",
 				"level": 19,
-				"ability": "Hustle",
-				"item": "Wide Lens",
-				"nature": "Adamant",
+				"ability": "Keen Eye",
+				"item": "Sharp Beak",
+				"nature": "Bold",
 				"moves": [
-					"Aerial Ace",
-					"Ice Shard",
-					"Toxic",
-					"Power-Up Punch"
+					"Gust",
+					"Quick Attack",
+					"Twister",
+					"Feather Dance"
 				],
 				"ivs": {
 					"hp": 31,
@@ -1089,17 +1092,17 @@ var TRAINERDEX = [
 		"pokemon": [
 			{
 				"slot": 1,
-				"species": "Sizzlipede",
+				"species": "Slakoth",
 				"gender": "M",
 				"level": 19,
-				"ability": "White Smoke",
-				"item": "Charcoal",
+				"ability": "Truant",
+				"item": "Oran Berry",
 				"nature": "Adamant",
 				"moves": [
-					"Flame Charge",
-					"Bug Bite",
-					"Wrap",
-					"Smokescreen"
+					"Headbutt",
+					"Yawn",
+					"Shadow Claw",
+					"Slack Off"
 				],
 				"ivs": {
 					"hp": 31,
@@ -1112,17 +1115,17 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 2,
-				"species": "Dottler",
+				"species": "Surskit",
 				"gender": "M",
 				"level": 19,
-				"ability": "Compound Eyes",
-				"item": "Sitrus Berry",
+				"ability": "Swift Swim",
+				"item": "Eviolite",
 				"nature": "Modest",
 				"moves": [
-					"Sunny Day",
-					"Recover",
-					"Zen Headbutt",
-					"Body Press"
+					"Water Gun",
+					"Struggle Bug",
+					"Quick Attack",
+					"Protect"
 				],
 				"ivs": {
 					"hp": 31,
@@ -1142,17 +1145,17 @@ var TRAINERDEX = [
 		"pokemon": [
 			{
 				"slot": 1,
-				"species": "Roggenrola",
+				"species": "Shieldon",
 				"gender": "M",
 				"level": 19,
-				"ability": "Weak Armor",
-				"item": "Hard Stone",
-				"nature": "Relaxed",
+				"ability": "Sturdy",
+				"item": "Oran Berry",
+				"nature": "Adamant",
 				"moves": [
-					"Autotomize",
-					"Curse",
-					"Rock Slide",
-					"Body Press"
+					"Rock Tomb",
+					"Metal Claw",
+					"Bulldoze",
+					"Protect"
 				],
 				"ivs": {
 					"hp": 31,
@@ -1172,17 +1175,17 @@ var TRAINERDEX = [
 		"pokemon": [
 			{
 				"slot": 1,
-				"species": "Timburr",
+				"species": "Makuhita",
 				"gender": "F",
 				"level": 19,
 				"ability": "Guts",
-				"item": "Flame Orb",
+				"item": "Oran Berry",
 				"nature": "Adamant",
 				"moves": [
 					"Fake Out",
-					"Mach Punch",
-					"Rock Slide",
-					"Ice Punch"
+					"Arm Thrust",
+					"Knock Off",
+					"Rock Tomb"
 				],
 				"ivs": {
 					"hp": 31,
@@ -1218,17 +1221,17 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 3,
-				"species": "Timburr",
+				"species": "Mankey",
 				"gender": "F",
 				"level": 19,
-				"ability": "Guts",
-				"item": "Choice Scarf",
+				"ability": "Vital Spirit",
+				"item": "Black Belt",
 				"nature": "Adamant",
 				"moves": [
-					"Strength",
-					"Mach Punch",
-					"Rock Slide",
-					"Thunder Punch"
+					"Low Sweep",
+					"Brick Break",
+					"Fury Swipes",
+					"Taunt"
 				],
 				"ivs": {
 					"hp": 31,
@@ -1301,17 +1304,17 @@ var TRAINERDEX = [
 		"pokemon": [
 			{
 				"slot": 1,
-				"species": "Carkol",
+				"species": "Slugma",
 				"gender": "M",
 				"level": 19,
-				"ability": "Steam Engine",
-				"item": "Shuca Berry",
-				"nature": "Sassy",
+				"ability": "Flame Body",
+				"item": "Oran Berry",
+				"nature": "Naive",
 				"moves": [
-					"Spikes",
-					"Stealth Rock",
-					"Rock Blast",
-					"Flamethrower"
+					"Flame Charge",
+					"Rock Tomb",
+					"Incinerate",
+					"Spikes"
 				],
 				"ivs": {
 					"hp": 31,
@@ -1331,17 +1334,17 @@ var TRAINERDEX = [
 		"pokemon": [
 			{
 				"slot": 1,
-				"species": "Solosis",
+				"species": "Drowzee",
 				"gender": "F",
 				"level": 20,
-				"ability": "Magic Guard",
+				"ability": "Insomnia",
 				"item": "Twisted Spoon",
 				"nature": "Bold",
 				"moves": [
-					"Toxic",
-					"Recover",
+					"Psyshock",
 					"Calm Mind",
-					"Psyshock"
+					"Disable",
+					"Pain Split"
 				],
 				"ivs": {
 					"hp": 31,
@@ -1354,16 +1357,16 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 2,
-				"species": "Gothita",
+				"species": "Abra",
 				"gender": "F",
 				"level": 20,
-				"ability": "Shadow Tag",
-				"item": "Sitrus Berry",
-				"nature": "Calm",
+				"ability": "Inner Focus",
+				"item": "Focus Sash",
+				"nature": "Timid",
 				"moves": [
+					"Mean Look",
 					"Hypnosis",
-					"Flatter",
-					"Attract",
+					"Psybeam",
 					"Dream Eater"
 				],
 				"ivs": {
@@ -1430,10 +1433,10 @@ var TRAINERDEX = [
 				"item": "Life Orb",
 				"nature": "Adamant",
 				"moves": [
-					"Swords Dance",
 					"Iron Head",
+					"Rock Slide",
 					"Play Rough",
-					"Rock Slide"
+					"Swords Dance"
 				],
 				"ivs": {
 					"hp": 31,
@@ -1453,8 +1456,8 @@ var TRAINERDEX = [
 				"item": "Choice Specs",
 				"nature": "Timid",
 				"moves": [
-					"Moonblast",
 					"Psychic",
+					"Moonblast",
 					"Focus Blast",
 					"Shadow Ball"
 				],
@@ -1476,17 +1479,17 @@ var TRAINERDEX = [
 		"pokemon": [
 			{
 				"slot": 1,
-				"species": "Perrserker",
+				"species": "Zangoose",
 				"gender": "M",
 				"level": 21,
-				"ability": "Tough Claws",
-				"item": "Leftovers",
-				"nature": "Adamant",
+				"ability": "Immunity",
+				"item": "Silk Scarf",
+				"nature": "Jolly",
 				"moves": [
-					"Swords Dance",
-					"Iron Head",
-					"Seed Bomb",
-					"Substitute"
+					"Slash",
+					"Quick Attack",
+					"Brick Break",
+					"Hone Claws"
 				],
 				"ivs": {
 					"hp": 31,
@@ -1499,17 +1502,17 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 2,
-				"species": "Frosmoth",
+				"species": "Yanma",
 				"gender": "F",
 				"level": 21,
-				"ability": "Ice Scales",
-				"item": "Never-Melt Ice",
-				"nature": "Timid",
+				"ability": "Compound Eyes",
+				"item": "Oran Berry",
+				"nature": "Jolly",
 				"moves": [
-					"Quiver Dance",
-					"Substitute",
-					"Ice Beam",
-					"Giga Drain"
+					"Air Cutter",
+					"Bug Bite",
+					"U-turn",
+					"Tailwind"
 				],
 				"ivs": {
 					"hp": 31,
@@ -1575,17 +1578,17 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 2,
-				"species": "Boltund",
+				"species": "Dedenne",
 				"gender": "M",
 				"level": 21,
-				"ability": "Strong Jaw",
-				"item": "Sitrus Berry",
-				"nature": "Jolly",
+				"ability": "Cheek Pouch",
+				"item": "Oran Berry",
+				"nature": "Timid",
 				"moves": [
-					"Spark",
-					"Crunch",
-					"Charm",
-					"Play Rough"
+					"Nuzzle",
+					"Draining Kiss",
+					"Charge Beam",
+					"Charm"
 				],
 				"ivs": {
 					"hp": 31,
@@ -1605,17 +1608,17 @@ var TRAINERDEX = [
 		"pokemon": [
 			{
 				"slot": 1,
-				"species": "Alcremie",
+				"species": "Snubbull",
 				"gender": "F",
 				"level": 21,
-				"ability": "Sweet Veil",
-				"item": "Leftovers",
-				"nature": "Bold",
+				"ability": "Intimidate",
+				"item": "Oran Berry",
+				"nature": "Adamant",
 				"moves": [
-					"Charm",
-					"Recover",
-					"Draining Kiss",
-					"Mystical Fire"
+					"Fairy Wind",
+					"Bite",
+					"Headbutt",
+					"Baby-Doll Eyes"
 				],
 				"ivs": {
 					"hp": 31,
@@ -1704,15 +1707,15 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 3,
-				"species": "Manectric",
+				"species": "Flaaffy",
 				"gender": "M",
 				"level": 21,
-				"ability": "Electric Surge",
+				"ability": "Static",
 				"item": "Magnet",
-				"nature": "Mild",
+				"nature": "Modest",
 				"moves": [
-					"Snarl",
 					"Thunder",
+					"Thunder Wave",
 					"Volt Switch",
 					"Light Screen"
 				],
@@ -1810,17 +1813,17 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 2,
-				"species": "Galvantula",
+				"species": "Chikorita",
 				"gender": "M",
 				"level": 21,
-				"ability": "Compound Eyes",
-				"item": "Wide Lens",
-				"nature": "Mild",
+				"ability": "Overgrow",
+				"item": "Miracle Seed",
+				"nature": "Careful",
 				"moves": [
-					"Thunder",
-					"Electroweb",
-					"Struggle Bug",
-					"Sucker Punch"
+					"Razor Leaf",
+					"Reflect",
+					"Poison Powder",
+					"Helping Hand"
 				],
 				"ivs": {
 					"hp": 31,
@@ -1863,17 +1866,17 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 2,
-				"species": "Maractus",
-				"gender": "F",
+				"species": "Cacturne",
+				"gender": "M",
 				"level": 22,
-				"ability": "Storm Drain",
-				"item": "Leftovers",
-				"nature": "Quiet",
+				"ability": "Water Absorb",
+				"item": "Grassy Seed",
+				"nature": "Adamant",
 				"moves": [
-					"Ingrain",
-					"Leech Seed",
-					"Terrain Pulse",
-					"Giga Drain"
+					"Seed Bomb",
+					"Sucker Punch",
+					"Drain Punch",
+					"Spikes"
 				],
 				"ivs": {
 					"hp": 31,
@@ -1916,17 +1919,17 @@ var TRAINERDEX = [
 		"pokemon": [
 			{
 				"slot": 1,
-				"species": "Trevenant",
+				"species": "Victreebel",
 				"gender": "M",
 				"level": 22,
-				"ability": "Harvest",
-				"item": "Sitrus Berry",
-				"nature": "Careful",
+				"ability": "Chlorophyll",
+				"item": "Black Sludge",
+				"nature": "Modest",
 				"moves": [
-					"Will-O-Wisp",
-					"Horn Leech",
-					"Leech Seed",
-					"Shadow Claw"
+					"Giga Drain",
+					"Sludge Bomb",
+					"Strength Sap",
+					"Knock Off"
 				],
 				"ivs": {
 					"hp": 31,
@@ -1934,7 +1937,7 @@ var TRAINERDEX = [
 					"df": 31,
 					"sa": 31,
 					"sd": 31,
-					"sp": 0
+					"sp": 31
 				}
 			},
 			{
@@ -2038,17 +2041,17 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 3,
-				"species": "Cherrim",
+				"species": "Vileplume",
 				"gender": "F",
 				"level": 22,
-				"ability": "Flower Gift",
-				"item": "Expert Belt",
-				"nature": "Quiet",
+				"ability": "Chlorophyll",
+				"item": "Life Orb",
+				"nature": "Modest",
 				"moves": [
-					"Morning Sun",
-					"Leech Seed",
-					"Solar Beam",
-					"Weather Ball"
+					"Giga Drain",
+					"Sludge Bomb",
+					"Weather Ball",
+					"Strength Sap"
 				],
 				"ivs": {
 					"hp": 31,
@@ -2091,17 +2094,17 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 2,
-				"species": "Eldegoss",
-				"gender": "M",
+				"species": "Tropius",
+				"gender": "F",
 				"level": 23,
-				"ability": "Regenerator",
-				"item": "Leftovers",
-				"nature": "Bold",
+				"ability": "Chlorophyll",
+				"item": "Heat Rock",
+				"nature": "Modest",
 				"moves": [
-					"Poison Powder",
-					"Leech Seed",
-					"Pollen Puff",
-					"Leaf Tornado"
+					"Sunny Day",
+					"Air Slash",
+					"Giga Drain",
+					"Roost"
 				],
 				"ivs": {
 					"hp": 31,
@@ -2114,17 +2117,17 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 3,
-				"species": "Bellossom",
-				"gender": "F",
+				"species": "Venusaur",
+				"gender": "M",
 				"level": 23,
 				"ability": "Chlorophyll",
-				"item": "Big Root",
-				"nature": "Timid",
+				"item": "Leftovers",
+				"nature": "Modest",
 				"moves": [
-					"Sunny Day",
-					"Quiver Dance",
-					"Strength Sap",
-					"Giga Drain"
+					"Giga Drain",
+					"Sludge Bomb",
+					"Earth Power",
+					"Growth"
 				],
 				"ivs": {
 					"hp": 31,
@@ -2202,6 +2205,9 @@ var TRAINERDEX = [
 					"sa": 31,
 					"sd": 31,
 					"sp": 31
+				},
+				"metadata": {
+					"gigantamax": true
 				}
 			}
 		]
@@ -2220,10 +2226,10 @@ var TRAINERDEX = [
 				"item": "Magnet",
 				"nature": "Mild",
 				"moves": [
-					"Mud Shot",
+					"Earth Power",
 					"Electroweb",
 					"Parabolic Charge",
-					"Quick Attack"
+					"Hyper Voice"
 				],
 				"ivs": {
 					"hp": 31,
@@ -2236,17 +2242,17 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 2,
-				"species": "Klinklang",
-				"gender": "N",
+				"species": "Exploud",
+				"gender": "F",
 				"level": 24,
-				"ability": "Clear Body",
-				"item": "Metal Coat",
-				"nature": "Careful",
+				"ability": "Scrappy",
+				"item": "Throat Spray",
+				"nature": "Modest",
 				"moves": [
-					"Metal Sound",
-					"Gear Grind",
-					"Thunder Wave",
-					"Shift Gear"
+					"Hyper Voice",
+					"Flamethrower",
+					"Ice Beam",
+					"Focus Blast"
 				],
 				"ivs": {
 					"hp": 31,
@@ -2285,7 +2291,7 @@ var TRAINERDEX = [
 				"species": "Lanturn",
 				"gender": "M",
 				"level": 24,
-				"ability": "Water Absorb",
+				"ability": "Volt Absorb",
 				"item": "Sitrus Berry",
 				"nature": "Calm",
 				"moves": [
@@ -2335,17 +2341,17 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 2,
-				"species": "Polteageist",
-				"gender": "N",
+				"species": "Swalot",
+				"gender": "F",
 				"level": 24,
-				"ability": "Weak Armor",
-				"item": "White Herb",
-				"nature": "Modest",
+				"ability": "Liquid Ooze",
+				"item": "Black Sludge",
+				"nature": "Bold",
 				"moves": [
-					"Shell Smash",
-					"Stored Power",
-					"Giga Drain",
-					"Shadow Ball"
+					"Sludge Bomb",
+					"Acid Spray",
+					"Yawn",
+					"Stockpile"
 				],
 				"ivs": {
 					"hp": 31,
@@ -2358,17 +2364,17 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 3,
-				"species": "Greedent",
+				"species": "Zangoose",
 				"gender": "M",
 				"level": 24,
-				"ability": "Cheek Pouch",
+				"ability": "Immunity",
 				"item": "Sitrus Berry",
-				"nature": "Careful",
+				"nature": "Jolly",
 				"moves": [
-					"Stuff Cheeks",
-					"Crunch",
-					"Seed Bomb",
-					"Body Slam"
+					"Crush Claw",
+					"Quick Attack",
+					"Night Slash",
+					"Brick Break"
 				],
 				"ivs": {
 					"hp": 31,
@@ -2411,17 +2417,17 @@ var TRAINERDEX = [
 		"pokemon": [
 			{
 				"slot": 1,
-				"species": "Togetic",
+				"species": "Masquerain",
 				"gender": "F",
 				"level": 24,
-				"ability": "Serene Grace",
-				"item": "Babiri Berry",
-				"nature": "Calm",
+				"ability": "Intimidate",
+				"item": "Sitrus Berry",
+				"nature": "Timid",
 				"moves": [
-					"Wish",
-					"Thunder Wave",
-					"Ancient Power",
-					"Air Slash"
+					"Air Slash",
+					"Struggle Bug",
+					"Tailwind",
+					"U-turn"
 				],
 				"ivs": {
 					"hp": 31,
@@ -2441,10 +2447,10 @@ var TRAINERDEX = [
 				"item": "Soft Sand",
 				"nature": "Adamant",
 				"moves": [
-					"Sand Tomb",
-					"Rock Slide",
-					"Bulldoze",
-					"Dragon Claw"
+					"Dragon Claw",
+					"High Horsepower",
+					"Rock Tomb",
+					"Sand Tomb"
 				],
 				"ivs": {
 					"hp": 31,
@@ -2540,10 +2546,10 @@ var TRAINERDEX = [
 				"item": "Occa Berry",
 				"nature": "Relaxed",
 				"moves": [
-					"Confuse Ray",
-					"Safeguard",
-					"Bulldoze",
-					"Gyro Ball"
+					"Gyro Ball",
+					"Earthquake",
+					"Body Press",
+					"Stealth Rock"
 				],
 				"ivs": {
 					"hp": 31,
@@ -2579,17 +2585,17 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 4,
-				"species": "Drampa",
+				"species": "Girafarig",
 				"gender": "M",
 				"level": 24,
-				"ability": "Berserk",
-				"item": "Wise Glasses",
+				"ability": "Early Bird",
+				"item": "Twisted Spoon",
 				"nature": "Modest",
 				"moves": [
-					"Glare",
+					"Psychic",
 					"Hyper Voice",
-					"Dragon Pulse",
-					"Thunderbolt"
+					"Thunder Wave",
+					"Light Screen"
 				],
 				"ivs": {
 					"hp": 31,
@@ -2632,17 +2638,17 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 2,
-				"species": "Thievul",
+				"species": "Mightyena",
 				"gender": "M",
 				"level": 24,
-				"ability": "Unburden",
-				"item": "Black Glasses",
-				"nature": "Timid",
+				"ability": "Quick Feet",
+				"item": "Toxic Orb",
+				"nature": "Adamant",
 				"moves": [
-					"Nasty Plot",
-					"Swift",
-					"Snarl",
-					"Assurance"
+					"Facade",
+					"Crunch",
+					"Howl",
+					"Snarl"
 				],
 				"ivs": {
 					"hp": 31,
@@ -2678,17 +2684,17 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 4,
-				"species": "Pangoro",
+				"species": "Arbok",
 				"gender": "M",
 				"level": 24,
-				"ability": "Mold Breaker",
-				"item": "Expert Belt",
-				"nature": "Adamant",
+				"ability": "Intimidate",
+				"item": "Poison Barb",
+				"nature": "Jolly",
 				"moves": [
-					"Taunt",
-					"Beat Up",
+					"Poison Jab",
+					"Crunch",
 					"Low Sweep",
-					"Bullet Punch"
+					"Taunt"
 				],
 				"ivs": {
 					"hp": 31,
@@ -2708,17 +2714,17 @@ var TRAINERDEX = [
 		"pokemon": [
 			{
 				"slot": 1,
-				"species": "Scrafty",
+				"species": "Cacturne",
 				"gender": "M",
 				"level": 24,
-				"ability": "Moxie",
-				"item": "Black Belt",
-				"nature": "Careful",
+				"ability": "Water Absorb",
+				"item": "Focus Sash",
+				"nature": "Adamant",
 				"moves": [
-					"Fake Out",
-					"Low Sweep",
-					"Beat Up",
-					"Scary Face"
+					"Seed Bomb",
+					"Sucker Punch",
+					"Drain Punch",
+					"Spikes"
 				],
 				"ivs": {
 					"hp": 31,
@@ -2761,10 +2767,10 @@ var TRAINERDEX = [
 				"item": "Sharp Beak",
 				"nature": "Impish",
 				"moves": [
+					"Foul Play",
+					"Brave Bird",
 					"Tailwind",
-					"Torment",
-					"Pluck",
-					"Snarl"
+					"Taunt"
 				],
 				"ivs": {
 					"hp": 31,
@@ -2784,7 +2790,7 @@ var TRAINERDEX = [
 				"item": "Scope Lens",
 				"nature": "Adamant",
 				"moves": [
-					"Bulldoze",
+					"High Horsepower",
 					"Knock Off",
 					"Night Slash",
 					"Cross Poison"
@@ -2831,17 +2837,17 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 2,
-				"species": "Corviknight",
+				"species": "Staravia",
 				"gender": "M",
 				"level": 25,
-				"ability": "Big Pecks",
-				"item": "Power Herb",
+				"ability": "Intimidate",
+				"item": "Sharp Beak",
 				"nature": "Jolly",
 				"moves": [
+					"Brave Bird",
 					"Roost",
-					"Sand Attack",
-					"Thief",
-					"Sky Attack"
+					"Quick Attack",
+					"U-turn"
 				],
 				"ivs": {
 					"hp": 31,
@@ -2877,17 +2883,17 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 4,
-				"species": "Politoed",
-				"gender": "M",
+				"species": "Clawitzer",
+				"gender": "F",
 				"level": 25,
-				"ability": "Drizzle",
+				"ability": "Mega Launcher",
 				"item": "Damp Rock",
-				"nature": "Bold",
+				"nature": "Modest",
 				"moves": [
-					"Rest",
-					"Encore",
-					"Toxic",
-					"Scald"
+					"Rain Dance",
+					"Water Pulse",
+					"Aura Sphere",
+					"Dark Pulse"
 				],
 				"ivs": {
 					"hp": 31,
@@ -2923,17 +2929,17 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 6,
-				"species": "Drizzile",
+				"species": "Brionne",
 				"gender": "M",
 				"level": 25,
-				"ability": "Sniper",
-				"item": "Scope Lens",
+				"ability": "Torrent",
+				"item": "Eviolite",
 				"nature": "Modest",
 				"moves": [
-					"Rain Dance",
-					"Double Team",
-					"Mud Shot",
-					"Muddy Water"
+					"Scald",
+					"Draining Kiss",
+					"Aqua Jet",
+					"Encore"
 				],
 				"ivs": {
 					"hp": 31,
@@ -2977,17 +2983,17 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 2,
-				"species": "Corviknight",
+				"species": "Staravia",
 				"gender": "M",
 				"level": 25,
-				"ability": "Big Pecks",
-				"item": "Power Herb",
+				"ability": "Intimidate",
+				"item": "Sharp Beak",
 				"nature": "Jolly",
 				"moves": [
+					"Brave Bird",
 					"Roost",
-					"Sand Attack",
-					"Thief",
-					"Sky Attack"
+					"Quick Attack",
+					"U-turn"
 				],
 				"ivs": {
 					"hp": 31,
@@ -3000,17 +3006,17 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 3,
-				"species": "Dhelmise",
-				"gender": "N",
+				"species": "Breloom",
+				"gender": "M",
 				"level": 25,
-				"ability": "Steelworker",
-				"item": "Iron Ball",
-				"nature": "Impish",
+				"ability": "Poison Heal",
+				"item": "Toxic Orb",
+				"nature": "Adamant",
 				"moves": [
-					"Synthesis",
-					"Switcheroo",
-					"Poltergeist",
-					"Power Whip"
+					"Seed Bomb",
+					"Mach Punch",
+					"Leech Seed",
+					"Rock Tomb"
 				],
 				"ivs": {
 					"hp": 31,
@@ -3069,17 +3075,17 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 6,
-				"species": "Thwackey",
+				"species": "Grotle",
 				"gender": "M",
 				"level": 25,
-				"ability": "Grassy Surge",
-				"item": "Grassy Seed",
-				"nature": "Jolly",
+				"ability": "Shell Armor",
+				"item": "Eviolite",
+				"nature": "Adamant",
 				"moves": [
-					"Screech",
-					"Branch Poke",
-					"Drain Punch",
-					"Knock Off"
+					"Seed Bomb",
+					"Stomping Tantrum",
+					"Leech Seed",
+					"Reflect"
 				],
 				"ivs": {
 					"hp": 31,
@@ -3123,17 +3129,17 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 2,
-				"species": "Corviknight",
+				"species": "Staravia",
 				"gender": "M",
 				"level": 25,
-				"ability": "Big Pecks",
-				"item": "Power Herb",
+				"ability": "Intimidate",
+				"item": "Sharp Beak",
 				"nature": "Jolly",
 				"moves": [
+					"Brave Bird",
 					"Roost",
-					"Sand Attack",
-					"Thief",
-					"Sky Attack"
+					"Quick Attack",
+					"U-turn"
 				],
 				"ivs": {
 					"hp": 31,
@@ -3146,17 +3152,17 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 3,
-				"species": "Rotom-Heat",
-				"gender": "N",
+				"species": "Camerupt",
+				"gender": "M",
 				"level": 25,
-				"ability": "Levitate",
-				"item": "Charcoal",
-				"nature": "Timid",
+				"ability": "Solid Rock",
+				"item": "Passho Berry",
+				"nature": "Modest",
 				"moves": [
-					"Nasty Plot",
-					"Pain Split",
-					"Discharge",
-					"Overheat"
+					"Flamethrower",
+					"Earth Power",
+					"Power Gem",
+					"Yawn"
 				],
 				"ivs": {
 					"hp": 31,
@@ -3215,17 +3221,17 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 6,
-				"species": "Raboot",
+				"species": "Quilava",
 				"gender": "M",
 				"level": 25,
-				"ability": "Libero",
-				"item": "Life Orb",
-				"nature": "Jolly",
+				"ability": "Blaze",
+				"item": "Charcoal",
+				"nature": "Modest",
 				"moves": [
-					"Bulk Up",
-					"Sucker Punch",
-					"Flame Charge",
-					"Jump Kick"
+					"Flamethrower",
+					"Scorching Sands",
+					"Snarl",
+					"Quick Attack"
 				],
 				"ivs": {
 					"hp": 31,
@@ -3245,17 +3251,17 @@ var TRAINERDEX = [
 		"pokemon": [
 			{
 				"slot": 1,
-				"species": "Cherrim",
+				"species": "Ninetales",
 				"gender": "F",
 				"level": 26,
-				"ability": "Flower Gift",
-				"item": "Rose Incense",
-				"nature": "Adamant",
+				"ability": "Drought",
+				"item": "Heat Rock",
+				"nature": "Timid",
 				"moves": [
-					"Sunny Day",
-					"Solar Blade",
-					"Weather Ball",
-					"Morning Sun"
+					"Will-O-Wisp",
+					"Nasty Plot",
+					"Solar Beam",
+					"Flamethrower"
 				],
 				"ivs": {
 					"hp": 31,
@@ -3268,17 +3274,17 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 2,
-				"species": "Ninetales",
+				"species": "Cherrim",
 				"gender": "F",
 				"level": 26,
-				"ability": "Drought",
-				"item": "Heat Rock",
-				"nature": "Timid",
+				"ability": "Flower Gift",
+				"item": "Rose Incense",
+				"nature": "Adamant",
 				"moves": [
-					"Will-O-Wisp",
-					"Nasty Plot",
-					"Solar Beam",
-					"Flamethrower"
+					"Sunny Day",
+					"Solar Blade",
+					"Weather Ball",
+					"Morning Sun"
 				],
 				"ivs": {
 					"hp": 31,
@@ -3314,17 +3320,17 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 4,
-				"species": "Salazzle",
-				"gender": "F",
+				"species": "Magcargo",
+				"gender": "M",
 				"level": 26,
-				"ability": "Corrosion",
-				"item": "Black Sludge",
-				"nature": "Timid",
+				"ability": "Flame Body",
+				"item": "Shuca Berry",
+				"nature": "Modest",
 				"moves": [
-					"Toxic",
-					"Nasty Plot",
-					"Sludge Bomb",
-					"Flamethrower"
+					"Heat Wave",
+					"Power Gem",
+					"Earth Power",
+					"Protect"
 				],
 				"ivs": {
 					"hp": 31,
@@ -3413,16 +3419,16 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 4,
-				"species": "Goodra",
+				"species": "Sliggoo-Hisui",
 				"gender": "F",
 				"level": 27,
-				"ability": "Hydration",
+				"ability": "Shell Armor",
 				"item": "Assault Vest",
 				"nature": "Modest",
 				"moves": [
 					"Thunder",
-					"Sludge Bomb",
 					"Dragon Pulse",
+					"Flash Cannon",
 					"Muddy Water"
 				],
 				"ivs": {
@@ -3443,17 +3449,17 @@ var TRAINERDEX = [
 		"pokemon": [
 			{
 				"slot": 1,
-				"species": "Golisopod",
+				"species": "Feraligatr",
 				"gender": "M",
 				"level": 27,
-				"ability": "Emergency Exit",
-				"item": "Silver Powder",
+				"ability": "Sheer Force",
+				"item": "Lum Berry",
 				"nature": "Adamant",
 				"moves": [
-					"First Impression",
-					"Razor Shell",
-					"Rock Tomb",
-					"Sucker Punch"
+					"Liquidation",
+					"Crunch",
+					"Ice Fang",
+					"Dragon Dance"
 				],
 				"ivs": {
 					"hp": 31,
@@ -3461,7 +3467,7 @@ var TRAINERDEX = [
 					"df": 31,
 					"sa": 31,
 					"sd": 31,
-					"sp": 0
+					"sp": 31
 				}
 			},
 			{
@@ -3519,9 +3525,9 @@ var TRAINERDEX = [
 				"item": "Rindo Berry",
 				"nature": "Impish",
 				"moves": [
-					"Yawn",
+					"Earthquake",
 					"Liquidation",
-					"Bulldoze",
+					"Yawn",
 					"Recover"
 				],
 				"ivs": {
@@ -3550,7 +3556,7 @@ var TRAINERDEX = [
 				"nature": "Impish",
 				"moves": [
 					"Muddy Water",
-					"Bulldoze",
+					"Earth Power",
 					"Drain Punch",
 					"Stealth Rock"
 				],
@@ -3588,17 +3594,17 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 3,
-				"species": "Lapras",
+				"species": "Walrein",
 				"gender": "F",
 				"level": 27,
-				"ability": "Water Absorb",
-				"item": "Never-Melt Ice",
+				"ability": "Thick Fat",
+				"item": "Sitrus Berry",
 				"nature": "Modest",
 				"moves": [
-					"Sing",
-					"Ice Shard",
-					"Freeze-Dry",
-					"Sparkling Aria"
+					"Surf",
+					"Ice Beam",
+					"Body Slam",
+					"Yawn"
 				],
 				"ivs": {
 					"hp": 31,
@@ -3664,17 +3670,17 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 2,
-				"species": "Clawitzer",
+				"species": "Octillery",
 				"gender": "M",
 				"level": 27,
-				"ability": "Mega Launcher",
-				"item": "Wise Glasses",
-				"nature": "Quiet",
+				"ability": "Sniper",
+				"item": "Scope Lens",
+				"nature": "Modest",
 				"moves": [
-					"Water Pulse",
-					"Aura Sphere",
-					"Dark Pulse",
-					"Ice Beam"
+					"Hydro Pump",
+					"Ice Beam",
+					"Psychic",
+					"Focus Energy"
 				],
 				"ivs": {
 					"hp": 31,
@@ -3874,6 +3880,9 @@ var TRAINERDEX = [
 					"sa": 31,
 					"sd": 31,
 					"sp": 31
+				},
+				"metadata": {
+					"gigantamax": true
 				}
 			}
 		]
@@ -3885,17 +3894,17 @@ var TRAINERDEX = [
 		"pokemon": [
 			{
 				"slot": 1,
-				"species": "Duosion",
+				"species": "Hypno",
 				"gender": "F",
 				"level": 30,
-				"ability": "Magic Guard",
-				"item": "Eviolite",
-				"nature": "Bold",
+				"ability": "Insomnia",
+				"item": "Leftovers",
+				"nature": "Rash",
 				"moves": [
-					"Toxic",
-					"Recover",
+					"Psyshock",
 					"Calm Mind",
-					"Psyshock"
+					"Drain Punch",
+					"Disable"
 				],
 				"ivs": {
 					"hp": 31,
@@ -3908,17 +3917,17 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 2,
-				"species": "Gothorita",
-				"gender": "F",
+				"species": "Alakazam",
+				"gender": "M",
 				"level": 30,
-				"ability": "Shadow Tag",
-				"item": "Sitrus Berry",
-				"nature": "Calm",
+				"ability": "Magic Guard",
+				"item": "Focus Sash",
+				"nature": "Timid",
 				"moves": [
-					"Hypnosis",
-					"Flatter",
-					"Attract",
-					"Dream Eater"
+					"Mean Look",
+					"Encore",
+					"Psychic",
+					"Disable"
 				],
 				"ivs": {
 					"hp": 31,
@@ -3954,12 +3963,12 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 4,
-				"species": "Hattrem",
+				"species": "Hatterene",
 				"gender": "F",
 				"level": 30,
 				"ability": "Magic Bounce",
 				"item": "Pixie Plate",
-				"nature": "Bold",
+				"nature": "Modest",
 				"moves": [
 					"Calm Mind",
 					"Psyshock",
@@ -3984,10 +3993,10 @@ var TRAINERDEX = [
 				"item": "Life Orb",
 				"nature": "Adamant",
 				"moves": [
-					"Swords Dance",
 					"Iron Head",
+					"Rock Slide",
 					"Play Rough",
-					"Rock Slide"
+					"Swords Dance"
 				],
 				"ivs": {
 					"hp": 31,
@@ -4053,17 +4062,17 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 2,
-				"species": "Runerigus",
+				"species": "Golem",
 				"gender": "F",
 				"level": 31,
-				"ability": "Wandering Spirit",
-				"item": "Colbur Berry",
-				"nature": "Impish",
+				"ability": "Sturdy",
+				"item": "Weakness Policy",
+				"nature": "Adamant",
 				"moves": [
-					"Will-O-Wisp",
-					"Shadow Claw",
-					"Bulldoze",
-					"Protect"
+					"Earthquake",
+					"Rock Slide",
+					"Smack Down",
+					"Fire Punch"
 				],
 				"ivs": {
 					"hp": 31,
@@ -4099,17 +4108,17 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 4,
-				"species": "Coalossal",
+				"species": "Aggron",
 				"gender": "F",
 				"level": 31,
-				"ability": "Flame Body",
-				"item": "Sitrus Berry",
-				"nature": "Adamant",
+				"ability": "Rock Head",
+				"item": "Shuca Berry",
+				"nature": "Impish",
 				"moves": [
-					"Flame Charge",
+					"Heavy Slam",
 					"Rock Slide",
-					"Rapid Spin",
-					"Smack Down"
+					"Body Press",
+					"Roar"
 				],
 				"ivs": {
 					"hp": 31,
@@ -4160,9 +4169,9 @@ var TRAINERDEX = [
 				"nature": "Adamant",
 				"moves": [
 					"Rock Slide",
-					"Bulldoze",
-					"Iron Defense",
-					"Stealth Rock"
+					"Earthquake",
+					"Stealth Rock",
+					"Body Press"
 				],
 				"ivs": {
 					"hp": 31,
@@ -4175,17 +4184,17 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 2,
-				"species": "Conkeldurr",
+				"species": "Hariyama",
 				"gender": "M",
 				"level": 31,
-				"ability": "Guts",
-				"item": "Flame Orb",
+				"ability": "Thick Fat",
+				"item": "Black Belt",
 				"nature": "Adamant",
 				"moves": [
 					"Drain Punch",
-					"Mach Punch",
+					"Fake Out",
 					"Knock Off",
-					"Rock Slide"
+					"Rock Tomb"
 				],
 				"ivs": {
 					"hp": 31,
@@ -4198,17 +4207,17 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 3,
-				"species": "Mudsdale",
-				"gender": "M",
+				"species": "Camerupt",
+				"gender": "F",
 				"level": 31,
-				"ability": "Stamina",
-				"item": "Leftovers",
-				"nature": "Impish",
+				"ability": "Solid Rock",
+				"item": "Passho Berry",
+				"nature": "Modest",
 				"moves": [
-					"High Horsepower",
-					"Rock Tomb",
-					"Body Press",
-					"Protect"
+					"Lava Plume",
+					"Earth Power",
+					"Rock Polish",
+					"Yawn"
 				],
 				"ivs": {
 					"hp": 31,
@@ -4297,17 +4306,17 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 2,
-				"species": "Skuntank",
+				"species": "Seviper",
 				"gender": "F",
 				"level": 31,
-				"ability": "Aftermath",
-				"item": "Shuca Berry",
+				"ability": "Shed Skin",
+				"item": "Poison Barb",
 				"nature": "Adamant",
 				"moves": [
 					"Poison Jab",
-					"Sucker Punch",
-					"Flamethrower",
-					"Toxic"
+					"Glare",
+					"Night Slash",
+					"Protect"
 				],
 				"ivs": {
 					"hp": 31,
@@ -4343,16 +4352,16 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 4,
-				"species": "Toxtricity",
+				"species": "Skuntank",
 				"gender": "M",
 				"level": 31,
-				"ability": "Punk Rock",
-				"item": "Magnet",
-				"nature": "Modest",
+				"ability": "Aftermath",
+				"item": "Black Sludge",
+				"nature": "Jolly",
 				"moves": [
-					"Overdrive",
-					"Sludge Bomb",
 					"Snarl",
+					"Poison Jab",
+					"Sucker Punch",
 					"Acid Spray"
 				],
 				"ivs": {
@@ -4366,17 +4375,17 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 5,
-				"species": "Liepard",
+				"species": "Mightyena",
 				"gender": "F",
 				"level": 31,
-				"ability": "Prankster",
-				"item": "Focus Sash",
-				"nature": "Jolly",
+				"ability": "Intimidate",
+				"item": "Sitrus Berry",
+				"nature": "Adamant",
 				"moves": [
-					"Fake Out",
-					"Thunder Wave",
+					"Crunch",
 					"Taunt",
-					"Foul Play"
+					"Sucker Punch",
+					"Protect"
 				],
 				"ivs": {
 					"hp": 31,
@@ -4419,16 +4428,16 @@ var TRAINERDEX = [
 		"pokemon": [
 			{
 				"slot": 1,
-				"species": "Stunfisk-Galar",
+				"species": "Golem-Alola",
 				"gender": "F",
 				"level": 31,
-				"ability": "Mimicry",
-				"item": "Rocky Helmet",
-				"nature": "Impish",
+				"ability": "Galvanize",
+				"item": "Silk Scarf",
+				"nature": "Adamant",
 				"moves": [
-					"Stomping Tantrum",
-					"Iron Head",
-					"Rock Tomb",
+					"Double-Edge",
+					"Rock Slide",
+					"Earthquake",
 					"Thunder Wave"
 				],
 				"ivs": {
@@ -4442,17 +4451,17 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 2,
-				"species": "Perrserker",
+				"species": "Bastiodon",
 				"gender": "F",
 				"level": 31,
-				"ability": "Tough Claws",
-				"item": "Metal Coat",
+				"ability": "Sturdy",
+				"item": "Leftovers",
 				"nature": "Adamant",
 				"moves": [
 					"Iron Head",
-					"Fake Out",
-					"Shadow Claw",
-					"Hone Claws"
+					"Rock Tomb",
+					"Body Press",
+					"Roar"
 				],
 				"ivs": {
 					"hp": 31,
@@ -4521,7 +4530,7 @@ var TRAINERDEX = [
 					"Heavy Slam",
 					"High Horsepower",
 					"Rock Slide",
-					"Bulldoze"
+					"Power Whip"
 				],
 				"ivs": {
 					"hp": 31,
@@ -4541,17 +4550,17 @@ var TRAINERDEX = [
 		"pokemon": [
 			{
 				"slot": 1,
-				"species": "Boltund",
+				"species": "Stoutland",
 				"gender": "F",
 				"level": 31,
-				"ability": "Strong Jaw",
-				"item": "Magnet",
-				"nature": "Jolly",
+				"ability": "Intimidate",
+				"item": "Silk Scarf",
+				"nature": "Adamant",
 				"moves": [
-					"Nuzzle",
-					"Thunder Fang",
+					"Headbutt",
 					"Crunch",
-					"Volt Switch"
+					"Baby-Doll Eyes",
+					"Roar"
 				],
 				"ivs": {
 					"hp": 31,
@@ -4732,17 +4741,17 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 4,
-				"species": "Sirfetch’d",
+				"species": "Dodrio",
 				"gender": "M",
 				"level": 31,
-				"ability": "Scrappy",
-				"item": "Leek",
-				"nature": "Adamant",
+				"ability": "Early Bird",
+				"item": "Sharp Beak",
+				"nature": "Jolly",
 				"moves": [
-					"Brick Break",
-					"Knock Off",
-					"First Impression",
-					"Detect"
+					"Drill Peck",
+					"Quick Attack",
+					"Low Kick",
+					"Tailwind"
 				],
 				"ivs": {
 					"hp": 31,
@@ -4756,7 +4765,7 @@ var TRAINERDEX = [
 			{
 				"slot": 5,
 				"species": "Braviary",
-				"gender": "F",
+				"gender": "M",
 				"level": 31,
 				"ability": "Defiant",
 				"item": "Sharp Beak",
@@ -4854,11 +4863,11 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 4,
-				"species": "Liepard",
+				"species": "Persian-Alola",
 				"gender": "F",
 				"level": 32,
-				"ability": "Prankster",
-				"item": "Black Glasses",
+				"ability": "Fur Coat",
+				"item": "Sitrus Berry",
 				"nature": "Jolly",
 				"moves": [
 					"Fake Out",
@@ -4931,17 +4940,17 @@ var TRAINERDEX = [
 		"pokemon": [
 			{
 				"slot": 1,
-				"species": "Coalossal",
-				"gender": "M",
+				"species": "Magmortar",
+				"gender": "F",
 				"level": 34,
 				"ability": "Flame Body",
-				"item": "Smoke Ball",
-				"nature": "Careful",
+				"item": "Shuca Berry",
+				"nature": "Modest",
 				"moves": [
-					"Tar Shot",
-					"Smokescreen",
-					"Rock Tomb",
-					"Incinerate"
+					"Ember",
+					"Clear Smog",
+					"Helping Hand",
+					"Protect"
 				],
 				"ivs": {
 					"hp": 31,
@@ -4966,13 +4975,13 @@ var TRAINERDEX = [
 				"gender": "F",
 				"level": 34,
 				"ability": "Intimidate",
-				"item": "Safety Goggles",
+				"item": "Sitrus Berry",
 				"nature": "Impish",
 				"moves": [
-					"Will-O-Wisp",
-					"Snarl",
-					"Scary Face",
-					"Bite"
+					"Ember",
+					"Howl",
+					"Helping Hand",
+					"Protect"
 				],
 				"ivs": {
 					"hp": 31,
@@ -4993,17 +5002,17 @@ var TRAINERDEX = [
 		"pokemon": [
 			{
 				"slot": 1,
-				"species": "Chandelure",
+				"species": "Camerupt",
 				"gender": "F",
 				"level": 34,
-				"ability": "Flame Body",
-				"item": "Spell Tag",
-				"nature": "Calm",
+				"ability": "Solid Rock",
+				"item": "Passho Berry",
+				"nature": "Modest",
 				"moves": [
-					"Confuse Ray",
-					"Imprison",
-					"Smog",
-					"Hex"
+					"Ember",
+					"Mud-Slap",
+					"Amnesia",
+					"Protect"
 				],
 				"ivs": {
 					"hp": 31,
@@ -5069,17 +5078,17 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 3,
-				"species": "Flareon",
+				"species": "Rapidash",
 				"gender": "M",
 				"level": 36,
-				"ability": "Guts",
-				"item": "Toxic Orb",
-				"nature": "Adamant",
+				"ability": "Flash Fire",
+				"item": "Sitrus Berry",
+				"nature": "Jolly",
 				"moves": [
-					"Wish",
-					"Facade",
-					"Flare Blitz",
-					"Superpower"
+					"Fire Lash",
+					"High Horsepower",
+					"Will-O-Wisp",
+					"Protect"
 				],
 				"ivs": {
 					"hp": 31,
@@ -5102,7 +5111,7 @@ var TRAINERDEX = [
 					"Toxic",
 					"Knock Off",
 					"Fire Blast",
-					"Sludge Wave"
+					"Sludge Bomb"
 				],
 				"ivs": {
 					"hp": 31,
@@ -5115,17 +5124,17 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 5,
-				"species": "Magmortar",
+				"species": "Camerupt-Mega",
 				"gender": "M",
 				"level": 36,
-				"ability": "Flame Body",
-				"item": "Passho Berry",
-				"nature": "Modest",
+				"ability": "Sheer Force",
+				"item": "Cameruptite",
+				"nature": "Quiet",
 				"moves": [
-					"Sunny Day",
-					"Fire Blast",
-					"Focus Blast",
-					"Scorching Sands"
+					"Heat Wave",
+					"Earth Power",
+					"Yawn",
+					"Protect"
 				],
 				"ivs": {
 					"hp": 31,
@@ -5157,6 +5166,9 @@ var TRAINERDEX = [
 					"sa": 31,
 					"sd": 31,
 					"sp": 31
+				},
+				"metadata": {
+					"gigantamax": true
 				}
 			}
 		]
@@ -5168,15 +5180,15 @@ var TRAINERDEX = [
 		"pokemon": [
 			{
 				"slot": 1,
-				"species": "Bisharp",
+				"species": "Mightyena",
 				"gender": "M",
 				"level": 37,
-				"ability": "Defiant",
-				"item": "Metal Coat",
+				"ability": "Intimidate",
+				"item": "Sitrus Berry",
 				"nature": "Adamant",
 				"moves": [
-					"Iron Head",
-					"Night Slash",
+					"Crunch",
+					"Snarl",
 					"Sucker Punch",
 					"Scary Face"
 				],
@@ -5214,17 +5226,17 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 3,
-				"species": "Zoroark",
+				"species": "Mismagius",
 				"gender": "M",
 				"level": 37,
-				"ability": "Illusion",
-				"item": "Black Glasses",
+				"ability": "Levitate",
+				"item": "Spell Tag",
 				"nature": "Timid",
 				"moves": [
-					"Dark Pulse",
-					"Flamethrower",
+					"Shadow Ball",
+					"Mystical Fire",
 					"Taunt",
-					"Nasty Plot"
+					"Hex"
 				],
 				"ivs": {
 					"hp": 31,
@@ -5245,9 +5257,9 @@ var TRAINERDEX = [
 				"nature": "Jolly",
 				"moves": [
 					"Crunch",
-					"Bulldoze",
+					"Earthquake",
 					"Fire Fang",
-					"Torment"
+					"Taunt"
 				],
 				"ivs": {
 					"hp": 31,
@@ -5313,16 +5325,16 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 2,
-				"species": "Grimmsnarl",
+				"species": "Honchkrow",
 				"gender": "M",
 				"level": 37,
-				"ability": "Prankster",
-				"item": "Roseli Berry",
-				"nature": "Careful",
+				"ability": "Super Luck",
+				"item": "Sharp Beak",
+				"nature": "Adamant",
 				"moves": [
-					"Spirit Break",
-					"Fake Out",
-					"Thunder Wave",
+					"Drill Peck",
+					"Night Slash",
+					"Sucker Punch",
 					"Taunt"
 				],
 				"ivs": {
@@ -5367,9 +5379,9 @@ var TRAINERDEX = [
 				"nature": "Adamant",
 				"moves": [
 					"Crunch",
-					"Poison Fang",
-					"Aqua Jet",
-					"Scary Face"
+					"Liquidation",
+					"Poison Jab",
+					"Protect"
 				],
 				"ivs": {
 					"hp": 31,
@@ -5435,17 +5447,17 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 2,
-				"species": "Lurantis",
+				"species": "Serperior",
 				"gender": "F",
 				"level": 37,
-				"ability": "Contrary",
-				"item": "White Herb",
-				"nature": "Adamant",
+				"ability": "Overgrow",
+				"item": "Miracle Seed",
+				"nature": "Jolly",
 				"moves": [
-					"Leaf Storm",
-					"Superpower",
-					"Knock Off",
-					"Synthesis"
+					"Leaf Blade",
+					"Aqua Tail",
+					"Coil",
+					"Glare"
 				],
 				"ivs": {
 					"hp": 31,
@@ -5557,17 +5569,17 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 2,
-				"species": "Toxapex",
+				"species": "Swalot",
 				"gender": "M",
 				"level": 37,
-				"ability": "Regenerator",
+				"ability": "Liquid Ooze",
 				"item": "Black Sludge",
-				"nature": "Bold",
+				"nature": "Modest",
 				"moves": [
-					"Baneful Bunker",
+					"Sludge Bomb",
+					"Acid Spray",
 					"Venoshock",
-					"Toxic",
-					"Wide Guard"
+					"Clear Smog"
 				],
 				"ivs": {
 					"hp": 31,
@@ -5580,11 +5592,11 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 3,
-				"species": "Porygon2",
+				"species": "Porygon-Z",
 				"gender": "N",
 				"level": 37,
 				"ability": "Download",
-				"item": "Eviolite",
+				"item": "Sitrus Berry",
 				"nature": "Modest",
 				"moves": [
 					"Tri Attack",
@@ -5702,17 +5714,17 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 2,
-				"species": "Mudsdale",
+				"species": "Donphan",
 				"gender": "F",
 				"level": 37,
-				"ability": "Stamina",
-				"item": "Assault Vest",
-				"nature": "Impish",
+				"ability": "Sturdy",
+				"item": "Sitrus Berry",
+				"nature": "Adamant",
 				"moves": [
 					"High Horsepower",
-					"Body Press",
-					"Heavy Slam",
-					"Rock Slide"
+					"Rock Slide",
+					"Knock Off",
+					"Ice Shard"
 				],
 				"ivs": {
 					"hp": 31,
@@ -5748,17 +5760,17 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 4,
-				"species": "Sandaconda",
+				"species": "Sandslash",
 				"gender": "F",
 				"level": 37,
-				"ability": "Sand Spit",
+				"ability": "Sand Veil",
 				"item": "Soft Sand",
-				"nature": "Careful",
+				"nature": "Adamant",
 				"moves": [
-					"Glare",
-					"Coil",
 					"Earthquake",
-					"Fire Fang"
+					"Rock Slide",
+					"X-Scissor",
+					"Rapid Spin"
 				],
 				"ivs": {
 					"hp": 31,
@@ -5801,17 +5813,17 @@ var TRAINERDEX = [
 		"pokemon": [
 			{
 				"slot": 1,
-				"species": "Tsareena",
+				"species": "Granbull",
 				"gender": "F",
 				"level": 37,
-				"ability": "Queenly Majesty",
-				"item": "Miracle Seed",
-				"nature": "Jolly",
+				"ability": "Intimidate",
+				"item": "Roseli Berry",
+				"nature": "Adamant",
 				"moves": [
-					"Trop Kick",
-					"High Jump Kick",
-					"U-turn",
-					"Rapid Spin"
+					"Play Rough",
+					"Crunch",
+					"Snarl",
+					"Roar"
 				],
 				"ivs": {
 					"hp": 31,
@@ -5870,17 +5882,17 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 4,
-				"species": "Frosmoth",
+				"species": "Masquerain",
 				"gender": "F",
 				"level": 37,
-				"ability": "Ice Scales",
-				"item": "Heavy-Duty Boots",
-				"nature": "Modest",
+				"ability": "Unnerve",
+				"item": "Sitrus Berry",
+				"nature": "Timid",
 				"moves": [
-					"Quiver Dance",
-					"Ice Beam",
+					"Air Slash",
 					"Bug Buzz",
-					"Giga Drain"
+					"Icy Wind",
+					"U-turn"
 				],
 				"ivs": {
 					"hp": 31,
@@ -5893,17 +5905,17 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 5,
-				"species": "Lopunny",
+				"species": "Kecleon",
 				"gender": "F",
 				"level": 37,
-				"ability": "Cute Charm",
-				"item": "Silk Scarf",
-				"nature": "Jolly",
+				"ability": "Color Change",
+				"item": "Expert Belt",
+				"nature": "Adamant",
 				"moves": [
 					"Fake Out",
-					"Triple Axel",
-					"Bounce",
-					"Retaliate"
+					"Shadow Sneak",
+					"Brick Break",
+					"Recover"
 				],
 				"ivs": {
 					"hp": 31,
@@ -5924,7 +5936,7 @@ var TRAINERDEX = [
 			{
 				"slot": 1,
 				"species": "Throh",
-				"gender": "F",
+				"gender": "M",
 				"level": 37,
 				"ability": "Guts",
 				"item": "Flame Orb",
@@ -5992,17 +6004,17 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 4,
-				"species": "Mandibuzz",
+				"species": "Honchkrow",
 				"gender": "F",
 				"level": 37,
-				"ability": "Overcoat",
+				"ability": "Insomnia",
 				"item": "Sharp Beak",
-				"nature": "Impish",
+				"nature": "Naughty",
 				"moves": [
-					"Foul Play",
 					"Brave Bird",
-					"Roost",
-					"Tailwind"
+					"Night Slash",
+					"Tailwind",
+					"Roost"
 				],
 				"ivs": {
 					"hp": 31,
@@ -6015,17 +6027,17 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 5,
-				"species": "Drampa",
+				"species": "Gogoat",
 				"gender": "M",
 				"level": 37,
-				"ability": "Berserk",
-				"item": "Wise Glasses",
-				"nature": "Modest",
+				"ability": "Sap Sipper",
+				"item": "Sitrus Berry",
+				"nature": "Adamant",
 				"moves": [
-					"Hyper Voice",
-					"Dragon Pulse",
-					"Flamethrower",
-					"Glare"
+					"Horn Leech",
+					"High Horsepower",
+					"Rock Slide",
+					"Milk Drink"
 				],
 				"ivs": {
 					"hp": 31,
@@ -6068,16 +6080,16 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 2,
-				"species": "Orbeetle",
+				"species": "Kecleon",
 				"gender": "F",
 				"level": 37,
-				"ability": "Swarm",
-				"item": "Leftovers",
-				"nature": "Bold",
+				"ability": "Color Change",
+				"item": "Lum Berry",
+				"nature": "Adamant",
 				"moves": [
-					"Calm Mind",
-					"Stored Power",
-					"Weather Ball",
+					"Shadow Sneak",
+					"Knock Off",
+					"Brick Break",
 					"Recover"
 				],
 				"ivs": {
@@ -6114,17 +6126,17 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 4,
-				"species": "Grapploct",
+				"species": "Crabominable",
 				"gender": "M",
 				"level": 37,
-				"ability": "Technician",
-				"item": "Black Belt",
-				"nature": "Careful",
+				"ability": "Iron Fist",
+				"item": "Never-Melt Ice",
+				"nature": "Adamant",
 				"moves": [
-					"Octolock",
-					"Detect",
-					"Brutal Swing",
-					"Fire Punch"
+					"Ice Punch",
+					"Drain Punch",
+					"Rock Tomb",
+					"Protect"
 				],
 				"ivs": {
 					"hp": 31,
@@ -6218,7 +6230,7 @@ var TRAINERDEX = [
 				"gender": "M",
 				"level": 38,
 				"ability": "Skill Link",
-				"item": "King’s Rock",
+				"item": "King's Rock",
 				"nature": "Adamant",
 				"moves": [
 					"Shell Smash",
@@ -6237,17 +6249,17 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 4,
-				"species": "Zygarde-10%",
-				"gender": "N",
+				"species": "Donphan",
+				"gender": "M",
 				"level": 38,
-				"ability": "Aura Break",
-				"item": "Yache Berry",
+				"ability": "Sturdy",
+				"item": "Sitrus Berry",
 				"nature": "Adamant",
 				"moves": [
-					"Glare",
-					"Superpower",
-					"Outrage",
-					"Thousand Arrows"
+					"High Horsepower",
+					"Ice Shard",
+					"Knock Off",
+					"Rock Tomb"
 				],
 				"ivs": {
 					"hp": 31,
@@ -6283,17 +6295,17 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 6,
-				"species": "Inteleon",
+				"species": "Primarina",
 				"gender": "M",
 				"level": 38,
-				"ability": "Sniper",
-				"item": "Scope Lens",
+				"ability": "Torrent",
+				"item": "Throat Spray",
 				"nature": "Modest",
 				"moves": [
-					"Rain Dance",
-					"Snipe Shot",
-					"Mud Shot",
-					"Air Slash"
+					"Sparkling Aria",
+					"Moonblast",
+					"Icy Wind",
+					"Encore"
 				],
 				"ivs": {
 					"hp": 31,
@@ -6383,17 +6395,17 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 4,
-				"species": "Zygarde-10%",
-				"gender": "N",
+				"species": "Gliscor",
+				"gender": "F",
 				"level": 38,
-				"ability": "Aura Break",
+				"ability": "Hyper Cutter",
 				"item": "Yache Berry",
-				"nature": "Adamant",
+				"nature": "Jolly",
 				"moves": [
-					"Glare",
-					"Superpower",
-					"Outrage",
-					"Thousand Arrows"
+					"Earthquake",
+					"X-Scissor",
+					"Roost",
+					"Taunt"
 				],
 				"ivs": {
 					"hp": 31,
@@ -6413,10 +6425,10 @@ var TRAINERDEX = [
 				"item": "Bright Powder",
 				"nature": "Timid",
 				"moves": [
-					"Hail",
-					"Substitute",
 					"Blizzard",
-					"Shadow Ball"
+					"Substitute",
+					"Shadow Ball",
+					"Will-O-Wisp"
 				],
 				"ivs": {
 					"hp": 31,
@@ -6429,17 +6441,17 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 6,
-				"species": "Rillaboom",
+				"species": "Torterra",
 				"gender": "M",
 				"level": 38,
-				"ability": "Grassy Surge",
-				"item": "Assault Vest",
+				"ability": "Shell Armor",
+				"item": "Leftovers",
 				"nature": "Adamant",
 				"moves": [
-					"Fake Out",
-					"Grassy Glide",
-					"High Horsepower",
-					"Drain Punch"
+					"Seed Bomb",
+					"Stomping Tantrum",
+					"Rock Slide",
+					"Leech Seed"
 				],
 				"ivs": {
 					"hp": 31,
@@ -6506,17 +6518,17 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 3,
-				"species": "Rotom-Mow",
+				"species": "Rotom-Frost",
 				"gender": "N",
 				"level": 38,
 				"ability": "Levitate",
 				"item": "Choice Scarf",
 				"nature": "Timid",
 				"moves": [
-					"Trick",
-					"Leaf Storm",
+					"Blizzard",
 					"Thunderbolt",
-					"Shadow Ball"
+					"Volt Switch",
+					"Trick"
 				],
 				"ivs": {
 					"hp": 31,
@@ -6529,17 +6541,17 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 4,
-				"species": "Zygarde-10%",
-				"gender": "N",
+				"species": "Flygon",
+				"gender": "M",
 				"level": 38,
-				"ability": "Aura Break",
+				"ability": "Levitate",
 				"item": "Yache Berry",
-				"nature": "Adamant",
+				"nature": "Timid",
 				"moves": [
-					"Glare",
-					"Superpower",
-					"Outrage",
-					"Thousand Arrows"
+					"Earth Power",
+					"Dragon Pulse",
+					"U-turn",
+					"Rock Tomb"
 				],
 				"ivs": {
 					"hp": 31,
@@ -6552,17 +6564,17 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 5,
-				"species": "Zoroark",
+				"species": "Mismagius",
 				"gender": "M",
 				"level": 38,
-				"ability": "Illusion",
-				"item": "Assault Vest",
-				"nature": "Naive",
+				"ability": "Levitate",
+				"item": "Spell Tag",
+				"nature": "Timid",
 				"moves": [
-					"Knock Off",
-					"Flamethrower",
-					"Sludge Bomb",
-					"U-turn"
+					"Shadow Ball",
+					"Mystical Fire",
+					"Power Gem",
+					"Taunt"
 				],
 				"ivs": {
 					"hp": 31,
@@ -6575,17 +6587,17 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 6,
-				"species": "Cinderace",
+				"species": "Typhlosion-Hisui",
 				"gender": "M",
 				"level": 38,
-				"ability": "Libero",
-				"item": "Life Orb",
-				"nature": "Jolly",
+				"ability": "Blaze",
+				"item": "Charcoal",
+				"nature": "Modest",
 				"moves": [
-					"Pyro Ball",
-					"Low Kick",
-					"Gunk Shot",
-					"U-turn"
+					"Flamethrower",
+					"Earth Power",
+					"Snarl",
+					"Will-O-Wisp"
 				],
 				"ivs": {
 					"hp": 31,
@@ -6628,17 +6640,17 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 2,
-				"species": "Passimian",
+				"species": "Hariyama",
 				"gender": "M",
 				"level": 39,
-				"ability": "Defiant",
-				"item": "Expert Belt",
-				"nature": "Jolly",
+				"ability": "Thick Fat",
+				"item": "Sitrus Berry",
+				"nature": "Adamant",
 				"moves": [
-					"Close Combat",
+					"Drain Punch",
 					"Knock Off",
 					"Rock Slide",
-					"U-turn"
+					"Bullet Punch"
 				],
 				"ivs": {
 					"hp": 31,
@@ -6674,17 +6686,17 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 4,
-				"species": "Toxicroak",
-				"gender": "F",
+				"species": "Hitmonlee",
+				"gender": "M",
 				"level": 39,
-				"ability": "Dry Skin",
-				"item": "Black Sludge",
+				"ability": "Limber",
+				"item": "Black Belt",
 				"nature": "Jolly",
 				"moves": [
-					"Drain Punch",
+					"Brick Break",
+					"Triple Axel",
 					"Poison Jab",
-					"Sucker Punch",
-					"Taunt"
+					"Rapid Spin"
 				],
 				"ivs": {
 					"hp": 31,
@@ -6750,17 +6762,17 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 2,
-				"species": "Grapploct",
+				"species": "Crabominable",
 				"gender": "M",
 				"level": 39,
-				"ability": "Technician",
-				"item": "Big Root",
-				"nature": "Impish",
+				"ability": "Iron Fist",
+				"item": "Sitrus Berry",
+				"nature": "Adamant",
 				"moves": [
-					"Octolock",
+					"Ice Punch",
 					"Drain Punch",
-					"Liquidation",
-					"Detect"
+					"Thunder Punch",
+					"Protect"
 				],
 				"ivs": {
 					"hp": 31,
@@ -6773,17 +6785,17 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 3,
-				"species": "Bewear",
+				"species": "Primeape",
 				"gender": "F",
 				"level": 39,
-				"ability": "Fluffy",
-				"item": "Assault Vest",
-				"nature": "Adamant",
+				"ability": "Vital Spirit",
+				"item": "Black Belt",
+				"nature": "Jolly",
 				"moves": [
-					"Drain Punch",
-					"Double-Edge",
-					"Darkest Lariat",
-					"High Horsepower"
+					"Cross Chop",
+					"Rock Tomb",
+					"Assurance",
+					"U-turn"
 				],
 				"ivs": {
 					"hp": 31,
@@ -6849,17 +6861,17 @@ var TRAINERDEX = [
 		"pokemon": [
 			{
 				"slot": 1,
-				"species": "Sawk",
+				"species": "Breloom",
 				"gender": "M",
 				"level": 39,
-				"ability": "Sturdy",
-				"item": "Salac Berry",
+				"ability": "Effect Spore",
+				"item": "Miracle Seed",
 				"nature": "Adamant",
 				"moves": [
-					"Endure",
-					"Reversal",
-					"Knock Off",
-					"Poison Jab"
+					"Mach Punch",
+					"Seed Bomb",
+					"Rock Tomb",
+					"Leech Seed"
 				],
 				"ivs": {
 					"hp": 31,
@@ -6872,15 +6884,15 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 2,
-				"species": "Throh",
+				"species": "Hariyama",
 				"gender": "M",
 				"level": 39,
-				"ability": "Guts",
-				"item": "Flame Orb",
-				"nature": "Careful",
+				"ability": "Thick Fat",
+				"item": "Sitrus Berry",
+				"nature": "Adamant",
 				"moves": [
 					"Circle Throw",
-					"Facade",
+					"Drain Punch",
 					"Knock Off",
 					"Bulk Up"
 				],
@@ -6994,17 +7006,17 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 2,
-				"species": "Mienshao",
+				"species": "Annihilape",
 				"gender": "F",
 				"level": 40,
-				"ability": "Inner Focus",
-				"item": "Choice Band",
-				"nature": "Jolly",
+				"ability": "Defiant",
+				"item": "Leftovers",
+				"nature": "Adamant",
 				"moves": [
-					"U-turn",
-					"Knock Off",
-					"Poison Jab",
-					"Close Combat"
+					"Drain Punch",
+					"Shadow Claw",
+					"Bulk Up",
+					"Taunt"
 				],
 				"ivs": {
 					"hp": 31,
@@ -7017,17 +7029,17 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 3,
-				"species": "Lucario",
-				"gender": "M",
+				"species": "Falinks-Mega",
+				"gender": "N",
 				"level": 40,
-				"ability": "Inner Focus",
-				"item": "Life Orb",
-				"nature": "Timid",
+				"ability": "Defiant",
+				"item": "Falinksite",
+				"nature": "Jolly",
 				"moves": [
-					"Nasty Plot",
-					"Flash Cannon",
-					"Aura Sphere",
-					"Earthquake"
+					"No Retreat",
+					"Close Combat",
+					"First Impression",
+					"Iron Head"
 				],
 				"ivs": {
 					"hp": 31,
@@ -7063,17 +7075,17 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 5,
-				"species": "Marshadow",
-				"gender": "N",
+				"species": "Decidueye-Hisui",
+				"gender": "M",
 				"level": 40,
-				"ability": "Technician",
-				"item": "Spell Tag",
+				"ability": "Overgrow",
+				"item": "Scope Lens",
 				"nature": "Adamant",
 				"moves": [
-					"Low Kick",
-					"Ice Punch",
-					"Rock Tomb",
-					"Spectral Thief"
+					"Leaf Blade",
+					"Low Sweep",
+					"Shadow Sneak",
+					"U-turn"
 				],
 				"ivs": {
 					"hp": 31,
@@ -7105,6 +7117,9 @@ var TRAINERDEX = [
 					"sa": 31,
 					"sd": 31,
 					"sp": 31
+				},
+				"metadata": {
+					"gigantamax": true
 				}
 			}
 		]
@@ -7143,13 +7158,13 @@ var TRAINERDEX = [
 				"gender": "F",
 				"level": 42,
 				"ability": "Magic Guard",
-				"item": "Leftovers",
-				"nature": "Bold",
+				"item": "Life Orb",
+				"nature": "Modest",
 				"moves": [
 					"Calm Mind",
-					"Recover",
 					"Psyshock",
-					"Focus Blast"
+					"Focus Blast",
+					"Recover"
 				],
 				"ivs": {
 					"hp": 31,
@@ -7208,17 +7223,17 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 5,
-				"species": "Mr. Mime",
+				"species": "Alakazam",
 				"gender": "F",
 				"level": 42,
-				"ability": "Filter",
-				"item": "Light Clay",
+				"ability": "Inner Focus",
+				"item": "Focus Sash",
 				"nature": "Timid",
 				"moves": [
-					"Reflect",
-					"Light Screen",
-					"Encore",
-					"Freeze-Dry"
+					"Psychic",
+					"Dazzling Gleam",
+					"Energy Ball",
+					"Encore"
 				],
 				"ivs": {
 					"hp": 31,
@@ -7307,17 +7322,17 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 3,
-				"species": "Appletun",
-				"gender": "M",
+				"species": "Rotom-Heat",
+				"gender": "N",
 				"level": 43,
-				"ability": "Thick Fat",
-				"item": "Big Root",
-				"nature": "Calm",
+				"ability": "Levitate",
+				"item": "Choice Scarf",
+				"nature": "Timid",
 				"moves": [
-					"Apple Acid",
-					"Giga Drain",
-					"Leech Seed",
-					"Recover"
+					"Overheat",
+					"Volt Switch",
+					"Thunderbolt",
+					"Trick"
 				],
 				"ivs": {
 					"hp": 31,
@@ -7330,17 +7345,17 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 4,
-				"species": "Polteageist",
-				"gender": "N",
+				"species": "Gourgeist",
+				"gender": "M",
 				"level": 43,
-				"ability": "Weak Armor",
-				"item": "Leftovers",
-				"nature": "Calm",
+				"ability": "Frisk",
+				"item": "Sitrus Berry",
+				"nature": "Jolly",
 				"moves": [
-					"Strength Sap",
-					"Shadow Ball",
-					"Teatime",
-					"Hex"
+					"Seed Bomb",
+					"Shadow Sneak",
+					"Will-O-Wisp",
+					"Trick-or-Treat"
 				],
 				"ivs": {
 					"hp": 31,
@@ -7383,17 +7398,17 @@ var TRAINERDEX = [
 		"pokemon": [
 			{
 				"slot": 1,
-				"species": "Shiinotic",
+				"species": "Amoonguss",
 				"gender": "M",
 				"level": 43,
-				"ability": "Effect Spore",
-				"item": "Big Root",
-				"nature": "Relaxed",
+				"ability": "Regenerator",
+				"item": "Rocky Helmet",
+				"nature": "Bold",
 				"moves": [
 					"Spore",
-					"Strength Sap",
+					"Rage Powder",
 					"Giga Drain",
-					"Dazzling Gleam"
+					"Sludge Bomb"
 				],
 				"ivs": {
 					"hp": 31,
@@ -7406,17 +7421,17 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 2,
-				"species": "Grimmsnarl",
+				"species": "Shiftry",
 				"gender": "M",
 				"level": 43,
-				"ability": "Prankster",
-				"item": "Light Clay",
-				"nature": "Careful",
+				"ability": "Early Bird",
+				"item": "Sitrus Berry",
+				"nature": "Adamant",
 				"moves": [
-					"Reflect",
-					"Spirit Break",
 					"Fake Out",
-					"Thunder Wave"
+					"Leaf Blade",
+					"Knock Off",
+					"Snarl"
 				],
 				"ivs": {
 					"hp": 31,
@@ -7429,17 +7444,17 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 3,
-				"species": "Trevenant",
+				"species": "Gogoat",
 				"gender": "M",
 				"level": 43,
-				"ability": "Harvest",
+				"ability": "Sap Sipper",
 				"item": "Sitrus Berry",
-				"nature": "Careful",
+				"nature": "Adamant",
 				"moves": [
 					"Horn Leech",
-					"Shadow Claw",
-					"Will-O-Wisp",
-					"Leech Seed"
+					"High Horsepower",
+					"Rock Slide",
+					"Protect"
 				],
 				"ivs": {
 					"hp": 31,
@@ -7475,17 +7490,17 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 5,
-				"species": "Mawile",
-				"gender": "F",
+				"species": "Azumarill",
+				"gender": "M",
 				"level": 43,
-				"ability": "Intimidate",
-				"item": "Occa Berry",
+				"ability": "Huge Power",
+				"item": "Sitrus Berry",
 				"nature": "Adamant",
 				"moves": [
+					"Belly Drum",
+					"Aqua Jet",
 					"Play Rough",
-					"Iron Head",
-					"Sucker Punch",
-					"Fake Tears"
+					"Protect"
 				],
 				"ivs": {
 					"hp": 31,
@@ -7574,17 +7589,17 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 3,
-				"species": "Meowstic",
+				"species": "Delphox",
 				"gender": "M",
 				"level": 43,
-				"ability": "Prankster",
-				"item": "Light Clay",
+				"ability": "Blaze",
+				"item": "Life Orb",
 				"nature": "Timid",
 				"moves": [
-					"Reflect",
-					"Light Screen",
-					"Thunder Wave",
-					"Psychic"
+					"Expanding Force",
+					"Fire Blast",
+					"Shadow Ball",
+					"Protect"
 				],
 				"ivs": {
 					"hp": 31,
@@ -7597,17 +7612,17 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 4,
-				"species": "Meowstic-F",
+				"species": "Farigiraf",
 				"gender": "F",
 				"level": 43,
-				"ability": "Competitive",
-				"item": "Wise Glasses",
-				"nature": "Timid",
+				"ability": "Armor Tail",
+				"item": "Throat Spray",
+				"nature": "Modest",
 				"moves": [
-					"Psychic",
+					"Expanding Force",
+					"Hyper Voice",
 					"Shadow Ball",
-					"Charge Beam",
-					"Fake Tears"
+					"Nasty Plot"
 				],
 				"ivs": {
 					"hp": 31,
@@ -7650,17 +7665,17 @@ var TRAINERDEX = [
 		"pokemon": [
 			{
 				"slot": 1,
-				"species": "Porygon2",
+				"species": "Porygon-Z",
 				"gender": "N",
 				"level": 43,
-				"ability": "Download",
-				"item": "Eviolite",
+				"ability": "Adaptability",
+				"item": "Choice Specs",
 				"nature": "Modest",
 				"moves": [
 					"Tri Attack",
 					"Ice Beam",
 					"Thunderbolt",
-					"Recover"
+					"Trick"
 				],
 				"ivs": {
 					"hp": 31,
@@ -7673,17 +7688,17 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 2,
-				"species": "Corsola-Galar",
+				"species": "Dusknoir",
 				"gender": "F",
 				"level": 43,
-				"ability": "Cursed Body",
-				"item": "Eviolite",
-				"nature": "Bold",
+				"ability": "Pressure",
+				"item": "Leftovers",
+				"nature": "Careful",
 				"moves": [
-					"Strength Sap",
-					"Hex",
+					"Poltergeist",
 					"Will-O-Wisp",
-					"Whirlpool"
+					"Pain Split",
+					"Shadow Sneak"
 				],
 				"ivs": {
 					"hp": 31,
@@ -7696,17 +7711,17 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 3,
-				"species": "Dusclops",
+				"species": "Goodra-Hisui",
 				"gender": "M",
 				"level": 43,
-				"ability": "Pressure",
-				"item": "Eviolite",
-				"nature": "Careful",
+				"ability": "Sap Sipper",
+				"item": "Assault Vest",
+				"nature": "Quiet",
 				"moves": [
-					"Shadow Punch",
-					"Pain Split",
-					"Will-O-Wisp",
-					"Brick Break"
+					"Draco Meteor",
+					"Flash Cannon",
+					"Muddy Water",
+					"Body Press"
 				],
 				"ivs": {
 					"hp": 31,
@@ -7719,12 +7734,12 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 4,
-				"species": "Roselia",
-				"gender": "F",
+				"species": "Roserade",
+				"gender": "M",
 				"level": 43,
 				"ability": "Natural Cure",
-				"item": "Eviolite",
-				"nature": "Calm",
+				"item": "Life Orb",
+				"nature": "Timid",
 				"moves": [
 					"Giga Drain",
 					"Sludge Bomb",
@@ -7742,17 +7757,17 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 5,
-				"species": "Rhydon",
+				"species": "Rhyperior",
 				"gender": "M",
 				"level": 43,
-				"ability": "Lightning Rod",
-				"item": "Eviolite",
+				"ability": "Solid Rock",
+				"item": "Weakness Policy",
 				"nature": "Adamant",
 				"moves": [
 					"Earthquake",
-					"Rock Slide",
+					"Rock Blast",
 					"Megahorn",
-					"Fire Punch"
+					"Rock Polish"
 				],
 				"ivs": {
 					"hp": 31,
@@ -7765,17 +7780,17 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 6,
-				"species": "Clefairy",
-				"gender": "F",
+				"species": "Clefable",
+				"gender": "M",
 				"level": 43,
 				"ability": "Magic Guard",
-				"item": "Eviolite",
-				"nature": "Bold",
+				"item": "Babiri Berry",
+				"nature": "Calm",
 				"moves": [
 					"Moonblast",
-					"Flamethrower",
-					"Thunder Wave",
-					"Moonlight"
+					"Mystical Fire",
+					"Calm Mind",
+					"Soft-Boiled"
 				],
 				"ivs": {
 					"hp": 31,
@@ -7865,17 +7880,17 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 4,
-				"species": "Aromatisse",
+				"species": "Azumarill",
 				"gender": "F",
 				"level": 43,
-				"ability": "Aroma Veil",
-				"item": "Sitrus Berry",
-				"nature": "Bold",
+				"ability": "Huge Power",
+				"item": "Assault Vest",
+				"nature": "Adamant",
 				"moves": [
-					"Draining Kiss",
-					"Mystical Fire",
-					"Reflect",
-					"Psychic"
+					"Liquidation",
+					"Play Rough",
+					"Aqua Jet",
+					"Ice Punch"
 				],
 				"ivs": {
 					"hp": 31,
@@ -7919,17 +7934,17 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 2,
-				"species": "Slurpuff",
-				"gender": "F",
+				"species": "Grimmsnarl",
+				"gender": "M",
 				"level": 43,
-				"ability": "Unburden",
-				"item": "Sitrus Berry",
-				"nature": "Jolly",
+				"ability": "Prankster",
+				"item": "Light Clay",
+				"nature": "Careful",
 				"moves": [
-					"Play Rough",
-					"Sticky Web",
-					"Yawn",
-					"Drain Punch"
+					"Reflect",
+					"Light Screen",
+					"Spirit Break",
+					"Parting Shot"
 				],
 				"ivs": {
 					"hp": 31,
@@ -7942,17 +7957,17 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 3,
-				"species": "Klefki",
+				"species": "Dedenne",
 				"gender": "F",
 				"level": 43,
-				"ability": "Prankster",
-				"item": "Shuca Berry",
-				"nature": "Calm",
+				"ability": "Cheek Pouch",
+				"item": "Sitrus Berry",
+				"nature": "Timid",
 				"moves": [
-					"Thunder Wave",
+					"Nuzzle",
 					"Draining Kiss",
-					"Foul Play",
-					"Imprison"
+					"Volt Switch",
+					"Charm"
 				],
 				"ivs": {
 					"hp": 31,
@@ -7996,17 +8011,17 @@ var TRAINERDEX = [
 		"pokemon": [
 			{
 				"slot": 1,
-				"species": "Rapidash-Galar",
+				"species": "Meganium",
 				"gender": "F",
 				"level": 43,
-				"ability": "Pastel Veil",
-				"item": "Kee Berry",
-				"nature": "Jolly",
+				"ability": "Overgrow",
+				"item": "Light Clay",
+				"nature": "Calm",
 				"moves": [
-					"Play Rough",
-					"Psycho Cut",
-					"Mystical Fire",
-					"Swords Dance"
+					"Reflect",
+					"Light Screen",
+					"Giga Drain",
+					"Body Slam"
 				],
 				"ivs": {
 					"hp": 31,
@@ -8019,17 +8034,17 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 2,
-				"species": "Azumarill",
+				"species": "Hatterene",
 				"gender": "F",
 				"level": 43,
-				"ability": "Huge Power",
-				"item": "Mystic Water",
-				"nature": "Adamant",
+				"ability": "Magic Bounce",
+				"item": "Life Orb",
+				"nature": "Quiet",
 				"moves": [
-					"Play Rough",
-					"Aqua Jet",
-					"Liquidation",
-					"Knock Off"
+					"Psychic",
+					"Dazzling Gleam",
+					"Mystical Fire",
+					"Trick Room"
 				],
 				"ivs": {
 					"hp": 31,
@@ -8074,7 +8089,7 @@ var TRAINERDEX = [
 				"moves": [
 					"Hyper Voice",
 					"Mystical Fire",
-					"Snarl",
+					"Psyshock",
 					"Quick Attack"
 				],
 				"ivs": {
@@ -8141,17 +8156,17 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 3,
-				"species": "Diancie",
-				"gender": "N",
+				"species": "Enamorus-Therian",
+				"gender": "F",
 				"level": 44,
-				"ability": "Clear Body",
-				"item": "Leftovers",
-				"nature": "Brave",
+				"ability": "Overcoat",
+				"item": "Mental Herb",
+				"nature": "Quiet",
 				"moves": [
 					"Trick Room",
-					"Body Press",
 					"Moonblast",
-					"Diamond Storm"
+					"Earth Power",
+					"Iron Defense"
 				],
 				"ivs": {
 					"hp": 31,
@@ -8187,17 +8202,17 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 5,
-				"species": "Tapu Lele",
-				"gender": "N",
+				"species": "Mawile-Mega",
+				"gender": "F",
 				"level": 44,
-				"ability": "Psychic Surge",
-				"item": "Terrain Extender",
-				"nature": "Timid",
+				"ability": "Huge Power",
+				"item": "Mawilite",
+				"nature": "Brave",
 				"moves": [
-					"Flatter",
-					"Grass Knot",
-					"Psyshock",
-					"Nature’s Madness"
+					"Play Rough",
+					"Iron Head",
+					"Sucker Punch",
+					"Swords Dance"
 				],
 				"ivs": {
 					"hp": 31,
@@ -8229,6 +8244,9 @@ var TRAINERDEX = [
 					"sa": 31,
 					"sd": 31,
 					"sp": 31
+				},
+				"metadata": {
+					"gigantamax": true
 				}
 			}
 		]
@@ -8264,17 +8282,17 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 2,
-				"species": "Corviknight",
+				"species": "Staraptor-Mega",
 				"gender": "M",
 				"level": 47,
-				"ability": "Mirror Armor",
-				"item": "Rocky Helmet",
-				"nature": "Careful",
+				"ability": "Contrary",
+				"item": "Staraptite",
+				"nature": "Jolly",
 				"moves": [
 					"Brave Bird",
-					"Iron Head",
+					"Superpower",
 					"Roost",
-					"Bulk Up"
+					"U-turn"
 				],
 				"ivs": {
 					"hp": 31,
@@ -8337,13 +8355,13 @@ var TRAINERDEX = [
 				"gender": "N",
 				"level": 47,
 				"ability": "Inner Focus",
-				"item": "Magnet",
+				"item": "Assault Vest",
 				"nature": "Timid",
 				"moves": [
 					"Thunder",
 					"Volt Switch",
 					"Scald",
-					"Extrasensory"
+					"Shadow Ball"
 				],
 				"ivs": {
 					"hp": 31,
@@ -8356,17 +8374,17 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 6,
-				"species": "Inteleon",
+				"species": "Primarina",
 				"gender": "M",
 				"level": 47,
-				"ability": "Sniper",
-				"item": "Scope Lens",
-				"nature": "Timid",
+				"ability": "Torrent",
+				"item": "Mystic Water",
+				"nature": "Modest",
 				"moves": [
-					"Focus Energy",
-					"Snipe Shot",
-					"Air Slash",
-					"Dark Pulse"
+					"Sparkling Aria",
+					"Moonblast",
+					"Ice Beam",
+					"Light Screen"
 				],
 				"ivs": {
 					"hp": 31,
@@ -8410,17 +8428,17 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 2,
-				"species": "Corviknight",
+				"species": "Staraptor-Mega",
 				"gender": "M",
 				"level": 47,
-				"ability": "Mirror Armor",
-				"item": "Rocky Helmet",
-				"nature": "Careful",
+				"ability": "Contrary",
+				"item": "Staraptite",
+				"nature": "Jolly",
 				"moves": [
 					"Brave Bird",
-					"Iron Head",
+					"Superpower",
 					"Roost",
-					"Bulk Up"
+					"U-turn"
 				],
 				"ivs": {
 					"hp": 31,
@@ -8433,17 +8451,17 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 3,
-				"species": "Dhelmise",
-				"gender": "N",
+				"species": "Serperior",
+				"gender": "M",
 				"level": 47,
-				"ability": "Steelworker",
-				"item": "Spell Tag",
-				"nature": "Adamant",
+				"ability": "Contrary",
+				"item": "Leftovers",
+				"nature": "Timid",
 				"moves": [
-					"Power Whip",
-					"Poltergeist",
-					"Anchor Shot",
-					"Rapid Spin"
+					"Leaf Storm",
+					"Glare",
+					"Dragon Pulse",
+					"Substitute"
 				],
 				"ivs": {
 					"hp": 31,
@@ -8479,17 +8497,17 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 5,
-				"species": "Suicune",
-				"gender": "N",
+				"species": "Milotic",
+				"gender": "F",
 				"level": 47,
-				"ability": "Inner Focus",
-				"item": "Leftovers",
-				"nature": "Bold",
+				"ability": "Marvel Scale",
+				"item": "Sitrus Berry",
+				"nature": "Modest",
 				"moves": [
 					"Scald",
 					"Ice Beam",
-					"Calm Mind",
-					"Rest"
+					"Recover",
+					"Haze"
 				],
 				"ivs": {
 					"hp": 31,
@@ -8502,17 +8520,17 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 6,
-				"species": "Rillaboom",
+				"species": "Torterra",
 				"gender": "M",
 				"level": 47,
-				"ability": "Grassy Surge",
-				"item": "Miracle Seed",
+				"ability": "Shell Armor",
+				"item": "Yache Berry",
 				"nature": "Adamant",
 				"moves": [
-					"Drum Beating",
-					"Grassy Glide",
-					"Knock Off",
-					"Drain Punch"
+					"Seed Bomb",
+					"Earthquake",
+					"Synthesis",
+					"Rock Slide"
 				],
 				"ivs": {
 					"hp": 31,
@@ -8556,17 +8574,17 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 2,
-				"species": "Corviknight",
+				"species": "Staraptor-Mega",
 				"gender": "M",
 				"level": 47,
-				"ability": "Mirror Armor",
-				"item": "Rocky Helmet",
-				"nature": "Careful",
+				"ability": "Contrary",
+				"item": "Staraptite",
+				"nature": "Jolly",
 				"moves": [
 					"Brave Bird",
-					"Iron Head",
+					"Superpower",
 					"Roost",
-					"Bulk Up"
+					"U-turn"
 				],
 				"ivs": {
 					"hp": 31,
@@ -8625,17 +8643,17 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 5,
-				"species": "Entei",
-				"gender": "N",
+				"species": "Arcanine-Hisui",
+				"gender": "M",
 				"level": 47,
-				"ability": "Inner Focus",
+				"ability": "Rock Head",
 				"item": "Choice Band",
 				"nature": "Adamant",
 				"moves": [
-					"Sacred Fire",
-					"Stone Edge",
+					"Flare Blitz",
+					"Head Smash",
 					"Extreme Speed",
-					"Stomping Tantrum"
+					"Close Combat"
 				],
 				"ivs": {
 					"hp": 31,
@@ -8648,17 +8666,17 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 6,
-				"species": "Cinderace",
+				"species": "Typhlosion-Hisui",
 				"gender": "M",
 				"level": 47,
-				"ability": "Libero",
-				"item": "Life Orb",
-				"nature": "Jolly",
+				"ability": "Blaze",
+				"item": "Spell Tag",
+				"nature": "Modest",
 				"moves": [
-					"Pyro Ball",
-					"Sucker Punch",
-					"High Jump Kick",
-					"U-turn"
+					"Flamethrower",
+					"Shadow Ball",
+					"Scorching Sands",
+					"Will-O-Wisp"
 				],
 				"ivs": {
 					"hp": 31,
@@ -8678,17 +8696,17 @@ var TRAINERDEX = [
 		"pokemon": [
 			{
 				"slot": 1,
-				"species": "Liepard",
+				"species": "Zangoose",
 				"gender": "F",
 				"level": 48,
-				"ability": "Prankster",
-				"item": "Focus Sash",
-				"nature": "Timid",
+				"ability": "Toxic Boost",
+				"item": "Toxic Orb",
+				"nature": "Jolly",
 				"moves": [
-					"Fake Out",
-					"Thunder Wave",
-					"Encore",
-					"Dark Pulse"
+					"Slash",
+					"Quick Attack",
+					"Knock Off",
+					"Protect"
 				],
 				"ivs": {
 					"hp": 31,
@@ -8724,17 +8742,17 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 3,
-				"species": "Vespiquen",
-				"gender": "F",
+				"species": "Volcarona",
+				"gender": "M",
 				"level": 48,
-				"ability": "Pressure",
-				"item": "Sitrus Berry",
-				"nature": "Careful",
+				"ability": "Flame Body",
+				"item": "Heavy-Duty Boots",
+				"nature": "Timid",
 				"moves": [
-					"Attack Order",
-					"Defend Order",
-					"Heal Order",
-					"Toxic"
+					"Quiver Dance",
+					"Fiery Dance",
+					"Bug Buzz",
+					"Giga Drain"
 				],
 				"ivs": {
 					"hp": 31,
@@ -8846,16 +8864,16 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 2,
-				"species": "Klinklang",
-				"gender": "N",
+				"species": "Bastiodon",
+				"gender": "M",
 				"level": 48,
-				"ability": "Clear Body",
-				"item": "Metal Coat",
+				"ability": "Sturdy",
+				"item": "Sitrus Berry",
 				"nature": "Adamant",
 				"moves": [
-					"Gear Grind",
-					"Wild Charge",
-					"Shift Gear",
+					"Rock Slide",
+					"Heavy Slam",
+					"Body Press",
 					"Thunder Wave"
 				],
 				"ivs": {
@@ -8915,17 +8933,17 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 5,
-				"species": "Coalossal",
+				"species": "Arcanine-Hisui",
 				"gender": "M",
 				"level": 48,
-				"ability": "Flame Body",
-				"item": "Weakness Policy",
+				"ability": "Intimidate",
+				"item": "Sitrus Berry",
 				"nature": "Adamant",
 				"moves": [
-					"Heat Crash",
-					"Rock Blast",
-					"High Horsepower",
-					"Rapid Spin"
+					"Flare Blitz",
+					"Rock Slide",
+					"Close Combat",
+					"Extreme Speed"
 				],
 				"ivs": {
 					"hp": 31,
@@ -8938,17 +8956,17 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 6,
-				"species": "Perrserker",
-				"gender": "M",
+				"species": "Krookodile",
+				"gender": "F",
 				"level": 48,
-				"ability": "Steely Spirit",
-				"item": "Scope Lens",
-				"nature": "Adamant",
+				"ability": "Moxie",
+				"item": "Choice Scarf",
+				"nature": "Jolly",
 				"moves": [
-					"Iron Head",
-					"Throat Chop",
-					"Close Combat",
-					"Fake Out"
+					"High Horsepower",
+					"Knock Off",
+					"Rock Slide",
+					"Close Combat"
 				],
 				"ivs": {
 					"hp": 31,
@@ -8991,17 +9009,17 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 2,
-				"species": "Aromatisse",
+				"species": "Meganium",
 				"gender": "F",
 				"level": 48,
-				"ability": "Aroma Veil",
-				"item": "Leftovers",
-				"nature": "Bold",
+				"ability": "Overgrow",
+				"item": "Light Clay",
+				"nature": "Calm",
 				"moves": [
-					"Moonblast",
-					"Mystical Fire",
-					"Calm Mind",
-					"Aromatherapy"
+					"Giga Drain",
+					"Light Screen",
+					"Reflect",
+					"Synthesis"
 				],
 				"ivs": {
 					"hp": 31,
@@ -9014,17 +9032,17 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 3,
-				"species": "Toxapex",
+				"species": "Muk-Alola",
 				"gender": "F",
 				"level": 48,
-				"ability": "Regenerator",
-				"item": "Black Sludge",
-				"nature": "Bold",
+				"ability": "Poison Touch",
+				"item": "Assault Vest",
+				"nature": "Careful",
 				"moves": [
-					"Scald",
-					"Toxic",
-					"Recover",
-					"Venoshock"
+					"Knock Off",
+					"Poison Jab",
+					"Shadow Sneak",
+					"Brick Break"
 				],
 				"ivs": {
 					"hp": 31,
@@ -9136,17 +9154,17 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 2,
-				"species": "Bronzong",
+				"species": "Claydol",
 				"gender": "N",
 				"level": 48,
 				"ability": "Levitate",
-				"item": "Occa Berry",
-				"nature": "Relaxed",
+				"item": "Colbur Berry",
+				"nature": "Modest",
 				"moves": [
-					"Gyro Ball",
-					"Body Press",
 					"Stealth Rock",
-					"Hypnosis"
+					"Earth Power",
+					"Psychic",
+					"Rapid Spin"
 				],
 				"ivs": {
 					"hp": 31,
@@ -9154,22 +9172,22 @@ var TRAINERDEX = [
 					"df": 31,
 					"sa": 31,
 					"sd": 31,
-					"sp": 0
+					"sp": 31
 				}
 			},
 			{
 				"slot": 3,
-				"species": "Golurk",
-				"gender": "N",
+				"species": "Golem",
+				"gender": "F",
 				"level": 48,
-				"ability": "Iron Fist",
-				"item": "Soft Sand",
+				"ability": "Sturdy",
+				"item": "Sitrus Berry",
 				"nature": "Adamant",
 				"moves": [
-					"Earthquake",
-					"Shadow Punch",
-					"Drain Punch",
-					"Ice Punch"
+					"High Horsepower",
+					"Rock Slide",
+					"Brick Break",
+					"Rock Polish"
 				],
 				"ivs": {
 					"hp": 31,
@@ -9228,17 +9246,17 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 6,
-				"species": "Stonjourner",
+				"species": "Tyranitar",
 				"gender": "M",
 				"level": 48,
-				"ability": "Power Spot",
-				"item": "Assault Vest",
+				"ability": "Sand Stream",
+				"item": "Smooth Rock",
 				"nature": "Adamant",
 				"moves": [
 					"Stone Edge",
+					"Crunch",
 					"High Horsepower",
-					"Heat Crash",
-					"Body Press"
+					"Rock Polish"
 				],
 				"ivs": {
 					"hp": 31,
@@ -9258,17 +9276,17 @@ var TRAINERDEX = [
 		"pokemon": [
 			{
 				"slot": 1,
-				"species": "Toxtricity",
+				"species": "Ampharos",
 				"gender": "M",
 				"level": 48,
-				"ability": "Punk Rock",
+				"ability": "Static",
 				"item": "Throat Spray",
 				"nature": "Modest",
 				"moves": [
-					"Overdrive",
-					"Boomburst",
-					"Sludge Wave",
-					"Shift Gear"
+					"Discharge",
+					"Hyper Voice",
+					"Dragon Pulse",
+					"Cotton Spore"
 				],
 				"ivs": {
 					"hp": 31,
@@ -9350,17 +9368,17 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 5,
-				"species": "Mr. Rime",
+				"species": "Grumpig",
 				"gender": "M",
 				"level": 48,
-				"ability": "Screen Cleaner",
-				"item": "Heavy-Duty Boots",
-				"nature": "Timid",
+				"ability": "Thick Fat",
+				"item": "Sitrus Berry",
+				"nature": "Modest",
 				"moves": [
 					"Psychic",
-					"Freeze-Dry",
-					"Teeter Dance",
-					"Rapid Spin"
+					"Power Gem",
+					"Thunder Wave",
+					"Snarl"
 				],
 				"ivs": {
 					"hp": 31,
@@ -9373,17 +9391,17 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 6,
-				"species": "Wigglytuff",
-				"gender": "F",
+				"species": "Kommo-o",
+				"gender": "M",
 				"level": 48,
-				"ability": "Competitive",
-				"item": "Kee Berry",
-				"nature": "Bold",
+				"ability": "Soundproof",
+				"item": "Throat Spray",
+				"nature": "Timid",
 				"moves": [
-					"Hyper Voice",
-					"Dazzling Gleam",
-					"Flamethrower",
-					"Sing"
+					"Clangorous Soul",
+					"Clanging Scales",
+					"Aura Sphere",
+					"Flamethrower"
 				],
 				"ivs": {
 					"hp": 31,
@@ -9426,17 +9444,17 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 2,
-				"species": "Klefki",
-				"gender": "F",
+				"species": "Bronzong",
+				"gender": "N",
 				"level": 48,
-				"ability": "Prankster",
+				"ability": "Levitate",
 				"item": "Light Clay",
-				"nature": "Calm",
+				"nature": "Relaxed",
 				"moves": [
 					"Reflect",
 					"Light Screen",
-					"Dazzling Gleam",
-					"Foul Play"
+					"Gyro Ball",
+					"Trick Room"
 				],
 				"ivs": {
 					"hp": 31,
@@ -9449,17 +9467,17 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 3,
-				"species": "Tsareena",
+				"species": "Leavanny",
 				"gender": "F",
 				"level": 48,
-				"ability": "Queenly Majesty",
-				"item": "Miracle Seed",
-				"nature": "Adamant",
+				"ability": "Swarm",
+				"item": "Sitrus Berry",
+				"nature": "Jolly",
 				"moves": [
-					"Trop Kick",
-					"Power Whip",
-					"High Jump Kick",
-					"U-turn"
+					"Leaf Blade",
+					"X-Scissor",
+					"Helping Hand",
+					"Protect"
 				],
 				"ivs": {
 					"hp": 31,
@@ -9518,17 +9536,17 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 6,
-				"species": "Perrserker",
+				"species": "Alakazam",
 				"gender": "M",
 				"level": 48,
-				"ability": "Steely Spirit",
-				"item": "Metal Coat",
-				"nature": "Adamant",
+				"ability": "Magic Guard",
+				"item": "Life Orb",
+				"nature": "Timid",
 				"moves": [
-					"Iron Head",
-					"Fake Out",
-					"Close Combat",
-					"Throat Chop"
+					"Expanding Force",
+					"Dazzling Gleam",
+					"Shadow Ball",
+					"Protect"
 				],
 				"ivs": {
 					"hp": 31,
@@ -9548,17 +9566,17 @@ var TRAINERDEX = [
 		"pokemon": [
 			{
 				"slot": 1,
-				"species": "Manectric",
+				"species": "Electivire",
 				"gender": "M",
 				"level": 48,
-				"ability": "Lightning Rod",
-				"item": "Magnet",
-				"nature": "Timid",
+				"ability": "Motor Drive",
+				"item": "Expert Belt",
+				"nature": "Jolly",
 				"moves": [
-					"Thunderbolt",
-					"Flamethrower",
-					"Snarl",
-					"Volt Switch"
+					"Thunder Punch",
+					"Ice Punch",
+					"Cross Chop",
+					"High Horsepower"
 				],
 				"ivs": {
 					"hp": 31,
@@ -9594,17 +9612,17 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 3,
-				"species": "Duraludon",
+				"species": "Skarmory",
 				"gender": "M",
 				"level": 48,
-				"ability": "Light Metal",
-				"item": "Shuca Berry",
-				"nature": "Modest",
+				"ability": "Sturdy",
+				"item": "Rocky Helmet",
+				"nature": "Adamant",
 				"moves": [
-					"Flash Cannon",
-					"Dragon Pulse",
-					"Thunderbolt",
-					"Body Press"
+					"Iron Head",
+					"Drill Peck",
+					"Spikes",
+					"Roost"
 				],
 				"ivs": {
 					"hp": 31,
@@ -9640,17 +9658,17 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 5,
-				"species": "Bisharp",
-				"gender": "M",
+				"species": "Kingambit",
+				"gender": "F",
 				"level": 48,
-				"ability": "Defiant",
+				"ability": "Supreme Overlord",
 				"item": "Black Glasses",
 				"nature": "Adamant",
 				"moves": [
 					"Iron Head",
-					"Night Slash",
+					"Knock Off",
 					"Sucker Punch",
-					"Low Sweep"
+					"Low Kick"
 				],
 				"ivs": {
 					"hp": 31,
@@ -9663,17 +9681,17 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 6,
-				"species": "Copperajah",
+				"species": "Empoleon",
 				"gender": "F",
 				"level": 48,
-				"ability": "Sheer Force",
-				"item": "Metal Coat",
-				"nature": "Adamant",
+				"ability": "Torrent",
+				"item": "Mystic Water",
+				"nature": "Modest",
 				"moves": [
-					"Heavy Slam",
-					"High Horsepower",
-					"Rock Slide",
-					"Heat Crash"
+					"Surf",
+					"Flash Cannon",
+					"Ice Beam",
+					"Aqua Jet"
 				],
 				"ivs": {
 					"hp": 31,
@@ -9681,7 +9699,7 @@ var TRAINERDEX = [
 					"df": 31,
 					"sa": 31,
 					"sd": 31,
-					"sp": 0
+					"sp": 31
 				}
 			}
 		]
@@ -9693,17 +9711,17 @@ var TRAINERDEX = [
 		"pokemon": [
 			{
 				"slot": 1,
-				"species": "Sudowoodo",
+				"species": "Cradily",
 				"gender": "M",
 				"level": 49,
-				"ability": "Rock Head",
-				"item": "Hard Stone",
-				"nature": "Adamant",
+				"ability": "Suction Cups",
+				"item": "Leftovers",
+				"nature": "Modest",
 				"moves": [
-					"Head Smash",
-					"Wood Hammer",
-					"Sucker Punch",
-					"Stealth Rock"
+					"Rock Tomb",
+					"Giga Drain",
+					"Stealth Rock",
+					"Recover"
 				],
 				"ivs": {
 					"hp": 31,
@@ -9716,17 +9734,17 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 2,
-				"species": "Lunatone",
-				"gender": "N",
+				"species": "Tyrantrum",
+				"gender": "M",
 				"level": 49,
-				"ability": "Levitate",
-				"item": "Twisted Spoon",
-				"nature": "Modest",
+				"ability": "Rock Head",
+				"item": "Hard Stone",
+				"nature": "Adamant",
 				"moves": [
-					"Power Gem",
-					"Psychic",
-					"Moonlight",
-					"Hypnosis"
+					"Head Smash",
+					"Dragon Claw",
+					"Earthquake",
+					"Dragon Dance"
 				],
 				"ivs": {
 					"hp": 31,
@@ -9861,17 +9879,17 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 2,
-				"species": "Cradily",
+				"species": "Barbaracle",
 				"gender": "F",
 				"level": 49,
-				"ability": "Storm Drain",
-				"item": "Big Root",
-				"nature": "Calm",
+				"ability": "Tough Claws",
+				"item": "White Herb",
+				"nature": "Jolly",
 				"moves": [
-					"Giga Drain",
-					"Ancient Power",
-					"Recover",
-					"Toxic"
+					"Shell Smash",
+					"Liquidation",
+					"Stone Edge",
+					"X-Scissor"
 				],
 				"ivs": {
 					"hp": 31,
@@ -9953,17 +9971,17 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 6,
-				"species": "Stonjourner",
+				"species": "Rampardos",
 				"gender": "M",
 				"level": 49,
-				"ability": "Power Spot",
-				"item": "Assault Vest",
+				"ability": "Sheer Force",
+				"item": "Hard Stone",
 				"nature": "Adamant",
 				"moves": [
-					"Stone Edge",
-					"High Horsepower",
-					"Heat Crash",
-					"Body Press"
+					"Rock Slide",
+					"Zen Headbutt",
+					"Brick Break",
+					"Rock Tomb"
 				],
 				"ivs": {
 					"hp": 31,
@@ -10029,17 +10047,17 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 3,
-				"species": "Relicanth",
+				"species": "Gigalith",
 				"gender": "F",
 				"level": 49,
-				"ability": "Rock Head",
-				"item": "Hard Stone",
+				"ability": "Sand Stream",
+				"item": "Smooth Rock",
 				"nature": "Adamant",
 				"moves": [
-					"Head Smash",
-					"Liquidation",
-					"Zen Headbutt",
-					"Yawn"
+					"Stone Edge",
+					"Heavy Slam",
+					"High Horsepower",
+					"Stealth Rock"
 				],
 				"ivs": {
 					"hp": 31,
@@ -10075,17 +10093,17 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 5,
-				"species": "Tyrantrum",
+				"species": "Bastiodon",
 				"gender": "M",
 				"level": 49,
-				"ability": "Strong Jaw",
-				"item": "Dragon Fang",
-				"nature": "Jolly",
+				"ability": "Sturdy",
+				"item": "Sitrus Berry",
+				"nature": "Adamant",
 				"moves": [
-					"Dragon Dance",
-					"Stone Edge",
-					"Crunch",
-					"Psychic Fangs"
+					"Heavy Slam",
+					"Rock Slide",
+					"Body Press",
+					"Metal Sound"
 				],
 				"ivs": {
 					"hp": 31,
@@ -10174,17 +10192,17 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 3,
-				"species": "Drednaw",
+				"species": "Relicanth",
 				"gender": "M",
 				"level": 49,
-				"ability": "Strong Jaw",
-				"item": "Mystic Water",
+				"ability": "Rock Head",
+				"item": "Hard Stone",
 				"nature": "Adamant",
 				"moves": [
-					"Jaw Lock",
-					"Liquidation",
-					"Stone Edge",
-					"Crunch"
+					"Waterfall",
+					"Rock Slide",
+					"Yawn",
+					"Protect"
 				],
 				"ivs": {
 					"hp": 31,
@@ -10197,17 +10215,17 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 4,
-				"species": "Corsola",
+				"species": "Tyranitar",
 				"gender": "F",
 				"level": 49,
-				"ability": "Natural Cure",
-				"item": "Eviolite",
-				"nature": "Bold",
+				"ability": "Sand Stream",
+				"item": "Assault Vest",
+				"nature": "Adamant",
 				"moves": [
-					"Power Gem",
-					"Whirlpool",
-					"Recover",
-					"Stealth Rock"
+					"Stone Edge",
+					"Crunch",
+					"Ice Punch",
+					"High Horsepower"
 				],
 				"ivs": {
 					"hp": 31,
@@ -10220,17 +10238,17 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 5,
-				"species": "Avalugg",
+				"species": "Golem-Alola",
 				"gender": "M",
 				"level": 49,
 				"ability": "Sturdy",
-				"item": "Heavy-Duty Boots",
-				"nature": "Impish",
+				"item": "Sitrus Berry",
+				"nature": "Adamant",
 				"moves": [
-					"Icicle Crash",
-					"Body Press",
-					"Stone Edge",
-					"Recover"
+					"Rock Slide",
+					"Thunder Punch",
+					"Bulldoze",
+					"Protect"
 				],
 				"ivs": {
 					"hp": 31,
@@ -10243,16 +10261,16 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 6,
-				"species": "Onix",
+				"species": "Steelix",
 				"gender": "M",
 				"level": 49,
-				"ability": "Weak Armor",
-				"item": "Eviolite",
-				"nature": "Jolly",
+				"ability": "Sturdy",
+				"item": "Lum Berry",
+				"nature": "Adamant",
 				"moves": [
 					"Stealth Rock",
-					"Rock Tomb",
-					"High Horsepower",
+					"Earthquake",
+					"Iron Head",
 					"Dragon Dance"
 				],
 				"ivs": {
@@ -10342,17 +10360,17 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 4,
-				"species": "Aerodactyl",
+				"species": "Aerodactyl-Mega",
 				"gender": "M",
 				"level": 50,
-				"ability": "Unnerve",
+				"ability": "Tough Claws",
 				"item": "Aerodactylite",
 				"nature": "Jolly",
 				"moves": [
 					"Rock Slide",
 					"Dual Wingbeat",
 					"Fire Fang",
-					"Ice Fang"
+					"Protect"
 				],
 				"ivs": {
 					"hp": 31,
@@ -10365,16 +10383,16 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 5,
-				"species": "Terrakion",
+				"species": "Iron Boulder",
 				"gender": "N",
 				"level": 50,
-				"ability": "Justified",
-				"item": "Expert Belt",
+				"ability": "Quark Drive",
+				"item": "Sitrus Berry",
 				"nature": "Jolly",
 				"moves": [
 					"Rock Slide",
-					"Sacred Sword",
-					"Earthquake",
+					"Psychic Fangs",
+					"Close Combat",
 					"Quick Guard"
 				],
 				"ivs": {
@@ -10407,6 +10425,9 @@ var TRAINERDEX = [
 					"sa": 31,
 					"sd": 31,
 					"sp": 31
+				},
+				"metadata": {
+					"gigantamax": true
 				}
 			}
 		]
@@ -10511,16 +10532,16 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 5,
-				"species": "Noivern",
-				"gender": "F",
+				"species": "Staraptor-Mega",
+				"gender": "M",
 				"level": 52,
-				"ability": "Infiltrator",
-				"item": "Wise Glasses",
-				"nature": "Timid",
+				"ability": "Contrary",
+				"item": "Staraptite",
+				"nature": "Jolly",
 				"moves": [
-					"Hurricane",
-					"Draco Meteor",
-					"Flamethrower",
+					"Brave Bird",
+					"Superpower",
+					"Quick Attack",
 					"U-turn"
 				],
 				"ivs": {
@@ -10534,17 +10555,17 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 6,
-				"species": "Inteleon",
+				"species": "Primarina",
 				"gender": "M",
 				"level": 52,
-				"ability": "Sniper",
-				"item": "Scope Lens",
-				"nature": "Timid",
+				"ability": "Torrent",
+				"item": "Mystic Water",
+				"nature": "Modest",
 				"moves": [
-					"Focus Energy",
-					"Snipe Shot",
-					"Air Slash",
-					"Dark Pulse"
+					"Sparkling Aria",
+					"Moonblast",
+					"Ice Beam",
+					"Encore"
 				],
 				"ivs": {
 					"hp": 31,
@@ -10588,17 +10609,17 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 2,
-				"species": "Hawlucha",
+				"species": "Staraptor-Mega",
 				"gender": "M",
 				"level": 52,
-				"ability": "Unburden",
-				"item": "Grassy Seed",
+				"ability": "Contrary",
+				"item": "Staraptite",
 				"nature": "Jolly",
 				"moves": [
-					"Acrobatics",
-					"Close Combat",
-					"Stone Edge",
-					"Swords Dance"
+					"Brave Bird",
+					"Superpower",
+					"Quick Attack",
+					"U-turn"
 				],
 				"ivs": {
 					"hp": 31,
@@ -10611,17 +10632,17 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 3,
-				"species": "Dhelmise",
+				"species": "Tapu Bulu",
 				"gender": "N",
 				"level": 52,
-				"ability": "Steelworker",
-				"item": "Spell Tag",
+				"ability": "Grassy Surge",
+				"item": "Leftovers",
 				"nature": "Adamant",
 				"moves": [
-					"Power Whip",
-					"Poltergeist",
-					"Anchor Shot",
-					"Rapid Spin"
+					"Wood Hammer",
+					"Horn Leech",
+					"Close Combat",
+					"Rock Slide"
 				],
 				"ivs": {
 					"hp": 31,
@@ -10680,17 +10701,17 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 6,
-				"species": "Rillaboom",
+				"species": "Torterra",
 				"gender": "M",
 				"level": 52,
-				"ability": "Grassy Surge",
-				"item": "Miracle Seed",
+				"ability": "Shell Armor",
+				"item": "Yache Berry",
 				"nature": "Adamant",
 				"moves": [
-					"Drum Beating",
-					"Grassy Glide",
-					"Knock Off",
-					"Drain Punch"
+					"Wood Hammer",
+					"High Horsepower",
+					"Stone Edge",
+					"Synthesis"
 				],
 				"ivs": {
 					"hp": 31,
@@ -10757,17 +10778,17 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 3,
-				"species": "Heliolisk",
+				"species": "Jolteon",
 				"gender": "F",
 				"level": 52,
-				"ability": "Solar Power",
+				"ability": "Volt Absorb",
 				"item": "Wise Glasses",
 				"nature": "Timid",
 				"moves": [
 					"Thunderbolt",
 					"Weather Ball",
-					"Hyper Voice",
-					"Glare"
+					"Shadow Ball",
+					"Volt Switch"
 				],
 				"ivs": {
 					"hp": 31,
@@ -10780,17 +10801,17 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 4,
-				"species": "Gastrodon",
-				"gender": "F",
+				"species": "Seismitoad",
+				"gender": "M",
 				"level": 52,
-				"ability": "Storm Drain",
+				"ability": "Water Absorb",
 				"item": "Rindo Berry",
-				"nature": "Calm",
+				"nature": "Modest",
 				"moves": [
-					"Scald",
 					"Earth Power",
-					"Ice Beam",
-					"Recover"
+					"Scald",
+					"Knock Off",
+					"Stealth Rock"
 				],
 				"ivs": {
 					"hp": 31,
@@ -10803,17 +10824,17 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 5,
-				"species": "Talonflame",
+				"species": "Staraptor-Mega",
 				"gender": "M",
 				"level": 52,
-				"ability": "Gale Wings",
-				"item": "Sharp Beak",
+				"ability": "Contrary",
+				"item": "Staraptite",
 				"nature": "Jolly",
 				"moves": [
 					"Brave Bird",
-					"Flare Blitz",
-					"Tailwind",
-					"Roost"
+					"Superpower",
+					"Quick Attack",
+					"U-turn"
 				],
 				"ivs": {
 					"hp": 31,
@@ -10826,17 +10847,17 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 6,
-				"species": "Cinderace",
+				"species": "Typhlosion-Hisui",
 				"gender": "M",
 				"level": 52,
-				"ability": "Libero",
-				"item": "Life Orb",
-				"nature": "Jolly",
+				"ability": "Blaze",
+				"item": "Charcoal",
+				"nature": "Modest",
 				"moves": [
-					"Pyro Ball",
-					"Sucker Punch",
-					"High Jump Kick",
-					"U-turn"
+					"Fire Blast",
+					"Hex",
+					"Will-O-Wisp",
+					"Earth Power"
 				],
 				"ivs": {
 					"hp": 31,
@@ -10879,17 +10900,17 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 2,
-				"species": "Dhelmise",
-				"gender": "N",
+				"species": "Samurott-Hisui",
+				"gender": "M",
 				"level": 53,
-				"ability": "Steelworker",
-				"item": "Choice Band",
-				"nature": "Adamant",
+				"ability": "Torrent",
+				"item": "Black Glasses",
+				"nature": "Jolly",
 				"moves": [
-					"Anchor Shot",
-					"Poltergeist",
-					"Power Whip",
-					"Rapid Spin"
+					"Razor Shell",
+					"Night Slash",
+					"Aqua Jet",
+					"Taunt"
 				],
 				"ivs": {
 					"hp": 31,
@@ -10925,17 +10946,17 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 4,
-				"species": "Grapploct",
-				"gender": "M",
+				"species": "Basculegion-F",
+				"gender": "F",
 				"level": 53,
-				"ability": "Limber",
-				"item": "Big Root",
-				"nature": "Adamant",
+				"ability": "Swift Swim",
+				"item": "Mystic Water",
+				"nature": "Modest",
 				"moves": [
-					"Octolock",
-					"Drain Punch",
-					"Liquidation",
-					"Sucker Punch"
+					"Hydro Pump",
+					"Shadow Ball",
+					"Ice Beam",
+					"Flip Turn"
 				],
 				"ivs": {
 					"hp": 31,
@@ -10971,17 +10992,17 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 6,
-				"species": "Regice",
-				"gender": "N",
+				"species": "Blastoise",
+				"gender": "M",
 				"level": 53,
-				"ability": "Clear Body",
-				"item": "Weakness Policy",
+				"ability": "Torrent",
+				"item": "Mystic Water",
 				"nature": "Modest",
 				"moves": [
-					"Agility",
-					"Thunder",
+					"Surf",
+					"Dark Pulse",
 					"Ice Beam",
-					"Focus Blast"
+					"Rapid Spin"
 				],
 				"ivs": {
 					"hp": 31,
@@ -11047,17 +11068,17 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 3,
-				"species": "Tsareena",
+				"species": "Serperior",
 				"gender": "F",
 				"level": 53,
-				"ability": "Queenly Majesty",
-				"item": "Wide Lens",
+				"ability": "Overgrow",
+				"item": "Miracle Seed",
 				"nature": "Jolly",
 				"moves": [
-					"Trop Kick",
-					"High Jump Kick",
-					"Triple Axel",
-					"Rapid Spin"
+					"Leaf Blade",
+					"Aqua Tail",
+					"Glare",
+					"Coil"
 				],
 				"ivs": {
 					"hp": 31,
@@ -11070,17 +11091,17 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 4,
-				"species": "Mr. Rime",
+				"species": "Hawlucha",
 				"gender": "M",
 				"level": 53,
-				"ability": "Screen Cleaner",
-				"item": "Heavy-Duty Boots",
-				"nature": "Timid",
+				"ability": "Unburden",
+				"item": "Power Herb",
+				"nature": "Adamant",
 				"moves": [
-					"Freeze-Dry",
-					"Psychic",
-					"Teeter Dance",
-					"Rapid Spin"
+					"Sky Attack",
+					"Acrobatics",
+					"Close Combat",
+					"Swords Dance"
 				],
 				"ivs": {
 					"hp": 31,
@@ -11116,17 +11137,17 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 6,
-				"species": "Tapu Fini",
-				"gender": "N",
+				"species": "Lopunny-Mega",
+				"gender": "F",
 				"level": 53,
-				"ability": "Misty Surge",
-				"item": "Leftovers",
-				"nature": "Modest",
+				"ability": "Scrappy",
+				"item": "Lopunnite",
+				"nature": "Jolly",
 				"moves": [
-					"Surf",
-					"Moonblast",
-					"Teeter Dance",
-					"Draining Kiss"
+					"Fake Out",
+					"Double-Edge",
+					"Close Combat",
+					"Encore"
 				],
 				"ivs": {
 					"hp": 31,
@@ -11146,16 +11167,16 @@ var TRAINERDEX = [
 		"pokemon": [
 			{
 				"slot": 1,
-				"species": "Sharpedo",
+				"species": "Sharpedo-Mega",
 				"gender": "M",
 				"level": 53,
-				"ability": "Speed Boost",
-				"item": "Expert Belt",
-				"nature": "Adamant",
+				"ability": "Strong Jaw",
+				"item": "Sharpedonite",
+				"nature": "Jolly",
 				"moves": [
 					"Crunch",
 					"Liquidation",
-					"Poison Fang",
+					"Ice Fang",
 					"Destiny Bond"
 				],
 				"ivs": {
@@ -11215,17 +11236,17 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 4,
-				"species": "Mandibuzz",
-				"gender": "F",
+				"species": "Overqwil",
+				"gender": "M",
 				"level": 53,
-				"ability": "Overcoat",
-				"item": "Heavy-Duty Boots",
-				"nature": "Impish",
+				"ability": "Intimidate",
+				"item": "Black Sludge",
+				"nature": "Adamant",
 				"moves": [
-					"Foul Play",
-					"Brave Bird",
-					"Roost",
-					"Torment"
+					"Poison Jab",
+					"Liquidation",
+					"Crunch",
+					"Toxic Spikes"
 				],
 				"ivs": {
 					"hp": 31,
@@ -11238,17 +11259,17 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 5,
-				"species": "Skuntank",
+				"species": "Honchkrow",
 				"gender": "F",
 				"level": 53,
-				"ability": "Aftermath",
-				"item": "Black Sludge",
-				"nature": "Jolly",
+				"ability": "Insomnia",
+				"item": "Sharp Beak",
+				"nature": "Adamant",
 				"moves": [
+					"Brave Bird",
 					"Sucker Punch",
-					"Poison Jab",
-					"Smokescreen",
-					"Parting Shot"
+					"Snarl",
+					"Roost"
 				],
 				"ivs": {
 					"hp": 31,
@@ -11291,17 +11312,17 @@ var TRAINERDEX = [
 		"pokemon": [
 			{
 				"slot": 1,
-				"species": "Qwilfish",
-				"gender": "F",
+				"species": "Overqwil",
+				"gender": "M",
 				"level": 53,
 				"ability": "Intimidate",
 				"item": "Black Sludge",
 				"nature": "Jolly",
 				"moves": [
-					"Toxic Spikes",
-					"Taunt",
+					"Poison Jab",
 					"Liquidation",
-					"Aqua Jet"
+					"Toxic Spikes",
+					"Taunt"
 				],
 				"ivs": {
 					"hp": 31,
@@ -11314,17 +11335,17 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 2,
-				"species": "Octillery",
-				"gender": "F",
+				"species": "Clawitzer",
+				"gender": "M",
 				"level": 53,
-				"ability": "Sniper",
-				"item": "Scope Lens",
+				"ability": "Mega Launcher",
+				"item": "Assault Vest",
 				"nature": "Modest",
 				"moves": [
-					"Focus Energy",
-					"Octazooka",
-					"Ice Beam",
-					"Energy Ball"
+					"Water Pulse",
+					"Aura Sphere",
+					"Dark Pulse",
+					"Dragon Pulse"
 				],
 				"ivs": {
 					"hp": 31,
@@ -11383,17 +11404,17 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 5,
-				"species": "Wailord",
+				"species": "Lapras",
 				"gender": "M",
 				"level": 53,
-				"ability": "Water Veil",
-				"item": "Chesto Berry",
+				"ability": "Water Absorb",
+				"item": "Leftovers",
 				"nature": "Modest",
 				"moves": [
-					"Water Spout",
-					"Ice Beam",
-					"Heavy Slam",
-					"Rest"
+					"Freeze-Dry",
+					"Hydro Pump",
+					"Ice Shard",
+					"Perish Song"
 				],
 				"ivs": {
 					"hp": 31,
@@ -11406,17 +11427,17 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 6,
-				"species": "Suicune",
-				"gender": "N",
+				"species": "Gyarados-Mega",
+				"gender": "F",
 				"level": 53,
-				"ability": "Pressure",
-				"item": "Binding Band",
-				"nature": "Bold",
+				"ability": "Mold Breaker",
+				"item": "Gyaradosite",
+				"nature": "Jolly",
 				"moves": [
-					"Whirlpool",
-					"Scald",
-					"Snarl",
-					"Aqua Ring"
+					"Dragon Dance",
+					"Waterfall",
+					"Crunch",
+					"Taunt"
 				],
 				"ivs": {
 					"hp": 31,
@@ -11459,17 +11480,17 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 2,
-				"species": "Hitmonchan",
+				"species": "Infernape",
 				"gender": "M",
 				"level": 53,
 				"ability": "Iron Fist",
-				"item": "Assault Vest",
-				"nature": "Adamant",
+				"item": "Life Orb",
+				"nature": "Jolly",
 				"moves": [
-					"Drain Punch",
-					"Ice Punch",
-					"Thunder Punch",
-					"Mach Punch"
+					"Flare Blitz",
+					"Close Combat",
+					"Mach Punch",
+					"Thunder Punch"
 				],
 				"ivs": {
 					"hp": 31,
@@ -11482,16 +11503,16 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 3,
-				"species": "Grapploct",
+				"species": "Hariyama",
 				"gender": "M",
 				"level": 53,
-				"ability": "Technician",
-				"item": "Big Root",
-				"nature": "Careful",
+				"ability": "Thick Fat",
+				"item": "Sitrus Berry",
+				"nature": "Adamant",
 				"moves": [
-					"Octolock",
 					"Drain Punch",
-					"Brutal Swing",
+					"Knock Off",
+					"Bullet Punch",
 					"Bulk Up"
 				],
 				"ivs": {
@@ -11528,16 +11549,16 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 5,
-				"species": "Falinks",
-				"gender": "N",
+				"species": "Annihilape",
+				"gender": "M",
 				"level": 53,
-				"ability": "Battle Armor",
-				"item": "Mental Herb",
-				"nature": "Adamant",
+				"ability": "Defiant",
+				"item": "Choice Scarf",
+				"nature": "Jolly",
 				"moves": [
-					"No Retreat",
 					"Close Combat",
-					"Smart Strike",
+					"Shadow Claw",
+					"U-turn",
 					"Rock Slide"
 				],
 				"ivs": {
@@ -11551,17 +11572,17 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 6,
-				"species": "Cobalion",
-				"gender": "N",
+				"species": "Medicham-Mega",
+				"gender": "F",
 				"level": 53,
-				"ability": "Justified",
-				"item": "Expert Belt",
+				"ability": "Pure Power",
+				"item": "Medichamite",
 				"nature": "Jolly",
 				"moves": [
-					"Laser Focus",
-					"Sacred Sword",
-					"Iron Head",
-					"Volt Switch"
+					"Fake Out",
+					"Zen Headbutt",
+					"Drain Punch",
+					"Protect"
 				],
 				"ivs": {
 					"hp": 31,
@@ -11581,17 +11602,17 @@ var TRAINERDEX = [
 		"pokemon": [
 			{
 				"slot": 1,
-				"species": "Cramorant",
+				"species": "Pelipper",
 				"gender": "M",
 				"level": 53,
-				"ability": "Gulp Missile",
-				"item": "Safety Goggles",
-				"nature": "Timid",
+				"ability": "Drizzle",
+				"item": "Damp Rock",
+				"nature": "Bold",
 				"moves": [
+					"Hurricane",
 					"Surf",
-					"Ice Beam",
-					"Icy Wind",
-					"Roost"
+					"Roost",
+					"U-turn"
 				],
 				"ivs": {
 					"hp": 31,
@@ -11604,17 +11625,17 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 2,
-				"species": "Arctovish",
-				"gender": "N",
+				"species": "Feraligatr-Mega",
+				"gender": "F",
 				"level": 53,
-				"ability": "Slush Rush",
-				"item": "Mystic Water",
+				"ability": "Dragonize",
+				"item": "Feraligite",
 				"nature": "Adamant",
 				"moves": [
-					"Fishious Rend",
-					"Icicle Crash",
-					"Crunch",
-					"Psychic Fangs"
+					"Dragon Dance",
+					"Liquidation",
+					"Body Slam",
+					"Crunch"
 				],
 				"ivs": {
 					"hp": 31,
@@ -11696,17 +11717,17 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 6,
-				"species": "Keldeo",
-				"gender": "N",
+				"species": "Samurott",
+				"gender": "M",
 				"level": 53,
-				"ability": "Justified",
-				"item": "Muscle Band",
+				"ability": "Torrent",
+				"item": "Mystic Water",
 				"nature": "Adamant",
 				"moves": [
-					"Swords Dance",
-					"Liquidation",
-					"Sacred Sword",
-					"Aqua Jet"
+					"Razor Shell",
+					"Aqua Jet",
+					"Megahorn",
+					"Taunt"
 				],
 				"ivs": {
 					"hp": 31,
@@ -11749,17 +11770,17 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 2,
-				"species": "Starmie",
+				"species": "Starmie-Mega",
 				"gender": "N",
 				"level": 53,
-				"ability": "Analytic",
-				"item": "Power Herb",
-				"nature": "Timid",
+				"ability": "Huge Power",
+				"item": "Starminite",
+				"nature": "Jolly",
 				"moves": [
-					"Meteor Beam",
-					"Hydro Pump",
-					"Blizzard",
-					"Thunderbolt"
+					"Liquidation",
+					"Psycho Cut",
+					"Flip Turn",
+					"Protect"
 				],
 				"ivs": {
 					"hp": 31,
@@ -11841,17 +11862,17 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 6,
-				"species": "Latias",
-				"gender": "F",
+				"species": "Greninja",
+				"gender": "M",
 				"level": 53,
-				"ability": "Levitate",
-				"item": "Soul Dew",
-				"nature": "Calm",
+				"ability": "Torrent",
+				"item": "Expert Belt",
+				"nature": "Timid",
 				"moves": [
-					"Mist Ball",
 					"Surf",
-					"Aqua Ring",
-					"Dive"
+					"Dark Pulse",
+					"Ice Beam",
+					"U-turn"
 				],
 				"ivs": {
 					"hp": 31,
@@ -11917,17 +11938,17 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 3,
-				"species": "Sirfetch’d",
+				"species": "Decidueye-Hisui",
 				"gender": "M",
 				"level": 53,
-				"ability": "Scrappy",
-				"item": "Leek",
+				"ability": "Overgrow",
+				"item": "Scope Lens",
 				"nature": "Adamant",
 				"moves": [
-					"Meteor Assault",
-					"First Impression",
-					"Knock Off",
-					"Brave Bird"
+					"Leaf Blade",
+					"Low Sweep",
+					"Shadow Sneak",
+					"Roost"
 				],
 				"ivs": {
 					"hp": 31,
@@ -11940,17 +11961,17 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 4,
-				"species": "Lucario",
+				"species": "Lucario-Mega",
 				"gender": "M",
 				"level": 53,
-				"ability": "Inner Focus",
-				"item": "Life Orb",
+				"ability": "Adaptability",
+				"item": "Lucarionite",
 				"nature": "Timid",
 				"moves": [
 					"Aura Sphere",
 					"Flash Cannon",
 					"Vacuum Wave",
-					"Nasty Plot"
+					"Protect"
 				],
 				"ivs": {
 					"hp": 31,
@@ -11986,17 +12007,17 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 6,
-				"species": "Registeel",
-				"gender": "N",
+				"species": "Poliwrath",
+				"gender": "M",
 				"level": 53,
-				"ability": "Clear Body",
-				"item": "Chople Berry",
-				"nature": "Careful",
+				"ability": "Water Absorb",
+				"item": "Sitrus Berry",
+				"nature": "Impish",
 				"moves": [
-					"Iron Defense",
 					"Body Press",
-					"Heavy Slam",
-					"Thunder Wave"
+					"Liquidation",
+					"Ice Punch",
+					"Iron Defense"
 				],
 				"ivs": {
 					"hp": 31,
@@ -12039,17 +12060,17 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 2,
-				"species": "Basculin-Blue-Striped",
+				"species": "Basculegion",
 				"gender": "M",
 				"level": 53,
 				"ability": "Adaptability",
-				"item": "Choice Scarf",
-				"nature": "Jolly",
+				"item": "Damp Rock",
+				"nature": "Adamant",
 				"moves": [
 					"Liquidation",
-					"Aqua Jet",
-					"Crunch",
-					"Flip Turn"
+					"Rain Dance",
+					"Flip Turn",
+					"Aqua Jet"
 				],
 				"ivs": {
 					"hp": 31,
@@ -12062,17 +12083,17 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 3,
-				"species": "Gastrodon",
-				"gender": "F",
+				"species": "Ludicolo",
+				"gender": "M",
 				"level": 53,
-				"ability": "Storm Drain",
-				"item": "Rindo Berry",
-				"nature": "Calm",
+				"ability": "Swift Swim",
+				"item": "Life Orb",
+				"nature": "Modest",
 				"moves": [
-					"Scald",
-					"Earth Power",
+					"Hydro Pump",
+					"Giga Drain",
 					"Ice Beam",
-					"Recover"
+					"Rain Dance"
 				],
 				"ivs": {
 					"hp": 31,
@@ -12131,17 +12152,17 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 6,
-				"species": "Regieleki",
-				"gender": "N",
+				"species": "Swampert-Mega",
+				"gender": "M",
 				"level": 53,
-				"ability": "Transistor",
-				"item": "Binding Band",
-				"nature": "Timid",
+				"ability": "Swift Swim",
+				"item": "Swampertite",
+				"nature": "Adamant",
 				"moves": [
-					"Soak",
-					"Thunder Cage",
-					"Electro Ball",
-					"Volt Switch"
+					"Waterfall",
+					"High Horsepower",
+					"Ice Punch",
+					"Protect"
 				],
 				"ivs": {
 					"hp": 31,
@@ -12161,17 +12182,17 @@ var TRAINERDEX = [
 		"pokemon": [
 			{
 				"slot": 1,
-				"species": "Toxtricity-Low-Key",
+				"species": "Zebstrika",
 				"gender": "M",
 				"level": 53,
-				"ability": "Punk Rock",
-				"item": "Throat Spray",
-				"nature": "Modest",
+				"ability": "Lightning Rod",
+				"item": "Magnet",
+				"nature": "Timid",
 				"moves": [
-					"Overdrive",
-					"Boomburst",
-					"Sludge Wave",
-					"Snarl"
+					"Thunderbolt",
+					"Volt Switch",
+					"Snarl",
+					"Quick Attack"
 				],
 				"ivs": {
 					"hp": 31,
@@ -12207,17 +12228,17 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 3,
-				"species": "Articuno-Galar",
-				"gender": "N",
+				"species": "Empoleon",
+				"gender": "M",
 				"level": 53,
-				"ability": "Competitive",
+				"ability": "Torrent",
 				"item": "Sitrus Berry",
-				"nature": "Timid",
+				"nature": "Modest",
 				"moves": [
-					"Freezing Glare",
-					"Air Slash",
-					"Tailwind",
-					"Teeter Dance"
+					"Flash Cannon",
+					"Scald",
+					"Icy Wind",
+					"Protect"
 				],
 				"ivs": {
 					"hp": 31,
@@ -12237,8 +12258,8 @@ var TRAINERDEX = [
 				"item": "Wise Glasses",
 				"nature": "Timid",
 				"moves": [
-					"Boomburst",
 					"Hurricane",
+					"Hyper Voice",
 					"Dragon Pulse",
 					"Taunt"
 				],
@@ -12254,15 +12275,15 @@ var TRAINERDEX = [
 			{
 				"slot": 5,
 				"species": "Exploud",
-				"gender": "M",
+				"gender": "F",
 				"level": 53,
-				"ability": "Scrappy",
-				"item": "Choice Specs",
+				"ability": "Soundproof",
+				"item": "Throat Spray",
 				"nature": "Modest",
 				"moves": [
-					"Boomburst",
 					"Round",
-					"Flamethrower",
+					"Hyper Voice",
+					"Fire Blast",
 					"Ice Beam"
 				],
 				"ivs": {
@@ -12276,17 +12297,17 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 6,
-				"species": "Tapu Koko",
-				"gender": "N",
+				"species": "Altaria-Mega",
+				"gender": "F",
 				"level": 53,
-				"ability": "Electric Surge",
-				"item": "Terrain Extender",
+				"ability": "Pixilate",
+				"item": "Altarianite",
 				"nature": "Timid",
 				"moves": [
-					"Thunderbolt",
-					"Dazzling Gleam",
-					"Volt Switch",
-					"Eerie Impulse"
+					"Hyper Voice",
+					"Dragon Pulse",
+					"Tailwind",
+					"Protect"
 				],
 				"ivs": {
 					"hp": 31,
@@ -12306,17 +12327,17 @@ var TRAINERDEX = [
 		"pokemon": [
 			{
 				"slot": 1,
-				"species": "Persian",
+				"species": "Stoutland",
 				"gender": "M",
 				"level": 53,
-				"ability": "Technician",
-				"item": "Wide Lens",
-				"nature": "Jolly",
+				"ability": "Intimidate",
+				"item": "Silk Scarf",
+				"nature": "Adamant",
 				"moves": [
-					"Fake Out",
-					"Double Hit",
-					"Hypnosis",
-					"Parting Shot"
+					"Facade",
+					"Crunch",
+					"Baby-Doll Eyes",
+					"Thunder Fang"
 				],
 				"ivs": {
 					"hp": 31,
@@ -12329,17 +12350,17 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 2,
-				"species": "Stoutland",
+				"species": "Pyroar-Mega",
 				"gender": "M",
 				"level": 53,
-				"ability": "Intimidate",
-				"item": "Assault Vest",
-				"nature": "Adamant",
+				"ability": "Fire Mane",
+				"item": "Pyroarite",
+				"nature": "Timid",
 				"moves": [
-					"Retaliate",
-					"Crunch",
-					"Play Rough",
-					"Psychic Fangs"
+					"Flamethrower",
+					"Hyper Voice",
+					"Will-O-Wisp",
+					"Protect"
 				],
 				"ivs": {
 					"hp": 31,
@@ -12421,17 +12442,17 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 6,
-				"species": "Entei",
-				"gender": "N",
+				"species": "Arcanine-Hisui",
+				"gender": "F",
 				"level": 53,
-				"ability": "Inner Focus",
-				"item": "Leftovers",
-				"nature": "Adamant",
+				"ability": "Rock Head",
+				"item": "Hard Stone",
+				"nature": "Jolly",
 				"moves": [
-					"Sacred Fire",
-					"Extreme Speed",
-					"Stone Edge",
-					"Noble Roar"
+					"Rock Slide",
+					"Flare Blitz",
+					"Crunch",
+					"Extreme Speed"
 				],
 				"ivs": {
 					"hp": 31,
@@ -12474,16 +12495,16 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 2,
-				"species": "Drapion",
+				"species": "Overqwil",
 				"gender": "F",
 				"level": 54,
-				"ability": "Battle Armor",
-				"item": "Scope Lens",
+				"ability": "Intimidate",
+				"item": "Poison Barb",
 				"nature": "Jolly",
 				"moves": [
-					"Night Slash",
-					"Cross Poison",
-					"Earthquake",
+					"Poison Jab",
+					"Crunch",
+					"Aqua Jet",
 					"Toxic Spikes"
 				],
 				"ivs": {
@@ -12520,14 +12541,14 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 4,
-				"species": "Absol",
+				"species": "Absol-Mega",
 				"gender": "F",
 				"level": 54,
-				"ability": "Justified",
+				"ability": "Magic Bounce",
 				"item": "Absolite",
 				"nature": "Jolly",
 				"moves": [
-					"Night Slash",
+					"Knock Off",
 					"Play Rough",
 					"Sucker Punch",
 					"Swords Dance"
@@ -12543,17 +12564,17 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 5,
-				"species": "Zarude",
-				"gender": "N",
+				"species": "Kingambit",
+				"gender": "M",
 				"level": 54,
-				"ability": "Leaf Guard",
-				"item": "Assault Vest",
-				"nature": "Jolly",
+				"ability": "Supreme Overlord",
+				"item": "Black Glasses",
+				"nature": "Adamant",
 				"moves": [
-					"Power Whip",
-					"Darkest Lariat",
-					"Close Combat",
-					"U-turn"
+					"Swords Dance",
+					"Iron Head",
+					"Sucker Punch",
+					"Knock Off"
 				],
 				"ivs": {
 					"hp": 31,
@@ -12619,17 +12640,17 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 2,
-				"species": "Thievul",
+				"species": "Samurott-Hisui",
 				"gender": "M",
 				"level": 54,
-				"ability": "Stakeout",
-				"item": "Choice Scarf",
-				"nature": "Timid",
+				"ability": "Torrent",
+				"item": "Focus Sash",
+				"nature": "Adamant",
 				"moves": [
-					"Switcheroo",
-					"Night Daze",
-					"Burning Jealousy",
-					"Parting Shot"
+					"Spikes",
+					"Razor Shell",
+					"Knock Off",
+					"Aqua Jet"
 				],
 				"ivs": {
 					"hp": 31,
@@ -12642,17 +12663,17 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 3,
-				"species": "Persian-Alola",
+				"species": "Cacturne",
 				"gender": "F",
 				"level": 54,
-				"ability": "Fur Coat",
-				"item": "Chople Berry",
-				"nature": "Timid",
+				"ability": "Sand Veil",
+				"item": "Miracle Seed",
+				"nature": "Adamant",
 				"moves": [
-					"Foul Play",
-					"Taunt",
-					"Parting Shot",
-					"Hypnosis"
+					"Seed Bomb",
+					"Sucker Punch",
+					"Knock Off",
+					"Spikes"
 				],
 				"ivs": {
 					"hp": 31,
@@ -12665,17 +12686,17 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 4,
-				"species": "Sableye",
+				"species": "Sableye-Mega",
 				"gender": "M",
 				"level": 54,
-				"ability": "Prankster",
-				"item": "Sticky Barb",
-				"nature": "Careful",
+				"ability": "Magic Bounce",
+				"item": "Sablenite",
+				"nature": "Adamant",
 				"moves": [
-					"Trick",
+					"Knock Off",
 					"Will-O-Wisp",
 					"Foul Play",
-					"Recover"
+					"Protect"
 				],
 				"ivs": {
 					"hp": 31,
@@ -12764,17 +12785,17 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 2,
-				"species": "Pangoro",
+				"species": "Houndoom-Mega",
 				"gender": "M",
 				"level": 54,
-				"ability": "Iron Fist",
-				"item": "Eject Pack",
-				"nature": "Adamant",
+				"ability": "Solar Power",
+				"item": "Houndoominite",
+				"nature": "Timid",
 				"moves": [
-					"Superpower",
-					"Knock Off",
-					"Bullet Punch",
-					"Parting Shot"
+					"Dark Pulse",
+					"Flamethrower",
+					"Snarl",
+					"Sunny Day"
 				],
 				"ivs": {
 					"hp": 31,
@@ -12796,8 +12817,8 @@ var TRAINERDEX = [
 				"moves": [
 					"Earthquake",
 					"Crunch",
-					"Sand Tomb",
-					"Stealth Rock"
+					"Rock Slide",
+					"Taunt"
 				],
 				"ivs": {
 					"hp": 31,
@@ -12833,17 +12854,17 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 5,
-				"species": "Sharpedo",
-				"gender": "F",
+				"species": "Greninja",
+				"gender": "M",
 				"level": 54,
-				"ability": "Speed Boost",
-				"item": "Expert Belt",
-				"nature": "Jolly",
+				"ability": "Protean",
+				"item": "Life Orb",
+				"nature": "Timid",
 				"moves": [
-					"Liquidation",
-					"Crunch",
-					"Poison Fang",
-					"Psychic Fangs"
+					"Hydro Pump",
+					"Dark Pulse",
+					"Ice Beam",
+					"U-turn"
 				],
 				"ivs": {
 					"hp": 31,
@@ -12856,17 +12877,17 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 6,
-				"species": "Bisharp",
+				"species": "Honchkrow",
 				"gender": "M",
 				"level": 54,
-				"ability": "Defiant",
-				"item": "Black Glasses",
+				"ability": "Insomnia",
+				"item": "Sharp Beak",
 				"nature": "Adamant",
 				"moves": [
-					"Iron Head",
-					"Throat Chop",
+					"Brave Bird",
+					"Night Slash",
 					"Sucker Punch",
-					"Swords Dance"
+					"Roost"
 				],
 				"ivs": {
 					"hp": 31,
@@ -12909,17 +12930,17 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 2,
-				"species": "Scrafty",
+				"species": "Scrafty-Mega",
 				"gender": "M",
 				"level": 54,
 				"ability": "Intimidate",
-				"item": "Eject Button",
-				"nature": "Careful",
+				"item": "Scraftinite",
+				"nature": "Adamant",
 				"moves": [
-					"Fake Out",
 					"Drain Punch",
-					"Knock Off",
-					"Dragon Dance"
+					"Crunch",
+					"Snarl",
+					"Protect"
 				],
 				"ivs": {
 					"hp": 31,
@@ -12978,17 +12999,17 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 5,
-				"species": "Morpeko",
+				"species": "Muk-Alola",
 				"gender": "F",
 				"level": 54,
-				"ability": "Hunger Switch",
-				"item": "Sitrus Berry",
-				"nature": "Jolly",
+				"ability": "Poison Touch",
+				"item": "Black Sludge",
+				"nature": "Adamant",
 				"moves": [
-					"Aura Wheel",
+					"Poison Jab",
 					"Crunch",
-					"Parting Shot",
-					"Fire Fang"
+					"Brick Break",
+					"Shadow Sneak"
 				],
 				"ivs": {
 					"hp": 31,
@@ -13054,17 +13075,17 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 2,
-				"species": "Vullaby",
+				"species": "Cacturne",
 				"gender": "F",
 				"level": 54,
-				"ability": "Overcoat",
-				"item": "Eviolite",
-				"nature": "Impish",
+				"ability": "Water Absorb",
+				"item": "Leftovers",
+				"nature": "Adamant",
 				"moves": [
-					"Foul Play",
-					"Knock Off",
-					"Roost",
-					"U-turn"
+					"Seed Bomb",
+					"Sucker Punch",
+					"Spikes",
+					"Leech Seed"
 				],
 				"ivs": {
 					"hp": 31,
@@ -13123,17 +13144,17 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 5,
-				"species": "Bisharp",
+				"species": "Kingambit",
 				"gender": "M",
 				"level": 54,
-				"ability": "Defiant",
+				"ability": "Supreme Overlord",
 				"item": "Focus Sash",
 				"nature": "Adamant",
 				"moves": [
 					"Swords Dance",
 					"Iron Head",
 					"Sucker Punch",
-					"Assurance"
+					"Knock Off"
 				],
 				"ivs": {
 					"hp": 31,
@@ -13146,17 +13167,17 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 6,
-				"species": "Sharpedo",
-				"gender": "F",
+				"species": "Overqwil",
+				"gender": "M",
 				"level": 54,
-				"ability": "Speed Boost",
-				"item": "Life Orb",
-				"nature": "Adamant",
+				"ability": "Poison Point",
+				"item": "Black Sludge",
+				"nature": "Jolly",
 				"moves": [
-					"Protect",
+					"Poison Jab",
 					"Crunch",
-					"Liquidation",
-					"Aqua Jet"
+					"Aqua Jet",
+					"Taunt"
 				],
 				"ivs": {
 					"hp": 31,
@@ -13199,17 +13220,17 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 2,
-				"species": "Sableye",
-				"gender": "F",
+				"species": "Zoroark",
+				"gender": "M",
 				"level": 54,
-				"ability": "Prankster",
-				"item": "Mental Herb",
-				"nature": "Careful",
+				"ability": "Illusion",
+				"item": "Focus Sash",
+				"nature": "Timid",
 				"moves": [
-					"Quash",
-					"Will-O-Wisp",
-					"Helping Hand",
-					"Foul Play"
+					"Dark Pulse",
+					"Flamethrower",
+					"Taunt",
+					"Protect"
 				],
 				"ivs": {
 					"hp": 31,
@@ -13245,7 +13266,7 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 4,
-				"species": "Bisharp",
+				"species": "Kingambit",
 				"gender": "M",
 				"level": 54,
 				"ability": "Defiant",
@@ -13291,17 +13312,17 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 6,
-				"species": "Mandibuzz",
+				"species": "Absol",
 				"gender": "F",
 				"level": 54,
-				"ability": "Overcoat",
-				"item": "Sitrus Berry",
-				"nature": "Impish",
+				"ability": "Super Luck",
+				"item": "Scope Lens",
+				"nature": "Jolly",
 				"moves": [
-					"Tailwind",
-					"Snarl",
-					"Foul Play",
-					"Brave Bird"
+					"Night Slash",
+					"Psycho Cut",
+					"Sucker Punch",
+					"Protect"
 				],
 				"ivs": {
 					"hp": 31,
@@ -13367,39 +13388,16 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 3,
-				"species": "Gyarados",
+				"species": "Greninja",
 				"gender": "M",
 				"level": 55,
-				"ability": "Moxie",
-				"item": "Gyaradosite",
-				"nature": "Adamant",
-				"moves": [
-					"Crunch",
-					"Waterfall",
-					"Earthquake",
-					"Dragon Dance"
-				],
-				"ivs": {
-					"hp": 31,
-					"at": 31,
-					"df": 31,
-					"sa": 31,
-					"sd": 31,
-					"sp": 31
-				}
-			},
-			{
-				"slot": 4,
-				"species": "Zoroark",
-				"gender": "M",
-				"level": 55,
-				"ability": "Illusion",
-				"item": "Focus Sash",
+				"ability": "Protean",
+				"item": "Expert Belt",
 				"nature": "Timid",
 				"moves": [
-					"Night Daze",
-					"Flamethrower",
-					"Nasty Plot",
+					"Hydro Pump",
+					"Dark Pulse",
+					"Ice Beam",
 					"U-turn"
 				],
 				"ivs": {
@@ -13412,17 +13410,40 @@ var TRAINERDEX = [
 				}
 			},
 			{
+				"slot": 4,
+				"species": "Wo-Chien",
+				"gender": "N",
+				"level": 55,
+				"ability": "Tablets of Ruin",
+				"item": "Sitrus Berry",
+				"nature": "Calm",
+				"moves": [
+					"Giga Drain",
+					"Knock Off",
+					"Leech Seed",
+					"Protect"
+				],
+				"ivs": {
+					"hp": 31,
+					"at": 31,
+					"df": 31,
+					"sa": 31,
+					"sd": 31,
+					"sp": 31
+				}
+			},
+			{
 				"slot": 5,
-				"species": "Malamar",
+				"species": "Malamar-Mega",
 				"gender": "F",
 				"level": 55,
 				"ability": "Contrary",
-				"item": "Expert Belt",
-				"nature": "Adamant",
+				"item": "Malamarite",
+				"nature": "Jolly",
 				"moves": [
 					"Superpower",
-					"Knock Off",
 					"Psycho Cut",
+					"Knock Off",
 					"Topsy-Turvy"
 				],
 				"ivs": {
@@ -13497,7 +13518,7 @@ var TRAINERDEX = [
 				"nature": "Timid",
 				"moves": [
 					"Hurricane",
-					"Boomburst",
+					"Hyper Voice",
 					"Tailwind",
 					"Taunt"
 				],
@@ -13512,17 +13533,17 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 3,
-				"species": "Dragalge",
+				"species": "Dragalge-Mega",
 				"gender": "F",
 				"level": 57,
-				"ability": "Adaptability",
-				"item": "Black Sludge",
+				"ability": "Regenerator",
+				"item": "Dragalgite",
 				"nature": "Modest",
 				"moves": [
-					"Sludge Wave",
 					"Dragon Pulse",
-					"Hydro Pump",
-					"Acid Spray"
+					"Sludge Bomb",
+					"Icy Wind",
+					"Protect"
 				],
 				"ivs": {
 					"hp": 31,
@@ -13542,7 +13563,7 @@ var TRAINERDEX = [
 				"item": "Yache Berry",
 				"nature": "Jolly",
 				"moves": [
-					"Earthquake",
+					"High Horsepower",
 					"Rock Slide",
 					"Dual Wingbeat",
 					"Breaking Swipe"
@@ -13581,17 +13602,17 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 6,
-				"species": "Appletun",
+				"species": "Exeggutor-Alola",
 				"gender": "F",
 				"level": 57,
-				"ability": "Thick Fat",
-				"item": "Leftovers",
-				"nature": "Calm",
+				"ability": "Frisk",
+				"item": "Sitrus Berry",
+				"nature": "Modest",
 				"moves": [
-					"Apple Acid",
-					"Pollen Puff",
-					"Recover",
-					"Leech Seed"
+					"Dragon Pulse",
+					"Giga Drain",
+					"Leech Seed",
+					"Protect"
 				],
 				"ivs": {
 					"hp": 31,
@@ -13611,15 +13632,15 @@ var TRAINERDEX = [
 		"pokemon": [
 			{
 				"slot": 1,
-				"species": "Drampa",
+				"species": "Drampa-Mega",
 				"gender": "M",
 				"level": 57,
 				"ability": "Berserk",
-				"item": "Mental Herb",
+				"item": "Drampanite",
 				"nature": "Quiet",
 				"moves": [
 					"Trick Room",
-					"Boomburst",
+					"Hyper Voice",
 					"Dragon Pulse",
 					"Protect"
 				],
@@ -13629,22 +13650,22 @@ var TRAINERDEX = [
 					"df": 31,
 					"sa": 31,
 					"sd": 31,
-					"sp": 0
+					"sp": 31
 				}
 			},
 			{
 				"slot": 2,
-				"species": "Turtonator",
+				"species": "Goodra-Hisui",
 				"gender": "F",
 				"level": 57,
 				"ability": "Shell Armor",
-				"item": "Shuca Berry",
+				"item": "Assault Vest",
 				"nature": "Quiet",
 				"moves": [
-					"Shell Trap",
-					"Heat Wave",
-					"Dragon Pulse",
-					"Protect"
+					"Draco Meteor",
+					"Flash Cannon",
+					"Muddy Water",
+					"Body Press"
 				],
 				"ivs": {
 					"hp": 31,
@@ -13652,20 +13673,20 @@ var TRAINERDEX = [
 					"df": 31,
 					"sa": 31,
 					"sd": 31,
-					"sp": 0
+					"sp": 31
 				}
 			},
 			{
 				"slot": 3,
-				"species": "Druddigon",
+				"species": "Flygon",
 				"gender": "M",
 				"level": 57,
-				"ability": "Rough Skin",
+				"ability": "Levitate",
 				"item": "Rocky Helmet",
-				"nature": "Relaxed",
+				"nature": "Brave",
 				"moves": [
 					"Breaking Swipe",
-					"Glare",
+					"High Horsepower",
 					"Dragon Claw",
 					"Protect"
 				],
@@ -13675,7 +13696,7 @@ var TRAINERDEX = [
 					"df": 31,
 					"sa": 31,
 					"sd": 31,
-					"sp": 0
+					"sp": 31
 				}
 			},
 			{
@@ -13764,7 +13785,7 @@ var TRAINERDEX = [
 				"nature": "Jolly",
 				"moves": [
 					"Tailwind",
-					"Earthquake",
+					"High Horsepower",
 					"Breaking Swipe",
 					"U-turn"
 				],
@@ -13779,16 +13800,16 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 2,
-				"species": "Dracozolt",
-				"gender": "N",
+				"species": "Kingdra",
+				"gender": "F",
 				"level": 57,
-				"ability": "Volt Absorb",
-				"item": "Air Balloon",
-				"nature": "Jolly",
+				"ability": "Sniper",
+				"item": "Mystic Water",
+				"nature": "Timid",
 				"moves": [
-					"Bolt Beak",
-					"Discharge",
-					"Dragon Claw",
+					"Muddy Water",
+					"Dragon Pulse",
+					"Icy Wind",
 					"Protect"
 				],
 				"ivs": {
@@ -13802,17 +13823,17 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 3,
-				"species": "Flapple",
-				"gender": "M",
+				"species": "Baxcalibur",
+				"gender": "F",
 				"level": 57,
-				"ability": "Ripen",
-				"item": "Sitrus Berry",
+				"ability": "Thermal Exchange",
+				"item": "Never-Melt Ice",
 				"nature": "Adamant",
 				"moves": [
-					"Grav Apple",
-					"Apple Acid",
-					"Pollen Puff",
-					"Dragon Rush"
+					"Icicle Crash",
+					"Dragon Claw",
+					"High Horsepower",
+					"Protect"
 				],
 				"ivs": {
 					"hp": 31,
@@ -13848,17 +13869,17 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 5,
-				"species": "Zygarde-10%",
-				"gender": "N",
+				"species": "Dragonite",
+				"gender": "F",
 				"level": 57,
-				"ability": "Aura Break",
-				"item": "Roseli Berry",
-				"nature": "Jolly",
+				"ability": "Multiscale",
+				"item": "Lum Berry",
+				"nature": "Adamant",
 				"moves": [
-					"Thousand Arrows",
 					"Breaking Swipe",
-					"Glare",
-					"Extreme Speed"
+					"Ice Punch",
+					"Extreme Speed",
+					"Protect"
 				],
 				"ivs": {
 					"hp": 31,
@@ -13871,16 +13892,16 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 6,
-				"species": "Regidrago",
-				"gender": "N",
+				"species": "Altaria-Mega",
+				"gender": "F",
 				"level": 57,
-				"ability": "Dragon’s Maw",
-				"item": "Draco Plate",
+				"ability": "Pixilate",
+				"item": "Altarianite",
 				"nature": "Modest",
 				"moves": [
-					"Dragon Energy",
+					"Hyper Voice",
 					"Dragon Pulse",
-					"Flamethrower",
+					"Safeguard",
 					"Protect"
 				],
 				"ivs": {
@@ -13924,17 +13945,17 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 2,
-				"species": "Goodra",
-				"gender": "F",
+				"species": "Roaring Moon",
+				"gender": "N",
 				"level": 60,
-				"ability": "Gooey",
-				"item": "Assault Vest",
-				"nature": "Modest",
+				"ability": "Protosynthesis",
+				"item": "Roseli Berry",
+				"nature": "Jolly",
 				"moves": [
-					"Dragon Pulse",
-					"Muddy Water",
-					"Sludge Bomb",
-					"Acid Spray"
+					"Dragon Claw",
+					"Knock Off",
+					"Rock Slide",
+					"Protect"
 				],
 				"ivs": {
 					"hp": 31,
@@ -13947,16 +13968,16 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 3,
-				"species": "Hydreigon",
+				"species": "Goodra-Hisui",
 				"gender": "M",
 				"level": 60,
-				"ability": "Levitate",
-				"item": "Dragon Gem",
-				"nature": "Timid",
+				"ability": "Sap Sipper",
+				"item": "Shuca Berry",
+				"nature": "Modest",
 				"moves": [
-					"Dark Pulse",
-					"Draco Meteor",
-					"Heat Wave",
+					"Dragon Pulse",
+					"Flash Cannon",
+					"Muddy Water",
 					"Protect"
 				],
 				"ivs": {
@@ -13993,14 +14014,14 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 5,
-				"species": "Garchomp",
+				"species": "Garchomp-Mega",
 				"gender": "M",
 				"level": 60,
-				"ability": "Rough Skin",
+				"ability": "Sand Force",
 				"item": "Garchompite",
-				"nature": "Adamant",
+				"nature": "Jolly",
 				"moves": [
-					"Earthquake",
+					"High Horsepower",
 					"Dragon Claw",
 					"Rock Slide",
 					"Sandstorm"
@@ -14016,16 +14037,16 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 6,
-				"species": "Duraludon",
+				"species": "Archaludon",
 				"gender": "M",
 				"level": 60,
-				"ability": "Stalwart",
+				"ability": "Stamina",
 				"item": "Air Balloon",
 				"nature": "Modest",
 				"moves": [
-					"Dragon Pulse",
+					"Draco Meteor",
 					"Flash Cannon",
-					"Thunderbolt",
+					"Body Press",
 					"Meteor Beam"
 				],
 				"ivs": {
@@ -14069,17 +14090,17 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 2,
-				"species": "Shedinja",
-				"gender": "N",
+				"species": "Kecleon",
+				"gender": "M",
 				"level": 62,
-				"ability": "Wonder Guard",
-				"item": "Safety Goggles",
+				"ability": "Color Change",
+				"item": "Sitrus Berry",
 				"nature": "Adamant",
 				"moves": [
-					"Poltergeist",
-					"X-Scissor",
-					"Will-O-Wisp",
-					"Protect"
+					"Shadow Sneak",
+					"Drain Punch",
+					"Knock Off",
+					"Recover"
 				],
 				"ivs": {
 					"hp": 31,
@@ -14092,17 +14113,17 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 3,
-				"species": "Quagsire",
+				"species": "Clefable",
 				"gender": "F",
 				"level": 62,
 				"ability": "Unaware",
 				"item": "Leftovers",
 				"nature": "Bold",
 				"moves": [
-					"Scald",
-					"Earthquake",
-					"Toxic",
-					"Recover"
+					"Moonblast",
+					"Flamethrower",
+					"Calm Mind",
+					"Soft-Boiled"
 				],
 				"ivs": {
 					"hp": 31,
@@ -14138,17 +14159,17 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 5,
-				"species": "Pyukumuku",
+				"species": "Audino-Mega",
 				"gender": "F",
 				"level": 62,
-				"ability": "Innards Out",
-				"item": "Sitrus Berry",
-				"nature": "Bold",
+				"ability": "Healer",
+				"item": "Audinite",
+				"nature": "Modest",
 				"moves": [
-					"Counter",
-					"Mirror Coat",
-					"Toxic",
-					"Recover"
+					"Dazzling Gleam",
+					"Knock Off",
+					"Wish",
+					"Protect"
 				],
 				"ivs": {
 					"hp": 31,
@@ -14156,7 +14177,7 @@ var TRAINERDEX = [
 					"df": 31,
 					"sa": 31,
 					"sd": 31,
-					"sp": 0
+					"sp": 31
 				}
 			},
 			{
@@ -14234,16 +14255,16 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 3,
-				"species": "Turtonator",
+				"species": "Torkoal",
 				"gender": "F",
 				"level": 62,
-				"ability": "Shell Armor",
-				"item": "Shuca Berry",
-				"nature": "Modest",
+				"ability": "Drought",
+				"item": "Heat Rock",
+				"nature": "Bold",
 				"moves": [
-					"Shell Trap",
-					"Flamethrower",
-					"Dragon Pulse",
+					"Lava Plume",
+					"Body Press",
+					"Stealth Rock",
 					"Will-O-Wisp"
 				],
 				"ivs": {
@@ -14252,22 +14273,22 @@ var TRAINERDEX = [
 					"df": 31,
 					"sa": 31,
 					"sd": 31,
-					"sp": 0
+					"sp": 31
 				}
 			},
 			{
 				"slot": 4,
-				"species": "Eiscue",
+				"species": "Glalie-Mega",
 				"gender": "F",
 				"level": 62,
-				"ability": "Ice Face",
-				"item": "Sitrus Berry",
+				"ability": "Refrigerate",
+				"item": "Glalitite",
 				"nature": "Jolly",
 				"moves": [
-					"Belly Drum",
-					"Icicle Crash",
-					"Liquidation",
-					"Zen Headbutt"
+					"Body Slam",
+					"Ice Shard",
+					"Crunch",
+					"Spikes"
 				],
 				"ivs": {
 					"hp": 31,
@@ -14287,7 +14308,7 @@ var TRAINERDEX = [
 				"item": "Weakness Policy",
 				"nature": "Quiet",
 				"moves": [
-					"King’s Shield",
+					"King's Shield",
 					"Shadow Ball",
 					"Sacred Sword",
 					"Shadow Sneak"
@@ -14356,17 +14377,17 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 2,
-				"species": "Salazzle",
+				"species": "Heatran",
 				"gender": "F",
 				"level": 62,
-				"ability": "Corrosion",
+				"ability": "Flash Fire",
 				"item": "Eject Pack",
 				"nature": "Timid",
 				"moves": [
 					"Overheat",
-					"Sludge Wave",
-					"Toxic",
-					"Dragon Pulse"
+					"Magma Storm",
+					"Flash Cannon",
+					"Earth Power"
 				],
 				"ivs": {
 					"hp": 31,
@@ -14402,17 +14423,17 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 4,
-				"species": "Greedent",
+				"species": "Zangoose",
 				"gender": "M",
 				"level": 62,
-				"ability": "Cheek Pouch",
-				"item": "Sitrus Berry",
-				"nature": "Adamant",
+				"ability": "Toxic Boost",
+				"item": "Toxic Orb",
+				"nature": "Jolly",
 				"moves": [
-					"Belly Drum",
-					"Body Slam",
-					"Crunch",
-					"Seed Bomb"
+					"Slash",
+					"Quick Attack",
+					"Knock Off",
+					"Protect"
 				],
 				"ivs": {
 					"hp": 31,
@@ -14420,22 +14441,22 @@ var TRAINERDEX = [
 					"df": 31,
 					"sa": 31,
 					"sd": 31,
-					"sp": 0
+					"sp": 31
 				}
 			},
 			{
 				"slot": 5,
-				"species": "Sceptile",
+				"species": "Serperior",
 				"gender": "M",
 				"level": 62,
-				"ability": "Unburden",
-				"item": "White Herb",
+				"ability": "Overgrow",
+				"item": "Eject Pack",
 				"nature": "Timid",
 				"moves": [
 					"Leaf Storm",
-					"Giga Drain",
-					"Dragon Pulse",
-					"Focus Blast"
+					"Glare",
+					"Leaf Blade",
+					"Dragon Pulse"
 				],
 				"ivs": {
 					"hp": 31,
@@ -14478,17 +14499,17 @@ var TRAINERDEX = [
 		"pokemon": [
 			{
 				"slot": 1,
-				"species": "Seaking",
+				"species": "Greninja",
 				"gender": "M",
 				"level": 63,
-				"ability": "Lightning Rod",
-				"item": "Assault Vest",
-				"nature": "Adamant",
+				"ability": "Torrent",
+				"item": "Expert Belt",
+				"nature": "Timid",
 				"moves": [
-					"Liquidation",
-					"Megahorn",
-					"Drill Run",
-					"Knock Off"
+					"Surf",
+					"Dark Pulse",
+					"Ice Beam",
+					"U-turn"
 				],
 				"ivs": {
 					"hp": 31,
@@ -14547,17 +14568,17 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 4,
-				"species": "Chandelure",
+				"species": "Chandelure-Mega",
 				"gender": "F",
 				"level": 63,
-				"ability": "Flash Fire",
-				"item": "Air Balloon",
+				"ability": "Infiltrator",
+				"item": "Chandelurite",
 				"nature": "Timid",
 				"moves": [
 					"Flamethrower",
 					"Shadow Ball",
 					"Energy Ball",
-					"Calm Mind"
+					"Will-O-Wisp"
 				],
 				"ivs": {
 					"hp": 31,
@@ -14593,17 +14614,17 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 6,
-				"species": "Araquanid",
+				"species": "Gyarados",
 				"gender": "F",
 				"level": 63,
-				"ability": "Water Bubble",
-				"item": "Mystic Water",
-				"nature": "Adamant",
+				"ability": "Intimidate",
+				"item": "Lum Berry",
+				"nature": "Jolly",
 				"moves": [
-					"Liquidation",
-					"Leech Life",
-					"Lunge",
-					"Poison Jab"
+					"Dragon Dance",
+					"Waterfall",
+					"Crunch",
+					"Ice Fang"
 				],
 				"ivs": {
 					"hp": 31,
@@ -14611,7 +14632,7 @@ var TRAINERDEX = [
 					"df": 31,
 					"sa": 31,
 					"sd": 31,
-					"sp": 0
+					"sp": 31
 				}
 			}
 		]
@@ -14669,17 +14690,17 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 3,
-				"species": "Dunsparce",
+				"species": "Overqwil",
 				"gender": "F",
 				"level": 63,
-				"ability": "Serene Grace",
-				"item": "Leftovers",
-				"nature": "Careful",
+				"ability": "Intimidate",
+				"item": "Black Sludge",
+				"nature": "Adamant",
 				"moves": [
-					"Glare",
-					"Headbutt",
-					"Rock Slide",
-					"Roost"
+					"Poison Jab",
+					"Crunch",
+					"Aqua Jet",
+					"Toxic Spikes"
 				],
 				"ivs": {
 					"hp": 31,
@@ -14692,17 +14713,17 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 4,
-				"species": "Scolipede",
+				"species": "Scolipede-Mega",
 				"gender": "F",
 				"level": 63,
-				"ability": "Speed Boost",
-				"item": "Black Sludge",
-				"nature": "Jolly",
+				"ability": "Shell Armor",
+				"item": "Scolipite",
+				"nature": "Adamant",
 				"moves": [
-					"Toxic Spikes",
-					"Megahorn",
 					"Poison Jab",
-					"Earthquake"
+					"Megahorn",
+					"Knock Off",
+					"Protect"
 				],
 				"ivs": {
 					"hp": 31,
@@ -14860,17 +14881,17 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 5,
-				"species": "Sandaconda",
+				"species": "Ursaluna",
 				"gender": "F",
 				"level": 63,
-				"ability": "Shed Skin",
-				"item": "Leftovers",
-				"nature": "Impish",
+				"ability": "Guts",
+				"item": "Flame Orb",
+				"nature": "Adamant",
 				"moves": [
-					"Coil",
-					"Earthquake",
-					"Stone Edge",
-					"Glare"
+					"Facade",
+					"High Horsepower",
+					"Crunch",
+					"Protect"
 				],
 				"ivs": {
 					"hp": 31,
@@ -14883,17 +14904,17 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 6,
-				"species": "Dugtrio-Alola",
+				"species": "Steelix-Mega",
 				"gender": "M",
 				"level": 63,
-				"ability": "Tangling Hair",
-				"item": "Expert Belt",
-				"nature": "Jolly",
+				"ability": "Sand Force",
+				"item": "Steelixite",
+				"nature": "Adamant",
 				"moves": [
-					"Earthquake",
 					"Iron Head",
-					"Stone Edge",
-					"Sucker Punch"
+					"High Horsepower",
+					"Body Press",
+					"Rock Tomb"
 				],
 				"ivs": {
 					"hp": 31,
@@ -14913,17 +14934,17 @@ var TRAINERDEX = [
 		"pokemon": [
 			{
 				"slot": 1,
-				"species": "Runerigus",
-				"gender": "M",
+				"species": "Golurk-Mega",
+				"gender": "N",
 				"level": 63,
-				"ability": "Wandering Spirit",
-				"item": "Rocky Helmet",
-				"nature": "Impish",
+				"ability": "Unseen Fist",
+				"item": "Golurkite",
+				"nature": "Adamant",
 				"moves": [
-					"Stealth Rock",
-					"Poltergeist",
-					"Earthquake",
-					"Will-O-Wisp"
+					"Shadow Punch",
+					"High Horsepower",
+					"Drain Punch",
+					"Stealth Rock"
 				],
 				"ivs": {
 					"hp": 31,
@@ -14931,22 +14952,22 @@ var TRAINERDEX = [
 					"df": 31,
 					"sa": 31,
 					"sd": 31,
-					"sp": 0
+					"sp": 31
 				}
 			},
 			{
 				"slot": 2,
-				"species": "Cramorant",
+				"species": "Honchkrow",
 				"gender": "F",
 				"level": 63,
-				"ability": "Gulp Missile",
-				"item": "Safety Goggles",
-				"nature": "Timid",
+				"ability": "Moxie",
+				"item": "Focus Sash",
+				"nature": "Jolly",
 				"moves": [
-					"Surf",
-					"Hurricane",
-					"Icy Wind",
-					"Roost"
+					"Brave Bird",
+					"Sucker Punch",
+					"Tailwind",
+					"Taunt"
 				],
 				"ivs": {
 					"hp": 31,
@@ -15005,17 +15026,17 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 5,
-				"species": "Trevenant",
-				"gender": "M",
+				"species": "Annihilape",
+				"gender": "F",
 				"level": 63,
-				"ability": "Harvest",
-				"item": "Sitrus Berry",
-				"nature": "Careful",
+				"ability": "Defiant",
+				"item": "Leftovers",
+				"nature": "Jolly",
 				"moves": [
-					"Sunny Day",
-					"Horn Leech",
-					"Phantom Force",
-					"Leech Seed"
+					"Drain Punch",
+					"Shadow Claw",
+					"Bulk Up",
+					"Taunt"
 				],
 				"ivs": {
 					"hp": 31,
@@ -15023,7 +15044,7 @@ var TRAINERDEX = [
 					"df": 31,
 					"sa": 31,
 					"sd": 31,
-					"sp": 0
+					"sp": 31
 				}
 			},
 			{
@@ -15104,17 +15125,17 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 3,
-				"species": "Klinklang",
-				"gender": "N",
+				"species": "Eelektross-Mega",
+				"gender": "F",
 				"level": 64,
-				"ability": "Plus",
-				"item": "Sitrus Berry",
-				"nature": "Adamant",
+				"ability": "Eelevate",
+				"item": "Eelektrossite",
+				"nature": "Timid",
 				"moves": [
-					"Gear Grind",
-					"Wild Charge",
-					"Magnetic Flux",
-					"Shift Gear"
+					"Thunderbolt",
+					"Flamethrower",
+					"Volt Switch",
+					"Protect"
 				],
 				"ivs": {
 					"hp": 31,
@@ -15173,17 +15194,17 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 6,
-				"species": "Toxtricity-Low-Key",
-				"gender": "M",
+				"species": "Raging Bolt",
+				"gender": "N",
 				"level": 64,
-				"ability": "Minus",
-				"item": "Throat Spray",
+				"ability": "Protosynthesis",
+				"item": "Assault Vest",
 				"nature": "Modest",
 				"moves": [
-					"Overdrive",
-					"Boomburst",
-					"Sludge Wave",
-					"Hex"
+					"Thunder",
+					"Draco Meteor",
+					"Weather Ball",
+					"Volt Switch"
 				],
 				"ivs": {
 					"hp": 31,
@@ -15226,16 +15247,16 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 2,
-				"species": "Absol",
+				"species": "Absol-Mega-Z",
 				"gender": "F",
 				"level": 65,
-				"ability": "Justified",
-				"item": "Life Orb",
+				"ability": "Magic Bounce",
+				"item": "Absolite Z",
 				"nature": "Jolly",
 				"moves": [
 					"Knock Off",
+					"Shadow Claw",
 					"Sucker Punch",
-					"Play Rough",
 					"Swords Dance"
 				],
 				"ivs": {
@@ -15249,17 +15270,17 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 3,
-				"species": "Guzzlord",
-				"gender": "N",
+				"species": "Drapion",
+				"gender": "M",
 				"level": 65,
-				"ability": "Beast Boost",
+				"ability": "Battle Armor",
 				"item": "Assault Vest",
-				"nature": "Adamant",
+				"nature": "Jolly",
 				"moves": [
 					"Knock Off",
-					"Dragon Claw",
-					"Heavy Slam",
-					"Earthquake"
+					"Poison Jab",
+					"High Horsepower",
+					"Leech Life"
 				],
 				"ivs": {
 					"hp": 31,
@@ -15272,17 +15293,17 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 4,
-				"species": "Zarude",
+				"species": "Yveltal",
 				"gender": "N",
 				"level": 65,
-				"ability": "Leaf Guard",
-				"item": "Leftovers",
-				"nature": "Jolly",
+				"ability": "Dark Aura",
+				"item": "Heavy-Duty Boots",
+				"nature": "Timid",
 				"moves": [
-					"Bulk Up",
-					"Jungle Healing",
-					"Power Whip",
-					"Darkest Lariat"
+					"Nasty Plot",
+					"Dark Pulse",
+					"Oblivion Wing",
+					"Heat Wave"
 				],
 				"ivs": {
 					"hp": 31,
@@ -15295,17 +15316,17 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 5,
-				"species": "Yveltal",
-				"gender": "N",
+				"species": "Krookodile",
+				"gender": "M",
 				"level": 65,
-				"ability": "Dark Aura",
-				"item": "Heavy-Duty Boots",
-				"nature": "Timid",
+				"ability": "Intimidate",
+				"item": "Soft Sand",
+				"nature": "Jolly",
 				"moves": [
-					"Nasty Plot",
-					"Dark Pulse",
-					"Oblivion Wing",
-					"Heat Wave"
+					"High Horsepower",
+					"Crunch",
+					"Rock Slide",
+					"Taunt"
 				],
 				"ivs": {
 					"hp": 31,
@@ -15337,6 +15358,9 @@ var TRAINERDEX = [
 					"sa": 31,
 					"sd": 31,
 					"sp": 31
+				},
+				"metadata": {
+					"gigantamax": true
 				}
 			}
 		]
@@ -15349,17 +15373,17 @@ var TRAINERDEX = [
 		"pokemon": [
 			{
 				"slot": 1,
-				"species": "Jirachi",
-				"gender": "N",
+				"species": "Whimsicott",
+				"gender": "M",
 				"level": 65,
-				"ability": "Serene Grace",
+				"ability": "Prankster",
 				"item": "Light Clay",
-				"nature": "Jolly",
+				"nature": "Timid",
 				"moves": [
 					"Reflect",
 					"Light Screen",
 					"U-turn",
-					"Healing Wish"
+					"Moonblast"
 				],
 				"ivs": {
 					"hp": 31,
@@ -15372,17 +15396,17 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 2,
-				"species": "Zeraora",
-				"gender": "N",
+				"species": "Thundurus-Therian",
+				"gender": "M",
 				"level": 65,
 				"ability": "Volt Absorb",
 				"item": "Life Orb",
-				"nature": "Jolly",
+				"nature": "Timid",
 				"moves": [
-					"Plasma Fists",
-					"Close Combat",
-					"Knock Off",
-					"Volt Switch"
+					"Thunderbolt",
+					"Volt Switch",
+					"Grass Knot",
+					"Focus Blast"
 				],
 				"ivs": {
 					"hp": 31,
@@ -15395,16 +15419,16 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 3,
-				"species": "Tornadus-Therian",
+				"species": "Staraptor-Mega",
 				"gender": "M",
 				"level": 65,
-				"ability": "Regenerator",
-				"item": "Heavy-Duty Boots",
-				"nature": "Timid",
+				"ability": "Contrary",
+				"item": "Staraptite",
+				"nature": "Jolly",
 				"moves": [
-					"Hurricane",
-					"Heat Wave",
-					"Knock Off",
+					"Brave Bird",
+					"Superpower",
+					"Roost",
 					"U-turn"
 				],
 				"ivs": {
@@ -15441,17 +15465,17 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 5,
-				"species": "Celesteela",
-				"gender": "N",
+				"species": "Skarmory",
+				"gender": "M",
 				"level": 65,
-				"ability": "Beast Boost",
-				"item": "Power Herb",
-				"nature": "Modest",
+				"ability": "Sturdy",
+				"item": "Sitrus Berry",
+				"nature": "Adamant",
 				"moves": [
-					"Autotomize",
-					"Meteor Beam",
-					"Air Slash",
-					"Flamethrower"
+					"Spikes",
+					"Iron Head",
+					"Drill Peck",
+					"Body Press"
 				],
 				"ivs": {
 					"hp": 31,
@@ -15464,17 +15488,17 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 6,
-				"species": "Inteleon",
+				"species": "Primarina",
 				"gender": "M",
 				"level": 65,
-				"ability": "Sniper",
-				"item": "Scope Lens",
-				"nature": "Timid",
+				"ability": "Torrent",
+				"item": "Throat Spray",
+				"nature": "Modest",
 				"moves": [
-					"Focus Energy",
-					"Snipe Shot",
+					"Sparkling Aria",
+					"Moonblast",
 					"Ice Beam",
-					"Dark Pulse"
+					"Encore"
 				],
 				"ivs": {
 					"hp": 31,
@@ -15495,17 +15519,17 @@ var TRAINERDEX = [
 		"pokemon": [
 			{
 				"slot": 1,
-				"species": "Tapu Bulu",
-				"gender": "N",
+				"species": "Chesnaught",
+				"gender": "M",
 				"level": 65,
-				"ability": "Grassy Surge",
+				"ability": "Overgrow",
 				"item": "Terrain Extender",
 				"nature": "Adamant",
 				"moves": [
-					"Wood Hammer",
-					"Horn Leech",
-					"Close Combat",
-					"Nature’s Madness"
+					"Grassy Terrain",
+					"Seed Bomb",
+					"Drain Punch",
+					"Spiky Shield"
 				],
 				"ivs": {
 					"hp": 31,
@@ -15518,17 +15542,17 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 2,
-				"species": "Kartana",
+				"species": "Metagross",
 				"gender": "N",
 				"level": 65,
-				"ability": "Beast Boost",
-				"item": "Grassy Seed",
-				"nature": "Jolly",
+				"ability": "Clear Body",
+				"item": "Assault Vest",
+				"nature": "Adamant",
 				"moves": [
-					"Leaf Blade",
-					"Sacred Sword",
-					"Smart Strike",
-					"Swords Dance"
+					"Meteor Mash",
+					"Zen Headbutt",
+					"Earthquake",
+					"Bullet Punch"
 				],
 				"ivs": {
 					"hp": 31,
@@ -15541,16 +15565,16 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 3,
-				"species": "Blacephalon",
-				"gender": "N",
+				"species": "Chandelure",
+				"gender": "F",
 				"level": 65,
-				"ability": "Beast Boost",
+				"ability": "Flash Fire",
 				"item": "Choice Scarf",
 				"nature": "Timid",
 				"moves": [
 					"Flamethrower",
 					"Shadow Ball",
-					"Psyshock",
+					"Energy Ball",
 					"Trick"
 				],
 				"ivs": {
@@ -15564,17 +15588,17 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 4,
-				"species": "Zapdos",
-				"gender": "N",
+				"species": "Staraptor-Mega",
+				"gender": "M",
 				"level": 65,
-				"ability": "Static",
-				"item": "Heavy-Duty Boots",
-				"nature": "Timid",
+				"ability": "Contrary",
+				"item": "Staraptite",
+				"nature": "Jolly",
 				"moves": [
-					"Thunderbolt",
-					"Hurricane",
-					"Heat Wave",
-					"Volt Switch"
+					"Brave Bird",
+					"Superpower",
+					"Roost",
+					"U-turn"
 				],
 				"ivs": {
 					"hp": 31,
@@ -15587,16 +15611,16 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 5,
-				"species": "Latios",
+				"species": "Gardevoir",
 				"gender": "M",
 				"level": 65,
-				"ability": "Levitate",
-				"item": "Soul Dew",
-				"nature": "Timid",
+				"ability": "Trace",
+				"item": "Wise Glasses",
+				"nature": "Modest",
 				"moves": [
-					"Draco Meteor",
 					"Psychic",
-					"Aura Sphere",
+					"Moonblast",
+					"Mystical Fire",
 					"Calm Mind"
 				],
 				"ivs": {
@@ -15610,17 +15634,17 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 6,
-				"species": "Rillaboom",
+				"species": "Torterra",
 				"gender": "M",
 				"level": 65,
-				"ability": "Grassy Surge",
-				"item": "Assault Vest",
+				"ability": "Shell Armor",
+				"item": "Yache Berry",
 				"nature": "Adamant",
 				"moves": [
 					"Wood Hammer",
-					"Grassy Glide",
-					"Knock Off",
-					"High Horsepower"
+					"High Horsepower",
+					"Stone Edge",
+					"Synthesis"
 				],
 				"ivs": {
 					"hp": 31,
@@ -15641,17 +15665,17 @@ var TRAINERDEX = [
 		"pokemon": [
 			{
 				"slot": 1,
-				"species": "Mew",
-				"gender": "N",
+				"species": "Espeon",
+				"gender": "M",
 				"level": 65,
-				"ability": "Synchronize",
-				"item": "Mental Herb",
+				"ability": "Magic Bounce",
+				"item": "Colbur Berry",
 				"nature": "Timid",
 				"moves": [
-					"Stealth Rock",
-					"Taunt",
-					"Thunder Wave",
-					"U-turn"
+					"Psychic",
+					"Reflect",
+					"Yawn",
+					"Morning Sun"
 				],
 				"ivs": {
 					"hp": 31,
@@ -15664,17 +15688,17 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 2,
-				"species": "Thundurus-Therian",
-				"gender": "M",
+				"species": "Raging Bolt",
+				"gender": "N",
 				"level": 65,
-				"ability": "Volt Absorb",
-				"item": "Choice Specs",
-				"nature": "Timid",
+				"ability": "Protosynthesis",
+				"item": "Assault Vest",
+				"nature": "Modest",
 				"moves": [
 					"Thunderbolt",
-					"Volt Switch",
-					"Focus Blast",
-					"Grass Knot"
+					"Draco Meteor",
+					"Flamethrower",
+					"Volt Switch"
 				],
 				"ivs": {
 					"hp": 31,
@@ -15687,17 +15711,17 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 3,
-				"species": "Xurkitree",
-				"gender": "N",
+				"species": "Staraptor-Mega",
+				"gender": "M",
 				"level": 65,
-				"ability": "Beast Boost",
-				"item": "Shuca Berry",
-				"nature": "Timid",
+				"ability": "Contrary",
+				"item": "Staraptite",
+				"nature": "Jolly",
 				"moves": [
-					"Thunderbolt",
-					"Energy Ball",
-					"Dazzling Gleam",
-					"Tail Glow"
+					"Brave Bird",
+					"Superpower",
+					"Roost",
+					"U-turn"
 				],
 				"ivs": {
 					"hp": 31,
@@ -15710,17 +15734,17 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 4,
-				"species": "Spectrier",
-				"gender": "N",
+				"species": "Honchkrow",
+				"gender": "M",
 				"level": 65,
-				"ability": "Grim Neigh",
-				"item": "Leftovers",
-				"nature": "Timid",
+				"ability": "Insomnia",
+				"item": "Black Glasses",
+				"nature": "Adamant",
 				"moves": [
-					"Nasty Plot",
-					"Shadow Ball",
-					"Will-O-Wisp",
-					"Substitute"
+					"Brave Bird",
+					"Sucker Punch",
+					"Knock Off",
+					"Taunt"
 				],
 				"ivs": {
 					"hp": 31,
@@ -15733,17 +15757,17 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 5,
-				"species": "Nihilego",
-				"gender": "N",
+				"species": "Bastiodon",
+				"gender": "M",
 				"level": 65,
-				"ability": "Beast Boost",
-				"item": "Power Herb",
-				"nature": "Timid",
+				"ability": "Sturdy",
+				"item": "Sitrus Berry",
+				"nature": "Impish",
 				"moves": [
-					"Meteor Beam",
-					"Sludge Wave",
-					"Thunderbolt",
-					"Grass Knot"
+					"Stealth Rock",
+					"Heavy Slam",
+					"Rock Tomb",
+					"Roar"
 				],
 				"ivs": {
 					"hp": 31,
@@ -15756,17 +15780,17 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 6,
-				"species": "Cinderace",
+				"species": "Typhlosion-Hisui",
 				"gender": "M",
 				"level": 65,
-				"ability": "Libero",
+				"ability": "Blaze",
 				"item": "Life Orb",
-				"nature": "Jolly",
+				"nature": "Modest",
 				"moves": [
-					"Pyro Ball",
-					"High Jump Kick",
-					"Sucker Punch",
-					"Court Change"
+					"Overheat",
+					"Shadow Ball",
+					"Focus Blast",
+					"Will-O-Wisp"
 				],
 				"ivs": {
 					"hp": 31,
@@ -15786,17 +15810,17 @@ var TRAINERDEX = [
 		"pokemon": [
 			{
 				"slot": 1,
-				"species": "Uxie",
-				"gender": "N",
+				"species": "Oranguru",
+				"gender": "M",
 				"level": 67,
-				"ability": "Levitate",
+				"ability": "Inner Focus",
 				"item": "Mental Herb",
-				"nature": "Relaxed",
+				"nature": "Sassy",
 				"moves": [
 					"Trick Room",
 					"Yawn",
-					"Memento",
-					"Psychic"
+					"Psychic",
+					"Foul Play"
 				],
 				"ivs": {
 					"hp": 31,
@@ -15804,16 +15828,16 @@ var TRAINERDEX = [
 					"df": 31,
 					"sa": 31,
 					"sd": 31,
-					"sp": 0
+					"sp": 31
 				}
 			},
 			{
 				"slot": 2,
-				"species": "Porygon2",
+				"species": "Porygon-Z",
 				"gender": "N",
 				"level": 67,
-				"ability": "Download",
-				"item": "Eviolite",
+				"ability": "Adaptability",
+				"item": "Life Orb",
 				"nature": "Quiet",
 				"moves": [
 					"Tri Attack",
@@ -15827,7 +15851,7 @@ var TRAINERDEX = [
 					"df": 31,
 					"sa": 31,
 					"sd": 31,
-					"sp": 0
+					"sp": 31
 				}
 			},
 			{
@@ -15855,17 +15879,17 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 4,
-				"species": "Drampa",
+				"species": "Ursaluna",
 				"gender": "F",
 				"level": 67,
-				"ability": "Berserk",
-				"item": "Throat Spray",
-				"nature": "Quiet",
+				"ability": "Guts",
+				"item": "Flame Orb",
+				"nature": "Brave",
 				"moves": [
-					"Hyper Voice",
-					"Dragon Pulse",
-					"Flamethrower",
-					"Glare"
+					"Facade",
+					"High Horsepower",
+					"Crunch",
+					"Protect"
 				],
 				"ivs": {
 					"hp": 31,
@@ -15873,7 +15897,7 @@ var TRAINERDEX = [
 					"df": 31,
 					"sa": 31,
 					"sd": 31,
-					"sp": 0
+					"sp": 31
 				}
 			},
 			{
@@ -15901,17 +15925,17 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 6,
-				"species": "Stakataka",
-				"gender": "N",
+				"species": "Aggron-Mega",
+				"gender": "F",
 				"level": 67,
-				"ability": "Beast Boost",
-				"item": "Weakness Policy",
-				"nature": "Brave",
+				"ability": "Filter",
+				"item": "Aggronite",
+				"nature": "Relaxed",
 				"moves": [
-					"Gyro Ball",
-					"Stone Edge",
+					"Heavy Slam",
 					"Body Press",
-					"Earthquake"
+					"High Horsepower",
+					"Protect"
 				],
 				"ivs": {
 					"hp": 31,
@@ -15919,7 +15943,7 @@ var TRAINERDEX = [
 					"df": 31,
 					"sa": 31,
 					"sd": 31,
-					"sp": 0
+					"sp": 31
 				}
 			}
 		]
@@ -15931,17 +15955,17 @@ var TRAINERDEX = [
 		"pokemon": [
 			{
 				"slot": 1,
-				"species": "Heatran",
-				"gender": "",
+				"species": "Emboar",
+				"gender": "M",
 				"level": 68,
-				"ability": "Flash Fire",
-				"item": "Leftovers",
-				"nature": "Calm",
+				"ability": "Blaze",
+				"item": "Sitrus Berry",
+				"nature": "Adamant",
 				"moves": [
-					"Magma Storm",
+					"Flare Blitz",
+					"Drain Punch",
 					"Taunt",
-					"Earth Power",
-					"Toxic"
+					"Flame Charge"
 				],
 				"ivs": {
 					"hp": 31,
@@ -15954,17 +15978,17 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 2,
-				"species": "Gothitelle",
+				"species": "Chimecho-Mega",
 				"gender": "F",
 				"level": 68,
-				"ability": "Shadow Tag",
-				"item": "Colbur Berry",
-				"nature": "Bold",
+				"ability": "Levitate",
+				"item": "Chimechite",
+				"nature": "Modest",
 				"moves": [
 					"Psychic",
-					"Thunder Wave",
-					"Charm",
-					"Rest"
+					"Flash Cannon",
+					"Yawn",
+					"Protect"
 				],
 				"ivs": {
 					"hp": 31,
@@ -16000,17 +16024,17 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 4,
-				"species": "Centiskorch",
+				"species": "Magmortar",
 				"gender": "F",
 				"level": 68,
-				"ability": "Flash Fire",
-				"item": "Grip Claw",
-				"nature": "Careful",
+				"ability": "Flame Body",
+				"item": "Charcoal",
+				"nature": "Timid",
 				"moves": [
-					"Fire Lash",
-					"Lunge",
-					"Power Whip",
-					"Coil"
+					"Flamethrower",
+					"Scorching Sands",
+					"Thunder Punch",
+					"Clear Smog"
 				],
 				"ivs": {
 					"hp": 31,
@@ -16046,17 +16070,17 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 6,
-				"species": "Wobbuffet",
+				"species": "Gothitelle",
 				"gender": "F",
 				"level": 68,
 				"ability": "Shadow Tag",
-				"item": "Custap Berry",
+				"item": "Colbur Berry",
 				"nature": "Bold",
 				"moves": [
-					"Encore",
-					"Destiny Bond",
-					"Counter",
-					"Mirror Coat"
+					"Psychic",
+					"Taunt",
+					"Thunder Wave",
+					"Recover"
 				],
 				"ivs": {
 					"hp": 31,
@@ -16076,17 +16100,17 @@ var TRAINERDEX = [
 		"pokemon": [
 			{
 				"slot": 1,
-				"species": "Orbeetle",
+				"species": "Vikavolt",
 				"gender": "F",
 				"level": 69,
-				"ability": "Swarm",
+				"ability": "Levitate",
 				"item": "Light Clay",
-				"nature": "Bold",
+				"nature": "Modest",
 				"moves": [
-					"Reflect",
-					"Light Screen",
 					"Sticky Web",
-					"Psychic"
+					"Reflect",
+					"Thunderbolt",
+					"Bug Buzz"
 				],
 				"ivs": {
 					"hp": 31,
@@ -16099,17 +16123,17 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 2,
-				"species": "Klinklang",
+				"species": "Gholdengo",
 				"gender": "N",
 				"level": 69,
-				"ability": "Clear Body",
-				"item": "White Herb",
-				"nature": "Adamant",
+				"ability": "Good as Gold",
+				"item": "Life Orb",
+				"nature": "Timid",
 				"moves": [
-					"Shift Gear",
-					"Gear Grind",
-					"Wild Charge",
-					"Substitute"
+					"Flash Cannon",
+					"Shadow Ball",
+					"Recover",
+					"Nasty Plot"
 				],
 				"ivs": {
 					"hp": 31,
@@ -16188,17 +16212,17 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 6,
-				"species": "Genesect",
-				"gender": "N",
+				"species": "Scizor",
+				"gender": "M",
 				"level": 69,
-				"ability": "Download",
-				"item": "Douse Drive",
-				"nature": "Hasty",
+				"ability": "Technician",
+				"item": "Metal Coat",
+				"nature": "Adamant",
 				"moves": [
-					"Techno Blast",
-					"U-turn",
-					"Ice Beam",
-					"Flamethrower"
+					"Bullet Punch",
+					"Bug Bite",
+					"Brick Break",
+					"U-turn"
 				],
 				"ivs": {
 					"hp": 31,
@@ -16218,17 +16242,17 @@ var TRAINERDEX = [
 		"pokemon": [
 			{
 				"slot": 1,
-				"species": "Klefki",
+				"species": "Skarmory",
 				"gender": "F",
 				"level": 69,
-				"ability": "Prankster",
-				"item": "Light Clay",
-				"nature": "Calm",
+				"ability": "Sturdy",
+				"item": "Rocky Helmet",
+				"nature": "Impish",
 				"moves": [
-					"Reflect",
-					"Light Screen",
 					"Spikes",
-					"Foul Play"
+					"Iron Head",
+					"Whirlwind",
+					"Roost"
 				],
 				"ivs": {
 					"hp": 31,
@@ -16310,17 +16334,17 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 5,
-				"species": "Beheeyem",
-				"gender": "F",
+				"species": "Metagross-Mega",
+				"gender": "N",
 				"level": 69,
-				"ability": "Analytic",
-				"item": "Colbur Berry",
-				"nature": "Quiet",
+				"ability": "Tough Claws",
+				"item": "Metagrossite",
+				"nature": "Jolly",
 				"moves": [
-					"Psychic",
-					"Dark Pulse",
-					"Thunderbolt",
-					"Teleport"
+					"Meteor Mash",
+					"Zen Headbutt",
+					"Bullet Punch",
+					"Protect"
 				],
 				"ivs": {
 					"hp": 31,
@@ -16333,17 +16357,17 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 6,
-				"species": "Regigigas",
-				"gender": "N",
+				"species": "Slaking",
+				"gender": "F",
 				"level": 69,
-				"ability": "Slow Start",
-				"item": "Leftovers",
-				"nature": "Adamant",
+				"ability": "Truant",
+				"item": "Silk Scarf",
+				"nature": "Jolly",
 				"moves": [
-					"Skill Swap",
-					"Crush Grip",
+					"Body Slam",
 					"Drain Punch",
-					"Knock Off"
+					"Knock Off",
+					"Taunt"
 				],
 				"ivs": {
 					"hp": 31,
@@ -16410,17 +16434,17 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 3,
-				"species": "Togedemaru",
-				"gender": "F",
+				"species": "Iron Hands",
+				"gender": "N",
 				"level": 66,
-				"ability": "Lightning Rod",
-				"item": "Air Balloon",
-				"nature": "Jolly",
+				"ability": "Quark Drive",
+				"item": "Sitrus Berry",
+				"nature": "Adamant",
 				"moves": [
 					"Fake Out",
-					"Zing Zap",
-					"Nuzzle",
-					"Helping Hand"
+					"Drain Punch",
+					"Thunder Punch",
+					"Protect"
 				],
 				"ivs": {
 					"hp": 31,
@@ -16443,7 +16467,7 @@ var TRAINERDEX = [
 					"Wild Charge",
 					"Ice Punch",
 					"Cross Chop",
-					"Earthquake"
+					"High Horsepower"
 				],
 				"ivs": {
 					"hp": 31,
@@ -16456,17 +16480,17 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 5,
-				"species": "Stunfisk-Galar",
-				"gender": "",
+				"species": "Iron Treads",
+				"gender": "N",
 				"level": 66,
-				"ability": "Mimicry",
-				"item": "Electric Seed",
-				"nature": "Calm",
+				"ability": "Quark Drive",
+				"item": "Assault Vest",
+				"nature": "Jolly",
 				"moves": [
-					"Snap Trap",
-					"Terrain Pulse",
-					"Earth Power",
-					"Electric Terrain"
+					"High Horsepower",
+					"Iron Head",
+					"Rock Slide",
+					"Volt Switch"
 				],
 				"ivs": {
 					"hp": 31,
@@ -16479,17 +16503,17 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 6,
-				"species": "Luxray",
+				"species": "Manectric-Mega",
 				"gender": "M",
 				"level": 66,
-				"ability": "Guts",
-				"item": "Flame Orb",
-				"nature": "Adamant",
+				"ability": "Intimidate",
+				"item": "Manectite",
+				"nature": "Timid",
 				"moves": [
-					"Wild Charge",
-					"Facade",
-					"Crunch",
-					"Ice Fang"
+					"Volt Switch",
+					"Snarl",
+					"Thunderbolt",
+					"Protect"
 				],
 				"ivs": {
 					"hp": 31,
@@ -16510,17 +16534,17 @@ var TRAINERDEX = [
 		"pokemon": [
 			{
 				"slot": 1,
-				"species": "Weezing",
+				"species": "Weezing-Galar",
 				"gender": "M",
 				"level": 67,
-				"ability": "Neutralizing Gas",
+				"ability": "Levitate",
 				"item": "Black Sludge",
 				"nature": "Bold",
 				"moves": [
+					"Strange Steam",
 					"Sludge Bomb",
 					"Will-O-Wisp",
-					"Taunt",
-					"Pain Split"
+					"Protect"
 				],
 				"ivs": {
 					"hp": 31,
@@ -16533,17 +16557,17 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 2,
-				"species": "Durant",
+				"species": "Skarmory",
 				"gender": "M",
 				"level": 67,
-				"ability": "Truant",
-				"item": "Life Orb",
-				"nature": "Jolly",
+				"ability": "Sturdy",
+				"item": "Rocky Helmet",
+				"nature": "Impish",
 				"moves": [
-					"Entrainment",
 					"Iron Head",
-					"X-Scissor",
-					"Thunder Fang"
+					"Sandstorm",
+					"Light Screen",
+					"Protect"
 				],
 				"ivs": {
 					"hp": 31,
@@ -16556,17 +16580,17 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 3,
-				"species": "Steelix",
+				"species": "Steelix-Mega",
 				"gender": "M",
 				"level": 67,
-				"ability": "Sturdy",
-				"item": "Weakness Policy",
-				"nature": "Brave",
+				"ability": "Sand Force",
+				"item": "Steelixite",
+				"nature": "Relaxed",
 				"moves": [
-					"Earthquake",
-					"Heavy Slam",
+					"Iron Head",
+					"High Horsepower",
 					"Body Press",
-					"Curse"
+					"Protect"
 				],
 				"ivs": {
 					"hp": 31,
@@ -16574,7 +16598,7 @@ var TRAINERDEX = [
 					"df": 31,
 					"sa": 31,
 					"sd": 31,
-					"sp": 0
+					"sp": 31
 				}
 			},
 			{
@@ -16602,17 +16626,17 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 5,
-				"species": "Golisopod",
-				"gender": "F",
+				"species": "Scizor",
+				"gender": "M",
 				"level": 67,
-				"ability": "Emergency Exit",
-				"item": "Sitrus Berry",
+				"ability": "Technician",
+				"item": "Life Orb",
 				"nature": "Adamant",
 				"moves": [
-					"First Impression",
-					"Liquidation",
-					"Leech Life",
-					"Sucker Punch"
+					"Bullet Punch",
+					"Bug Bite",
+					"Swords Dance",
+					"Protect"
 				],
 				"ivs": {
 					"hp": 31,
@@ -16656,17 +16680,17 @@ var TRAINERDEX = [
 		"pokemon": [
 			{
 				"slot": 1,
-				"species": "Alcremie",
-				"gender": "F",
+				"species": "Grimmsnarl",
+				"gender": "M",
 				"level": 68,
-				"ability": "Aroma Veil",
-				"item": "Babiri Berry",
-				"nature": "Bold",
+				"ability": "Prankster",
+				"item": "Light Clay",
+				"nature": "Careful",
 				"moves": [
-					"Decorate",
-					"Dazzling Gleam",
-					"Mystical Fire",
-					"Recover"
+					"Reflect",
+					"Light Screen",
+					"Spirit Break",
+					"Protect"
 				],
 				"ivs": {
 					"hp": 31,
@@ -16702,17 +16726,17 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 3,
-				"species": "Froslass",
+				"species": "Froslass-Mega",
 				"gender": "F",
 				"level": 68,
-				"ability": "Cursed Body",
-				"item": "Bright Powder",
+				"ability": "Snow Warning",
+				"item": "Froslassite",
 				"nature": "Timid",
 				"moves": [
-					"Frost Breath",
 					"Icy Wind",
 					"Shadow Ball",
-					"Destiny Bond"
+					"Blizzard",
+					"Protect"
 				],
 				"ivs": {
 					"hp": 31,
@@ -16725,17 +16749,17 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 4,
-				"species": "Swoobat",
+				"species": "Xatu",
 				"gender": "M",
 				"level": 68,
-				"ability": "Simple",
-				"item": "Colbur Berry",
+				"ability": "Magic Bounce",
+				"item": "Lum Berry",
 				"nature": "Timid",
 				"moves": [
-					"Stored Power",
+					"Psychic",
 					"Air Slash",
-					"Heat Wave",
-					"Roost"
+					"Light Screen",
+					"Protect"
 				],
 				"ivs": {
 					"hp": 31,
@@ -16748,17 +16772,17 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 5,
-				"species": "Mudsdale",
+				"species": "Donphan",
 				"gender": "M",
 				"level": 68,
-				"ability": "Stamina",
-				"item": "Assault Vest",
+				"ability": "Sturdy",
+				"item": "Sitrus Berry",
 				"nature": "Adamant",
 				"moves": [
 					"High Horsepower",
-					"Body Press",
-					"Heavy Slam",
-					"Rock Slide"
+					"Rock Slide",
+					"Ice Shard",
+					"Protect"
 				],
 				"ivs": {
 					"hp": 31,
@@ -16766,7 +16790,7 @@ var TRAINERDEX = [
 					"df": 31,
 					"sa": 31,
 					"sd": 31,
-					"sp": 0
+					"sp": 31
 				}
 			},
 			{
@@ -16779,9 +16803,9 @@ var TRAINERDEX = [
 				"nature": "Jolly",
 				"moves": [
 					"Crunch",
-					"Earthquake",
+					"High Horsepower",
 					"Rock Slide",
-					"Sucker Punch"
+					"Snarl"
 				],
 				"ivs": {
 					"hp": 31,
@@ -16801,17 +16825,17 @@ var TRAINERDEX = [
 		"pokemon": [
 			{
 				"slot": 1,
-				"species": "Calyrex-Ice",
-				"gender": "N",
+				"species": "Slowking",
+				"gender": "F",
 				"level": 70,
-				"ability": "As One (Glastrier)",
+				"ability": "Own Tempo",
 				"item": "Mental Herb",
-				"nature": "Brave",
+				"nature": "Sassy",
 				"moves": [
 					"Trick Room",
-					"Glacial Lance",
-					"High Horsepower",
-					"Zen Headbutt"
+					"Psychic",
+					"Hydro Pump",
+					"Helping Hand"
 				],
 				"ivs": {
 					"hp": 31,
@@ -16819,7 +16843,7 @@ var TRAINERDEX = [
 					"df": 31,
 					"sa": 31,
 					"sd": 31,
-					"sp": 0
+					"sp": 31
 				}
 			},
 			{
@@ -16893,17 +16917,17 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 5,
-				"species": "Scizor",
+				"species": "Scizor-Mega",
 				"gender": "F",
 				"level": 70,
-				"ability": "Light Metal",
-				"item": "Occa Berry",
-				"nature": "Adamant",
+				"ability": "Technician",
+				"item": "Scizorite",
+				"nature": "Brave",
 				"moves": [
 					"Bullet Punch",
 					"Bug Bite",
 					"Swords Dance",
-					"Roost"
+					"Protect"
 				],
 				"ivs": {
 					"hp": 31,
@@ -16911,7 +16935,7 @@ var TRAINERDEX = [
 					"df": 31,
 					"sa": 31,
 					"sd": 31,
-					"sp": 0
+					"sp": 31
 				}
 			},
 			{
@@ -16935,6 +16959,9 @@ var TRAINERDEX = [
 					"sa": 31,
 					"sd": 31,
 					"sp": 0
+				},
+				"metadata": {
+					"gigantamax": true
 				}
 			}
 		]
@@ -17015,17 +17042,17 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 4,
-				"species": "Zacian",
+				"species": "Xerneas",
 				"gender": "N",
 				"level": 75,
-				"ability": "Intrepid Sword",
-				"item": "Babiri Berry",
-				"nature": "Jolly",
+				"ability": "Fairy Aura",
+				"item": "Power Herb",
+				"nature": "Modest",
 				"moves": [
-					"Play Rough",
-					"Close Combat",
-					"Wild Charge",
-					"Psychic Fangs"
+					"Geomancy",
+					"Moonblast",
+					"Thunderbolt",
+					"Psyshock"
 				],
 				"ivs": {
 					"hp": 31,
@@ -17038,17 +17065,17 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 5,
-				"species": "Xerneas",
-				"gender": "N",
+				"species": "Gardevoir-Mega",
+				"gender": "M",
 				"level": 75,
-				"ability": "Fairy Aura",
-				"item": "Power Herb",
-				"nature": "Modest",
+				"ability": "Pixilate",
+				"item": "Gardevoirite",
+				"nature": "Timid",
 				"moves": [
-					"Geomancy",
-					"Moonblast",
-					"Thunderbolt",
-					"Psyshock"
+					"Hyper Voice",
+					"Psyshock",
+					"Mystical Fire",
+					"Protect"
 				],
 				"ivs": {
 					"hp": 31,
@@ -17080,6 +17107,9 @@ var TRAINERDEX = [
 					"sa": 31,
 					"sd": 31,
 					"sp": 0
+				},
+				"metadata": {
+					"gigantamax": true
 				}
 			}
 		]
@@ -17091,11 +17121,11 @@ var TRAINERDEX = [
 		"pokemon": [
 			{
 				"slot": 1,
-				"species": "Kyogre",
+				"species": "Kyogre-Primal",
 				"gender": "N",
 				"level": 75,
-				"ability": "Drizzle",
-				"item": "Choice Specs",
+				"ability": "Primordial Sea",
+				"item": "Blue Orb",
 				"nature": "Modest",
 				"moves": [
 					"Water Spout",
@@ -17160,17 +17190,17 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 4,
-				"species": "Swampert",
+				"species": "Swampert-Mega",
 				"gender": "M",
 				"level": 75,
-				"ability": "Damp",
-				"item": "Life Orb",
+				"ability": "Swift Swim",
+				"item": "Swampertite",
 				"nature": "Adamant",
 				"moves": [
 					"Liquidation",
-					"Earthquake",
+					"High Horsepower",
 					"Ice Punch",
-					"Power-Up Punch"
+					"Protect"
 				],
 				"ivs": {
 					"hp": 31,
@@ -17183,17 +17213,17 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 5,
-				"species": "Palkia-Origin",
-				"gender": "N",
+				"species": "Feraligatr",
+				"gender": "M",
 				"level": 75,
-				"ability": "Pressure",
-				"item": "Lustrous Orb",
-				"nature": "Timid",
+				"ability": "Sheer Force",
+				"item": "Sitrus Berry",
+				"nature": "Adamant",
 				"moves": [
-					"Spacial Rend",
-					"Hydro Pump",
-					"Thunder",
-					"Aura Sphere"
+					"Liquidation",
+					"Crunch",
+					"Ice Fang",
+					"Aqua Jet"
 				],
 				"ivs": {
 					"hp": 31,
@@ -17225,6 +17255,9 @@ var TRAINERDEX = [
 					"sa": 31,
 					"sd": 31,
 					"sp": 31
+				},
+				"metadata": {
+					"gigantamax": true
 				}
 			}
 		]
@@ -17236,17 +17269,17 @@ var TRAINERDEX = [
 		"pokemon": [
 			{
 				"slot": 1,
-				"species": "Kommo-o",
+				"species": "Annihilape",
 				"gender": "M",
 				"level": 75,
-				"ability": "Bulletproof",
-				"item": "Throat Spray",
-				"nature": "Timid",
+				"ability": "Defiant",
+				"item": "Leftovers",
+				"nature": "Adamant",
 				"moves": [
-					"Clangorous Soul",
-					"Clanging Scales",
-					"Aura Sphere",
-					"Flamethrower"
+					"Drain Punch",
+					"Shadow Claw",
+					"Ice Punch",
+					"Protect"
 				],
 				"ivs": {
 					"hp": 31,
@@ -17259,17 +17292,17 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 2,
-				"species": "Zapdos-Galar",
-				"gender": "N",
+				"species": "Hawlucha-Mega",
+				"gender": "M",
 				"level": 75,
-				"ability": "Defiant",
-				"item": "Choice Band",
+				"ability": "No Guard",
+				"item": "Hawluchanite",
 				"nature": "Jolly",
 				"moves": [
-					"Thunderous Kick",
+					"High Jump Kick",
 					"Brave Bird",
 					"U-turn",
-					"Throat Chop"
+					"Protect"
 				],
 				"ivs": {
 					"hp": 31,
@@ -17286,13 +17319,13 @@ var TRAINERDEX = [
 				"gender": "N",
 				"level": 75,
 				"ability": "Justified",
-				"item": "Shuca Berry",
+				"item": "Sitrus Berry",
 				"nature": "Jolly",
 				"moves": [
 					"Sacred Sword",
 					"Iron Head",
 					"Thunder Wave",
-					"Volt Switch"
+					"Quick Guard"
 				],
 				"ivs": {
 					"hp": 31,
@@ -17305,17 +17338,17 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 4,
-				"species": "Blaziken",
-				"gender": "M",
+				"species": "Iron Valiant",
+				"gender": "N",
 				"level": 75,
-				"ability": "Speed Boost",
+				"ability": "Quark Drive",
 				"item": "Life Orb",
-				"nature": "Jolly",
+				"nature": "Naive",
 				"moves": [
-					"Protect",
-					"Flare Blitz",
+					"Moonblast",
 					"Close Combat",
-					"Thunder Punch"
+					"Knock Off",
+					"Protect"
 				],
 				"ivs": {
 					"hp": 31,
@@ -17328,17 +17361,17 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 5,
-				"species": "Zamazenta",
-				"gender": "N",
+				"species": "Infernape",
+				"gender": "M",
 				"level": 75,
-				"ability": "Dauntless Shield",
-				"item": "Assault Vest",
+				"ability": "Iron Fist",
+				"item": "Focus Sash",
 				"nature": "Jolly",
 				"moves": [
-					"Close Combat",
-					"Crunch",
-					"Wild Charge",
-					"Psychic Fangs"
+					"Fake Out",
+					"Fire Punch",
+					"Mach Punch",
+					"U-turn"
 				],
 				"ivs": {
 					"hp": 31,
@@ -17370,6 +17403,9 @@ var TRAINERDEX = [
 					"sa": 31,
 					"sd": 31,
 					"sp": 31
+				},
+				"metadata": {
+					"gigantamax": true
 				}
 			}
 		]
@@ -17381,17 +17417,17 @@ var TRAINERDEX = [
 		"pokemon": [
 			{
 				"slot": 1,
-				"species": "Turtonator",
-				"gender": "F",
+				"species": "Baxcalibur-Mega",
+				"gender": "M",
 				"level": 75,
-				"ability": "Shell Armor",
-				"item": "Leftovers",
-				"nature": "Bold",
+				"ability": "Thermal Exchange",
+				"item": "Baxcalibrite",
+				"nature": "Adamant",
 				"moves": [
-					"Stealth Rock",
-					"Shell Trap",
-					"Dragon Tail",
-					"Flamethrower"
+					"Icicle Crash",
+					"Dragon Claw",
+					"High Horsepower",
+					"Protect"
 				],
 				"ivs": {
 					"hp": 31,
@@ -17424,17 +17460,17 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 3,
-				"species": "Naganadel",
-				"gender": "N",
+				"species": "Archaludon",
+				"gender": "F",
 				"level": 75,
-				"ability": "Beast Boost",
-				"item": "Life Orb",
-				"nature": "Timid",
+				"ability": "Stamina",
+				"item": "Assault Vest",
+				"nature": "Modest",
 				"moves": [
-					"Nasty Plot",
-					"Sludge Wave",
+					"Flash Cannon",
 					"Draco Meteor",
-					"Flamethrower"
+					"Body Press",
+					"Thunderbolt"
 				],
 				"ivs": {
 					"hp": 31,
@@ -17447,17 +17483,17 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 4,
-				"species": "Giratina-Origin",
+				"species": "Naganadel",
 				"gender": "N",
 				"level": 75,
-				"ability": "Levitate",
-				"item": "Griseous Orb",
-				"nature": "Adamant",
+				"ability": "Beast Boost",
+				"item": "Life Orb",
+				"nature": "Timid",
 				"moves": [
-					"Shadow Force",
-					"Dragon Claw",
-					"Earthquake",
-					"Will-O-Wisp"
+					"Draco Meteor",
+					"Sludge Bomb",
+					"Flamethrower",
+					"Protect"
 				],
 				"ivs": {
 					"hp": 31,
@@ -17470,17 +17506,17 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 5,
-				"species": "Rayquaza",
+				"species": "Giratina-Origin",
 				"gender": "N",
 				"level": 75,
-				"ability": "Air Lock",
-				"item": "Lum Berry",
-				"nature": "Jolly",
+				"ability": "Levitate",
+				"item": "Griseous Orb",
+				"nature": "Adamant",
 				"moves": [
-					"Dragon Dance",
-					"Dragon Ascent",
-					"Earthquake",
-					"Extreme Speed"
+					"Poltergeist",
+					"Dragon Claw",
+					"Tailwind",
+					"Protect"
 				],
 				"ivs": {
 					"hp": 31,
@@ -17512,6 +17548,9 @@ var TRAINERDEX = [
 					"sa": 31,
 					"sd": 31,
 					"sp": 31
+				},
+				"metadata": {
+					"gigantamax": true
 				}
 			}
 		]
@@ -17564,22 +17603,22 @@ var TRAINERDEX = [
 					"df": 31,
 					"sa": 31,
 					"sd": 31,
-					"sp": 0
+					"sp": 31
 				}
 			},
 			{
 				"slot": 3,
-				"species": "Metagross",
+				"species": "Metagross-Mega",
 				"gender": "N",
 				"level": 80,
-				"ability": "Light Metal",
-				"item": "Choice Band",
-				"nature": "Jolly",
+				"ability": "Tough Claws",
+				"item": "Metagrossite",
+				"nature": "Brave",
 				"moves": [
 					"Meteor Mash",
 					"Zen Headbutt",
-					"Earthquake",
-					"Bullet Punch"
+					"Bullet Punch",
+					"Protect"
 				],
 				"ivs": {
 					"hp": 31,
@@ -17587,7 +17626,7 @@ var TRAINERDEX = [
 					"df": 31,
 					"sa": 31,
 					"sd": 31,
-					"sp": 0
+					"sp": 31
 				}
 			},
 			{
@@ -17600,7 +17639,7 @@ var TRAINERDEX = [
 				"nature": "Quiet",
 				"moves": [
 					"Trick Room",
-					"Roar of Time",
+					"Draco Meteor",
 					"Flash Cannon",
 					"Earth Power"
 				],
@@ -17610,22 +17649,22 @@ var TRAINERDEX = [
 					"df": 31,
 					"sa": 31,
 					"sd": 31,
-					"sp": 0
+					"sp": 31
 				}
 			},
 			{
 				"slot": 5,
-				"species": "Necrozma-Dusk-Mane",
-				"gender": "N",
+				"species": "Excadrill",
+				"gender": "M",
 				"level": 80,
-				"ability": "Prism Armor",
-				"item": "Weakness Policy",
-				"nature": "Adamant",
+				"ability": "Mold Breaker",
+				"item": "Shuca Berry",
+				"nature": "Jolly",
 				"moves": [
-					"Sunsteel Strike",
-					"Photon Geyser",
-					"Earthquake",
-					"Morning Sun"
+					"High Horsepower",
+					"Iron Head",
+					"Rock Slide",
+					"Rapid Spin"
 				],
 				"ivs": {
 					"hp": 31,
@@ -17633,7 +17672,7 @@ var TRAINERDEX = [
 					"df": 31,
 					"sa": 31,
 					"sd": 31,
-					"sp": 0
+					"sp": 31
 				}
 			},
 			{
@@ -17657,6 +17696,9 @@ var TRAINERDEX = [
 					"sa": 31,
 					"sd": 31,
 					"sp": 0
+				},
+				"metadata": {
+					"gigantamax": true
 				}
 			}
 		]
@@ -17669,11 +17711,11 @@ var TRAINERDEX = [
 		"pokemon": [
 			{
 				"slot": 1,
-				"species": "Groudon",
+				"species": "Groudon-Primal",
 				"gender": "N",
 				"level": 85,
-				"ability": "Drought",
-				"item": "Shuca Berry",
+				"ability": "Desolate Land",
+				"item": "Red Orb",
 				"nature": "Adamant",
 				"moves": [
 					"Precipice Blades",
@@ -17692,17 +17734,17 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 2,
-				"species": "Victini",
+				"species": "Gouging Fire",
 				"gender": "N",
 				"level": 85,
-				"ability": "Victory Star",
+				"ability": "Protosynthesis",
 				"item": "Choice Scarf",
 				"nature": "Jolly",
 				"moves": [
-					"V-create",
-					"Bolt Strike",
-					"Zen Headbutt",
-					"U-turn"
+					"Flare Blitz",
+					"Dragon Claw",
+					"Earthquake",
+					"Crunch"
 				],
 				"ivs": {
 					"hp": 31,
@@ -17715,12 +17757,12 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 3,
-				"species": "Kangaskhan",
+				"species": "Kangaskhan-Mega",
 				"gender": "F",
 				"level": 85,
-				"ability": "Inner Focus",
-				"item": "Protective Pads",
-				"nature": "Jolly",
+				"ability": "Parental Bond",
+				"item": "Kangaskhanite",
+				"nature": "Adamant",
 				"moves": [
 					"Fake Out",
 					"Double-Edge",
@@ -17761,17 +17803,17 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 5,
-				"species": "Cinderace",
+				"species": "Typhlosion-Hisui",
 				"gender": "M",
 				"level": 85,
-				"ability": "Libero",
+				"ability": "Blaze",
 				"item": "Life Orb",
-				"nature": "Jolly",
+				"nature": "Timid",
 				"moves": [
-					"Pyro Ball",
-					"High Jump Kick",
-					"Gunk Shot",
-					"U-turn"
+					"Flamethrower",
+					"Shadow Ball",
+					"Scorching Sands",
+					"Solar Beam"
 				],
 				"ivs": {
 					"hp": 31,
@@ -17784,11 +17826,11 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 6,
-				"species": "Charizard",
+				"species": "Charizard-Mega-Y",
 				"gender": "M",
 				"level": 85,
 				"ability": "Drought",
-				"item": "Heavy-Duty Boots",
+				"item": "Charizardite Y",
 				"nature": "Timid",
 				"moves": [
 					"Blast Burn",
@@ -17803,6 +17845,9 @@ var TRAINERDEX = [
 					"sa": 31,
 					"sd": 31,
 					"sp": 31
+				},
+				"metadata": {
+					"gigantamax": true
 				}
 			}
 		]
@@ -17815,11 +17860,11 @@ var TRAINERDEX = [
 		"pokemon": [
 			{
 				"slot": 1,
-				"species": "Groudon",
+				"species": "Groudon-Primal",
 				"gender": "N",
 				"level": 85,
-				"ability": "Drought",
-				"item": "Shuca Berry",
+				"ability": "Desolate Land",
+				"item": "Red Orb",
 				"nature": "Adamant",
 				"moves": [
 					"Precipice Blades",
@@ -17838,17 +17883,17 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 2,
-				"species": "Victini",
+				"species": "Gouging Fire",
 				"gender": "N",
 				"level": 85,
-				"ability": "Victory Star",
+				"ability": "Protosynthesis",
 				"item": "Choice Scarf",
 				"nature": "Jolly",
 				"moves": [
-					"V-create",
-					"Bolt Strike",
-					"Zen Headbutt",
-					"U-turn"
+					"Flare Blitz",
+					"Dragon Claw",
+					"Earthquake",
+					"Crunch"
 				],
 				"ivs": {
 					"hp": 31,
@@ -17861,12 +17906,12 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 3,
-				"species": "Kangaskhan",
+				"species": "Kangaskhan-Mega",
 				"gender": "F",
 				"level": 85,
-				"ability": "Inner Focus",
-				"item": "Protective Pads",
-				"nature": "Jolly",
+				"ability": "Parental Bond",
+				"item": "Kangaskhanite",
+				"nature": "Adamant",
 				"moves": [
 					"Fake Out",
 					"Double-Edge",
@@ -17907,17 +17952,17 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 5,
-				"species": "Inteleon",
+				"species": "Primarina",
 				"gender": "M",
 				"level": 85,
-				"ability": "Sniper",
-				"item": "Scope Lens",
-				"nature": "Timid",
+				"ability": "Torrent",
+				"item": "Throat Spray",
+				"nature": "Modest",
 				"moves": [
-					"Snipe Shot",
+					"Sparkling Aria",
+					"Moonblast",
 					"Ice Beam",
-					"Dark Pulse",
-					"U-turn"
+					"Energy Ball"
 				],
 				"ivs": {
 					"hp": 31,
@@ -17930,11 +17975,11 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 6,
-				"species": "Charizard",
+				"species": "Charizard-Mega-Y",
 				"gender": "M",
 				"level": 85,
 				"ability": "Drought",
-				"item": "Heavy-Duty Boots",
+				"item": "Charizardite Y",
 				"nature": "Timid",
 				"moves": [
 					"Blast Burn",
@@ -17949,6 +17994,9 @@ var TRAINERDEX = [
 					"sa": 31,
 					"sd": 31,
 					"sp": 31
+				},
+				"metadata": {
+					"gigantamax": true
 				}
 			}
 		]
@@ -17961,11 +18009,11 @@ var TRAINERDEX = [
 		"pokemon": [
 			{
 				"slot": 1,
-				"species": "Groudon",
+				"species": "Groudon-Primal",
 				"gender": "N",
 				"level": 85,
-				"ability": "Drought",
-				"item": "Shuca Berry",
+				"ability": "Desolate Land",
+				"item": "Red Orb",
 				"nature": "Adamant",
 				"moves": [
 					"Precipice Blades",
@@ -17984,17 +18032,17 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 2,
-				"species": "Victini",
+				"species": "Gouging Fire",
 				"gender": "N",
 				"level": 85,
-				"ability": "Victory Star",
+				"ability": "Protosynthesis",
 				"item": "Choice Scarf",
 				"nature": "Jolly",
 				"moves": [
-					"V-create",
-					"Bolt Strike",
-					"Zen Headbutt",
-					"U-turn"
+					"Flare Blitz",
+					"Dragon Claw",
+					"Earthquake",
+					"Crunch"
 				],
 				"ivs": {
 					"hp": 31,
@@ -18007,12 +18055,12 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 3,
-				"species": "Kangaskhan",
+				"species": "Kangaskhan-Mega",
 				"gender": "F",
 				"level": 85,
-				"ability": "Inner Focus",
-				"item": "Protective Pads",
-				"nature": "Jolly",
+				"ability": "Parental Bond",
+				"item": "Kangaskhanite",
+				"nature": "Adamant",
 				"moves": [
 					"Fake Out",
 					"Double-Edge",
@@ -18053,17 +18101,17 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 5,
-				"species": "Rillaboom",
+				"species": "Torterra",
 				"gender": "M",
 				"level": 85,
-				"ability": "Grassy Surge",
-				"item": "Choice Band",
+				"ability": "Shell Armor",
+				"item": "Yache Berry",
 				"nature": "Adamant",
 				"moves": [
-					"Grassy Glide",
 					"Wood Hammer",
 					"High Horsepower",
-					"U-turn"
+					"Stone Edge",
+					"Synthesis"
 				],
 				"ivs": {
 					"hp": 31,
@@ -18076,11 +18124,11 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 6,
-				"species": "Charizard",
+				"species": "Charizard-Mega-Y",
 				"gender": "M",
 				"level": 85,
 				"ability": "Drought",
-				"item": "Heavy-Duty Boots",
+				"item": "Charizardite Y",
 				"nature": "Timid",
 				"moves": [
 					"Blast Burn",
@@ -18095,6 +18143,9 @@ var TRAINERDEX = [
 					"sa": 31,
 					"sd": 31,
 					"sp": 31
+				},
+				"metadata": {
+					"gigantamax": true
 				}
 			}
 		]
@@ -18107,17 +18158,17 @@ var TRAINERDEX = [
 		"pokemon": [
 			{
 				"slot": 1,
-				"species": "Snorlax",
+				"species": "Dubwool",
 				"gender": "M",
-				"level": 70,
-				"ability": "Thick Fat",
-				"item": "Assault Vest",
+				"level": 50,
+				"ability": "Bulletproof",
+				"item": "Leftovers",
 				"nature": "Adamant",
 				"moves": [
+					"Cotton Guard",
+					"Reversal",
 					"Body Slam",
-					"High Horsepower",
-					"Crunch",
-					"Heavy Slam"
+					"Zen Headbutt"
 				],
 				"ivs": {
 					"hp": 31,
@@ -18126,21 +18177,29 @@ var TRAINERDEX = [
 					"sa": 31,
 					"sd": 31,
 					"sp": 31
+				},
+				"evs": {
+					"hp": 0,
+					"at": 126,
+					"df": 126,
+					"sa": 0,
+					"sd": 3,
+					"sp": 0
 				}
 			},
 			{
 				"slot": 2,
-				"species": "Corviknight",
+				"species": "Staraptor-Mega",
 				"gender": "M",
-				"level": 70,
-				"ability": "Mirror Armor",
-				"item": "Sitrus Berry",
-				"nature": "Careful",
+				"level": 50,
+				"ability": "Contrary",
+				"item": "Staraptite",
+				"nature": "Jolly",
 				"moves": [
 					"Brave Bird",
-					"Iron Head",
+					"Superpower",
 					"Tailwind",
-					"Taunt"
+					"U-turn"
 				],
 				"ivs": {
 					"hp": 31,
@@ -18153,17 +18212,17 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 3,
-				"species": "Inteleon",
+				"species": "Primarina",
 				"gender": "M",
-				"level": 70,
-				"ability": "Sniper",
-				"item": "Scope Lens",
-				"nature": "Timid",
+				"level": 50,
+				"ability": "Torrent",
+				"item": "Mystic Water",
+				"nature": "Modest",
 				"moves": [
-					"Snipe Shot",
-					"Ice Beam",
-					"Dark Pulse",
-					"Air Slash"
+					"Scald",
+					"Moonblast",
+					"Icy Wind",
+					"Light Screen"
 				],
 				"ivs": {
 					"hp": 31,
@@ -18176,17 +18235,17 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 4,
-				"species": "Rillaboom",
+				"species": "Torterra",
 				"gender": "M",
-				"level": 70,
-				"ability": "Grassy Surge",
-				"item": "Grassy Seed",
+				"level": 50,
+				"ability": "Shell Armor",
+				"item": "Soft Sand",
 				"nature": "Adamant",
 				"moves": [
-					"Fake Out",
-					"Grassy Glide",
-					"Wood Hammer",
-					"Knock Off"
+					"Seed Bomb",
+					"High Horsepower",
+					"Reflect",
+					"Rock Slide"
 				],
 				"ivs": {
 					"hp": 31,
@@ -18199,17 +18258,1298 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 5,
-				"species": "Cinderace",
+				"species": "Typhlosion-Hisui",
 				"gender": "M",
-				"level": 70,
-				"ability": "Libero",
-				"item": "Life Orb",
+				"level": 50,
+				"ability": "Blaze",
+				"item": "Spell Tag",
+				"nature": "Modest",
+				"moves": [
+					"Flamethrower",
+					"Shadow Ball",
+					"Snarl",
+					"Will-O-Wisp"
+				],
+				"ivs": {
+					"hp": 31,
+					"at": 31,
+					"df": 31,
+					"sa": 31,
+					"sd": 31,
+					"sp": 31
+				}
+			}
+		]
+	},
+	{
+		"id": "trainer-sword-4",
+		"area": "Postwick",
+		"trainer": "Hop Opening vs Turtwig",
+		"battleType": "Single",
+		"pokemon": [
+			{
+				"slot": 1,
+				"species": "Wooloo",
+				"gender": "M",
+				"level": 3,
+				"ability": "Run Away",
+				"nature": "Adamant",
+				"moves": [
+					"Tackle"
+				],
+				"ivs": {
+					"hp": 31,
+					"at": 31,
+					"df": 31,
+					"sa": 31,
+					"sd": 31,
+					"sp": 31
+				}
+			},
+			{
+				"slot": 2,
+				"species": "Popplio",
+				"gender": "F",
+				"level": 5,
+				"ability": "Torrent",
+				"nature": "Modest",
+				"moves": [
+					"Pound",
+					"Growl"
+				],
+				"ivs": {
+					"hp": 31,
+					"at": 31,
+					"df": 31,
+					"sa": 31,
+					"sd": 31,
+					"sp": 31
+				}
+			}
+		]
+	},
+	{
+		"id": "trainer-sword-5",
+		"area": "Postwick",
+		"trainer": "Hop Opening vs Cyndaquil",
+		"battleType": "Single",
+		"pokemon": [
+			{
+				"slot": 1,
+				"species": "Wooloo",
+				"gender": "M",
+				"level": 3,
+				"ability": "Run Away",
+				"nature": "Adamant",
+				"moves": [
+					"Tackle"
+				],
+				"ivs": {
+					"hp": 31,
+					"at": 31,
+					"df": 31,
+					"sa": 31,
+					"sd": 31,
+					"sp": 31
+				}
+			},
+			{
+				"slot": 2,
+				"species": "Turtwig",
+				"gender": "M",
+				"level": 5,
+				"ability": "Shell Armor",
+				"nature": "Adamant",
+				"moves": [
+					"Tackle",
+					"Withdraw"
+				],
+				"ivs": {
+					"hp": 31,
+					"at": 31,
+					"df": 31,
+					"sa": 31,
+					"sd": 31,
+					"sp": 31
+				}
+			}
+		]
+	},
+	{
+		"id": "trainer-sword-6",
+		"area": "Postwick",
+		"trainer": "Hop Opening vs Popplio",
+		"battleType": "Single",
+		"pokemon": [
+			{
+				"slot": 1,
+				"species": "Wooloo",
+				"gender": "M",
+				"level": 3,
+				"ability": "Run Away",
+				"nature": "Adamant",
+				"moves": [
+					"Tackle"
+				],
+				"ivs": {
+					"hp": 31,
+					"at": 31,
+					"df": 31,
+					"sa": 31,
+					"sd": 31,
+					"sp": 31
+				}
+			},
+			{
+				"slot": 2,
+				"species": "Cyndaquil",
+				"gender": "M",
+				"level": 5,
+				"ability": "Blaze",
+				"nature": "Modest",
+				"moves": [
+					"Tackle",
+					"Leer"
+				],
+				"ivs": {
+					"hp": 31,
+					"at": 31,
+					"df": 31,
+					"sa": 31,
+					"sd": 31,
+					"sp": 31
+				}
+			}
+		]
+	},
+	{
+		"id": "trainer-sword-304",
+		"area": "Wild Area",
+		"trainer": "Pokémon Breeder Chloe (before Motostoke)",
+		"battleType": "Single",
+		"pokemon": [
+			{
+				"slot": 1,
+				"species": "Riolu",
+				"gender": "M",
+				"level": 15,
+				"ability": "Inner Focus",
+				"item": "Black Belt",
+				"nature": "Adamant",
+				"moves": [
+					"Force Palm",
+					"Quick Attack",
+					"Rock Tomb",
+					"Work Up"
+				],
+				"ivs": {
+					"hp": 31,
+					"at": 31,
+					"df": 31,
+					"sa": 31,
+					"sd": 31,
+					"sp": 31
+				},
+				"evs": {
+					"hp": 0,
+					"at": 252,
+					"df": 6,
+					"sa": 0,
+					"sd": 0,
+					"sp": 252
+				}
+			},
+			{
+				"slot": 2,
+				"species": "Spheal",
+				"gender": "F",
+				"level": 15,
+				"ability": "Thick Fat",
+				"item": "Berry Juice",
+				"nature": "Modest",
+				"moves": [
+					"Powder Snow",
+					"Water Gun",
+					"Yawn",
+					"Defense Curl"
+				],
+				"ivs": {
+					"hp": 31,
+					"at": 31,
+					"df": 31,
+					"sa": 31,
+					"sd": 31,
+					"sp": 31
+				}
+			},
+			{
+				"slot": 3,
+				"species": "Ralts",
+				"gender": "F",
+				"level": 15,
+				"ability": "Trace",
+				"item": "Twisted Spoon",
+				"nature": "Modest",
+				"moves": [
+					"Confusion",
+					"Disarming Voice",
+					"Reflect",
+					"Shadow Sneak"
+				],
+				"ivs": {
+					"hp": 31,
+					"at": 31,
+					"df": 31,
+					"sa": 31,
+					"sd": 31,
+					"sp": 31
+				},
+				"evs": {
+					"hp": 0,
+					"at": 0,
+					"df": 0,
+					"sa": 252,
+					"sd": 252,
+					"sp": 6
+				}
+			},
+			{
+				"slot": 4,
+				"species": "Turtwig",
+				"gender": "M",
+				"level": 15,
+				"ability": "Overgrow",
+				"item": "Miracle Seed",
+				"nature": "Adamant",
+				"moves": [
+					"Razor Leaf",
+					"Bite",
+					"Withdraw",
+					"Tackle"
+				],
+				"ivs": {
+					"hp": 31,
+					"at": 31,
+					"df": 31,
+					"sa": 31,
+					"sd": 31,
+					"sp": 31
+				}
+			},
+			{
+				"slot": 5,
+				"species": "Cyndaquil",
+				"gender": "M",
+				"level": 15,
+				"ability": "Blaze",
+				"item": "Charcoal",
+				"nature": "Modest",
+				"moves": [
+					"Ember",
+					"Quick Attack",
+					"Swift",
+					"Leer"
+				],
+				"ivs": {
+					"hp": 31,
+					"at": 31,
+					"df": 31,
+					"sa": 31,
+					"sd": 31,
+					"sp": 31
+				}
+			},
+			{
+				"slot": 6,
+				"species": "Popplio",
+				"gender": "M",
+				"level": 15,
+				"ability": "Torrent",
+				"item": "Mystic Water",
+				"nature": "Modest",
+				"moves": [
+					"Water Pulse",
+					"Disarming Voice",
+					"Aqua Jet",
+					"Growl"
+				],
+				"ivs": {
+					"hp": 31,
+					"at": 31,
+					"df": 31,
+					"sa": 31,
+					"sd": 31,
+					"sp": 31
+				}
+			}
+		]
+	},
+	{
+		"id": "trainer-sword-241",
+		"area": "Motostoke Café",
+		"trainer": "Café Master Dwight (before Milo)",
+		"battleType": "Single",
+		"pokemon": [
+			{
+				"slot": 1,
+				"species": "Combee",
+				"gender": "F",
+				"level": 10,
+				"ability": "Honey Gather",
+				"nature": "Timid",
+				"moves": [
+					"Sweet Scent",
+					"Gust",
+					"Struggle Bug",
+					"Bug Bite"
+				],
+				"ivs": {
+					"hp": 0,
+					"at": 0,
+					"df": 0,
+					"sa": 0,
+					"sd": 0,
+					"sp": 0
+				}
+			}
+		]
+	},
+	{
+		"id": "trainer-sword-242",
+		"area": "Motostoke Café",
+		"trainer": "Café Master Dwight (after Milo)",
+		"battleType": "Double",
+		"pokemon": [
+			{
+				"slot": 1,
+				"species": "Vanilluxe",
+				"gender": "M",
+				"level": 26,
+				"ability": "Snow Warning",
+				"item": "Light Clay",
+				"nature": "Timid",
+				"moves": [
+					"Aurora Veil",
+					"Blizzard",
+					"Freeze-Dry",
+					"Protect"
+				],
+				"ivs": {
+					"hp": 31,
+					"at": 31,
+					"df": 31,
+					"sa": 31,
+					"sd": 31,
+					"sp": 31
+				}
+			},
+			{
+				"slot": 2,
+				"species": "Slurpuff",
+				"gender": "F",
+				"level": 26,
+				"ability": "Unburden",
+				"item": "Sitrus Berry",
+				"nature": "Adamant",
+				"moves": [
+					"Belly Drum",
+					"Play Rough",
+					"Drain Punch",
+					"Protect"
+				],
+				"ivs": {
+					"hp": 31,
+					"at": 31,
+					"df": 31,
+					"sa": 31,
+					"sd": 31,
+					"sp": 31
+				}
+			},
+			{
+				"slot": 3,
+				"species": "Appletun",
+				"gender": "M",
+				"level": 25,
+				"ability": "Thick Fat",
+				"item": "Leftovers",
+				"nature": "Calm",
+				"moves": [
+					"Apple Acid",
+					"Dragon Pulse",
+					"Recover",
+					"Protect"
+				],
+				"ivs": {
+					"hp": 31,
+					"at": 31,
+					"df": 31,
+					"sa": 31,
+					"sd": 31,
+					"sp": 31
+				}
+			},
+			{
+				"slot": 4,
+				"species": "Alcremie",
+				"gender": "F",
+				"level": 27,
+				"ability": "Aroma Veil",
+				"item": "Babiri Berry",
+				"nature": "Modest",
+				"moves": [
+					"Decorate",
+					"Dazzling Gleam",
+					"Mystical Fire",
+					"Protect"
+				],
+				"ivs": {
+					"hp": 31,
+					"at": 31,
+					"df": 31,
+					"sa": 31,
+					"sd": 31,
+					"sp": 31
+				}
+			}
+		]
+	},
+	{
+		"id": "trainer-sword-156",
+		"area": "Galar Mine No. 2",
+		"trainer": "Hop Partner Team (Turtwig starter)",
+		"battleType": "Double",
+		"pokemon": [
+			{
+				"slot": 1,
+				"species": "Dubwool",
+				"gender": "F",
+				"level": 31,
+				"ability": "Fluffy",
+				"item": "Sitrus Berry",
+				"nature": "Adamant",
+				"moves": [
+					"Rest",
+					"Sleep Talk",
+					"Cotton Guard",
+					"Body Press"
+				],
+				"ivs": {
+					"hp": 31,
+					"at": 31,
+					"df": 31,
+					"sa": 31,
+					"sd": 31,
+					"sp": 31
+				},
+				"evs": {
+					"hp": 0,
+					"at": 86,
+					"df": 0,
+					"sa": 0,
+					"sd": 0,
+					"sp": 86
+				}
+			},
+			{
+				"slot": 2,
+				"species": "Corviknight",
+				"gender": "M",
+				"level": 31,
+				"ability": "Big Pecks",
+				"item": "Power Herb",
 				"nature": "Jolly",
 				"moves": [
-					"Pyro Ball",
-					"High Jump Kick",
-					"Sucker Punch",
+					"Roost",
+					"Sand Attack",
+					"Thief",
+					"Sky Attack"
+				],
+				"ivs": {
+					"hp": 31,
+					"at": 31,
+					"df": 31,
+					"sa": 31,
+					"sd": 31,
+					"sp": 31
+				},
+				"evs": {
+					"hp": 0,
+					"at": 86,
+					"df": 0,
+					"sa": 0,
+					"sd": 0,
+					"sp": 86
+				}
+			},
+			{
+				"slot": 3,
+				"species": "Primarina",
+				"gender": "M",
+				"level": 31,
+				"ability": "Torrent",
+				"item": "Mystic Water",
+				"nature": "Modest",
+				"moves": [
+					"Scald",
+					"Moonblast",
+					"Light Screen",
+					"Icy Wind"
+				],
+				"ivs": {
+					"hp": 31,
+					"at": 31,
+					"df": 31,
+					"sa": 31,
+					"sd": 31,
+					"sp": 31
+				}
+			}
+		]
+	},
+	{
+		"id": "trainer-sword-157",
+		"area": "Galar Mine No. 2",
+		"trainer": "Hop Partner Team (Cyndaquil starter)",
+		"battleType": "Double",
+		"pokemon": [
+			{
+				"slot": 1,
+				"species": "Dubwool",
+				"gender": "F",
+				"level": 31,
+				"ability": "Fluffy",
+				"item": "Sitrus Berry",
+				"nature": "Adamant",
+				"moves": [
+					"Rest",
+					"Sleep Talk",
+					"Cotton Guard",
+					"Body Press"
+				],
+				"ivs": {
+					"hp": 31,
+					"at": 31,
+					"df": 31,
+					"sa": 31,
+					"sd": 31,
+					"sp": 31
+				},
+				"evs": {
+					"hp": 0,
+					"at": 86,
+					"df": 0,
+					"sa": 0,
+					"sd": 0,
+					"sp": 86
+				}
+			},
+			{
+				"slot": 2,
+				"species": "Corviknight",
+				"gender": "M",
+				"level": 31,
+				"ability": "Big Pecks",
+				"item": "Power Herb",
+				"nature": "Jolly",
+				"moves": [
+					"Roost",
+					"Sand Attack",
+					"Thief",
+					"Sky Attack"
+				],
+				"ivs": {
+					"hp": 31,
+					"at": 31,
+					"df": 31,
+					"sa": 31,
+					"sd": 31,
+					"sp": 31
+				},
+				"evs": {
+					"hp": 0,
+					"at": 86,
+					"df": 0,
+					"sa": 0,
+					"sd": 0,
+					"sp": 86
+				}
+			},
+			{
+				"slot": 3,
+				"species": "Torterra",
+				"gender": "M",
+				"level": 31,
+				"ability": "Shell Armor",
+				"item": "Soft Sand",
+				"nature": "Adamant",
+				"moves": [
+					"Seed Bomb",
+					"High Horsepower",
+					"Reflect",
+					"Rock Slide"
+				],
+				"ivs": {
+					"hp": 31,
+					"at": 31,
+					"df": 31,
+					"sa": 31,
+					"sd": 31,
+					"sp": 31
+				}
+			}
+		]
+	},
+	{
+		"id": "trainer-sword-158",
+		"area": "Galar Mine No. 2",
+		"trainer": "Hop Partner Team (Popplio starter)",
+		"battleType": "Double",
+		"pokemon": [
+			{
+				"slot": 1,
+				"species": "Dubwool",
+				"gender": "F",
+				"level": 31,
+				"ability": "Fluffy",
+				"item": "Sitrus Berry",
+				"nature": "Adamant",
+				"moves": [
+					"Rest",
+					"Sleep Talk",
+					"Cotton Guard",
+					"Body Press"
+				],
+				"ivs": {
+					"hp": 31,
+					"at": 31,
+					"df": 31,
+					"sa": 31,
+					"sd": 31,
+					"sp": 31
+				},
+				"evs": {
+					"hp": 0,
+					"at": 86,
+					"df": 0,
+					"sa": 0,
+					"sd": 0,
+					"sp": 86
+				}
+			},
+			{
+				"slot": 2,
+				"species": "Corviknight",
+				"gender": "M",
+				"level": 31,
+				"ability": "Big Pecks",
+				"item": "Power Herb",
+				"nature": "Jolly",
+				"moves": [
+					"Roost",
+					"Sand Attack",
+					"Thief",
+					"Sky Attack"
+				],
+				"ivs": {
+					"hp": 31,
+					"at": 31,
+					"df": 31,
+					"sa": 31,
+					"sd": 31,
+					"sp": 31
+				},
+				"evs": {
+					"hp": 0,
+					"at": 86,
+					"df": 0,
+					"sa": 0,
+					"sd": 0,
+					"sp": 86
+				}
+			},
+			{
+				"slot": 3,
+				"species": "Typhlosion-Hisui",
+				"gender": "M",
+				"level": 31,
+				"ability": "Blaze",
+				"item": "Charcoal",
+				"nature": "Modest",
+				"moves": [
+					"Flamethrower",
+					"Scorching Sands",
+					"Snarl",
+					"Will-O-Wisp"
+				],
+				"ivs": {
+					"hp": 31,
+					"at": 31,
+					"df": 31,
+					"sa": 31,
+					"sd": 31,
+					"sp": 31
+				}
+			}
+		]
+	},
+	{
+		"id": "trainer-sword-305",
+		"area": "Wild Area",
+		"trainer": "Pokémon Breeder Chloe (after Kabu)",
+		"battleType": "Single",
+		"pokemon": [
+			{
+				"slot": 1,
+				"species": "Lucario",
+				"gender": "M",
+				"level": 35,
+				"ability": "Inner Focus",
+				"item": "Black Belt",
+				"nature": "Timid",
+				"moves": [
+					"Aura Sphere",
+					"Flash Cannon",
+					"Vacuum Wave",
+					"Dark Pulse"
+				],
+				"ivs": {
+					"hp": 31,
+					"at": 31,
+					"df": 31,
+					"sa": 31,
+					"sd": 31,
+					"sp": 31
+				}
+			},
+			{
+				"slot": 2,
+				"species": "Walrein",
+				"gender": "M",
+				"level": 35,
+				"ability": "Thick Fat",
+				"item": "Sitrus Berry",
+				"nature": "Modest",
+				"moves": [
+					"Surf",
+					"Ice Beam",
+					"Body Slam",
+					"Yawn"
+				],
+				"ivs": {
+					"hp": 31,
+					"at": 31,
+					"df": 31,
+					"sa": 31,
+					"sd": 31,
+					"sp": 31
+				}
+			},
+			{
+				"slot": 3,
+				"species": "Gardevoir",
+				"gender": "F",
+				"level": 35,
+				"ability": "Trace",
+				"item": "Twisted Spoon",
+				"nature": "Modest",
+				"moves": [
+					"Psychic",
+					"Moonblast",
+					"Reflect",
+					"Shadow Ball"
+				],
+				"ivs": {
+					"hp": 31,
+					"at": 31,
+					"df": 31,
+					"sa": 31,
+					"sd": 31,
+					"sp": 31
+				}
+			},
+			{
+				"slot": 4,
+				"species": "Primarina",
+				"gender": "M",
+				"level": 35,
+				"ability": "Torrent",
+				"item": "Mystic Water",
+				"nature": "Modest",
+				"moves": [
+					"Sparkling Aria",
+					"Moonblast",
+					"Icy Wind",
+					"Aqua Jet"
+				],
+				"ivs": {
+					"hp": 31,
+					"at": 31,
+					"df": 31,
+					"sa": 31,
+					"sd": 31,
+					"sp": 31
+				}
+			},
+			{
+				"slot": 5,
+				"species": "Torterra",
+				"gender": "M",
+				"level": 35,
+				"ability": "Overgrow",
+				"item": "Miracle Seed",
+				"nature": "Adamant",
+				"moves": [
+					"Seed Bomb",
+					"High Horsepower",
+					"Rock Slide",
+					"Leech Seed"
+				],
+				"ivs": {
+					"hp": 31,
+					"at": 31,
+					"df": 31,
+					"sa": 31,
+					"sd": 31,
+					"sp": 31
+				}
+			},
+			{
+				"slot": 6,
+				"species": "Typhlosion",
+				"gender": "M",
+				"level": 35,
+				"ability": "Blaze",
+				"item": "Charcoal",
+				"nature": "Timid",
+				"moves": [
+					"Flamethrower",
+					"Earth Power",
+					"Shadow Ball",
+					"Overheat"
+				],
+				"ivs": {
+					"hp": 31,
+					"at": 31,
+					"df": 31,
+					"sa": 31,
+					"sd": 31,
+					"sp": 31
+				}
+			}
+		]
+	},
+	{
+		"id": "trainer-sword-243",
+		"area": "Hammerlocke Café",
+		"trainer": "Café Master Bernard",
+		"battleType": "Double",
+		"pokemon": [
+			{
+				"slot": 1,
+				"species": "Vanilluxe",
+				"gender": "F",
+				"level": 37,
+				"ability": "Snow Warning",
+				"item": "Sitrus Berry",
+				"nature": "Modest",
+				"moves": [
+					"Icy Wind",
+					"Round",
+					"Flash Cannon",
+					"Protect"
+				],
+				"ivs": {
+					"hp": 31,
+					"at": 31,
+					"df": 31,
+					"sa": 31,
+					"sd": 31,
+					"sp": 31
+				}
+			},
+			{
+				"slot": 2,
+				"species": "Alcremie-Ruby-Cream-Strawberry-Sweet",
+				"gender": "F",
+				"level": 37,
+				"ability": "Sweet Veil",
+				"item": "Babiri Berry",
+				"nature": "Modest",
+				"moves": [
+					"Dazzling Gleam",
+					"Mystical Fire",
+					"Helping Hand",
+					"Recover"
+				],
+				"ivs": {
+					"hp": 15,
+					"at": 15,
+					"df": 15,
+					"sa": 15,
+					"sd": 15,
+					"sp": 15
+				}
+			}
+		]
+	},
+	{
+		"id": "trainer-sword-245",
+		"area": "Hammerlocke",
+		"trainer": "Black Belt Brian",
+		"battleType": "Single",
+		"pokemon": [
+			{
+				"slot": 1,
+				"species": "Whimsicott",
+				"gender": "F",
+				"level": 2,
+				"ability": "Prankster",
+				"item": "Focus Sash",
+				"nature": "Jolly",
+				"moves": [
+					"Endeavor",
+					"Quick Attack"
+				],
+				"ivs": {
+					"hp": 31,
+					"at": 31,
+					"df": 31,
+					"sa": 31,
+					"sd": 31,
+					"sp": 31
+				}
+			}
+		]
+	},
+	{
+		"id": "trainer-sword-178",
+		"area": "Route 9",
+		"trainer": "Swimmer Logan",
+		"battleType": "Single",
+		"pokemon": [
+			{
+				"slot": 1,
+				"species": "Wishiwashi-School",
+				"gender": "F",
+				"level": 53,
+				"ability": "Schooling",
+				"item": "Rindo Berry",
+				"nature": "Quiet",
+				"moves": [
+					"Scald",
+					"Ice Beam",
+					"Earthquake",
 					"U-turn"
+				],
+				"ivs": {
+					"hp": 31,
+					"at": 31,
+					"df": 31,
+					"sa": 31,
+					"sd": 31,
+					"sp": 31
+				}
+			},
+			{
+				"slot": 2,
+				"species": "Walrein",
+				"gender": "M",
+				"level": 53,
+				"ability": "Thick Fat",
+				"item": "Sitrus Berry",
+				"nature": "Modest",
+				"moves": [
+					"Surf",
+					"Ice Beam",
+					"Body Slam",
+					"Yawn"
+				],
+				"ivs": {
+					"hp": 31,
+					"at": 31,
+					"df": 31,
+					"sa": 31,
+					"sd": 31,
+					"sp": 31
+				}
+			}
+		]
+	},
+	{
+		"id": "trainer-sword-244",
+		"area": "Wyndon Café",
+		"trainer": "Café Master Richard",
+		"battleType": "Double",
+		"pokemon": [
+			{
+				"slot": 1,
+				"species": "Granbull",
+				"gender": "F",
+				"level": 62,
+				"ability": "Intimidate",
+				"item": "Sitrus Berry",
+				"nature": "Adamant",
+				"moves": [
+					"Play Rough",
+					"Snarl",
+					"Helping Hand",
+					"Protect"
+				],
+				"ivs": {
+					"hp": 31,
+					"at": 31,
+					"df": 31,
+					"sa": 31,
+					"sd": 31,
+					"sp": 31
+				}
+			},
+			{
+				"slot": 2,
+				"species": "Alcremie-Caramel-Swirl-Strawberry-Sweet",
+				"gender": "F",
+				"level": 63,
+				"ability": "Sweet Veil",
+				"item": "Babiri Berry",
+				"nature": "Modest",
+				"moves": [
+					"Dazzling Gleam",
+					"Recover",
+					"Psychic",
+					"Mystical Fire"
+				],
+				"ivs": {
+					"hp": 25,
+					"at": 25,
+					"df": 25,
+					"sa": 25,
+					"sd": 25,
+					"sp": 25
+				}
+			},
+			{
+				"slot": 3,
+				"species": "Polteageist",
+				"gender": "N",
+				"level": 64,
+				"ability": "Weak Armor",
+				"item": "Focus Sash",
+				"nature": "Timid",
+				"moves": [
+					"Shell Smash",
+					"Shadow Ball",
+					"Stored Power",
+					"Protect"
+				],
+				"ivs": {
+					"hp": 31,
+					"at": 31,
+					"df": 31,
+					"sa": 31,
+					"sd": 31,
+					"sp": 31
+				}
+			},
+			{
+				"slot": 4,
+				"species": "Appletun",
+				"gender": "M",
+				"level": 64,
+				"ability": "Thick Fat",
+				"item": "Leftovers",
+				"nature": "Modest",
+				"moves": [
+					"Apple Acid",
+					"Dragon Pulse",
+					"Recover",
+					"Protect"
+				],
+				"ivs": {
+					"hp": 31,
+					"at": 31,
+					"df": 31,
+					"sa": 31,
+					"sd": 31,
+					"sp": 31
+				}
+			}
+		]
+	},
+	{
+		"id": "trainer-sword-247",
+		"area": "Wyndon",
+		"trainer": "League Staff Isaac",
+		"battleType": "Single",
+		"pokemon": [
+			{
+				"slot": 1,
+				"species": "Rotom-Mow",
+				"gender": "N",
+				"level": 65,
+				"ability": "Levitate",
+				"item": "Sitrus Berry",
+				"nature": "Modest",
+				"moves": [
+					"Leaf Storm",
+					"Volt Switch",
+					"Will-O-Wisp",
+					"Hex"
+				],
+				"ivs": {
+					"hp": 31,
+					"at": 31,
+					"df": 31,
+					"sa": 31,
+					"sd": 31,
+					"sp": 31
+				},
+				"evs": {
+					"hp": 0,
+					"at": 0,
+					"df": 129,
+					"sa": 252,
+					"sd": 129,
+					"sp": 6
+				}
+			},
+			{
+				"slot": 2,
+				"species": "Rotom-Heat",
+				"gender": "N",
+				"level": 65,
+				"ability": "Levitate",
+				"item": "Charcoal",
+				"nature": "Modest",
+				"moves": [
+					"Overheat",
+					"Volt Switch",
+					"Will-O-Wisp",
+					"Hex"
+				],
+				"ivs": {
+					"hp": 31,
+					"at": 31,
+					"df": 31,
+					"sa": 31,
+					"sd": 31,
+					"sp": 31
+				},
+				"evs": {
+					"hp": 0,
+					"at": 0,
+					"df": 129,
+					"sa": 252,
+					"sd": 129,
+					"sp": 0
+				}
+			},
+			{
+				"slot": 3,
+				"species": "Rotom-Fan",
+				"gender": "N",
+				"level": 65,
+				"ability": "Levitate",
+				"item": "Magnet",
+				"nature": "Modest",
+				"moves": [
+					"Air Slash",
+					"Thunderbolt",
+					"Thunder Wave",
+					"Volt Switch"
+				],
+				"ivs": {
+					"hp": 31,
+					"at": 31,
+					"df": 31,
+					"sa": 31,
+					"sd": 31,
+					"sp": 31
+				},
+				"evs": {
+					"hp": 0,
+					"at": 0,
+					"df": 129,
+					"sa": 252,
+					"sd": 129,
+					"sp": 0
+				}
+			},
+			{
+				"slot": 4,
+				"species": "Rotom-Wash",
+				"gender": "N",
+				"level": 65,
+				"ability": "Levitate",
+				"item": "Mystic Water",
+				"nature": "Modest",
+				"moves": [
+					"Hydro Pump",
+					"Thunderbolt",
+					"Will-O-Wisp",
+					"Hex"
+				],
+				"ivs": {
+					"hp": 31,
+					"at": 31,
+					"df": 31,
+					"sa": 31,
+					"sd": 31,
+					"sp": 31
+				},
+				"evs": {
+					"hp": 0,
+					"at": 0,
+					"df": 129,
+					"sa": 252,
+					"sd": 129,
+					"sp": 0
+				}
+			},
+			{
+				"slot": 5,
+				"species": "Rotom-Frost",
+				"gender": "N",
+				"level": 65,
+				"ability": "Levitate",
+				"item": "Never-Melt Ice",
+				"nature": "Modest",
+				"moves": [
+					"Blizzard",
+					"Thunderbolt",
+					"Hex",
+					"Volt Switch"
+				],
+				"ivs": {
+					"hp": 31,
+					"at": 31,
+					"df": 31,
+					"sa": 31,
+					"sd": 31,
+					"sp": 31
+				},
+				"evs": {
+					"hp": 0,
+					"at": 0,
+					"df": 129,
+					"sa": 252,
+					"sd": 129,
+					"sp": 0
+				}
+			},
+			{
+				"slot": 6,
+				"species": "Ampharos-Mega",
+				"gender": "F",
+				"level": 65,
+				"ability": "Mold Breaker",
+				"item": "Ampharosite",
+				"nature": "Modest",
+				"moves": [
+					"Thunderbolt",
+					"Dragon Pulse",
+					"Power Gem",
+					"Protect"
 				],
 				"ivs": {
 					"hp": 31,

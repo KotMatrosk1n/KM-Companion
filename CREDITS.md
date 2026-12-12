@@ -84,6 +84,8 @@ Official Dex illustrations, Legends: Z-A menu icons, and Legends: Z-A and Scarle
 
 Trainer ability and held item descriptions use the official English Pokémon Sword and Shield game text. Game text and artwork remain the property of their respective rights holders.
 
+The Mega Stones guide uses item icons from the Royal Sword profile. These icons remain the property of their respective rights holders.
+
 The trainer portraits in `src/img/trainers/` are rendered from Pokémon Sword and Shield character models and poses. Model and texture reading uses [KM Editor](https://github.com/KotMatrosk1n/KM-Editor), and the portraits are rendered with [Blender](https://www.blender.org/). These rendered game assets are excluded from KM Companion's software license; their character designs, models, and textures remain the property of their respective rights holders.
 
 Pokémon names, character names, game titles, trademarks, and artwork are owned by their respective rights holders. KM Companion is an unofficial fan made tool and is not affiliated with or endorsed by Nintendo, Creatures Inc., GAME FREAK inc., The Pokémon Company, or the creators of third party supported ROM hacks.

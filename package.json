@@ -1,7 +1,7 @@
 {
   "name": "km-companion",
   "productName": "KM Companion",
-  "version": "0.0.2",
+  "version": "0.0.3",
   "description": "A Pokemon companion for damage calculations, encounter tracking, and run planning.",
   "private": true,
   "main": "electron/main.js",
@@ -100,7 +100,11 @@
     "electron-updater": "^6.8.9"
   },
   "overrides": {
-    "minimatch@>=7.0.0 <11.0.1": "11.0.1",
+    "minimatch@>=7.0.0 <11.0.12": "11.0.12",
+    "tar@>=7.0.0 <8.0.2": "8.1.5",
+    "@electron/rebuild": {
+      "node-gyp": "https://codeload.github.com/nodejs/node-gyp/tar.gz/fe7b3382766946215fc2603fe5206496b85bb6df"
+    },
     "@electron/get@3.1.0": {
       "global-agent": "^4.1.3"
     }

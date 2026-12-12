@@ -18,52 +18,85 @@ body.km-app .km-location-button[aria-current="true"] { background: var(--km-sele
 .km-reference-detail > p { margin: 0; }
 .km-reference-card { padding: 12px; border: 1px solid var(--km-line); border-radius: 8px; background: var(--km-panel); margin: 0; overflow-wrap: anywhere; }
 .km-reference-card h3 { font-size: 15px; font-weight: 600; margin: 0 0 8px; }
-.km-data-table { width: 100%; border-collapse: collapse; }
+.km-data-table { width: 100%; border-collapse: collapse; overflow-wrap: normal; }
 .km-data-table th { text-align: left; font-size: 11px; font-weight: 600; color: var(--km-muted); background: var(--km-inset); padding: 4px 8px; line-height: 18px; }
 .km-data-table td { text-align: left; padding: 4px 8px; border-bottom: 1px solid var(--km-line); font-size: 12px; line-height: 18px; }
 .km-data-table tr:last-child td { border-bottom: 0; }
-.km-data-table .km-rate, .km-data-table .km-available-rate { text-align: right; }
+.km-data-table .km-rate { text-align: right; white-space: nowrap; }
+.km-data-table th.km-rate, .km-data-table th.km-encounter-table-level { width: 1%; }
+.km-encounter-table-level { white-space: nowrap; font-variant-numeric: tabular-nums; }
 .km-pokemon-name { font-weight: 600; }
 .km-rate { color: var(--km-accent); font-variant-numeric: tabular-nums; }
 .km-empty-state { padding: 60px 24px; text-align: center; border: 1px dashed var(--km-line); border-radius: 10px; }
 .km-empty-state h2 { font-size: 20px; }
-.km-trainer-roster, .km-item-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; align-items: start; }
-.km-trainer-roster .km-reference-card { margin: 0; }
-.km-trainer-summary { display: flex; align-items: center; justify-content: flex-start; gap: 16px; padding-bottom: 8px; border-bottom: 1px solid var(--km-line); }
-.km-trainer-summary-info { display: flex; flex: 1; flex-direction: column; gap: 8px; min-width: 0; overflow-wrap: anywhere; }
+.km-item-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, max(265px, (100% - 24px) / 3)), 1fr)); gap: 12px; align-items: start; }
+.km-mega-stones-panel .km-search { min-width: 0; max-width: 420px; }
+.km-mega-stones-panel > .km-mega-stone-results { flex: 1 1 0; min-height: 0; overflow: auto; scrollbar-gutter: stable; }
+.km-mega-stone-group + .km-mega-stone-group { margin-top: 16px; }
+.km-mega-stone-group h2 { margin: 0 0 6px; font-size: 15px; line-height: 1.4; color: var(--km-soft); }
+.km-mega-stone-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: 8px; }
+.km-mega-stone-card { display: grid; grid-template-columns: 44px minmax(0, 1fr); align-content: start; gap: 8px; padding: 8px; }
+.km-mega-stone-icon { display: block; width: 44px; height: 44px; border-radius: 6px; background: var(--km-inset) url(../img/royal-sword-mega-stones.png) no-repeat; }
+.km-mega-stone-card h3, .km-mega-stone-card p { margin: 0; }
+.km-mega-stone-card p { margin-top: 3px; font-size: 12px; line-height: 1.4; }
+.km-mega-stone-access { color: var(--km-muted); }
+.km-mega-stone-card.km-item-picked-up {
+	--km-panel-fill: oklch(from color-mix(in srgb, var(--km-panel), var(--km-muted) 8%) l 0 none);
+	color: oklch(from var(--km-muted) l 0 none);
+	border-color: oklch(from var(--km-line) l 0 none);
+}
+.km-mega-stone-card.km-item-picked-up :is(h3, p, .km-item-name) { color: inherit; }
+.km-mega-stone-card.km-item-picked-up .km-mega-stone-icon { filter: grayscale(1); }
+.km-trainers-panel .km-reference-filters { flex-wrap: wrap; gap: 8px; padding: 6px 8px; }
+.km-trainer-content { overflow: auto; scrollbar-gutter: stable; }
+.km-trainer-selection { display: grid; flex: none; gap: 8px; }
+.km-trainer-roster {
+	--km-trainer-gap: 8px;
+	display: grid;
+	grid-template-columns: repeat(var(--km-trainer-columns), minmax(0, 1fr));
+	align-items: start;
+	gap: var(--km-trainer-gap);
+}
+.km-trainer-roster:not(:has(> .km-trainer-card:nth-child(3))) {
+	max-width: calc(var(--km-trainer-columns) * (420px + var(--km-trainer-gap)) - var(--km-trainer-gap));
+}
+.km-trainer-summary { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; padding-bottom: 8px; border-bottom: 1px solid var(--km-line); }
+.km-trainer-summary-info { display: flex; flex: 1 1 220px; flex-direction: column; gap: 8px; min-width: 0; }
 .km-trainer-summary-info > p { margin: 0; }
 .km-trainer-add { flex: none; margin-left: auto; white-space: nowrap; }
 .km-trainer-models { display: flex; flex: none; align-items: flex-end; gap: 4px; }
 body.km-app .km-trainer-model { display: block; width: 96px; height: 128px; object-fit: contain; }
 .km-trainer-model-fallback { display: flex; align-items: center; width: 96px; min-height: 128px; font-size: 12px; text-align: center; }
-@media (max-width: 900px) {
+@media (max-width: 900px), (max-height: 940px) {
 	.km-trainer-summary { gap: 8px; }
 	body.km-app .km-trainer-model, .km-trainer-model-fallback { width: 72px; height: 96px; min-height: 0; }
-}
-@media (max-width: 500px) {
-	.km-trainer-summary { flex-wrap: wrap; }
-	.km-trainer-summary-info { flex-basis: 100%; }
 }
 .km-trainer-heading { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .km-trainer-heading h2 { font-size: 20px; line-height: 1.3; margin: 0; }
 .km-trainer-beaten-control { display: inline-flex; align-items: center; gap: 5px; font-size: 13px; cursor: pointer; }
 .km-trainer-beaten-control input { width: 16px; height: 16px; margin: 0; accent-color: var(--km-accent); }
 .km-trainer-beaten > span { text-decoration: line-through; color: var(--km-muted); }
-.km-trainer-rewards, .km-trainer-notes { font-size: 12px; line-height: 1.5; overflow-wrap: anywhere; }
-.km-trainer-card { padding: 10px; }
-.km-trainer-card .km-card-heading { align-items: center; gap: 4px 8px; }
-.km-trainer-card .km-card-heading h3 { margin: 0; font-size: 14px; }
+.km-trainer-rewards, .km-trainer-notes, .km-trainer-leads { font-size: 12px; line-height: 1.5; }
+.km-trainer-card { container: km-trainer-card / inline-size; padding: 10px; overflow-wrap: normal; }
+.km-trainer-party { margin: 3px 0 0; font-size: 11px; line-height: 1.35; }
+.km-trainer-card .km-card-heading { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: start; gap: 4px 8px; line-height: 18px; }
+.km-trainer-slot { display: grid; place-items: center; width: 18px; height: 18px; box-sizing: border-box; border: 1px solid var(--km-line); border-radius: 4px; background: var(--km-inset); color: var(--km-accent); font-size: 11px; font-weight: 700; line-height: 1; }
+.km-trainer-card .km-card-heading h3 { min-width: 0; margin: 0; font-size: 14px; line-height: inherit; }
 .km-trainer-card .km-card-heading .km-eyebrow { float: none; margin: 0; white-space: nowrap; }
-.km-trainer-pokemon { display: grid; grid-template-columns: 76px minmax(0, 1fr) auto; align-items: center; gap: 10px; margin: 7px 0; }
-.km-trainer-types { display: flex; flex-direction: column; align-self: start; gap: 4px; font-size: 11px; line-height: 17px; }
+.km-trainer-pokemon { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; margin: 7px 0; }
+.km-trainer-markers, .km-trainer-types { display: flex; flex-wrap: wrap; gap: 4px; }
+.km-trainer-markers { flex: 1 0 100%; align-self: start; }
+.km-trainer-types { font-size: 11px; line-height: 17px; }
 .km-trainer-types .km-type-badge { min-width: 64px; box-sizing: border-box; text-align: center; white-space: nowrap; }
-.km-trainer-portrait { width: 76px; height: 76px; display: flex; align-items: center; justify-content: center; }
-.km-trainer-pokemon:has(> .km-trainer-portrait:empty), .km-trainer-pokemon:has(> .km-trainer-portrait > img[data-km-sprite-state="disabled"]), .km-trainer-pokemon:has(> .km-trainer-portrait > img[data-km-sprite-state="missing"]) { grid-template-columns: minmax(0, 1fr) auto; }
-.km-trainer-portrait:empty, .km-trainer-portrait:has(> img[data-km-sprite-state="disabled"]), .km-trainer-portrait:has(> img[data-km-sprite-state="missing"]) { display: none; }
-.km-trainer-pokemon > .km-pokemon-facts { min-width: 0; }
+.km-trainer-max-form { padding: 1px 3px; border: 1px solid var(--km-line); border-radius: 4px; background: var(--km-inset); color: var(--km-accent); font-size: 10px; font-weight: 650; line-height: 15px; text-align: center; }
+.km-trainer-portrait { flex: none; width: 76px; height: 76px; display: flex; align-items: center; justify-content: center; }
+.km-trainer-portrait:empty, .km-trainer-portrait:has(> img[hidden]) { display: none; }
 body.km-app .km-trainer-sprite { width: auto; height: auto; max-width: 76px; max-height: 76px; object-fit: contain; }
-.km-trainer-pokemon .km-pokemon-facts { margin: 0; grid-template-columns: 43px minmax(0, 1fr); gap: 2px 6px; font-size: 12px; line-height: 17px; }
-.km-trainer-pokemon dd { overflow-wrap: anywhere; }
+.km-trainer-pokemon .km-pokemon-facts { flex: 1 1 min-content; margin: 0; grid-template-columns: max-content minmax(min-content, 1fr); gap: 2px 6px; font-size: 12px; line-height: 17px; }
+@container km-trainer-card (min-width: 335px) {
+	.km-trainer-markers { flex: none; }
+	.km-trainer-markers, .km-trainer-types { flex-direction: column; }
+}
 .km-trainer-card .km-move-list { margin: 6px 0; gap: 4px; }
 .km-trainer-card .km-move-list li { padding: 4px 6px; line-height: 17px; }
 .km-trainer-tooltip-trigger { display: inline; cursor: help; text-decoration: underline dotted var(--km-muted); text-underline-offset: 3px; }
@@ -102,7 +135,6 @@ body.km-app .km-tooltip-category-icon { box-sizing: border-box; width: 36px; hei
 .km-trainer-stats th { color: var(--km-muted); font-size: 11px; font-weight: normal; }
 .km-trainer-stats td { color: var(--km-text); font-variant-numeric: tabular-nums; }
 .km-trainer-stats-fallback { white-space: pre-wrap; overflow-wrap: anywhere; font: 12px/1.4 Consolas, monospace; background: var(--km-inset); padding: 6px; margin: 6px 0 0; }
-.km-trainer-roster .km-eyebrow { float: right; margin: 3px 0 4px 8px; }
 .km-pokemon-facts { display: grid; grid-template-columns: 55px 1fr; gap: 3px 8px; font-size: 12px; margin: 6px 0; }
 .km-pokemon-facts dt { color: var(--km-muted); font-weight: normal; }
 .km-pokemon-facts dd { margin: 0; }
@@ -111,9 +143,10 @@ body.km-app .km-tooltip-category-icon { box-sizing: border-box; width: 36px; hei
 .km-recorded-stats { background: var(--km-inset); color: var(--km-muted); border: 0; margin: 0; font: 12px/1.8 Consolas, monospace; white-space: pre-wrap; }
 .km-card-heading { display: flex; flex-wrap: wrap; align-items: start; justify-content: space-between; gap: 6px; }
 .km-tag { flex-shrink: 0; border: 1px solid var(--km-line); padding: 4px 8px; border-radius: 4px; font-size: 11px; color: var(--km-muted); }
-.km-item-card .km-card-heading { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; }
-.km-item-card .km-card-heading h3 { min-width: 0; margin: 0; overflow-wrap: anywhere; }
-.km-item-card .km-card-heading .km-tag { justify-self: end; align-self: start; white-space: nowrap; }
+.km-item-card { overflow-wrap: normal; }
+.km-item-card .km-card-heading { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 4px 12px; }
+.km-item-card .km-card-heading h3 { flex: 1 1 120px; min-width: 0; margin: 0; }
+.km-item-card .km-card-heading .km-tag { margin-inline-start: auto; white-space: nowrap; }
 .km-item-picked-control { display: flex; align-items: flex-start; gap: 8px; margin: 0; font: inherit; color: inherit; cursor: pointer; }
 .km-item-picked-control input { flex-shrink: 0; width: 16px; height: 16px; margin: 2px 0 0; accent-color: var(--km-accent); cursor: pointer; }
 .km-item-name { min-width: 0; }
@@ -127,7 +160,8 @@ body.km-app .km-tooltip-category-icon { box-sizing: border-box; width: 36px; hei
 body.km-app a.km-source-link { display: inline-block; color: var(--km-accent); margin-right: 18px; text-decoration: underline; }
 .km-about { margin: 0 28px 24px; background: transparent; }
 body.km-app .credits { max-width: none; margin: 0; font-size: 12px; color: var(--km-muted); }
-.km-encounter-groups { --km-encounter-min-width: 300px; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--km-encounter-min-width)), 1fr)); grid-auto-rows: 1px; column-gap: 16px; row-gap: 0; align-items: start; }
+.km-encounter-groups { --km-encounter-min-width: 214px; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--km-encounter-min-width)), 1fr)); grid-auto-rows: 1px; column-gap: 12px; row-gap: 0; align-items: start; }
+.km-encounter-groups:has(> [data-encounter-method="Trade"], > [data-encounter-method="Fossil restoration"]) { --km-encounter-min-width: 320px; }
 .km-encounter-content { display: flex; flex-direction: column; flex: 1; min-height: 0; min-width: 0; gap: 10px; overflow-y: auto; padding: 2px 4px 4px 2px; }
 .km-encounter-content > * { flex: none; }
 .km-encounter-disclosure { min-width: 0; }
@@ -135,14 +169,17 @@ body.km-app .credits { max-width: none; margin: 0; font-size: 12px; color: var(-
 .km-encounter-disclosure > summary small { margin-inline-start: 10px; font-weight: 400; }
 .km-encounter-disclosure[open] > summary { margin-bottom: 8px; }
 .km-encounter-entry-note { display: block; color: var(--km-muted); font-weight: 400; }
+.km-encounter-spot { margin: 0 0 8px; }
 .km-encounter-groups .km-reference-card { margin: 0; min-width: 0; padding: 8px; }
 .km-encounter-card-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
 .km-encounter-groups .km-reference-card h3 { margin: 0; }
 .km-encounter-level { color: var(--km-muted); font-size: 12px; white-space: nowrap; }
-.km-encounter-groups .km-data-table th, .km-encounter-groups .km-data-table td { box-sizing: border-box; height: 32px; padding: 5px 8px; line-height: 20px; }
+.km-encounter-groups .km-data-table th, .km-encounter-groups .km-data-table td { box-sizing: border-box; height: 30px; padding: 5px 6px; line-height: 20px; }
 .km-encounter-groups .km-data-table td { font-size: 13px; }
+.km-encounter-groups .km-data-table td:first-child { width: 46px; }
+.km-encounter-groups .km-rate { font-weight: 600; }
 .km-encounter-groups .km-data-table tbody tr:hover { background: var(--km-inset); }
-.km-encounter-compact .km-data-table th, .km-encounter-compact .km-data-table td { height: 24px; padding: 1px 8px; }
+.km-encounter-compact .km-data-table th, .km-encounter-compact .km-data-table td { height: 24px; padding: 1px 6px; }
 .km-encounter-area-header { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 16px; }
 .km-encounter-area-header h2 { margin: 0; font-size: 20px; font-weight: 600; line-height: 1.3; }
 .km-encounter-area-header > .km-reference-note { flex-basis: 100%; margin: 0; }
@@ -166,22 +203,37 @@ body.km-app .km-encounters-panel .km-filter select { width: auto; }
 	.km-encounters-panel .km-reference-browser { grid-template-columns: minmax(0, 1fr); grid-template-rows: 148px auto; gap: 8px; }
 	.km-encounter-content { overflow-y: visible; }
 }
-.km-encounters-panel .km-location-list > .km-result-count { margin: 0 0 6px; }
+.km-location-list > .km-result-count { margin: 0 0 6px; }
 body.km-app .km-encounter-modes button { min-width: 96px; }
 body.km-app .km-encounter-modes [aria-selected="true"] { color: var(--km-text); background: var(--km-selection); border-color: var(--km-accent); }
-body.km-app .km-reference-panel > .km-encounter-mode-panel { display: flex; flex-direction: column; flex: 1; min-height: 0; }
-.km-encounter-mode-panel > :not(.km-reference-browser) { flex-shrink: 0; }
+body.km-app .km-reference-panel > .km-encounter-mode-panel, .km-encounter-browser-panel, .km-royal-gift-view { display: flex; flex-direction: column; flex: 1; min-height: 0; }
+.km-encounter-browser-panel > :not(.km-reference-browser) { flex-shrink: 0; }
+body.km-app button.km-royal-gift-button { background: var(--km-selection); border-color: var(--km-accent); color: var(--km-accent); font-weight: 650; white-space: nowrap; }
+body.km-app button.km-royal-gift-button:hover, body.km-app button.km-royal-gift-button[aria-expanded="true"] { background: var(--km-hover); color: var(--km-text); }
+.km-royal-gift-view { gap: 10px; min-width: 0; }
+.km-royal-gift-heading { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; }
+.km-royal-gift-heading h2 { margin: 0; font-size: 20px; font-weight: 650; }
+.km-royal-gift-status { margin: 0; padding: 8px 10px; border-inline-start: 3px solid var(--km-accent); border-radius: 4px; background: var(--km-panel); color: var(--km-text); font-size: 13px; }
+.km-royal-gift-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, max(265px, 30%)), 1fr)); align-items: start; align-content: start; gap: 12px; min-height: 0; padding: 2px 4px 4px 2px; overflow-y: auto; }
+.km-royal-gift-grid .km-reference-card { padding: 10px; }
+.km-royal-gift-grid .km-data-table th:first-child { width: 68px; }
+.km-royal-gift-grid .km-data-table td { padding-block: 5px; }
+.km-royal-gift-grid input:disabled { cursor: default; }
+@media (max-width: 700px) {
+	.km-royal-gift-grid { overflow-y: visible; }
+}
 .km-catch-total { font-size: 11px; color: var(--km-muted); white-space: nowrap; }
 .km-encounter-excluded { color: var(--km-muted); background: var(--km-inset); }
 .km-encounter-excluded .km-pokemon-name { text-decoration: line-through; font-weight: 400; }
-.km-encounter-excluded .km-rate, .km-encounter-excluded .km-available-rate { color: var(--km-muted); }
+.km-encounter-excluded .km-rate { color: var(--km-muted); }
 .km-encounter-caught { background: var(--km-selection); }
 .km-data-table input[type="checkbox"], .km-area-state input { width: 16px; height: 16px; margin: 0; accent-color: var(--km-accent); cursor: pointer; vertical-align: middle; }
-.km-data-table td:first-child { width: 54px; position: relative; }
+.km-data-table td:has(> .km-catch-state) { position: relative; }
 .km-catch-state { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-.km-available-rate { color: var(--km-accent); font-variant-numeric: tabular-nums; font-weight: 600; }
 .km-location-used .km-location-status { color: var(--km-accent); }
 body.km-app .km-catch-dialog { width: min(1000px, calc(100vw / var(--km-scale) - 32px)); max-height: calc(100dvh / var(--km-scale) - 32px); padding: 20px; border: 1px solid var(--km-line); border-radius: 10px; background: var(--km-panel); color: var(--km-text); }
+body.km-app .km-trade-dialog { width: min(450px, calc(100vw / var(--km-scale) - 32px)); }
+.km-trade-dialog .km-filter { margin-top: 12px; }
 .km-catch-dialog::backdrop { background: #0009; }
 .km-catch-dialog h2 { margin: 0; font-size: 20px; }
 .km-catch-form { display: grid; grid-template-columns: 2fr 1fr 1.5fr auto; align-items: end; gap: 10px; padding: 12px 0; border-bottom: 1px solid var(--km-line); }
@@ -198,6 +250,9 @@ body.km-app .km-catch-dialog { width: min(1000px, calc(100vw / var(--km-scale) -
 /* Desktop shell: fluid columns, content-sized cards, one full view per task. */
 html, body.km-app { min-width: 0; font: 14px/1.4 "Segoe UI", sans-serif; background: var(--km-bg); color: var(--km-text); }
 body.km-app { --km-scale: 1; margin: 0; zoom: var(--km-scale); }
+@supports (zoom: calc(100vw / 2048px)) {
+	body.km-app { --km-scale: clamp(1, min(100vw / 2048px, 100dvh / 1200px), 2); }
+}
 body.km-app *, body.km-app *::before, body.km-app *::after { box-sizing: border-box; }
 body.km-app [hidden] { display: none !important; }
 body.km-app > header { display: flex; align-items: center; gap: 12px; padding: 6px 16px; height: 44px; margin: 0; background: var(--km-panel); border-bottom: 1px solid var(--km-line); }
@@ -217,6 +272,23 @@ body.km-app .wrapper, .km-reference-panel { --km-workspace-inset: 16px; width: 1
 .km-page-heading .km-eyebrow { display: none; }
 .km-reference-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px; }
 .km-heading-actions { display: flex; align-items: center; gap: 8px; position: relative; }
+.km-royal-sword-manager { width: min(100%, 980px); padding: 10px 16px 16px; }
+.km-royal-sword-folders { display: grid; gap: 10px; }
+.km-royal-sword-folder { min-width: 0; padding: 12px; border: 1px solid var(--km-line); border-radius: 6px; background: var(--km-panel); }
+.km-royal-sword-folder > label { display: block; margin-bottom: 5px; font-weight: 650; }
+.km-royal-sword-folder-controls { display: flex; flex-wrap: wrap; gap: 6px; }
+.km-royal-sword-folder-controls input { flex: 1 1 16rem; min-width: 0; }
+.km-royal-sword-folder-controls button { white-space: nowrap; }
+.km-royal-sword-result { margin: 6px 0 0; }
+.km-royal-sword-result:empty, .km-royal-sword-status:empty { display: none; }
+.km-royal-sword-access { margin-top: 12px; }
+.km-royal-sword-access label { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.km-royal-sword-access p, .km-royal-sword-status { margin: 6px 0 0; }
+body.km-app .km-royal-sword-download:not(:disabled) { background: var(--km-selection); border-color: var(--km-accent); }
+body.km-app .km-royal-sword-download:not(:disabled):hover { background: var(--km-hover); }
+.km-royal-sword-choices { display: grid; gap: 6px; margin-bottom: 10px; }
+body.km-app .km-royal-sword-choices button { display: grid; height: auto; min-height: 36px; text-align: left; overflow-wrap: anywhere; }
+body.km-app .km-dialog.km-royal-sword-destination { width: 560px; }
 .km-muted { color: var(--km-muted); font-size: 13px; }
 .km-eyebrow { font-size: 10px; font-weight: 700; color: var(--km-accent); letter-spacing: 1px; }
 /* Controls use container gaps, never the legacy overlapping button margins. */
@@ -236,7 +308,7 @@ body.km-app .wrapper > hr { display: none; }
 .km-disclosure > summary { cursor: pointer; padding: 6px 9px; font-size: 12px; font-weight: 600; color: var(--km-text); }
 .km-disclosure > :not(summary) { padding: 12px; }
 .km-toolbar-disclosure { margin: 0; }
-.km-toolbar-disclosure > :not(summary) { position: absolute; right: 0; top: calc(100% + 6px); z-index: 90; width: min(600px, calc(100vw - 32px)); max-height: calc(100dvh / var(--km-scale) - 150px); overflow: auto; background: var(--km-panel); border: 1px solid var(--km-line); border-radius: 8px; box-shadow: 0 12px 36px #0006; }
+.km-toolbar-disclosure > :not(summary) { position: absolute; right: 0; top: calc(100% + 6px); z-index: 90; width: min(600px, calc(100vw / var(--km-scale) - 32px)); max-height: calc(100dvh / var(--km-scale) - 150px); overflow: auto; background: var(--km-panel); border: 1px solid var(--km-line); border-radius: 8px; box-shadow: 0 12px 36px #0006; }
 body.km-app .km-about { position: relative; margin: 0; border: 0; background: transparent; }
 body.km-app #dark-theme-toggle, body.km-app .km-about > summary { vertical-align: middle; margin: 0; font: inherit; font-size: 12px; cursor: pointer; background: var(--km-inset); color: var(--km-text); border: 1px solid var(--km-line); border-radius: 5px; box-shadow: none; text-shadow: none; padding: 5px 9px; height: 30px; line-height: 18px; }
 body.km-app .km-about > summary { list-style: none; }
@@ -309,6 +381,9 @@ body.km-app .poke-info .km-health-controls .km-hp-total { display: inline-flex; 
 body.km-app .poke-info .km-health-controls .max-hp { width: auto; }
 body.km-app .km-health-controls .hpbar { flex-basis: 100%; height: 3px; margin: 0; }
 body.km-app .km-health-controls .btn { display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto; width: auto; padding: 5px 6px; }
+.km-mega-controls { display: inline-flex; flex: 0 0 auto; gap: 4px; }
+body.km-app .km-health-controls :is(.km-mega-button, .km-eelevate-boost) { min-height: 30px; margin: 0; padding: 4px 7px; font-size: 11px; }
+body.km-app .km-health-controls .km-mega-button[aria-pressed="true"] { background: var(--km-selected-fill); border-color: var(--km-highlight); color: var(--km-highlight); opacity: 1; }
 .km-section-heading { margin: 8px 0 4px; font-size: 12px; }
 body.km-app .poke-info .move1, body.km-app .poke-info .move2, body.km-app .poke-info .move3, body.km-app .poke-info .move4 { display: flex; align-items: center; flex-wrap: wrap; gap: 4px; margin: 4px 0; padding: 0; border: 0; background: none; }
 body.km-app .poke-info [class^="move"] > .select2-container { flex: 1 1 100px; min-width: 80px; width: auto !important; }
@@ -363,6 +438,8 @@ body.km-app .km-artwork-card { width: min(100%, 700px); box-sizing: border-box; 
 .km-reset-run-warning { font-weight: 700; }
 .km-reset-run-warning, .km-reset-run-error { color: var(--km-danger); }
 .km-dialog-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 12px; margin-top: 20px; }
+#km-remove-imported-data-dialog > label { display: flex; align-items: baseline; gap: 8px; margin: 8px 0; }
+#km-remove-imported-data-dialog > [role="alert"] { color: var(--km-danger); }
 body.km-app .km-dialog .top { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
 body.km-app .km-dialog .top > div { margin: 0; }
 body.km-app .km-dialog .top label { width: auto; margin-right: 6px; }
@@ -438,10 +515,7 @@ body.km-app .km-pokemon-fallback-name[hidden], body.km-app img[data-km-pokemon-s
 body.km-app .box-pokemon:has(> img[data-km-sprite-state="disabled"]) > .km-box-name, body.km-app .box-pokemon:has(> img[data-km-sprite-state="missing"]) > .km-box-name,
 body.km-app .km-pokemon-fallback-name:not([hidden]) { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; overflow-wrap: anywhere; white-space: normal; min-width: 0; max-width: 100%; font-size: 10px; line-height: 12px; text-align: center; }
 body.km-app #team-poke-list { grid-template-columns: repeat(6, minmax(0, 1fr)); grid-template-rows: var(--km-team-card-height, 68px); align-content: start; }
-body.km-app #team-poke-list .box-pokemon { flex-direction: column; padding: 2px; }
-body.km-app #team-poke-list .box-pokemon-sprite { flex: 1; height: 0; image-rendering: auto; }
-body.km-app #team-poke-list .km-box-name { display: block; flex-shrink: 0; width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 10px; line-height: 14px; }
-body.km-app #team-poke-list .box-pokemon:has(> img[data-km-sprite-state="disabled"]) > .km-box-name, body.km-app #team-poke-list .box-pokemon:has(> img[data-km-sprite-state="missing"]) > .km-box-name { display: -webkit-box; white-space: normal; }
+body.km-app #team-poke-list .box-pokemon-sprite { image-rendering: auto; }
 body.km-app .box-poke:empty::before, body.km-app .box-poke.team-box-filter-empty::after { grid-column: 1 / -1; grid-row: 1 / -1; align-self: center; }
 .km-box-pages { display: flex; align-items: center; justify-content: space-between; padding: 4px; font-size: 11px; }
 body.km-app .km-box-pages button { height: 26px; min-width: 28px; padding: 3px; }
@@ -494,6 +568,12 @@ body.km-app .km-team-drawer .import-actions { display: grid; grid-template-colum
 body.km-app .km-team-drawer .import-actions button { font-size: 11px; line-height: 15px; min-height: 26px; padding: 4px; }
 body.km-app .notes-window .player-notes-text { height: 100%; min-height: 100%; font-family: Consolas, "Courier New", monospace; line-height: 1.35; }
 body.km-app .km-reference-panel { display: flex; flex-direction: column; height: calc(100dvh / var(--km-scale) - 75px); min-height: 0; }
+@media (min-width: 701px) and (min-height: 560px) {
+	body.km-app:has(> .km-reference-panel:not([hidden])) { display: flex; flex-direction: column; block-size: calc(100dvh / var(--km-scale)); }
+	body.km-app > .km-reference-panel { flex: 1; height: auto; }
+}
+body.km-app:has(> :is(.km-mega-stones-panel, .km-trainers-panel):not([hidden])) { display: flex; flex-direction: column; block-size: calc(100dvh / var(--km-scale)); }
+body.km-app .km-reference-panel:is(.km-mega-stones-panel, .km-trainers-panel) { flex: 1; height: auto; }
 .km-reference-panel > :not(.km-reference-browser) { flex-shrink: 0; }
 .km-reference-browser { flex: 1; min-height: 0; }
 .km-page-viewport { flex: 1; min-height: 0; }
@@ -512,7 +592,7 @@ body.km-app .credits { text-align: left; line-height: 1.6; }
 body.km-app .credits .credit-links { display: grid; gap: 6px; list-style: none; padding: 0; margin: 12px 0; }
 body.km-app .credits a { color: var(--km-accent); }
 body.km-app .notes-window { background: var(--km-panel); color: var(--km-text); border-color: var(--km-line); border-radius: 8px; }
-body.km-app #player-notes-window { width: 780px; height: 600px; min-width: 480px; min-height: 360px; }
+body.km-app #player-notes-window { width: 780px; height: 600px; min-width: min(480px, calc(100vw / var(--km-scale) - 16px)); min-height: min(360px, calc(100dvh / var(--km-scale) - 16px)); }
 body.km-app .notes-window-header { flex-shrink: 0; background: var(--km-panel); border-color: var(--km-line); padding: 10px 12px; }
 body.km-app .notes-window-title { font-size: 16px; }
 body.km-app .notes-window-options { flex-shrink: 0; border-color: var(--km-line); padding: 10px 12px; }
@@ -615,20 +695,76 @@ body.km-app .km-update-error p, body.km-app .km-update-error strong { color: inh
 body.km-app .km-settings-update-status[data-kind="error"] { border-left-color: #e47777; }
 body.km-app .km-settings-update-status[data-kind="available"] { border-left-color: var(--km-accent); }
 @media (max-width: 1400px) { .km-reference-browser { grid-template-columns: 270px minmax(0, 1fr); gap: 12px; } }
-@media (max-width: 1100px) { .km-trainer-roster, .km-item-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 1100px), (max-height: 620px) {
+	.km-trainers-panel .km-reference-browser { grid-template-columns: clamp(110px, 20%, 220px) minmax(0, 1fr); gap: 8px; }
+}
+@media (max-width: 700px), (max-height: 620px) {
+	.km-trainers-panel { padding: 6px 8px; }
+	.km-trainers-panel .km-page-heading { flex-direction: row; align-items: center; margin-bottom: 4px; }
+	.km-trainers-panel .km-reference-note { display: none; }
+	.km-trainers-panel .km-reference-filters { flex-wrap: nowrap; gap: 4px; padding: 4px; margin-bottom: 4px; }
+	.km-trainers-panel .km-filter { flex: 1 1 0; min-width: 0; gap: 2px; }
+	.km-trainers-panel .km-search { flex-grow: 2; }
+	.km-trainers-panel .km-location-list { padding: 4px; }
+	.km-trainers-panel .km-pagination { gap: 4px; margin-top: 4px; padding-top: 4px; }
+	body.km-app .km-trainers-panel .km-pagination select { width: auto; }
+}
+@media (max-width: 700px) and (max-height: 480px) {
+	body.km-app:has(> .km-trainers-panel:not([hidden])) > header {
+		flex-wrap: nowrap;
+		gap: 4px;
+		padding: 4px 6px;
+	}
+	body.km-app:has(> .km-trainers-panel:not([hidden])) .km-calculator-header-title,
+	.km-trainers-panel .km-page-heading > :first-child { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+	body.km-app:has(> .km-trainers-panel:not([hidden])) > header :is(button, .btn, #dark-theme-toggle, .km-about > summary) {
+		font-size: 11px;
+		padding-inline: 5px;
+	}
+	body.km-app:has(> .km-trainers-panel:not([hidden])) > .km-app-tabs {
+		flex-wrap: nowrap;
+		gap: 4px;
+		padding-inline: 6px;
+	}
+	body.km-app:has(> .km-trainers-panel:not([hidden])) button.km-app-tab {
+		font-size: 11px;
+		line-height: 14px;
+		height: 24px;
+		padding: 3px 4px;
+	}
+	body.km-app .km-reference-panel.km-trainers-panel {
+		display: grid;
+		grid-template: auto minmax(0, 1fr) / minmax(0, 1fr) auto;
+		gap: 4px;
+	}
+	.km-trainers-panel .km-page-heading { grid-area: 1 / 2; margin: 0; }
+	.km-trainers-panel .km-reference-filters { grid-area: 1 / 1; margin: 0; padding-block: 2px; }
+	.km-trainers-panel .km-reference-browser { grid-area: 2 / 1 / 3 / -1; }
+}
 @media (max-height: 800px) { .km-reference-panel .km-page-heading p { display: none; } }
-@media (max-height: 800px) {
+@media (max-height: 940px) {
+    .km-trainer-summary-info { gap: 4px; }
     .km-trainer-card { padding: 8px; }
-    .km-trainer-pokemon { grid-template-columns: 64px minmax(0, 1fr) auto; margin: 4px 0; }
+    .km-trainer-pokemon { margin: 4px 0; }
     .km-trainer-portrait { width: 64px; height: 64px; }
     body.km-app .km-trainer-sprite { max-width: 64px; max-height: 64px; }
     .km-trainer-pokemon .km-pokemon-facts { gap: 0 6px; line-height: 16px; }
+    .km-trainer-card .km-move-list { margin-block: 4px; }
+    .km-trainer-card .km-move-list li { padding-block: 2px; }
     .km-trainer-stats { margin-top: 4px; }
 }
+@media (max-height: 480px) {
+	.km-trainer-selection { gap: 5px; }
+	.km-trainer-summary { padding-bottom: 4px; }
+	body.km-app .km-trainer-model, .km-trainer-model-fallback { width: 42px; height: 56px; }
+	.km-trainer-portrait { width: 48px; height: 48px; }
+	body.km-app .km-trainer-sprite { max-width: 48px; max-height: 48px; }
+	.km-trainer-stats th, .km-trainer-stats td { padding-block: 1px; }
+	@container km-trainer-card (min-width: 360px) {
+		.km-trainer-pokemon .km-pokemon-facts { grid-template-columns: repeat(2, max-content minmax(min-content, 1fr)); }
+	}
+}
 @media (max-height: 800px) { body.km-app .calculator-import-column textarea { height: 180px; } }
-@media (min-width: 2400px) and (min-height: 1300px) { body.km-app { --km-scale: 1.25; } }
-@media (min-width: 2880px) and (min-height: 1600px) { body.km-app { --km-scale: 1.5; } }
-@media (min-width: 3600px) and (min-height: 2000px) { body.km-app { --km-scale: 2; } }
 @media (max-width: 1350px) { .km-active-profile { display: none; } .km-calculator-grid, .km-field-content { grid-template-columns: minmax(0, 1fr) 330px; gap: 8px; } .km-calculator-heading { grid-template-columns: repeat(2, minmax(0, 1fr)) 330px; gap: 8px; } body.km-app .combat-workspace, body.km-app .km-field-sides { gap: 8px; } body.km-app .wrapper { --km-workspace-inset: 8px; padding: 8px; } }
 @media (max-width: 1100px) { .km-calculator-grid, .km-field-content { grid-template-columns: minmax(0, 1fr); } .km-calculator-heading { grid-template-columns: repeat(2, minmax(0, 1fr)); } .km-calculator-heading .km-heading-actions { grid-column: 1 / -1; } body.km-app .km-results-column .move-result-group { grid-template-columns: 1fr 1fr; } body.km-app .lower-workspace { grid-template-columns: minmax(0, 1fr); } .km-field-global { grid-column: 1 / -1; grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 1200px) { .km-team-drawer-hint { display: none; } body.km-app .km-team-drawer .lower-workspace.km-drawer-has-tools { grid-template-columns: minmax(0, 1fr) 320px; } }

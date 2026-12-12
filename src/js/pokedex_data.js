@@ -27,7 +27,20 @@
 	}
 	function encounterRows(area, group) {
 		var weather = encounterWeather(group);
-		if (group.tableId) return {weather: weather, shared: [], entries: group.entries};
+		if (group.tableId) {
+			var landBase = weather && weather !== "Normal" && group.method !== "Overworld" && !area.expansion && area.hasWeather !== false && area.groups.find(function (candidate) {
+				return candidate.tableId && candidate.pool === group.pool && candidate.method === "Land" && encounterWeather(candidate) === "Normal";
+			});
+			var fixedSlots = landBase ? landBase.entries.filter(function (row) {
+				return row.slot <= 7 && group.entries.some(function (entry) {
+					return entry.slot === row.slot && entry.speciesId === row.speciesId && entry.form === row.form && entry.rate === row.rate && entry.level === row.level;
+				});
+			}) : [];
+			if (fixedSlots.length !== 7) return {weather: weather, shared: [], entries: group.entries};
+			return {base: landBase, weather: weather, shared: fixedSlots, entries: group.entries.map(function (entry) {
+				return fixedSlots.find(function (row) { return row.slot === entry.slot; }) || entry;
+			})};
+		}
 		var method = group.method === "Overworld" ? "Overworld" : "Land";
 		var base = weather && area.groups.find(function (candidate) {
 			return candidate !== group && candidate.pool === group.pool && candidate.method === method && !candidate.weather;
@@ -41,6 +54,24 @@
 	function catchBadgeText(badges) {
 		if (badges === 0) return "Catchable with no badges";
 		return badges + (badges === 1 ? " badge" : " badges") + " required to catch";
+	}
+	function encounterTiming(group) {
+		var badges = group.badges === 0 ? "No badges" : group.badges + (group.badges === 1 ? " badge" : " badges");
+		return badges + " · " + group.firstAvailable;
+	}
+	function encounterRequirement(entry) {
+		return (entry.requiredItems || []).map(function (item) { return item.name; }).join(" + ");
+	}
+	function encounterRewardText(entry) {
+		if (!entry.abilityName) return "";
+		return [
+			entry.nickname,
+			entry.abilityName + (entry.abilitySlot === 3 ? " (Hidden Ability)" : ""),
+			entry.flawlessIvCount ? entry.flawlessIvCount + " guaranteed perfect IVs" : "",
+			entry.heldItem ? "Holds " + entry.heldItem : "",
+			entry.shinyLock === 2 ? "Shiny locked" : "",
+			entry.natureLabel === "Random" && entry.genderLabel === "Random" ? "Random nature and gender" : ""
+		].filter(Boolean).join(" · ");
 	}
 	function shopPriceText(item) {
 		return item.price.toLocaleString("en-US") + " Pokédollars";
@@ -77,7 +108,13 @@
 					if (fixed) fixedSpecies.add(key);
 					if (!locations[key]) locations[key] = [];
 					var rate = reference.encounterRates !== "weights" || row.rate === null || !weight ? row.rate : Number((row.rate / weight * 100).toFixed(1));
-					locations[key].push({area: area.name, method: group.label || group.method, weather: group.label ? "" : group.weather || "", level: row.level, rate: rate, note: row.note || row.trade || badges});
+					var note = row.note || row.trade || badges;
+					if (group.firstAvailable) {
+						var required = row.requiredPokemon ? "Give " + row.requiredPokemon : encounterRequirement(row);
+						note = [group.spot === area.name ? "" : group.spot, encounterTiming(group), required, encounterRewardText(row)].filter(Boolean).join(" · ");
+					}
+					if (area.expansion) note = [area.expansion + " (after Leon)", note].filter(Boolean).join(" · ");
+					locations[key].push({area: area.name, method: group.label || group.method, weather: group.label ? "" : group.weather || "", level: row.level, rate: rate, note: note});
 				});
 			});
 		});
@@ -184,5 +221,5 @@
 		var min = Math.floor(2 * base * level / 100), max = Math.floor((2 * base + 31 + (evs ? 63 : 0)) * level / 100);
 		return stat === 0 ? [min + level + 10, max + level + 10] : [Math.floor((min + 5) * 0.9), Math.floor((max + 5) * 1.1)];
 	}
-	return {normalize: normalize, searchNames: searchNames, identity: identity, activeEncounterGroups: activeEncounterGroups, encounterRows: encounterRows, catchBadgeText: catchBadgeText, shopPriceText: shopPriceText, createIndex: createIndex, search: search, hasData: hasData, evolutionFamily: evolutionFamily, evolutionItems: evolutionItems, evolutionText: evolutionText, defenses: defenses, gender: gender, statNames: statNames, statRange: statRange};
+	return {normalize: normalize, searchNames: searchNames, identity: identity, activeEncounterGroups: activeEncounterGroups, encounterRows: encounterRows, catchBadgeText: catchBadgeText, encounterTiming: encounterTiming, encounterRequirement: encounterRequirement, encounterRewardText: encounterRewardText, shopPriceText: shopPriceText, createIndex: createIndex, search: search, hasData: hasData, evolutionFamily: evolutionFamily, evolutionItems: evolutionItems, evolutionText: evolutionText, defenses: defenses, gender: gender, statNames: statNames, statRange: statRange};
 });

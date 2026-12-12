@@ -82,6 +82,7 @@ function moveData(base: I.Moves): I.Move[] {
       accuracy: accuracy > 100 ? true : accuracy,
       pp,
       priority,
+      ...(id === 'dynamaxcannon' && {maxMove: {basePower: 140}}),
       ...(status !== null && {statusChance: status}),
       ...(stat !== null && {statChance: stat}),
     }];

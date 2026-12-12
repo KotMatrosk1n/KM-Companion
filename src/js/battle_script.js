@@ -1,7 +1,7 @@
 /*global addTrainerPokemonToDex, calc, checkStatBoost, createField, createPokemon, createPokemonSprite, createPokemonSpriteFallbackName,
 GENERATION,
 getTrainerEntry, getTrainerPokemon, getTrainerPokemonButtonLabel, getTrainerPokemonLabel,
-getActiveCalcGeneration, getTrainerPokemonSpecies, isDoublesFormatSelected */
+getActiveCalcGeneration, getEelevateBoostStat, getTrainerPokemonSpecies, isDoublesFormatSelected */
 
 var BATTLE_SCRIPT_EMPTY_TEXT = "Calculate a script to see timeline actions.";
 var BATTLE_SCRIPT_AUTOCOMPLETE_LIMIT = 8;
@@ -2251,11 +2251,14 @@ function getBattleScriptActiveSideCondition(state, side, conditionKey) {
 
 function isBattleScriptGrounded(pokemonState, state) {
 	var effects = state && state.fieldEffects ? state.fieldEffects : {};
-	var item = pokemonState && pokemonState.pokemon ? pokemonState.pokemon.item || "" : "";
+	var pokemon = pokemonState && pokemonState.pokemon;
+	var item = pokemon ? pokemon.item || "" : "";
 	if (effects.gravity && effects.gravity.value) return true;
 	if (item === "Iron Ball") return true;
 	if (hasBattleScriptType(pokemonState, "Flying")) return false;
 	if (hasBattleScriptEffectiveAbility(pokemonState, ["Levitate"], {state: state})) return false;
+	if (pokemon && pokemon.gen && pokemon.gen.game === "royal-sword" &&
+			hasBattleScriptEffectiveAbility(pokemonState, ["Eelevate"], {state: state})) return false;
 	if (item === "Air Balloon") return false;
 	return true;
 }
@@ -3289,7 +3292,7 @@ function getBattleScriptLikelyAIMoveInfo(state, attackerState, defenderState, in
 	nextAttackerState = cloneBattleScriptRosterEntry(attackerState) || attackerState;
 	nextDefenderState = getBattleScriptPostDamageState(defenderState, incomingDamage, {
 		state: state,
-		attackerState: attackerState,
+		attackerState: nextAttackerState,
 		move: incomingMove
 	});
 	if (!nextDefenderState) {
@@ -3694,6 +3697,15 @@ function applyBattleScriptPostDamageEffects(attackerState, defenderState, move, 
 	applyBattleScriptDrainAndRecoil(attackerState, move, damage, details, state);
 	applyBattleScriptPostHitAbilityEffects(attackerState, defenderState, move, damage, before, details, state);
 	applyBattleScriptPostDamageHeldItemEffects(attackerState, defenderState, move, damage, before, details, state);
+	var gen = attackerState.pokemon && attackerState.pokemon.gen;
+	if (gen && gen.game === "royal-sword" && attackerState.hp.min > 0 &&
+			before && before.min > 0 && defenderState.hp.max === 0 && move.category !== "Status" &&
+			!isBattleScriptSelfFaintMove(move) && hasBattleScriptEffectiveAbility(attackerState, ["Eelevate"], {state: state})) {
+		var wonderRoom = state && state.fieldEffects && state.fieldEffects.wonderroom;
+		var stat = getEelevateBoostStat(attackerState.pokemon, false, wonderRoom && wonderRoom.value);
+		var boost = applyBattleScriptBoost(attackerState, stat, 1, {state: state});
+		if (boost && boost.changed) details.push(attackerState.label + "'s Eelevate raised " + getBattleScriptBoostStageText(stat, boost.amount) + ".");
+	}
 	commitBattleScriptMoveUse(attackerState);
 	lockBattleScriptChoiceMove(attackerState, move, state);
 	return $.grep(details, function (detail) { return !!detail; });

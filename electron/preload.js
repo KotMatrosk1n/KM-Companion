@@ -95,6 +95,18 @@ function createDesktopBridge() {
 			}
 		},
 		updates: createUpdateBridge(),
+		royalSwordManager: {
+			find: function (kind) { return ipcRenderer.invoke("km-royal-sword-find", kind); },
+			browse: function (folder) { return ipcRenderer.invoke("km-royal-sword-browse", folder); },
+			check: function (request) { return ipcRenderer.invoke("km-royal-sword-check", request); },
+			download: function (request) { return ipcRenderer.invoke("km-royal-sword-download", request); },
+			subscribe: function (listener) {
+				if (typeof listener !== "function") return function () {};
+				var handler = function (event, state) { listener(state); };
+				ipcRenderer.on("km-royal-sword-progress", handler);
+				return function () { ipcRenderer.removeListener("km-royal-sword-progress", handler); };
+			}
+		},
 		artwork: {
 			getState: function () { return ipcRenderer.invoke("km-calculator-artwork-getState"); },
 			check: function () { return ipcRenderer.invoke("km-calculator-artwork-check"); },
