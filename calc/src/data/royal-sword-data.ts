@@ -4838,7 +4838,7 @@ export const SPECIES_DATA = [
     4.4,
     ['Levitate', 'Levitate', 'Levitate'],
     null,
-    false,
+    true,
   ],
   [
     'Honchkrow',

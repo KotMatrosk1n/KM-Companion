@@ -113,14 +113,13 @@ function getPokemonFromDoublesSlot(side, slot, fallbackInfo) {
 	if (typeof isDoublesFormatSelected === "function" && isDoublesFormatSelected() &&
 		typeof getDoublesSlotSelection === "function") {
 		var selection = getDoublesSlotSelection(side, slot);
-		if (selection && selection.fullSetName) {
-			var livePokemon = getLiveDoublesSlotPokemon(side, slot, selection.fullSetName);
-			if (livePokemon) return livePokemon;
-			try {
-				return createPokemon(selection.fullSetName);
-			} catch (e) {
-				return null;
-			}
+		if (!selection || !selection.fullSetName) return null;
+		var livePokemon = getLiveDoublesSlotPokemon(side, slot, selection.fullSetName);
+		if (livePokemon) return livePokemon;
+		try {
+			return createPokemon(selection.fullSetName, selection.form);
+		} catch (e) {
+			return null;
 		}
 	}
 	return fallbackInfo ? createPokemon(fallbackInfo) : null;
@@ -199,10 +198,10 @@ function buildMovePanel(attackerSide, attackerSlot, playerInfo, opponentInfo) {
 	};
 }
 
-function renderMoveListWithoutDamage(pokemon, locations, headerSelector, emptyLabel) {
+function renderMoveListWithoutDamage(pokemon, slot, locations, headerSelector, emptyLabel) {
 	$(headerSelector).text(pokemon ? pokemon.name : emptyLabel);
 	for (var i = 0; i < 4; i++) {
-		setResultMoveLabel(locations[i], pokemon && pokemon.moves[i] ? getResultMoveLabel(pokemon.moves[i]) : "Assign Slot 2");
+		setResultMoveLabel(locations[i], pokemon && pokemon.moves[i] ? getResultMoveLabel(pokemon.moves[i]) : "Assign Slot " + slot);
 		setMoveResultDisplay(locations[i], "Pending", "pending");
 	}
 }
@@ -288,12 +287,12 @@ function renderMainResult(result, targets) {
 
 function renderMovePanel(panel, locations, headerSelector, emptyLabel, alertState) {
 	if (!panel.attacker) {
-		renderMoveListWithoutDamage(null, locations, headerSelector, emptyLabel);
+		renderMoveListWithoutDamage(null, panel.attackerSlot, locations, headerSelector, emptyLabel);
 		return null;
 	}
 	$(headerSelector).text(panel.attacker.name);
 	if (!panel.defender || !panel.results) {
-		renderMoveListWithoutDamage(panel.attacker, locations, headerSelector, emptyLabel);
+		renderMoveListWithoutDamage(panel.attacker, panel.attackerSlot, locations, headerSelector, emptyLabel);
 		for (var missingIndex = 0; missingIndex < 4; missingIndex++) {
 			$(locations[missingIndex].damage).text("Choose target");
 		}
@@ -366,10 +365,6 @@ function renderDoublesSlot2Results(playerInfo, opponentInfo) {
 		["#resultHeaderLSlot2", "#resultHeaderRSlot2"],
 		["Choose Slot 2 Pokémon", "Choose Slot 2 Pokémon"]
 	);
-	if (!panels[0].results && !panels[1].results) {
-		setMainResultText(mainResultTargets.slot2, "Assign both Slot 2 Pokemon to calculate.", "Possible damage amounts: (assign both Slot 2 Pokemon)");
-		return;
-	}
 	chooseResultMove(bestResult, mainResultTargets.slot2, "Choose Slot 2 attackers and targets to calculate.");
 }
 
@@ -398,8 +393,10 @@ function performCalculations() {
 		["#resultHeaderL", "#resultHeaderR"],
 		["Choose Slot 1 Pokémon", "Choose Slot 1 Pokémon"]
 	);
-	if ($('.locked-move').length) {
-		bestResult = $('.locked-move');
+	var lockedMove = $(".locked-move");
+	var lockedResult = lockedMove.length && findDamageResult(lockedMove);
+	if (lockedResult && lockedResult.targets === mainResultTargets.slot1 && lockedResult.result) {
+		bestResult = lockedMove;
 	} else if (bestResult && bestResult.length) {
 		stickyMoves.setSelectedMove(bestResult.prop("id"));
 	}

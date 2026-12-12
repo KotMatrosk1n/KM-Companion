@@ -43,7 +43,7 @@ The resolved versions and license evidence come from the committed manifests and
 
 ## Locked NPM License Categories
 
-The three npm lockfiles contain 486 dependency locations and 374 distinct package/version identities. The summary and complete inventory below include every resolved lockfile identity, including optional packages retained for other operating systems. Consequently, this is intentionally broader than the set installed on any one machine or copied into any one binary.
+The three npm lockfiles contain 481 dependency locations and 369 distinct package/version identities. The summary and complete inventory below include every resolved lockfile identity, including optional packages retained for other operating systems. Consequently, this is intentionally broader than the set installed on any one machine or copied into any one binary.
 
 License strings are reproduced from installed package metadata when available and from lockfile metadata otherwise. Compound expressions are preserved instead of being simplified to one license.
 
@@ -55,9 +55,9 @@ License strings are reproduced from installed package metadata when available an
 | `Apache-2.0` | 15 |
 | `BSD-2-Clause` | 13 |
 | `BSD-3-Clause` | 11 |
-| `BlueOak-1.0.0` | 9 |
-| `ISC` | 41 |
-| `MIT` | 279 |
+| `BlueOak-1.0.0` | 6 |
+| `ISC` | 40 |
+| `MIT` | 278 |
 | `Python-2.0` | 1 |
 | `WTFPL` | 1 |
 | `WTFPL OR ISC` | 1 |
@@ -126,24 +126,20 @@ Tags use `root`, `calc`, or `import` for the dependency tree; `prod` or `dev` re
 - `pkijs@3.4.0` — root:dev
 - `source-map@0.6.1` — root:dev
 
-### BlueOak-1.0.0 (9)
+### BlueOak-1.0.0 (6)
 
 - `@isaacs/nonrecursive-glob-match@1.1.0` — calc:dev, root:dev
-- `chownr@3.0.0` — root:dev
 - `isexe@3.1.5` — root:dev
 - `isexe@4.0.0` — root:dev
-- `minimatch@11.0.1` — calc:dev, root:dev
-- `minipass@7.1.3` — root:dev
+- `minimatch@11.0.12` — calc:dev, root:dev
 - `sax@1.6.0` — root:prod
-- `tar@7.5.22` — root:dev
-- `yallist@5.0.0` — root:dev
+- `tar@8.1.5` — root:dev
 
-### ISC (41)
+### ISC (40)
 
-- `@isaacs/fs-minipass@4.0.1` — root:dev
 - `@ungap/structured-clone@1.2.0` — root:dev
 - `@ungap/structured-clone@1.4.0` — calc:dev
-- `abbrev@4.0.0` — root:dev
+- `abbrev@5.0.0` — root:dev
 - `at-least-node@1.0.0` — root:dev
 - `cliui@8.0.1` — root:dev
 - `fastq@1.15.0` — root:dev
@@ -162,10 +158,10 @@ Tags use `root`, `calc`, or `import` for the dependency tree; `prod` or `dev` re
 - `lru-cache@6.0.0` — root:dev
 - `minimatch@3.1.5` — calc:dev, root:dev
 - `minimatch@5.1.9` — root:dev
-- `nopt@9.0.0` — root:dev
+- `nopt@10.0.1` — root:dev
 - `once@1.4.0` — calc:dev, root:dev
 - `picocolors@1.1.1` — root:dev
-- `proc-log@6.1.0` — root:dev
+- `proc-log@7.0.0` — root:dev
 - `rimraf@2.6.3` — root:dev
 - `rimraf@3.0.2` — calc:dev, root:dev
 - `semver@5.7.2` — root:dev
@@ -176,13 +172,13 @@ Tags use `root`, `calc`, or `import` for the dependency tree; `prod` or `dev` re
 - `signal-exit@3.0.7` — root:dev
 - `which@2.0.2` — calc:dev, root:dev
 - `which@5.0.0` — root:dev
-- `which@6.0.1` — root:dev
+- `which@7.0.0` — root:dev
 - `wrappy@1.0.2` — calc:dev, root:dev
 - `y18n@5.0.8` — root:dev
 - `yallist@4.0.0` — root:dev
 - `yargs-parser@21.1.1` — root:dev
 
-### MIT (279)
+### MIT (278)
 
 - `@aashutoshrathi/word-wrap@1.2.6` — root:dev
 - `@electron/asar@3.4.1` — root:dev
@@ -274,7 +270,7 @@ Tags use `root`, `calc`, or `import` for the dependency tree; `prod` or `dev` re
 - `concat-map@0.0.1` — calc:dev, root:dev
 - `core-util-is@1.0.3` — root:dev
 - `cross-dirname@0.1.0` — root:dev:optional
-- `cross-spawn@7.0.6` — calc:dev, root:dev
+- `cross-spawn@7.1.2` — calc:dev, root:dev
 - `debug@4.3.4` — root:prod
 - `debug@4.4.3` — calc:dev
 - `decompress-response@6.0.0` — root:dev
@@ -379,14 +375,13 @@ Tags use `root`, `calc`, or `import` for the dependency tree; `prod` or `dev` re
 - `mimic-response@1.0.1` — root:dev
 - `mimic-response@3.1.0` — root:dev
 - `minimist@1.2.8` — root:dev
-- `minizlib@3.1.0` — root:dev
 - `mkdirp@0.5.6` — root:dev
 - `ms@2.1.2` — root:prod
 - `ms@2.1.3` — calc:dev
 - `natural-compare@1.4.0` — calc:dev, root:dev
 - `node-abi@4.33.0` — root:dev
 - `node-api-version@0.2.1` — root:dev
-- `node-gyp@12.4.0` — root:dev
+- `node-gyp@13.1.0` — root:dev
 - `node-int64@0.4.0` — root:dev
 - `normalize-url@6.1.0` — root:dev
 - `object-keys@1.1.1` — root:dev:optional
@@ -450,8 +445,8 @@ Tags use `root`, `calc`, or `import` for the dependency tree; `prod` or `dev` re
 - `tmp-promise@3.0.3` — root:dev
 - `ts-api-utils@2.5.0` — calc:dev
 - `type-check@0.4.0` — calc:dev, root:dev
-- `undici@6.29.1` — root:dev
 - `undici@7.30.1` — root:dev:optional
+- `undici@8.14.1` — root:dev
 - `undici-types@7.18.2` — root:dev
 - `universalify@0.1.2` — root:dev
 - `universalify@2.0.1` — root:prod

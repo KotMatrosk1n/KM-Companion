@@ -1549,6 +1549,17 @@ function setImportedPlayerBagItems(items) {
 	return true;
 }
 
+function clearImportedPlayerBagItems() {
+	var policy = getActiveSaveImportPolicy();
+	if (policy && policy.profileId === "pokemon-royal-sword") {
+		var storage = getSaveImportStorage();
+		storage.removeItem(SAVE_IMPORT_BAG_ITEMS_KEY);
+		storage.removeItem(SAVE_IMPORT_LEGACY_BAG_ITEMS_KEY);
+		window.royalSwordImportedBagItems = [];
+	}
+	setImportedPlayerBagItems([]);
+}
+
 function parseImportedBagItems(raw) {
 	if (!raw) return;
 	try {

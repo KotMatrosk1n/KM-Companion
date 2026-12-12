@@ -302,7 +302,7 @@
 	}
 
 	function getWorkspaceScale() {
-		return parseFloat(window.getComputedStyle(document.body).getPropertyValue("--km-scale")) || 1;
+		return Number(window.getComputedStyle(document.body).zoom) || 1;
 	}
 	function getWindowPosition() {
 		return {left: parseFloat(notesWindow.css("left")) || 0, top: parseFloat(notesWindow.css("top")) || 0};

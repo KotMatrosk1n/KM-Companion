@@ -1,4 +1,4 @@
-/*global KMTrainerDataRegistry, SETDEX, TRAINERDEX, clearDoublesSlotSide, createPokemonSprite, createPokemonSpriteFallbackName, gen, getPokemonLegendTitle, getZeroEVs, importPokemonSaveFile, importSwordShieldSaveFile, isDoublesFormatSelected, readCustomSets, rebuildKMCalculatorTrainerIndex, rebuildRoyalSwordTrainerIndex, setDoublesActiveSlot, setDoublesSlotSelection, setdex, showDoublesSlotMenu, syncTeamBoxWithCustomSets, updateDoublesSlotHighlights, updateDoublesSlotSummaries, updatePokemonLegendSprite */
+/*global KMTrainerDataRegistry, SETDEX, TRAINERDEX, clearDoublesSlotSide, clearImportedPlayerBagItems, clearTeamBoxForSaveImport, createPokemonSprite, createPokemonSpriteFallbackName, gen, getFirstValidSetOption, getImportedPlayerBagItems, getPokemonLegendTitle, getPokemonNameFromFullSetName, getSetNameFromFullSetName, getSetOptions, getZeroEVs, hasAnyCustomSets, importPokemonSaveFile, importSwordShieldSaveFile, isDoublesFormatSelected, loadPlayerPokemonIntoEditor, readCustomSets, rebuildKMCalculatorTrainerIndex, rebuildRoyalSwordTrainerIndex, setDoublesActiveSlot, setDoublesSlotSelection, setdex, showDoublesSlotMenu, syncTeamBoxWithCustomSets, updateDoublesSlotHighlights, updateDoublesSlotSummaries, updatePokemonLegendSprite */
 
 var trainerDataRegistry = null;
 var importedTrainerProfileIds = {};
@@ -410,7 +410,7 @@ function placeBsBtn() {
 			"<button id='import' type='button' class='bs-btn bs-btn-default'>Import From Text</button>" +
 			"<button id='import-save' type='button' class='bs-btn bs-btn-default'>Import From Save</button>" +
 			"<button id='import-trainer-data' type='button' class='bs-btn bs-btn-default'>Import Trainer Data</button>" +
-			"<button id='remove-trainer-data' type='button' class='bs-btn bs-btn-default'>Remove Imported Trainer Data</button>" +
+			"<button id='remove-imported-data' type='button' class='bs-btn bs-btn-default'>Remove Imported Data</button>" +
 			"<input id='save-import-file' class='save-import-file' type='file' />" +
 			"<input id='trainer-data-import-file' class='save-import-file' type='file' accept='.json,application/json' />" +
 		"</div>";
@@ -443,7 +443,7 @@ function placeBsBtn() {
 		$(this).val("");
 	});
 
-	$("#remove-trainer-data.bs-btn").click(removeImportedTrainerData);
+	$("#remove-imported-data").click(confirmRemoveImportedData);
 }
 
 function loadTrainerData(callback) {
@@ -507,7 +507,7 @@ function getFilteredTrainerEntryIds() {
 window.getTrainerEntries = getTrainerEntries;
 window.getTrainerEntry = getTrainerEntry;
 
-function selectCalculatorTrainer(profileId, trainerId) {
+function selectCalculatorTrainer(profileId, trainerId, secondLeadIndex) {
 	var binding = getActiveTrainerBinding();
 	if (binding.profileId !== profileId || !binding.packId || typeof trainerId !== "string" || !trainerId) return false;
 	var id = binding.packId + ":" + trainerId;
@@ -519,7 +519,17 @@ function selectCalculatorTrainer(profileId, trainerId) {
 	if (!format.length || format.prop("disabled")) return false;
 	if (!format.prop("checked")) format.prop("checked", true).trigger("change", [id]);
 	else selector.val(id).change();
-	return selector.val() === id;
+	if (selector.val() !== id) return false;
+	if (getTrainerBattleType(entry) === "double" && Number.isInteger(secondLeadIndex) && secondLeadIndex > 0) {
+		var secondLead = getTrainerPokemon(entry)[secondLeadIndex];
+		var fullSetName = secondLead && addTrainerPokemonToDex(entry, secondLead);
+		if (fullSetName) {
+			setDoublesSlotSelection("opponent", 2, getTrainerSlotSelection(id, secondLeadIndex, fullSetName));
+			updateDoublesSlotSummaries();
+			if (typeof window.PC_HANDLER === "function") window.PC_HANDLER();
+		}
+	}
+	return true;
 }
 
 window.selectCalculatorTrainer = selectCalculatorTrainer;
@@ -623,21 +633,84 @@ function importTrainerDataFile(file) {
 }
 
 function removeImportedTrainerData() {
-	initializeTrainerDataRegistry();
-	var packs = trainerDataRegistry ? trainerDataRegistry.getImportedPacks() : [];
-	if (!packs.length) {
-		alert("There are no imported trainer data packs to remove.");
-		return;
-	}
-	var names = [];
-	for (var i = 0; i < packs.length; i++) names.push(packs[i].name);
-	if (!window.confirm("Remove all imported trainer data packs?\n\n" + names.join("\n"))) return;
 	trainerDataRegistry.clearImportedPacks();
 	unregisterImportedTrainerProfiles();
 	refreshTrainerDataViews();
 	if (window.kmRomHackRegistry && !window.kmRomHackRegistry.getActiveProfile()) {
 		window.kmRomHackRegistry.requestChooser("trainer-data-removed");
 	}
+}
+
+function removeImportedPlayerData() {
+	var selection = $("#p1 input.set-selector").val() || "";
+	var selectedSets = setdex[getPokemonNameFromFullSetName(selection)];
+	var selectedSet = selectedSets && selectedSets[getSetNameFromFullSetName(selection)];
+	clearTeamBoxForSaveImport();
+	clearImportedPlayerBagItems();
+	setImportedSetOptionsVisible(false);
+	resetImportedSetFilters();
+	if (selectedSet && selectedSet.isCustomSet) {
+		var fallback = getFirstValidSetOption() || getSetOptions().find(function (entry) {
+			return entry.id && entry.id.endsWith(" (Blank Set)");
+		});
+		if (fallback) loadPlayerPokemonIntoEditor(fallback.id, 1);
+	}
+	if (typeof window.refreshColorCode === "function") window.refreshColorCode();
+}
+
+function confirmRemoveImportedData() {
+	if ($("#km-remove-imported-data-dialog").length) return;
+	initializeTrainerDataRegistry();
+	var hasPlayerData = hasAnyCustomSets(readCustomSets()) || $("#team-box .box-pokemon").length > 0 || getImportedPlayerBagItems().length > 0;
+	var hasTrainerPacks = trainerDataRegistry && trainerDataRegistry.getImportedPacks().length > 0;
+	if (!hasPlayerData && !hasTrainerPacks) {
+		window.alert("There is no imported data to remove.");
+		return;
+	}
+	var opener = this;
+	var profileId = getActiveTrainerBinding().profileId;
+	var dialog = $(
+		"<dialog id='km-remove-imported-data-dialog' class='km-dialog' aria-labelledby='km-remove-imported-data-title'>" +
+			"<div class='km-dialog-heading'><h2 id='km-remove-imported-data-title'>Remove Imported Data</h2></div>" +
+			"<p>Choose what to remove. This cannot be undone.</p>" +
+			"<label><input type='checkbox' name='player-imports'> Pokémon in Team and Boxes and bag items for the current profile</label>" +
+			"<label><input type='checkbox' name='trainer-packs'> All imported trainer packs</label>" +
+			"<p role='alert' hidden></p>" +
+			"<div class='km-dialog-actions'>" +
+				"<button type='button' class='km-action' autofocus>Cancel</button>" +
+				"<button type='button' class='km-action km-danger-action'>Remove Selected</button>" +
+			"</div>" +
+		"</dialog>"
+	).appendTo(document.body);
+	var player = dialog.find("[name='player-imports']").prop("checked", hasPlayerData).prop("disabled", !hasPlayerData);
+	var trainers = dialog.find("[name='trainer-packs']").prop("checked", !!hasTrainerPacks).prop("disabled", !hasTrainerPacks);
+	player.parent().prop("hidden", !hasPlayerData);
+	trainers.parent().prop("hidden", !hasTrainerPacks);
+	var remove = dialog.find(".km-danger-action");
+	dialog.find("input").on("change", function () { remove.prop("disabled", !player.prop("checked") && !trainers.prop("checked")); });
+	dialog.find("[autofocus]").on("click", function () { dialog[0].close(); });
+	remove.on("click", function () {
+		if (getActiveTrainerBinding().profileId !== profileId) {
+			dialog[0].close();
+			return;
+		}
+		var errorMessage = dialog.find("[role='alert']").prop("hidden", true);
+		try {
+			if (player.prop("checked")) {
+				removeImportedPlayerData();
+				player.prop("checked", false).prop("disabled", true).parent().prop("hidden", true);
+			}
+			if (trainers.prop("checked")) removeImportedTrainerData();
+			dialog[0].close();
+		} catch (error) {
+			errorMessage.text("Could not remove the remaining imported data. Try again.").prop("hidden", false);
+		}
+	});
+	dialog[0].addEventListener("close", function () {
+		dialog.remove();
+		if (opener && opener.isConnected && getActiveTrainerBinding().profileId === profileId) opener.focus();
+	});
+	dialog[0].showModal();
 }
 
 function getTrainerPokemonLabel(pokemon) {
@@ -671,12 +744,10 @@ function getTrainerSet(pokemon) {
 		var field = fields[i];
 		if (pokemon[field] !== undefined) set[field] = pokemon[field];
 	}
-	if (typeof window.areEVInputsDisabled === "function" && window.areEVInputsDisabled()) {
-		set.evs = getZeroEVs();
-	}
 	set.moves = (set.moves || []).slice(0, 4);
 	while (set.moves.length < 4) set.moves.push("(No Move)");
 	set.isTrainerSet = true;
+	if (pokemon.metadata && pokemon.metadata.gigantamax === true) set.isGmax = true;
 	if (pokemon.nickname) set.nickname = pokemon.nickname;
 	return set;
 }

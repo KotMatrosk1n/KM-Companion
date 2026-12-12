@@ -247,7 +247,11 @@
 					}, "km-dex-evolution-pokemon");
 					var name = pokemon.name;
 					if (i && edge.rule.method === 45 && pokemon.number === 869) name = pokemon.form === 0 ? "Alcremie (Vanilla Cream)" : name.replace(/-Strawberry-Sweet$/, "").replace(/-/g, " ");
-					b.appendChild(sprite(pokemon.name, "km-dex-evolution-sprite")); b.appendChild(el("small", "km-muted", number(pokemon.number))); b.appendChild(el("strong", "", name)); b.setAttribute("aria-current", String(pokemon.key === entry.key)); link.appendChild(b);
+					// Both Unfezant targets share one Dex entry. Only the male sprite is available.
+					var unfezant = i && pokemon.number === 521 && [17, 18, 23, 24].indexOf(edge.rule.method) !== -1;
+					if (unfezant) name += edge.rule.form === 1 ? " (Female)" : " (Male)";
+					if (!unfezant || edge.rule.form !== 1) b.appendChild(sprite(pokemon.name, "km-dex-evolution-sprite"));
+					b.appendChild(el("small", "km-muted", number(pokemon.number))); b.appendChild(el("strong", "", name)); b.setAttribute("aria-current", String(pokemon.key === entry.key)); link.appendChild(b);
 				});
 				grid.appendChild(link);
 			});

@@ -7,6 +7,7 @@ var builderUtilRuntime = require("builder-util-runtime");
 var electron = require("electron");
 var electronUpdater = require("electron-updater");
 var pokemonArtwork = require("./pokemon-artwork");
+var royalSwordManager = require("./royal-sword-manager");
 var windowsUpdatePatch = require("./windows-update-patch");
 var pokemonArtworkLibrary;
 var CancellationToken = builderUtilRuntime.CancellationToken;
@@ -1079,11 +1080,11 @@ function getMainWindowStatePath() {
 	return path.join(app.getPath("userData"), MAIN_WINDOW_STATE_FILE);
 }
 
-function getMainWindowSizeBounds() {
+function getMainWindowSizeBounds(windowBounds) {
 	var display;
 	var workArea;
 	try {
-		display = screen.getPrimaryDisplay();
+		display = windowBounds ? screen.getDisplayMatching(windowBounds) : screen.getPrimaryDisplay();
 		workArea = display && display.workAreaSize;
 	} catch (error) {
 		void error;
@@ -1104,8 +1105,8 @@ function clampMainWindowSize(value, min, max, fallback) {
 	return Math.max(min, Math.min(max, value));
 }
 
-function normalizeMainWindowState(state) {
-	var bounds = getMainWindowSizeBounds();
+function normalizeMainWindowState(state, windowBounds) {
+	var bounds = getMainWindowSizeBounds(windowBounds);
 	state = state && typeof state === "object" ? state : {};
 	return {
 		width: clampMainWindowSize(state.width, bounds.minWidth, bounds.maxWidth, MAIN_WINDOW_DEFAULT_WIDTH),
@@ -1129,12 +1130,13 @@ function readMainWindowState() {
 }
 
 function getCurrentMainWindowState(mainWindow) {
-	var bounds = mainWindow.isMaximized() ? mainWindow.getNormalBounds() : mainWindow.getBounds();
+	var currentBounds = mainWindow.getBounds();
+	var bounds = mainWindow.isMaximized() ? mainWindow.getNormalBounds() : currentBounds;
 	return normalizeMainWindowState({
 		width: bounds.width,
 		height: bounds.height,
 		maximized: mainWindow.isMaximized()
-	});
+	}, currentBounds);
 }
 
 function saveMainWindowState(mainWindow) {
@@ -1151,8 +1153,14 @@ function saveMainWindowState(mainWindow) {
 	}
 }
 
-function wireMainWindowStatePersistence(mainWindow) {
+function wireMainWindowStatePersistence(mainWindow, sizeBounds) {
 	var saveTimer = null;
+	function updateMinimumSize() {
+		var bounds = getMainWindowSizeBounds(mainWindow.getBounds());
+		if (bounds.minWidth === sizeBounds.minWidth && bounds.minHeight === sizeBounds.minHeight) return;
+		sizeBounds = bounds;
+		mainWindow.setMinimumSize(bounds.minWidth, bounds.minHeight);
+	}
 
 	function queueSave() {
 		if (saveTimer) clearTimeout(saveTimer);
@@ -1163,12 +1171,20 @@ function wireMainWindowStatePersistence(mainWindow) {
 	}
 
 	mainWindow.on("resize", queueSave);
+	mainWindow.on("move", updateMinimumSize);
+	screen.on("display-metrics-changed", updateMinimumSize);
+	screen.on("display-removed", updateMinimumSize);
+	mainWindow.once("closed", function () {
+		screen.removeListener("display-metrics-changed", updateMinimumSize);
+		screen.removeListener("display-removed", updateMinimumSize);
+	});
 	mainWindow.on("maximize", queueSave);
 	mainWindow.on("unmaximize", queueSave);
 	mainWindow.on("close", function () {
 		if (saveTimer) clearTimeout(saveTimer);
 		saveMainWindowState(mainWindow);
 	});
+	updateMinimumSize();
 }
 
 function createMainWindow() {
@@ -1191,7 +1207,7 @@ function createMainWindow() {
 		}
 	});
 
-	wireMainWindowStatePersistence(mainWindow);
+	wireMainWindowStatePersistence(mainWindow, sizeBounds);
 	mainWindow.on("page-title-updated", function (event) {
 		event.preventDefault();
 		mainWindow.setTitle(getMainWindowTitle());
@@ -1230,6 +1246,11 @@ function createMainWindow() {
 app.whenReady().then(function () {
 	scheduleStaleUpdaterCacheCleanup();
 	registerArtworkIpc();
+	var royalSwordSession = session.fromPartition("royal-sword-manager");
+	royalSwordManager.registerRoyalSwordManager({
+		app: app, BrowserWindow: BrowserWindow, dialog: dialog, ipcMain: ipcMain, isAppUrl: isAppUrl,
+		fetch: function (url, options) { return royalSwordSession.fetch(url, {...options, credentials: "omit"}); }
+	});
 	registerAppProtocol();
 	registerAppStorageIpc();
 	registerAppDialogIpc();

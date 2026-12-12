@@ -100,10 +100,11 @@ body.km-app button.km-dex-evolution-pokemon[aria-current="true"] { background: v
 body.km-app button.km-dex-move-tab { min-height: 30px; padding: 5px 12px; margin: 0; border: 1px solid transparent; border-radius: 5px; background: transparent; color: var(--km-muted); font-size: 12px; white-space: nowrap; }
 body.km-app button.km-dex-move-tab:hover { background: var(--km-hover); border-color: var(--km-control-line); color: var(--km-text); }
 body.km-app button.km-dex-move-tab[aria-selected="true"] { background: var(--km-selected-fill); border-color: var(--km-accent); color: var(--km-text); }
-.km-dex-move-table { width: 100%; table-layout: fixed; border-collapse: collapse; font-size: 12px; }
+.km-dex-move-table { width: 100%; border-collapse: collapse; font-size: 12px; }
 .km-dex-move-table caption { text-align: left; font-size: 11px; padding: 0 0 10px; }
 .km-dex-move-table th { font-size: 11px; color: var(--km-muted); text-align: left; background: var(--km-inset); }
-.km-dex-move-table th, .km-dex-move-table td { border-bottom: 1px solid var(--km-line); padding: 9px 8px; vertical-align: top; overflow-wrap: anywhere; }
+.km-dex-move-table th, .km-dex-move-table td { border-bottom: 1px solid var(--km-line); padding: 9px 8px; vertical-align: top; }
+.km-dex-move-table th, .km-dex-move-table td:not(:nth-child(2)) { white-space: nowrap; }
 .km-dex-move-table th:first-child { width: 11%; }
 .km-dex-move-table th:nth-child(2) { width: 32%; }
 .km-dex-move-table th:nth-child(n+5), .km-dex-move-table td:nth-child(n+5) { text-align: right; font-variant-numeric: tabular-nums; }
@@ -145,6 +146,8 @@ body.km-app button.km-dex-move-tab[aria-selected="true"] { background: var(--km-
     .km-dex-artwork { max-height: 160px; width: min(100%, 160px); }
     .km-dex-defenses { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .km-dex-move-table th, .km-dex-move-table td { padding: 6px 3px; font-size: 11px; }
+    .km-dex-move-table th:not(:nth-child(2)) { width: 1%; }
+    .km-dex-move-table th:nth-child(2) { width: auto; }
     .km-dex-move-table .km-type-badge { min-width: 0; padding: 1px 3px; font-size: 9px; }
 }
 @container km-dex-detail (max-width: 360px) {
