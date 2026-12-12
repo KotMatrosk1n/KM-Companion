@@ -66,6 +66,8 @@ Use **Find Eden Mod Folder** or **Find Ryujinx Mod Folder** to locate the standa
 
 The manager reads the `master` branch. Publish Royal Sword updates directly to that branch. A playable commit needs `royal-sword-version.json` at its root, for example `{"version":"v0.0.9"}`, and the playable `exefs/` and `romfs/` files. Files above GitHub's 100 MiB limit can be split into ordinary Git blobs named `royal-sword-payload/<blob hash>.part`. List each split file in the version file's `chunkedFiles` array with its original `path`, byte `size`, Git blob hash as `sha`, and an ordered `parts` array of Git blob hashes. The manager verifies the chunks and writes the original file. Publish the version metadata when the referenced payload is complete.
 
+The download bar tracks bytes received across all active files. Speed is a rolling average in MB/s. The file count advances after each file passes verification, so a large file can move the bar while the count stays the same. Hover over the filename to see all active paths. **Applying changes** shows how many files have been installed or removed.
+
 The manager compares Git file hashes from the selected commit with the installed files to determine what needs downloading. Each successful install records its version and file inventory beside `exefs/` and `romfs/`. Later updates can remove obsolete files that still match that inventory.
 
 ## Settings and run backups

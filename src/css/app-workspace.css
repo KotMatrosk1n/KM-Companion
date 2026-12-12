@@ -273,6 +273,8 @@ body.km-app .wrapper, .km-reference-panel { --km-workspace-inset: 16px; width: 1
 .km-reference-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px; }
 .km-heading-actions { display: flex; align-items: center; gap: 8px; position: relative; }
 .km-royal-sword-manager { width: min(100%, 980px); padding: 10px 16px 16px; }
+.km-royal-sword-manager .km-page-heading { text-align: left; }
+.km-royal-sword-manager > p.km-muted { margin: 10px 0; }
 .km-royal-sword-folders { display: grid; gap: 10px; }
 .km-royal-sword-folder { min-width: 0; padding: 12px; border: 1px solid var(--km-line); border-radius: 6px; background: var(--km-panel); }
 .km-royal-sword-folder > label { display: block; margin-bottom: 5px; font-weight: 650; }
@@ -284,6 +286,43 @@ body.km-app .wrapper, .km-reference-panel { --km-workspace-inset: 16px; width: 1
 .km-royal-sword-access { margin-top: 12px; }
 .km-royal-sword-access label { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
 .km-royal-sword-access p, .km-royal-sword-status { margin: 6px 0 0; }
+.km-royal-sword-manager .km-heading-actions { flex-wrap: wrap; }
+.km-royal-sword-progress {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: 9px;
+	margin-top: 12px;
+	font-variant-numeric: tabular-nums;
+}
+.km-royal-sword-progress-row, .km-royal-sword-metrics {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	flex-wrap: wrap;
+	gap: 4px 14px;
+	min-width: 0;
+}
+.km-royal-sword-progress-row.km-muted { font-size: 12px; }
+.km-royal-sword-metrics { margin-inline-start: auto; }
+.km-royal-sword-metrics > * { white-space: nowrap; }
+.km-royal-sword-metrics > :empty { display: none; }
+.km-royal-sword-speed::before { content: "↓"; color: var(--km-accent); margin-inline-end: 5px; }
+.km-royal-sword-size { padding-inline-end: 14px; border-inline-end: 1px solid var(--km-line); }
+.km-royal-sword-percent { color: var(--km-accent); min-width: 5ch; text-align: right; }
+.km-royal-sword-filename {
+	flex: 1 1 14em;
+	min-width: 0;
+	overflow: hidden;
+	white-space: nowrap;
+	text-overflow: ellipsis;
+}
+@media (min-width: 710px) and (max-height: 640px) {
+	.km-royal-sword-manager .km-page-heading p { display: none; }
+	.km-royal-sword-folders { gap: 6px; }
+	.km-royal-sword-folder { display: grid; grid-template-columns: 115px minmax(0, 1fr); align-items: center; padding: 8px 10px; }
+	.km-royal-sword-folder > label { margin: 0; }
+	.km-royal-sword-result { grid-column: 1 / -1; }
+}
 body.km-app .km-royal-sword-download:not(:disabled) { background: var(--km-selection); border-color: var(--km-accent); }
 body.km-app .km-royal-sword-download:not(:disabled):hover { background: var(--km-hover); }
 .km-royal-sword-choices { display: grid; gap: 6px; margin-bottom: 10px; }

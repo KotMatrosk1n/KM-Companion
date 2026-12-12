@@ -36,14 +36,14 @@ The resolved versions and license evidence come from the committed manifests and
 | root | development dependency | [`ajv`](https://github.com/ajv-validator/ajv) | `6.15.0` | `6.15.0` | `MIT` | package metadata; `LICENSE` |
 | root | development dependency | [`electron`](https://github.com/electron/electron) | `^45.3.1` | `45.3.1` | `MIT` | package metadata; `LICENSE` |
 | root | development dependency | [`electron-builder`](https://github.com/electron-userland/electron-builder) | `^26.15.0` | `26.15.3` | `MIT` | package metadata; `LICENSE` |
-| root | development dependency | [`electron-winstaller`](https://github.com/electron/windows-installer) | `5.4.0` | `5.4.0` | `MIT` | package metadata; `LICENSE` |
+| root | development dependency | [`electron-winstaller`](https://github.com/electron/windows-installer) | `5.4.4` | `5.4.4` | `MIT` | package metadata; `LICENSE` |
 | root | development dependency | [`eslint`](https://github.com/eslint/eslint) | `^8.57.0` | `8.57.0` | `MIT` | package metadata; `LICENSE` |
 | root | development dependency | [`js-yaml`](https://github.com/nodeca/js-yaml) | `4.3.2` | `4.3.2` | `MIT` | package metadata; `LICENSE` |
 | root | development dependency | [`subpkg`](https://github.com/scheibo/subpkg) | `^4.1.0` | `4.1.0` | `MIT` | package metadata; `LICENSE` |
 
 ## Locked NPM License Categories
 
-The three npm lockfiles contain 481 dependency locations and 369 distinct package/version identities. The summary and complete inventory below include every resolved lockfile identity, including optional packages retained for other operating systems. Consequently, this is intentionally broader than the set installed on any one machine or copied into any one binary.
+The three npm lockfiles contain 475 dependency locations and 369 distinct package/version identities. The summary and complete inventory below include every resolved lockfile identity, including optional packages retained for other operating systems. Consequently, this is intentionally broader than the set installed on any one machine or copied into any one binary.
 
 License strings are reproduced from installed package metadata when available and from lockfile metadata otherwise. Compound expressions are preserved instead of being simplified to one license.
 
@@ -55,9 +55,9 @@ License strings are reproduced from installed package metadata when available an
 | `Apache-2.0` | 15 |
 | `BSD-2-Clause` | 13 |
 | `BSD-3-Clause` | 11 |
-| `BlueOak-1.0.0` | 6 |
-| `ISC` | 40 |
-| `MIT` | 278 |
+| `BlueOak-1.0.0` | 10 |
+| `ISC` | 37 |
+| `MIT` | 277 |
 | `Python-2.0` | 1 |
 | `WTFPL` | 1 |
 | `WTFPL OR ISC` | 1 |
@@ -126,16 +126,20 @@ Tags use `root`, `calc`, or `import` for the dependency tree; `prod` or `dev` re
 - `pkijs@3.4.0` — root:dev
 - `source-map@0.6.1` — root:dev
 
-### BlueOak-1.0.0 (6)
+### BlueOak-1.0.0 (10)
 
 - `@isaacs/nonrecursive-glob-match@1.1.0` — calc:dev, root:dev
+- `glob@14.0.6` — calc:dev, root:dev
 - `isexe@3.1.5` — root:dev
 - `isexe@4.0.0` — root:dev
+- `lru-cache@11.6.0` — calc:dev, root:dev
 - `minimatch@11.0.12` — calc:dev, root:dev
+- `minipass@7.1.3` — calc:dev, root:dev
+- `path-scurry@3.0.3` — calc:dev, root:dev
 - `sax@1.6.0` — root:prod
 - `tar@8.1.5` — root:dev
 
-### ISC (40)
+### ISC (37)
 
 - `@ungap/structured-clone@1.2.0` — root:dev
 - `@ungap/structured-clone@1.4.0` — calc:dev
@@ -146,20 +150,17 @@ Tags use `root`, `calc`, or `import` for the dependency tree; `prod` or `dev` re
 - `fastq@1.20.3` — calc:dev
 - `flatted@3.4.2` — root:dev
 - `flatted@3.4.4` — calc:dev
-- `fs.realpath@1.0.0` — calc:dev, root:dev
 - `get-caller-file@2.0.5` — root:dev
-- `glob@7.2.3` — calc:dev, root:dev
 - `glob-parent@6.0.2` — calc:dev, root:dev
 - `graceful-fs@4.2.11` — root:prod
 - `hosted-git-info@4.1.0` — root:dev
-- `inflight@1.0.6` — calc:dev, root:dev
-- `inherits@2.0.4` — calc:dev, root:dev
+- `inherits@2.0.4` — root:dev
 - `isexe@2.0.0` — calc:dev, root:dev
 - `lru-cache@6.0.0` — root:dev
 - `minimatch@3.1.5` — calc:dev, root:dev
 - `minimatch@5.1.9` — root:dev
 - `nopt@10.0.1` — root:dev
-- `once@1.4.0` — calc:dev, root:dev
+- `once@1.4.0` — root:dev
 - `picocolors@1.1.1` — root:dev
 - `proc-log@7.0.0` — root:dev
 - `rimraf@2.6.3` — root:dev
@@ -167,21 +168,21 @@ Tags use `root`, `calc`, or `import` for the dependency tree; `prod` or `dev` re
 - `semver@5.7.2` — root:dev
 - `semver@6.3.1` — root:dev
 - `semver@7.7.4` — root:dev, root:prod
-- `semver@7.8.1` — root:dev
-- `semver@7.8.5` — calc:dev, root:dev, root:dev:optional
+- `semver@7.8.5` — calc:dev
+- `semver@7.8.6` — root:dev
 - `signal-exit@3.0.7` — root:dev
 - `which@2.0.2` — calc:dev, root:dev
 - `which@5.0.0` — root:dev
 - `which@7.0.0` — root:dev
-- `wrappy@1.0.2` — calc:dev, root:dev
+- `wrappy@1.0.2` — root:dev
 - `y18n@5.0.8` — root:dev
 - `yallist@4.0.0` — root:dev
 - `yargs-parser@21.1.1` — root:dev
 
-### MIT (278)
+### MIT (277)
 
 - `@aashutoshrathi/word-wrap@1.2.6` — root:dev
-- `@electron/asar@3.4.1` — root:dev
+- `@electron/asar@4.3.4` — root:dev
 - `@electron/fuses@1.8.0` — root:dev
 - `@electron/get@3.1.0` — root:dev
 - `@electron/get@5.0.0` — root:dev
@@ -249,6 +250,7 @@ Tags use `root`, `calc`, or `import` for the dependency tree; `prod` or `dev` re
 - `brace-expansion@2.1.7` — root:dev
 - `brace-expansion@5.0.12` — calc:dev, root:dev
 - `brace-expansion@5.0.13` — root:dev
+- `brace-expansion@5.1.4` — root:dev
 - `buffer-from@1.1.2` — root:dev
 - `builder-util@26.15.3` — root:dev
 - `builder-util-runtime@9.7.0` — root:prod
@@ -264,7 +266,6 @@ Tags use `root`, `calc`, or `import` for the dependency tree; `prod` or `dev` re
 - `color-convert@2.0.1` — calc:dev, root:dev
 - `color-name@1.1.4` — calc:dev, root:dev
 - `combined-stream@1.0.8` — root:dev
-- `commander@5.1.0` — root:dev
 - `commander@9.5.0` — root:dev:optional
 - `compare-version@0.1.2` — root:dev
 - `concat-map@0.0.1` — calc:dev, root:dev
@@ -287,7 +288,7 @@ Tags use `root`, `calc`, or `import` for the dependency tree; `prod` or `dev` re
 - `electron-builder-squirrel-windows@26.15.3` — root:dev
 - `electron-publish@26.15.3` — root:dev
 - `electron-updater@6.8.9` — root:prod
-- `electron-winstaller@5.4.0` — root:dev
+- `electron-winstaller@5.4.4` — root:dev
 - `emoji-regex@8.0.0` — root:dev
 - `end-of-stream@1.4.5` — root:dev
 - `env-paths@2.2.1` — root:dev
@@ -392,7 +393,6 @@ Tags use `root`, `calc`, or `import` for the dependency tree; `prod` or `dev` re
 - `p-locate@5.0.0` — calc:dev, root:dev
 - `parent-module@1.0.1` — calc:dev, root:dev
 - `path-exists@4.0.0` — calc:dev, root:dev
-- `path-is-absolute@1.0.1` — calc:dev, root:dev
 - `path-key@3.1.1` — calc:dev, root:dev
 - `pe-library@0.4.1` — root:dev
 - `picomatch@4.0.5` — root:dev
