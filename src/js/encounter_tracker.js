@@ -139,7 +139,7 @@
 		function field(label, control) {
 			var group = el("label", "km-filter"); group.appendChild(el("span", "", label)); group.appendChild(control); form.appendChild(group); return control;
 		}
-		var pokemonInput = field("Pokémon", el("input"));
+		var pokemonInput = field("Pokemon", el("input"));
 		pokemonInput.setAttribute("list", "km-catch-species"); pokemonInput.required = true; pokemonInput.placeholder = "Search species or evolution"; pokemonInput.autocomplete = "off";
 		var speciesList = el("datalist"); speciesList.id = "km-catch-species"; form.appendChild(speciesList);
 		var sourceInput = field("Obtained by", el("select"));
@@ -169,9 +169,9 @@
 		form.addEventListener("submit", function (event) {
 			event.preventDefault();
 			var name = species.filter(function (s) { return s.toLowerCase() === pokemonInput.value.trim().toLowerCase(); })[0];
-			if (!name) { pokemonInput.setCustomValidity("Choose a Pokémon from this profile's species list."); pokemonInput.reportValidity(); return; }
+			if (!name) { pokemonInput.setCustomValidity("Choose a Pokemon from this profile's species list."); pokemonInput.reportValidity(); return; }
 			if (mode !== "normal" && state.catches.some(function (c) { return c.pokemon === name && c.area === areaInput.value; })) {
-				feedback.textContent = "That Pokémon is already recorded at this location."; return;
+				feedback.textContent = "That Pokemon is already recorded at this location."; return;
 			}
 			var next = copyState();
 			var record = {pokemon: name, area: areaInput.value, source: sourceInput.value};
@@ -181,7 +181,7 @@
 			var trades = area ? area.groups.filter(function (group) { return group.firstAvailable && group.method === "Trade"; }) : [];
 			if (record.source === "Trade" && trades.length) {
 				var offer = trades.find(function (group) { return sameSpecies(group.entries[0].pokemon, name); });
-				if (!offer) { feedback.textContent = "Choose the Pokémon this NPC gives you."; return; }
+				if (!offer) { feedback.textContent = "Choose the Pokemon this NPC gives you."; return; }
 				if (matchingCatches(area, offer, offer.entries[0]).length) { feedback.textContent = "This NPC trade is already recorded."; return; }
 				var donors = tradeDonors(offer.entries[0]);
 				if (!donors.length) { feedback.textContent = tradeRequirement(offer.entries[0]); return; }
@@ -249,7 +249,7 @@
 			heading.appendChild(button("Cancel", function () { tradeDialog.close(); }));
 			tradeDialog.appendChild(heading);
 			var label = el("label", "km-filter");
-			label.appendChild(el("span", "", "Pokémon to give up"));
+			label.appendChild(el("span", "", "Pokemon to give up"));
 			var select = el("select");
 			donors.forEach(function (donor, index) {
 				var option = el("option", "", donor.pokemon + " · " + areaName(donor.area));
@@ -351,7 +351,7 @@
 				var table = el("table", "km-data-table");
 				table.setAttribute("aria-labelledby", heading.id);
 				var header = table.createTHead().insertRow();
-				["Received", "Pokémon", "Roll chance"].forEach(function (label) {
+				["Received", "Pokemon", "Roll chance"].forEach(function (label) {
 					var column = el("th", label === "Roll chance" ? "km-rate" : "", label);
 					column.scope = "col";
 					header.appendChild(column);
@@ -369,7 +369,7 @@
 			});
 			giftGrid.scrollTop = scrollTop;
 			giftStatus.textContent = claim ? "You claimed " + (claimName || claim.pokemon) + ". All other Royal Gifts are unavailable." :
-				"You can claim one Pokémon across all badge groups. Check the Pokémon you received.";
+				"You can claim one Pokemon across all badge groups. Check the Pokemon you received.";
 		}
 		function modeName() { return modes.filter(function (item) { return item.id === mode; })[0].name; }
 		function storageKey() { return prefix + profileId + "." + mode; }
@@ -396,7 +396,7 @@
 			} catch (error) { /* A missing or unreadable save starts with an empty view. */ }
 			modeButtons.forEach(function (tab, index) { var active = modes[index].id === mode; tab.setAttribute("aria-selected", String(active)); tab.tabIndex = active ? 0 : -1; });
 			modePanel.setAttribute("aria-labelledby", "km-encounter-mode-" + mode);
-			var description = mode === "normal" ? "Unlimited catches at every location. Records do not exclude species or evolution families. Use the catch log to record additional catches of the same Pokémon." : mode === "nuzlocke" ? "One encounter per location, including gifts and trades. No shared allowances. Caught evolution families are crossed out and unavailable everywhere; missed catches do not exclude a family." : "Shared Wild Area catch limits and separate city trades. Caught evolution families are crossed out and unavailable everywhere; missed catches do not exclude a family.";
+			var description = mode === "normal" ? "Unlimited catches at every location. Records do not exclude species or evolution families. Use the catch log to record additional catches of the same Pokemon." : mode === "nuzlocke" ? "One encounter per location, including gifts and trades. No shared allowances. Caught evolution families are crossed out and unavailable everywhere; missed catches do not exclude a family." : "Shared Wild Area catch limits and separate city trades. Caught evolution families are crossed out and unavailable everywhere; missed catches do not exclude a family.";
 			if (options.note) options.note.textContent = description;
 			title.textContent = modeName() + " catch log"; logDescription.textContent = description;
 			areaInput.required = mode === "nuzlocke";
@@ -435,7 +435,7 @@
 			pagination.hidden = state.catches.length === 0;
 			previous.disabled = logPage === 0; nextPage.disabled = logPage === pages - 1;
 			pageStatus.textContent = state.catches.length + " catches · Page " + (logPage + 1) + " of " + pages;
-			if (!state.catches.length) log.appendChild(el("p", "km-muted", "No catches yet. Check a Pokémon in an encounter table or record one above."));
+			if (!state.catches.length) log.appendChild(el("p", "km-muted", "No catches yet. Check a Pokemon in an encounter table or record one above."));
 			state.catches.forEach(function (record, index) {
 				var row = el("div", "km-catch-record");
 				row.hidden = Math.floor(index / pageSize) !== logPage;

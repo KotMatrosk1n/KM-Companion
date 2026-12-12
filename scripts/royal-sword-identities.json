@@ -120,22 +120,22 @@
     [998,1,"-Mega",1275,0]
   ],
   "abilityDescriptions": {
-    "270": "A Fire move that hits this Pokémon raises its Attack. It cannot be burned.",
+    "270": "A Fire move that hits this Pokemon raises its Attack. It cannot be burned.",
     "281": "Harsh sunlight or Booster Energy activates a boost to its highest stat other than HP.",
     "282": "Electric Terrain or Booster Energy activates a boost to its highest stat other than HP.",
-    "283": "Prevents status moves from other Pokémon from affecting it.",
-    "284": "Lowers the Special Attack of other Pokémon.",
-    "285": "Lowers the Defense of other Pokémon.",
-    "286": "Lowers the Attack of other Pokémon.",
-    "287": "Lowers the Special Defense of other Pokémon.",
-    "291": "The Pokémon eats the same Berry again at the end of the following turn.",
+    "283": "Prevents status moves from other Pokemon from affecting it.",
+    "284": "Lowers the Special Attack of other Pokemon.",
+    "285": "Lowers the Defense of other Pokemon.",
+    "286": "Lowers the Attack of other Pokemon.",
+    "287": "Lowers the Special Defense of other Pokemon.",
+    "291": "The Pokemon eats the same Berry again at the end of the following turn.",
     "293": "Its attacks grow stronger for each fainted ally.",
-    "296": "Blocks opposing priority moves aimed at this Pokémon or its allies.",
+    "296": "Blocks opposing priority moves aimed at this Pokemon or its allies.",
     "311": "Contact moves deal one quarter damage through protection.",
     "312": "Turns Normal moves into Dragon moves and raises their power by 20%.",
     "313": "Grants immunity to Ground moves and raises the highest stat after a knockout.",
-    "315": "The Pokémon uses its moves as though harsh sunlight were active.",
-    "316": "Boosts the power of the Pokémon’s Fire moves.",
+    "315": "The Pokemon uses its moves as though harsh sunlight were active.",
+    "316": "Boosts the power of the Pokemon’s Fire moves.",
     "319": "Halves damage from contact moves."
   }
 }

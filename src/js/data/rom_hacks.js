@@ -20,7 +20,7 @@
 	var profiles = [
 		{
 			id: "pokemon-royal-sword",
-			name: "Pokémon Royal Sword",
+			name: "Pokemon Royal Sword",
 			shortName: "Royal Sword",
 			version: "2",
 			baseGeneration: 8,
@@ -60,7 +60,7 @@
 					}
 				],
 				source: {
-					name: "KM Companion Pokémon Royal Sword profile",
+					name: "KM Companion Pokemon Royal Sword profile",
 					url: "https://github.com/KotMatrosk1n/KM-Companion"
 				},
 				license: {

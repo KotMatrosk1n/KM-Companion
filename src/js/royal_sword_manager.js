@@ -11,7 +11,7 @@
 		return bytes > 0 && bytes < 10000 ? "<0.01" : (bytes / 1000000).toFixed(2);
 	}
 
-	function create(bridge, storage) {
+	function create(bridge, storage, onUpdate) {
 		var panel = document.createElement("section");
 		panel.className = "km-royal-sword-manager";
 		panel.innerHTML =
@@ -23,7 +23,11 @@
 			'<p class="km-muted">Use a token with read access to Royal Sword. The token is kept for this session only.</p></details>' +
 			'<p class="km-muted">Close your emulator before downloading to its mod folder.</p>' +
 			'<div class="km-heading-actions"><button type="button" class="km-royal-sword-download">Download</button>' +
-			'<button type="button" class="km-royal-sword-check">Check for Updates</button></div>' +
+			'<button type="button" class="km-royal-sword-check">Check for Updates</button>' +
+			'<div class="km-royal-sword-update" aria-live="polite" aria-atomic="true" hidden>' +
+			'<strong><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">' +
+			'<path fill="currentColor" d="M6 1h4v6h3l-5 5-5-5h3zM2 13h12v2H2z"/></svg>Update available</strong> ' +
+			'<span class="km-royal-sword-version"></span> <span class="km-royal-sword-targets"></span></div></div>' +
 			'<p class="km-royal-sword-status" role="status" aria-atomic="true"></p>' +
 			'<div class="km-royal-sword-progress km-update-progress-panel" hidden>' +
 			'<div class="km-royal-sword-progress-row">' +
@@ -43,6 +47,9 @@
 		var folders = panel.querySelector(".km-royal-sword-folders");
 		var download = panel.querySelector(".km-royal-sword-download");
 		var check = panel.querySelector(".km-royal-sword-check");
+		var update = panel.querySelector(".km-royal-sword-update");
+		var updateVersion = update.querySelector(".km-royal-sword-version");
+		var updateTargets = update.querySelector(".km-royal-sword-targets");
 		var status = panel.querySelector(".km-royal-sword-status");
 		var transfer = panel.querySelector(".km-royal-sword-progress");
 		var phase = transfer.querySelector(".km-royal-sword-phase");
@@ -59,36 +66,49 @@
 		var choices = picker.querySelector(".km-royal-sword-choices");
 		var busy = false;
 		var fields = destinations.map(addFolder);
+		var launchFolders = configured().map(destinationFor);
 
 		function showProgress(progress) {
 			var downloading = progress.phase === "download";
-			var complete = progress.completed === progress.total;
-			var fraction = downloading && progress.totalBytes ?
-				progress.bytes / progress.totalBytes : progress.completed / progress.total;
-			// A file still being verified must not show a completed download.
-			var value = complete ? 100 : Math.min(99.9, Math.floor(fraction * 1000) / 10);
+			var scanning = progress.phase === "scan";
+			var destination = destinations.find(function (item) { return item.kind === progress.kind; });
+			var label = "Checking Royal Sword on GitHub";
+			if (scanning) label = "Checking files" + (destination ? " · " + destination.label : "");
+			if (downloading) label = "Downloading Royal Sword";
+			if (progress.phase === "apply") label = progress.total ? "Applying changes" : "Saving installation details";
+			var changed = transfer.hidden || phase.textContent !== label;
+			if (changed) {
+				phase.textContent = label;
+				track.setAttribute("aria-label", label);
+			}
+			track.setAttribute("data-indeterminate", !progress.total);
+			if (progress.total) {
+				var fraction = downloading && progress.totalBytes ?
+					progress.bytes / progress.totalBytes : progress.completed / progress.total;
+				// A file still being verified must not show a completed download.
+				var value = progress.completed === progress.total ? 100 : Math.min(99.9, Math.floor(fraction * 1000) / 10);
+				var files = progress.completed.toLocaleString("en-US") + " of " + progress.total.toLocaleString("en-US") +
+					(progress.total === 1 ? " file" : " files");
+				percent.textContent = value + "%";
+				track.setAttribute("aria-valuenow", value);
+				track.setAttribute("aria-valuetext", value + "%, " + files);
+				fill.style.width = value + "%";
+				count.textContent = files;
+			} else {
+				track.removeAttribute("aria-valuenow");
+				track.removeAttribute("aria-valuetext");
+				fill.style.width = percent.textContent = count.textContent = "";
+			}
 			var paths = downloading ? progress.activeFiles : [];
 			var path = downloading ? paths[paths.length - 1] : progress.path;
-			var label = downloading ? "Downloading Royal Sword" : "Applying changes";
-			var files = progress.completed.toLocaleString("en-US") + " of " + progress.total.toLocaleString("en-US") +
-				(progress.total === 1 ? " file" : " files");
-			if (phase.textContent !== label) phase.textContent = label;
-			percent.textContent = value + "%";
-			track.setAttribute("aria-label", label);
-			track.setAttribute("aria-valuenow", value);
-			track.setAttribute("aria-valuetext", value + "%, " + files);
-			fill.style.width = value + "%";
-			count.textContent = files;
 			speed.textContent = downloading ? megabytes(progress.bytesPerSecond) + " MB/s" : "";
 			size.textContent = downloading ? megabytes(progress.bytes) + " / " + megabytes(progress.totalBytes) + " MB" : "";
 			filename.textContent = path ? path.split("/").pop() : "";
 			filename.title = downloading ? paths.join("\n") : path || "";
-			if (downloading && !path && !complete) filename.textContent = "Waiting to retry";
+			if (downloading && !path && progress.completed < progress.total) filename.textContent = "Waiting to retry";
 			status.textContent = "";
-			if (transfer.hidden) {
-				transfer.hidden = false;
-				if (transfer.scrollIntoView) transfer.scrollIntoView({block: "nearest"});
-			}
+			transfer.hidden = false;
+			if (changed && transfer.scrollIntoView) transfer.scrollIntoView({block: "nearest"});
 		}
 
 		function addFolder(destination) {
@@ -128,8 +148,9 @@
 				});
 			}
 			browse.addEventListener("click", function () { chooseFolder(function () { return bridge.browse(input.value.trim()); }); });
+			var field = {destination: destination, input: input, result: result, buttons: find ? [browse, find] : [browse]};
 			input.addEventListener("input", function () {
-				result.textContent = "";
+				setResult(field);
 				status.textContent = "";
 				updateButtons();
 			});
@@ -146,12 +167,18 @@
 						else if (response.folder) {
 							input.value = response.folder;
 							storage.setItem(storageKey + destination.kind, response.folder);
-							result.textContent = "";
+							setResult(field);
 						} else if (notFound) status.textContent = notFound;
 					});
 				});
 			}
-			return {destination: destination, input: input, result: result, buttons: find ? [browse, find] : [browse]};
+			return field;
+		}
+
+		function setResult(field, result) {
+			field.checkedFolder = result && result.checkedFolder;
+			field.updateVersion = result && result.status === "update" ? result.version : "";
+			field.result.textContent = result && !field.updateVersion ? describe(result) : "";
 		}
 
 		function configured() {
@@ -160,6 +187,13 @@
 
 		function updateButtons() {
 			check.disabled = download.disabled = busy || !configured().length;
+			var pending = fields.filter(function (field) { return field.updateVersion; });
+			if (onUpdate) onUpdate(pending.length ? pending[0].updateVersion : "");
+			var showUpdate = !busy && pending.length > 0;
+			update.hidden = !showUpdate;
+			updateVersion.textContent = updateVersion.title = showUpdate ? pending[0].updateVersion : "";
+			updateTargets.textContent = showUpdate ? "for " +
+				pending.map(function (field) { return field.destination.label; }).join(", ") : "";
 			token.disabled = busy;
 			fields.forEach(function (field) {
 				field.input.disabled = busy;
@@ -178,13 +212,41 @@
 				busy = false;
 				transfer.hidden = true;
 				updateButtons();
+				if (!update.hidden && update.scrollIntoView) update.scrollIntoView({block: "nearest"});
 			});
 		}
 
+		function destinationFor(field) {
+			return {kind: field.destination.kind, folder: field.input.value.trim()};
+		}
+
 		function requestFor(field) {
-			var folder = field.input.value.trim();
-			storage.setItem(storageKey + field.destination.kind, folder);
-			return {kind: field.destination.kind, folder: folder};
+			var destination = destinationFor(field);
+			storage.setItem(storageKey + destination.kind, destination.folder);
+			return destination;
+		}
+
+		function checkAtLaunch() {
+			if (!launchFolders.length || !bridge.checkVersions) return;
+			window.Promise.resolve().then(function () {
+				return bridge.checkVersions({destinations: launchFolders});
+			}).then(function (response) {
+				if (response.error || !launchFolders.length) return;
+				// A download may already have finished for this folder or one of its aliases.
+				var installed = response.results.filter(function (result) {
+					return launchFolders.some(function (item) { return item.kind === result.kind && item.installed; });
+				});
+				response.results.forEach(function (result) {
+					if (installed.some(function (item) { return item.checkedFolder === result.checkedFolder; })) return;
+					var saved = launchFolders.find(function (item) { return item.kind === result.kind; });
+					var field = fields.find(function (item) { return item.destination.kind === result.kind; });
+					if (saved && saved.folder === field.input.value.trim()) setResult(field, result);
+				});
+				launchFolders = [];
+				updateButtons();
+			}).catch(function () {
+				// The manual check handles connection and access errors.
+			});
 		}
 
 		function describe(result) {
@@ -195,7 +257,6 @@
 			if (result.status === "current") return "Up to date" + version + kept;
 			if (result.status === "pending") return "An installation was interrupted. Select Download to recover and try again.";
 			if (result.status === "available") return "Royal Sword is available" + version + " Select Download to install it.";
-			if (result.status === "update") return "Update available" + version + " Select Download to update.";
 			return "Files need an update or repair" + version + " Select Download to restore them.";
 		}
 
@@ -212,12 +273,12 @@
 
 		check.addEventListener("click", function () {
 			run(function () {
-				fields.forEach(function (field) { field.result.textContent = ""; });
+				launchFolders = [];
 				return bridge.check({destinations: configured().map(requestFor), token: token.value.trim()}).then(function (response) {
 					showAccessResult(response);
 					if (!response.error) {
 						response.results.forEach(function (result) {
-							fields.find(function (field) { return field.destination.kind === result.kind; }).result.textContent = describe(result);
+							setResult(fields.find(function (field) { return field.destination.kind === result.kind; }), result);
 						});
 					}
 				});
@@ -229,7 +290,14 @@
 				field.result.textContent = "";
 				return bridge.download({destination: requestFor(field), token: token.value.trim()}).then(function (result) {
 					showAccessResult(result);
-					field.result.textContent = result.error ? "" : describe(result);
+					if (result.error) return;
+					launchFolders.forEach(function (saved) {
+						if (saved.kind === field.destination.kind && saved.folder === field.input.value.trim()) saved.installed = true;
+					});
+					var folder = field.checkedFolder;
+					fields.forEach(function (item) {
+						if (item === field || (folder && item.checkedFolder === folder)) setResult(item, result);
+					});
 				});
 			});
 		}
@@ -248,7 +316,8 @@
 				var folder = document.createElement("span");
 				folder.className = "km-muted";
 				folder.textContent = field.input.value.trim();
-				button.appendChild(document.createTextNode(field.destination.label));
+				button.appendChild(document.createTextNode(field.destination.label +
+					(field.updateVersion ? " · Update available " + field.updateVersion : "")));
 				button.appendChild(folder);
 				button.addEventListener("click", function () {
 					picker.close();
@@ -261,13 +330,10 @@
 
 		picker.querySelector(".km-royal-sword-cancel").addEventListener("click", function () { picker.close(); });
 		bridge.subscribe(function (progress) {
-			if (!busy) return;
-			if (progress.phase === "source") status.textContent = "Checking GitHub for Royal Sword…";
-			else if (progress.phase === "scan") status.textContent = "Checking the files in your folder…";
-			else if ((progress.phase === "download" || progress.phase === "apply") && progress.total) showProgress(progress);
-			else if (progress.phase === "apply") status.textContent = "Saving Royal Sword installation details...";
+			if (busy) showProgress(progress);
 		});
 		updateButtons();
+		checkAtLaunch();
 		return panel;
 	}
 

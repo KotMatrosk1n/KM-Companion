@@ -2740,33 +2740,21 @@ body[data-calc-layout="royal-sword"] .lower-import .import-actions button {
 
 .hpbar {
     height: 4px;
-    border-style: solid;
-    border-top-width: 2px;
-    border-right-width: 1px;
-    border-bottom-width: 2px;
-    border-left-width: 0.5px;
     border-radius: 3px;
+    background-color: white;
+    background-repeat: no-repeat;
 }
 
 .hpbar.hp-green {
-    border-top-color: #00dd60;
-    background-color: green;
-    border-bottom-color: #007734;
-    border-right-color: #007734;
+    background-image: linear-gradient(#00dd60 50%, #007734 50%);
 }
 
 .hpbar.hp-yellow {
-    border-top-color: #f8e379;
-    background-color: #f5d538;
-    border-bottom-color: #be9f0a;
-    border-right-color:#be9f0a;
+    background-image: linear-gradient(#f8e379 50%, #be9f0a 50%);
 }
 
 .hpbar.hp-red {
-    border-top-color: #f37f67;
-    background-color: #ee4928;
-    border-bottom-color: #a3260d;
-    border-right-color: #a3260d;
+    background-image: linear-gradient(#f37f67 50%, #a3260d 50%);
 }
 
 .pool {

@@ -24,7 +24,7 @@ copyright and license notices must be retained:
 | Separate Windows installer in `installer/windows/` | [MIT](installer/windows/LICENSE) for original installer code. WiX components retain [MS-RL](LICENSES/WiX-MS-RL.txt); .NET and its dependencies retain their notices. |
 | Other third party code | Its original license, preserved file headers, [CREDITS.md](CREDITS.md), and [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). |
 | Game text, portraits, sprites, trademarks, and other artwork | Excluded from the software license. Their rights remain with their respective holders; GPLv3 supplies no additional asset permissions. |
-| Official Dex illustrations | Public PokéAPI artwork retains its source notice in `LICENSES/PokeAPI-Artwork.txt`. Pokémon artwork remains excluded from the software license, with rights retained by its respective owners. |
+| Official Dex illustrations | Public PokéAPI artwork retains its source notice in `LICENSES/PokeAPI-Artwork.txt`. Pokemon artwork remains excluded from the software license, with rights retained by its respective owners. |
 
 The app and installer are separate programs: the installer copies and launches
 the app payload; the calculator does not link to WiX or its bootstrapper API.
@@ -53,7 +53,7 @@ it is not a claim that every listed package ships in the application.
 - Bundled jQuery, normalize.css, and CSS derived from Bootstrap retain MIT terms.
   Select2 3.4.5 offers Apache-2.0 or GPL-2.0-only. This distribution explicitly
   uses its **Apache-2.0 option**, which is compatible with GPLv3.
-- PokéAPI's BSD-3-Clause data and Pokémon Showdown's MIT data retain their
+- PokéAPI's BSD-3-Clause data and Pokemon Showdown's MIT data retain their
   notices. No AGPL implementation or GPLv2 only dependency is introduced.
 - Electron is an unmodified, general purpose runtime. Its MIT license and
   `LICENSES.chromium.html` must ship with it; the npm MIT declaration does not
@@ -85,7 +85,7 @@ sources and create matching source artifacts first.
 To rebuild the calculator, use Node.js 26 LTS, version 26.13.1 or later, and
 `npm ci`, then `npm run build`.
 Generated lookup data is checked in.
-`npm run electron:pack` adds the Electron runtime. Pokémon illustrations and
+`npm run electron:pack` adds the Electron runtime. Pokemon illustrations and
 sprites are an optional download; their inventories and notices ship with the
 app. The package copies the GPL text, retained licenses, credits, import
 notices, and production npm license texts into `dist/licenses/` inside the app

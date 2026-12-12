@@ -840,7 +840,7 @@ async function startUpdateDownload(info) {
 			var patch = await windowsUpdatePatch.downloadPatch(info, {
 				version: app.getVersion(), userData: app.getPath("userData"), executable: app.getPath("exe"),
 				token: token, progress: updateDownloadProgress,
-				fetch: function (url, options) { return session.fromPartition("km-companion-patch").fetch(url, options); }
+				session: session.fromPartition("km-companion-patch")
 			});
 			if (patch) {
 				if (token.cancelled) await windowsUpdatePatch.discard(patch);

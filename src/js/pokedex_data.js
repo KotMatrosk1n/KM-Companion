@@ -172,7 +172,7 @@
 		var item = (lookup.items || [])[rule.argument] || "item " + rule.argument;
 		var useItem = "Use " + item + (rule.minimumLevel ? " at Level " + rule.minimumLevel + " or higher" : "");
 		var move = (lookup.moves || [])[rule.argument] || "move " + rule.argument;
-		var pokemon = (lookup.species || [])[rule.argument] || "Pokémon " + rule.argument;
+		var pokemon = (lookup.species || [])[rule.argument] || "Pokemon " + rule.argument;
 		var moveType = ["Normal", "Fighting", "Flying", "Poison", "Ground", "Rock", "Bug", "Ghost", "Steel", "Fire", "Water", "Grass", "Electric", "Psychic", "Ice", "Dragon", "Dark", "Fairy"][rule.argument] || "specified";
 		var descriptions = {
 			1: "High friendship", 2: "High friendship during the day", 3: "High friendship at night", 4: level,

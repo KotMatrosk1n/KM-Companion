@@ -76,13 +76,13 @@ records:
     name: No EV gains
     action: add
     kind: input
-    trigger: A Pokémon is imported or loaded.
+    trigger: A Pokemon is imported or loaded.
     behavior: All EVs are zero in this mod. IVs retain their recorded values.
     parameters:
       evs: disabled
     examples:
       - name: Imported EVs
-        given: An imported Pokémon contains 252 Special Attack EVs.
+        given: An imported Pokemon contains 252 Special Attack EVs.
         when: The profile loads it.
         then: Use zero EVs and retain its IVs.
     sourceIds:
@@ -94,7 +94,7 @@ records:
     trigger: A supported Sword save contains raw species ID 1500 and form ID 0.
     behavior: Resolve that pair to Stormcub. Do not map another form automatically.
     saveFormat:
-      baseGame: Pokémon Sword 1.3.2
+      baseGame: Pokemon Sword 1.3.2
       extensions:
         - main
       layoutChanges: Container layout and checksums are unchanged.

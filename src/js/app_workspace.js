@@ -664,7 +664,7 @@
 		searchLabel.appendChild(el("span", "", "Search " + title.toLowerCase()));
 		var search = el("input");
 		search.type = "search";
-		search.placeholder = kind === "encounters" ? "Pokémon or location" : kind === "items" ? "Item, location, or landmark" : "Trainer, Pokémon, move, or location";
+		search.placeholder = kind === "encounters" ? "Pokemon or location" : kind === "items" ? "Item, location, or landmark" : "Trainer, Pokemon, move, or location";
 		searchLabel.appendChild(search);
 		filters.appendChild(searchLabel);
 		panel.appendChild(filters);
@@ -693,8 +693,8 @@
 			encounterTracker = window.KMEncounterTracker.create({panel: panel, heading: heading, note: note, onChange: function () { render(view); }});
 			var help = el("div");
 			help.appendChild(note);
-			help.appendChild(el("p", "km-muted", "Shared land slots appear once in the Wild Area. Use Weather to show a complete pool. Choose Visible encounters for visible Pokémon, including surfing. Fishing and berry tree tables are available in any weather."));
-			help.appendChild(el("p", "km-muted", "Open Static spawns to see each Pokémon, its placements, and the badges required to catch it."));
+			help.appendChild(el("p", "km-muted", "Shared land slots appear once in the Wild Area. Use Weather to show a complete pool. Choose Visible encounters for visible Pokemon, including surfing. Fishing and berry tree tables are available in any weather."));
+			help.appendChild(el("p", "km-muted", "Open Static spawns to see each Pokemon, its placements, and the badges required to catch it."));
 			referenceDetails("Encounter rules", help, heading.querySelector(".km-catch-summary"));
 		}
 		if (kind === "encounters" || kind === "trainers") navigation.insertBefore(status, navigation.firstChild);
@@ -897,9 +897,9 @@
 		var table = el("table", "km-data-table");
 		var head = el("thead");
 		var header = el("tr");
-		var columns = (npcTrade ? ["Traded", "Receive"] : ["Caught", "Pokémon"]).concat(sharedLevel ? [] : ["Level"]);
+		var columns = (npcTrade ? ["Traded", "Receive"] : ["Caught", "Pokemon"]).concat(sharedLevel ? [] : ["Level"]);
 		if (fixed) columns.push("Placements");
-		if (trade) columns.push(npcTrade ? "Give" : "Required Pokémon");
+		if (trade) columns.push(npcTrade ? "Give" : "Required Pokemon");
 		if (requiresItems) columns.push("Requires both pieces");
 		if (hasRates) columns.push("Chance");
 		var columnClasses = {"Chance": "km-rate", "Level": "km-encounter-table-level"};
@@ -1094,7 +1094,7 @@
 		if (leads.length) opening.push((trainer.ally ? "Ally lead " : leads.length === 1 ? "Lead " : "Leads ") +
 			leads.map(function (pokemon) { return pokemon.pokemon; }).join(" and "));
 		if (trainer.hopLead) opening.push("Hop leads with " + trainer.hopLead);
-		if (trainer.wildLead) opening.push("Wild Pokémon " + trainer.wildLead);
+		if (trainer.wildLead) opening.push("Wild Pokemon " + trainer.wildLead);
 		if (opening.length) info.appendChild(el("p", "km-trainer-leads km-muted", opening.join(" · ")));
 		var prizePool = trainer.rewards && sourceData.trainerPrizePools && sourceData.trainerPrizePools[trainer.rewards.prizePool];
 		info.appendChild(el("p", "km-trainer-rewards km-muted", trainerRewards(trainer, prizePool)));
@@ -1154,7 +1154,7 @@
 				var markers = el("div", "km-trainer-markers");
 				if (types.length) {
 					var badges = el("div", "km-trainer-types");
-					badges.setAttribute("role", "group"); badges.setAttribute("aria-label", "Pokémon types");
+					badges.setAttribute("role", "group"); badges.setAttribute("aria-label", "Pokemon types");
 					types.forEach(function (type) {
 						var badge = el("span", "km-type-badge", type);
 						badge.setAttribute("data-type", type); badges.appendChild(badge);
@@ -1338,7 +1338,7 @@
 			var b = button("", function () { view.selected = entry.id; render(view); }, "km-location-button");
 			b.setAttribute("data-page-key", entry.id);
 			b.appendChild(el("span", "", entry.name));
-			b.appendChild(el("small", "", view.kind === "trainers" ? trainerSplitLabel(entry.split) + " · " + entry.team.length + " Pokémon" : entry.count + (view.kind === "items" ? " item" : " encounter") + (entry.count === 1 ? "" : "s")));
+			b.appendChild(el("small", "", view.kind === "trainers" ? trainerSplitLabel(entry.split) + " · " + entry.team.length + " Pokemon" : entry.count + (view.kind === "items" ? " item" : " encounter") + (entry.count === 1 ? "" : "s")));
 			if (view.kind === "encounters") encounterTracker.decorateLocation(b, entry);
 			if (view.kind === "trainers") b.classList.toggle("km-trainer-beaten", trainerProgress.beaten.indexOf(entry.id) !== -1);
 			if (view.kind === "items") decorateItemLocation(b, entry.name);
@@ -1372,7 +1372,7 @@
 		label.appendChild(el("span", "", "Search Mega Stones"));
 		var search = el("input");
 		search.type = "search";
-		search.placeholder = "Stone, Pokémon, or location";
+		search.placeholder = "Stone, Pokemon, or location";
 		label.appendChild(search);
 		filters.appendChild(label);
 		panel.appendChild(filters);
@@ -1436,7 +1436,7 @@
 				groups.get(location).appendChild(card);
 			});
 			updateCount();
-			if (!matches.length) empty(results, "No Mega Stones found", "Try another stone, Pokémon, or location.");
+			if (!matches.length) empty(results, "No Mega Stones found", "Try another stone, Pokemon, or location.");
 		}
 		search.addEventListener("input", renderStones);
 		return {
@@ -1517,19 +1517,36 @@
 		panels.push(wrapper);
 		pokedexView = window.KMPokedex.create({registry: registry});
 		panels.push(pokedexView.element);
-		panels.push(buildReference("Encounters", "encounters", "Find Pokémon by location, encounter method, and weather."));
+		panels.push(buildReference("Encounters", "encounters", "Find Pokemon by location, encounter method, and weather."));
 		panels.push(buildReference("Trainers", "trainers", "Plan ahead with trainer teams, moves, and level caps."));
 		panels.push(buildReference("Route Items", "items", "Find pickups, gifts, shops, and berry trees by location."));
 		megaStoneView = buildMegaStones();
 		panels.push(megaStoneView.element);
 		var desktop = window.kmCalculatorDesktop || window.royalSwordDesktop;
+		var managerIndex = -1;
 		if (desktop && desktop.royalSwordManager && window.KMRoyalSwordManager) {
+			managerIndex = tabs.length;
 			tabs.push("Royal Sword Manager");
-			panels.push(window.KMRoyalSwordManager.create(desktop.royalSwordManager, window.getKMCalculatorStorage()));
 		}
 		tabs.forEach(function (label, i) {
 			var b = button(label, function () { activateTab(i, false); }, "km-app-tab");
 			b.id = "km-tab-" + i; b.setAttribute("role", "tab"); b.setAttribute("aria-controls", "km-panel-" + i);
+			if (i === managerIndex) {
+				var badge = el("span", "km-settings-update-badge km-royal-sword-badge");
+				badge.setAttribute("aria-hidden", "true");
+				b.appendChild(badge);
+				panels.push(window.KMRoyalSwordManager.create(desktop.royalSwordManager, window.getKMCalculatorStorage(), function (version) {
+					badge.hidden = !version;
+					badge.textContent = version ? "!" : "";
+					if (version) {
+						b.title = "Royal Sword " + version + " is available";
+						b.setAttribute("aria-label", label + ", update available " + version);
+					} else {
+						b.removeAttribute("title");
+						b.removeAttribute("aria-label");
+					}
+				}));
+			}
 			b.addEventListener("keydown", function (event) {
 				var index = i;
 				if (event.key === "ArrowRight") index = (i + 1) % tabs.length;

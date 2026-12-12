@@ -61,7 +61,7 @@ Use **Settings → Backup** to back up or restore the selected profile's run, wi
 
 Open **Royal Sword Manager** in the desktop app. Find your Eden or Ryujinx mod folder, or choose **Local download** for a separate folder. Close the emulator, then select **Download**. The progress bar shows how much data has arrived, the speed in MB/s, and how many files have passed verification. Hover over the filename to see all active transfers.
 
-On later visits, **Check for Updates** checks each configured folder. **Download** replaces only missing or changed files. See the [manager guide](docs/app-workspace.md#royal-sword-manager) for details.
+At startup, a yellow **!** on **Royal Sword Manager** means an update is available for a saved installation. Open the tab to see the version and affected folders. **Check for Updates** also checks for missing or damaged files. See the [manager guide](docs/app-workspace.md#royal-sword-manager) for details.
 
 ## Artwork, offline use, and updates
 

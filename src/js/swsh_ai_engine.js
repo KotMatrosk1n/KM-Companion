@@ -180,6 +180,7 @@
 
 	function lookupItem(itemName) {
 		var key = normalizeName(itemName);
+		if (key === "pokmonboxlink") key = "pokemonboxlink";
 		return data && data.itemIndex ? data.itemIndex[key] || null : null;
 	}
 

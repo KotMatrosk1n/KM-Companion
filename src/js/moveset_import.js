@@ -673,7 +673,7 @@ function confirmRemoveImportedData() {
 		"<dialog id='km-remove-imported-data-dialog' class='km-dialog' aria-labelledby='km-remove-imported-data-title'>" +
 			"<div class='km-dialog-heading'><h2 id='km-remove-imported-data-title'>Remove Imported Data</h2></div>" +
 			"<p>Choose what to remove. This cannot be undone.</p>" +
-			"<label><input type='checkbox' name='player-imports'> Pokémon in Team and Boxes and bag items for the current profile</label>" +
+			"<label><input type='checkbox' name='player-imports'> Pokemon in Team and Boxes and bag items for the current profile</label>" +
 			"<label><input type='checkbox' name='trainer-packs'> All imported trainer packs</label>" +
 			"<p role='alert' hidden></p>" +
 			"<div class='km-dialog-actions'>" +

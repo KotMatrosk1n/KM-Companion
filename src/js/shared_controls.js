@@ -206,17 +206,13 @@ function calcPercentHP(poke, max, current, skipDraw) {
 	return percent;
 }
 function drawHealthBar(poke, max, current) {
-	var fillPercent = 100 * current / max;
+	var fillPercent = max > 0 ? Math.max(0, Math.min(100, 100 * current / max)) : 0;
 	var fillColor = fillPercent > 50 ? "green" : fillPercent > 20 ? "yellow" : "red";
 
-	var healthbar = poke.find(".hpbar");
-	healthbar.addClass("hp-" + fillColor);
-	var unwantedColors = ["green", "yellow", "red"];
-	unwantedColors.splice(unwantedColors.indexOf(fillColor), 1);
-	for (var i = 0; i < unwantedColors.length; i++) {
-		healthbar.removeClass("hp-" + unwantedColors[i]);
-	}
-	healthbar.css("background", "linear-gradient(to right, " + fillColor + " " + fillPercent + "%, white 0%");
+	poke.find(".hpbar")
+		.removeClass("hp-green hp-yellow hp-red")
+		.addClass("hp-" + fillColor)
+		.css("background-size", fillPercent + "% 100%");
 }
 // TODO: these HP inputs should really be input type=number with min=0, step=1, constrained by max=maxHP or 100
 $(".current-hp").on("input change keyup", function (event) {
@@ -1380,7 +1376,7 @@ function dropDoublesSlotPokemon(event) {
 		var replaced = doublesSlotState[side][slot];
 		doublesSlotState[side][slot] = doublesSlotState[side][otherSlot];
 		doublesSlotState[side][otherSlot] = replaced;
-		// Keep the live editor attached to its Pokémon, including unsaved HP and stat edits.
+		// Keep the live editor attached to its Pokemon, including unsaved HP and stat edits.
 		if (activeSelection) setDoublesActiveSlot(side, activeSlot === 1 ? 2 : 1);
 		else activateDoublesSlot(side, slot);
 		updateDoublesSlotHighlights();

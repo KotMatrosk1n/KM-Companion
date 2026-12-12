@@ -189,7 +189,7 @@ export function validateSubmission(directory) {
             if (typeof slot.weight !== "number") add(errors,file,sp+"/weight","Weighted tables need a numeric weight for every slot."); else total += slot.weight;
             if (own(slot,"rate")) add(errors,file,sp+"/rate","Use weight, not rate, in a weighted table.");
           } else if (own(slot,"rate") || own(slot,"weight")) add(errors,file,sp,"Static tables do not use rate or weight fields.");
-          if (record.kind === "trade" && !slot.requiredPokemon) add(gaps,file,sp+"/requiredPokemon","Record the Pokémon the player must offer for this trade.");
+          if (record.kind === "trade" && !slot.requiredPokemon) add(gaps,file,sp+"/requiredPokemon","Record the Pokemon the player must offer for this trade.");
         });
         if (record.kind === "random" && record.rateMode === "none") add(errors,file,p+"/rateMode","Random tables need percent or weight rates.");
         if (record.rateMode === "percent" && Math.abs(total-100) > 0.000001) add(errors,file,p+"/slots",`Rates total ${total}%. Supply the entire condition table so rates total 100%.`);

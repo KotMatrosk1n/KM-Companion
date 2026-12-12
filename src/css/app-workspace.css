@@ -263,8 +263,26 @@ body.km-app .km-calculator-header-title { font-size: 16px; font-weight: 650; }
 body.km-app .km-settings-button, body.km-app .km-rom-hack-change { margin: 0; position: static; }
 body.km-app .km-settings-button { min-height: 30px; }
 .km-app-tabs { display: flex; gap: 20px; padding: 0 16px; background: var(--km-panel); border-bottom: 1px solid var(--km-line); }
-body.km-app button.km-app-tab { border: 0; border-bottom: 2px solid transparent; border-radius: 0; padding: 8px 4px; background: transparent; color: var(--km-muted); font-size: 13px; }
+body.km-app button.km-app-tab {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    border: 0;
+    border-bottom: 2px solid transparent;
+    border-radius: 0;
+    padding: 2px 4px 0;
+    background: transparent;
+    color: var(--km-muted);
+    font-size: 13px;
+    white-space: nowrap;
+}
 body.km-app button.km-app-tab[aria-selected="true"] { border-bottom-color: var(--km-accent); color: var(--km-accent); }
+.km-royal-sword-badge { flex: none; font-size: 13px; }
+@media (max-width: 620px) {
+    body.km-app .km-app-tabs { gap: 3px; padding-inline: 5px; }
+    body.km-app button.km-app-tab { padding-inline: 3px; font-size: 11px; }
+}
 body.km-app .wrapper, .km-reference-panel { --km-workspace-inset: 16px; width: 100%; max-width: none; margin: 0; padding: 10px var(--km-workspace-inset) 16px; }
 .km-page-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
 .km-page-heading h1 { margin: 0; font-size: 20px; line-height: 1.2; font-weight: 650; }
@@ -287,6 +305,27 @@ body.km-app .wrapper, .km-reference-panel { --km-workspace-inset: 16px; width: 1
 .km-royal-sword-access label { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
 .km-royal-sword-access p, .km-royal-sword-status { margin: 6px 0 0; }
 .km-royal-sword-manager .km-heading-actions { flex-wrap: wrap; }
+.km-royal-sword-update:not([hidden]) {
+	display: flex;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 2px 9px;
+	min-width: 0;
+	padding: 5px 10px;
+	border-radius: 5px;
+	background: color-mix(in srgb, var(--km-warning) 12%, var(--km-panel));
+	color: var(--km-text);
+	font-size: 13px;
+	line-height: 20px;
+}
+.km-royal-sword-update strong {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	color: var(--km-warning);
+}
+.km-royal-sword-version { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.km-royal-sword-manager .km-heading-actions button { white-space: nowrap; }
 .km-royal-sword-progress {
 	display: grid;
 	grid-template-columns: minmax(0, 1fr);
@@ -303,6 +342,10 @@ body.km-app .wrapper, .km-reference-panel { --km-workspace-inset: 16px; width: 1
 	min-width: 0;
 }
 .km-royal-sword-progress-row.km-muted { font-size: 12px; }
+.km-royal-sword-progress:has([data-indeterminate="true"]) .km-royal-sword-progress-row.km-muted { display: none; }
+@media (prefers-reduced-motion: reduce) {
+	.km-royal-sword-progress .km-update-progress-track[data-indeterminate="true"] .km-update-progress-fill { animation: none; }
+}
 .km-royal-sword-metrics { margin-inline-start: auto; }
 .km-royal-sword-metrics > * { white-space: nowrap; }
 .km-royal-sword-metrics > :empty { display: none; }
@@ -325,6 +368,12 @@ body.km-app .wrapper, .km-reference-panel { --km-workspace-inset: 16px; width: 1
 }
 body.km-app .km-royal-sword-download:not(:disabled) { background: var(--km-selection); border-color: var(--km-accent); }
 body.km-app .km-royal-sword-download:not(:disabled):hover { background: var(--km-hover); }
+body.km-app .km-heading-actions:has(.km-royal-sword-update:not([hidden])) .km-royal-sword-download {
+	background: var(--km-action-fill);
+	color: var(--km-on-action);
+	font-weight: 650;
+}
+body.km-app .km-heading-actions:has(.km-royal-sword-update:not([hidden])) .km-royal-sword-download:hover { background: var(--km-action); }
 .km-royal-sword-choices { display: grid; gap: 6px; margin-bottom: 10px; }
 body.km-app .km-royal-sword-choices button { display: grid; height: auto; min-height: 36px; text-align: left; overflow-wrap: anywhere; }
 body.km-app .km-dialog.km-royal-sword-destination { width: 560px; }
@@ -418,7 +467,7 @@ body.km-app .km-health-controls input:not([type]) { flex: 0 0 auto; margin: 0; }
 body.km-app .poke-info .level { width: 40px; }
 body.km-app .poke-info .km-health-controls .km-hp-total { display: inline-flex; align-items: center; gap: 4px; font-variant-numeric: tabular-nums; }
 body.km-app .poke-info .km-health-controls .max-hp { width: auto; }
-body.km-app .km-health-controls .hpbar { flex-basis: 100%; height: 3px; margin: 0; }
+body.km-app .km-health-controls .hpbar { flex-basis: 100%; margin: 0; }
 body.km-app .km-health-controls .btn { display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto; width: auto; padding: 5px 6px; }
 .km-mega-controls { display: inline-flex; flex: 0 0 auto; gap: 4px; }
 body.km-app .km-health-controls :is(.km-mega-button, .km-eelevate-boost) { min-height: 30px; margin: 0; padding: 4px 7px; font-size: 11px; }
@@ -518,6 +567,17 @@ body.km-app button.km-rom-hack-tile { height: auto; padding: 16px; font-size: 14
 body.km-app .km-rom-hack-tile-name { font-size: 20px; line-height: 1.3; }
 body.km-app .km-rom-hack-tile-badge { font-size: 11px; }
 body.km-app .km-rom-hack-tile-description, body.km-app .km-rom-hack-tile-attribution { font-size: 13px; line-height: 1.5; }
+@media (max-height: 440px), (max-width: 560px) and (max-height: 600px) {
+    body.km-app .km-rom-hack-overlay { padding: 8px; align-items: safe center; }
+    body.km-app .km-rom-hack-dialog { display: grid; grid-template-columns: 1fr auto; align-items: center; row-gap: 12px; width: 100%; padding: 12px; }
+    body.km-app .km-rom-hack-question { font-size: 20px; margin: 0; }
+    body.km-app .km-rom-hack-intro, body.km-app .km-rom-hack-status:empty { display: none; }
+    body.km-app .km-rom-hack-actions { grid-area: 1 / 2; }
+    body.km-app .km-rom-hack-tiles, body.km-app .km-rom-hack-status { grid-column: 1 / -1; width: 100%; }
+    body.km-app button.km-rom-hack-tile { flex-direction: row; text-align: left; gap: 12px; padding: 10px; }
+    body.km-app .km-rom-hack-tile-icon { flex: none; width: min(24vw, 128px); height: auto; }
+    body.km-app .km-rom-hack-tile-copy { align-items: flex-start; }
+}
 body.km-app .km-inline-stats { margin: 6px 0; border-top: 1px solid var(--km-line); border-bottom: 1px solid var(--km-line); padding: 6px 0; }
 .km-inline-stats > h3 { margin: 0; font-weight: 600; font-size: 12px; }
 body.km-app .km-stats-content .top { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; margin: 6px 0 8px; }
@@ -769,7 +829,6 @@ body.km-app .km-settings-update-status[data-kind="available"] { border-left-colo
 		font-size: 11px;
 		line-height: 14px;
 		height: 24px;
-		padding: 3px 4px;
 	}
 	body.km-app .km-reference-panel.km-trainers-panel {
 		display: grid;

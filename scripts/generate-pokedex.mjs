@@ -93,7 +93,8 @@ const english = new Map(names.filter(row => row.local_language_id === "9").map(r
 const catalog = species.filter(row => +row.id <= 1025).map(row => {
   const number = +row.id;
   return {number, name: text.species[number], slug: row.identifier, generation: +row.generation_id,
-    genus: english.get(number)?.genus || "", legendary: row.is_legendary === "1", mythical: row.is_mythical === "1",
+    genus: (english.get(number)?.genus || "").replace(/Pok(?:\u00e9|e\u0301)mon/g, "Pokemon"),
+    legendary: row.is_legendary === "1", mythical: row.is_mythical === "1",
     baby: row.is_baby === "1",
     names: names.filter(entry => +entry.pokemon_species_id === number).map(entry => ({language: +entry.local_language_id, name: entry.name}))};
 });

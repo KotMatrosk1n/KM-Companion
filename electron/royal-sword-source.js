@@ -170,13 +170,14 @@ function createSource(fetch, token) {
 		return {body: Readable.toWeb(Readable.from(readParts(), {objectMode: false}))};
 	}
 
-	async function latest() {
+	async function latest(installedCommit) {
 		const head = await json(MASTER_COMMIT);
 		const commit = head?.sha;
 		const tree = head?.commit?.tree?.sha;
 		if (typeof commit !== "string" || !HASH.test(commit) || typeof tree !== "string" || !HASH.test(tree)) {
 			throw new Error("GitHub did not return a valid Royal Sword commit.");
 		}
+		if (commit === installedCommit) return null;
 		const snapshot = await json("/git/trees/" + tree + "?recursive=1");
 		let rows = snapshot?.tree;
 		if (!Array.isArray(rows)) throw new Error("GitHub did not return a Royal Sword file list.");
