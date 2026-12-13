@@ -146,57 +146,72 @@ if ($target.properties.ProductVersion -ne $Version -or $product -notmatch '^\{[0
     throw 'The MSI version or product identity does not match the release.'
 }
 
-$json = gh release list --repo $repository --exclude-drafts --exclude-pre-releases --limit 12 --json tagName
-if ($LASTEXITCODE -ne 0) { throw 'Could not list the published releases for patch baselines.' }
-$candidates = @($json | ConvertFrom-Json | Where-Object {
-    $_.tagName -match '^v\d+\.\d+\.\d+$' -and [version]$_.tagName.Substring(1) -lt [version]$Version
-} | Sort-Object { [version]$_.tagName.Substring(1) } -Descending)
-$baselines = @()
-$previousSetup = ''
-foreach ($candidate in $candidates) {
-    $baseVersion = $candidate.tagName.Substring(1)
-    $directory = (New-Item -ItemType Directory -Path (Join-Path $work "v$baseVersion")).FullName
-    gh release download $candidate.tagName --repo $repository --pattern latest.yml --dir $directory
-    if ($LASTEXITCODE -ne 0) { throw "Could not read the release metadata for $baseVersion." }
-    $baseMetadata = Get-Content -LiteralPath (Join-Path $directory 'latest.yml') -Raw
-    $baseProduct = [regex]::Match($baseMetadata, '(?m)^windowsProductCode: ''(\{[0-9A-Fa-f-]{36}\})''\r?$').Groups[1].Value
-    if ($baseProduct -ne $product -and (!$VerifyInstall -or $previousSetup)) { break }
-    $asset = "KM-Companion-Setup-$baseVersion.exe"
-    gh release download $candidate.tagName --repo $repository --pattern $asset --dir $directory
-    if ($LASTEXITCODE -ne 0) { throw "Could not retrieve the released setup for $baseVersion." }
+function Get-ReleaseSetup([string] $BaseVersion) {
+    $directory = (New-Item -ItemType Directory -Path (Join-Path $work "v$BaseVersion")).FullName
+    $asset = "KM-Companion-Setup-$BaseVersion.exe"
+    Write-Host "Downloading and verifying setup $BaseVersion."
+    gh release download "v$BaseVersion" --repo $repository --pattern latest.yml --pattern $asset --dir $directory | Out-Host
+    if ($LASTEXITCODE -ne 0) { throw "Could not retrieve the released setup and metadata for $BaseVersion." }
+    $metadata = Get-Content -LiteralPath (Join-Path $directory 'latest.yml') -Raw
     $setup = Get-Item -LiteralPath (Join-Path $directory $asset)
-    $expectedHash = [regex]::Match($baseMetadata, '(?m)^sha512: ([A-Za-z0-9+/]{86}==)\r?$').Groups[1].Value
-    if ((Get-Sha512 $setup.FullName) -cne $expectedHash) { throw "Setup $baseVersion failed verification." }
-    if (!$previousSetup) { $previousSetup = $setup.FullName }
-    if ($baseProduct -ne $product) { break }
-    $baselineMsi = Get-SetupMsi $setup $baseVersion (Join-Path $directory 'setup')
-    $baseline = Read-MsiPackage $baselineMsi
-    if ($baseline.properties.ProductCode -ne $product -or $baseline.properties.ProductVersion -ne $baseVersion) {
-        throw "Setup $baseVersion contains an unexpected MSI."
+    $expectedHash = [regex]::Match($metadata, '(?m)^sha512: ([A-Za-z0-9+/]{86}==)\r?$').Groups[1].Value
+    if ((Get-Sha512 $setup.FullName) -cne $expectedHash) { throw "Setup $BaseVersion failed verification." }
+    return @{
+        version = $BaseVersion
+        setup = $setup.FullName
+        work = $directory
+        metadata = $metadata
+        product = [regex]::Match($metadata, '(?m)^windowsProductCode: ''(\{[0-9A-Fa-f-]{36}\})''\r?$').Groups[1].Value
     }
-    if ($baseline.layout -cne $target.layout) {
-        throw "MSI layout changed since $baseVersion. Assign a new ProductCode in Package.wxs to start a new patch family."
+}
+
+# Only the immediately preceding stable release can receive this patch.
+$json = gh release list --repo $repository --exclude-drafts --exclude-pre-releases --limit 12 --json tagName
+if ($LASTEXITCODE -ne 0) { throw 'Could not list the published releases.' }
+$previous = $json | ConvertFrom-Json | Where-Object {
+    $_.tagName -match '^v\d+\.\d+\.\d+$' -and [version]$_.tagName.Substring(1) -lt [version]$Version
+} | Sort-Object { [version]$_.tagName.Substring(1) } -Descending | Select-Object -First 1
+
+$previousSetup = ''
+$baseImage = $null
+if ($previous) {
+    $baseVersion = $previous.tagName.Substring(1)
+    $baseline = Get-ReleaseSetup $baseVersion
+    $previousSetup = $baseline.setup
+    if ($baseline.product -eq $product) {
+        $baselineMsi = Get-SetupMsi $previousSetup $baseVersion (Join-Path $baseline.work 'setup')
+        $package = Read-MsiPackage $baselineMsi
+        if ($package.properties.ProductCode -ne $product -or $package.properties.ProductVersion -ne $baseVersion) {
+            throw "Setup $baseVersion contains an unexpected MSI."
+        }
+        if ($package.layout -cne $target.layout) {
+            throw "MSI layout changed since $baseVersion. Assign a new ProductCode in Package.wxs to start a new patch family."
+        }
+        # The launcher through 0.0.6 can exit before it starts Windows Installer.
+        if ([version]$baseVersion -le [version]'0.0.6') {
+            Write-Host "Setup $baseVersion requires the full installer."
+        } else {
+            Write-Host "Preparing the Windows Installer image for $baseVersion."
+            $baseImage = New-AdminImage $baselineMsi (Join-Path $baseline.work 'image')
+        }
+    } else {
+        Write-Host "Setup $baseVersion uses a different product code. Offering the full setup."
     }
-    $baselines += @{ version = $baseVersion; path = $baselineMsi; work = $directory; setup = $setup.FullName; metadata = $baseMetadata }
-    if ($baselines.Count -ge 4) { break }
 }
 
 $extraMetadata = @("windowsProductCode: '$product'")
 $patchAsset = $null
 $targetImage = $null
-if ($baselines.Count -or $VerifyInstall) {
+if ($baseImage -or $VerifyInstall) {
+    Write-Host "Preparing the Windows Installer image for $Version."
     $targetImage = New-AdminImage $targetMsi (Join-Path $work 'target-image')
 }
-if ($baselines.Count) {
-    $baseImages = @($baselines | Sort-Object { [version]$_.version } | ForEach-Object {
-        New-AdminImage $_.path (Join-Path $_.work 'image')
-    })
+if ($baseImage) {
     $name = "KM-Companion-Update-$Version.msp"
     $output = Join-Path $work $name
     $patch = $null
     try {
-        & (Join-Path $PSScriptRoot 'New-KmCalculatorMsiPatch.ps1') -UpdatedImage $targetImage `
-            -BaselineImages $baseImages -OutputPath $output
+        & (Join-Path $PSScriptRoot 'New-KmCalculatorMsiPatch.ps1') -UpdatedImage $targetImage -BaselineImage $baseImage -OutputPath $output
         $patch = Get-Item -LiteralPath $output
     } catch {
         Get-Content -LiteralPath "$output.log" -Tail 40 -ErrorAction SilentlyContinue | Out-Host
@@ -205,8 +220,7 @@ if ($baselines.Count) {
     if ($patch -and $patch.Length -lt $targetSetup.Length) {
         $patchAsset = Copy-Item -LiteralPath $patch.FullName -Destination $releaseRoot -PassThru
         $extraMetadata += @('windowsPatch:', "  productCode: '$product'", "  size: $($patch.Length)",
-            "  sha512: $(Get-Sha512 $patch.FullName)", '  from:')
-        $extraMetadata += @($baselines | ForEach-Object { "    - '$($_.version)'" })
+            "  sha512: $(Get-Sha512 $patch.FullName)", '  from:', "    - '$baseVersion'")
     } elseif ($patch) {
         Write-Host 'The patch is larger than the full installer. This release will use the full installer.'
     }
@@ -214,22 +228,25 @@ if ($baselines.Count) {
 
 if ($VerifyInstall) {
     if ($patchAsset) {
-        foreach ($baseline in $baselines) {
-            Write-Host "Testing the cumulative patch from $($baseline.version) to $Version."
-            Test-ReleaseInstall $baseline.setup $patchAsset.FullName $targetImage
-        }
-        $preceding = $baselines[0]
-        $earlierPatchData = [regex]::Match($preceding.metadata, '(?m)^windowsPatch:\r?\n((?: +[^\r\n]+\r?\n)+)').Groups[1].Value
-        $earlierHash = [regex]::Match($earlierPatchData, '(?m)^  sha512: ([A-Za-z0-9+/]{86}==)\r?$').Groups[1].Value
-        $earlierVersions = @([regex]::Matches($earlierPatchData, '(?m)^    - ''(\d+\.\d+\.\d+)''\r?$') | ForEach-Object { $_.Groups[1].Value })
-        $chainBase = $baselines | Where-Object { $earlierVersions -contains $_.version } | Select-Object -Last 1
-        if ($chainBase -and $earlierHash) {
-            $earlierAsset = "KM-Companion-Update-$($preceding.version).msp"
-            gh release download "v$($preceding.version)" --repo $repository --pattern $earlierAsset --dir $preceding.work
+        Write-Host "Testing the patch from $baseVersion to $Version."
+        Test-ReleaseInstall $previousSetup $patchAsset.FullName $targetImage
+
+        # Test consecutive upgrades without including the older version in the new patch.
+        $earlierPatchData = [regex]::Match($baseline.metadata, '(?m)^windowsPatch:\r?\n((?: +[^\r\n]+\r?\n)+)').Groups[1].Value
+        if ($earlierPatchData) {
+            $earlierHash = [regex]::Match($earlierPatchData, '(?m)^  sha512: ([A-Za-z0-9+/]{86}==)\r?$').Groups[1].Value
+            $earlierVersion = [regex]::Match($earlierPatchData, '(?m)^    - ''(\d+\.\d+\.\d+)''\r?$').Groups[1].Value
+            if (!$earlierHash -or !$earlierVersion -or [version]$earlierVersion -ge [version]$baseVersion) {
+                throw "Invalid patch metadata for $baseVersion."
+            }
+            $chainBase = Get-ReleaseSetup $earlierVersion
+            if ($chainBase.product -ne $product) { throw 'Unexpected product code for the previous patch.' }
+            $earlierAsset = "KM-Companion-Update-$baseVersion.msp"
+            gh release download "v$baseVersion" --repo $repository --pattern $earlierAsset --dir $baseline.work
             if ($LASTEXITCODE -ne 0) { throw 'Could not retrieve the previous patch for its upgrade test.' }
-            $earlierPatch = Join-Path $preceding.work $earlierAsset
+            $earlierPatch = Join-Path $baseline.work $earlierAsset
             if ((Get-Sha512 $earlierPatch) -cne $earlierHash) { throw 'The previous patch failed verification.' }
-            Write-Host "Testing $Version after applying the $($preceding.version) patch to $($chainBase.version)."
+            Write-Host "Testing $Version after applying the $baseVersion patch to $earlierVersion."
             Test-ReleaseInstall $chainBase.setup $patchAsset.FullName $targetImage $earlierPatch
         }
     }

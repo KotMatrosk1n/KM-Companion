@@ -23,10 +23,16 @@ try {
         }
     } finally { $hash.Dispose() }
 
-    $parent = Get-Process -Id $patch.pid -ErrorAction SilentlyContinue
-    Set-Content -LiteralPath ($patch.file + '.ready') -Value 'ready'
-    if ($parent -and !$parent.WaitForExit(30000)) {
+    $parent = Get-Process -Id $patch.pid -ErrorAction Stop
+    # Publish readiness only after closing the file so Electron can rename it immediately.
+    [IO.File]::WriteAllText(($patch.file + '.pending'), 'ready')
+    [IO.File]::Move(($patch.file + '.pending'), ($patch.file + '.ready'))
+    if (!$parent.WaitForExit(30000)) {
         throw 'KM Companion did not close in time for the update.'
+    }
+    # Only an acknowledged handoff can proceed after the app exits.
+    if (!(Test-Path -LiteralPath ($patch.file + '.apply') -PathType Leaf)) {
+        throw 'KM Companion cancelled the pending patch.'
     }
     $closed = $true
     $msiexec = Join-Path ([Environment]::SystemDirectory) 'msiexec.exe'
@@ -44,7 +50,7 @@ try {
     Set-Content -LiteralPath $patch.log -Value $_.Exception.Message -ErrorAction SilentlyContinue
 } finally {
     if ($stream) { $stream.Dispose() }
-    Remove-Item -LiteralPath $patch.file, ($patch.file + '.ready') -Force -ErrorAction SilentlyContinue
+    Remove-Item -LiteralPath $patch.file, ($patch.file + '.pending'), ($patch.file + '.ready'), ($patch.file + '.apply') -Force -ErrorAction SilentlyContinue
     try { [IO.Directory]::Delete((Split-Path -LiteralPath $patch.file)) } catch { }
     if ($closed -and (Test-Path -LiteralPath $patch.executable -PathType Leaf)) {
         Start-Process -FilePath $patch.executable -WorkingDirectory (Split-Path -LiteralPath $patch.executable)

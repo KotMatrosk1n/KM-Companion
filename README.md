@@ -71,9 +71,13 @@ Saves and trainer files are processed locally. Teams, boxes, notes, inventory, a
 
 The app checks for updates after launch. **Settings → Updates** also offers a manual check, release notes, and installation after confirmation.
 
-The Windows updater uses a smaller patch when your installation qualifies and the patch passes verification
+If you have the previous release and its updater supports patches, KM Companion can download a smaller update
 
-Versions 0.0.3 and 0.0.4 may still download the full setup because the fix for GitHub redirects takes effect in 0.0.5
+If you skip a release or your updater cannot start a patch, the full setup is available
+
+Versions 0.0.5 and 0.0.6 can finish downloading a patch and then fail to start the installer
+
+If that happens, try installing again from **Settings → Updates** to use the full setup
 
 The full setup remains available for new installations and repairs
 

@@ -154,4 +154,6 @@ The public launcher recognizes the existing Electron contract:
 - `/D=...` and `--package-file=...` provided by the updater are consumed but never opened or forwarded. Outside an updater invocation they are rejected.
 - relaunch occurs only after success and only from the validated 64 bit `HKLM\Software\KM Calculator` marker at the canonical `%ProgramFiles%\KM Companion` path, with the expected version, executable metadata, a directory chain without reparse points, and `resources\app.asar`.
 
-`latest.yml` contains the full setup filename, byte size, and base64 SHA-512 digest. When the release includes a cumulative Windows Installer patch, it also records the patch size, digest, ProductCode, and supported versions. See the [release workflow](../../docs/releases.md#smaller-windows-updates) for baseline selection and validation.
+`latest.yml` contains the full setup filename, byte size, and SHA512 digest, plus the optional patch size, digest, ProductCode, and single eligible version
+
+See the [release workflow](../../docs/releases.md#smaller-windows-updates) for version selection and verification

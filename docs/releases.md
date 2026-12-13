@@ -42,9 +42,15 @@ The combined application is GPLv3 only. Retained component notices and source di
 
 The first release with patch support establishes a new MSI ProductCode. Existing installs receive that release through the full setup. Keep that code for subsequent releases with the same MSI file and component layout. When the layout changes, assign a new ProductCode in `Package.wxs` and ship the full setup to establish the next baseline. The MSI and Burn upgrade codes and the Burn provider key carry the installation across baselines.
 
-The release workflow builds one cumulative patch against up to four earlier published versions that share the ProductCode. It extracts the original MSI packages from the verified release setups and uses the Windows SDK patch builder to encode binary changes. The workflow checks each advertised upgrade on its clean Windows runner, compares the installed files with the release payload, verifies uninstall, and exercises the full setup path before it creates the draft. When the preceding release has a compatible patch, the workflow also tests updating an installation that already received it.
+The release workflow targets only the immediately preceding stable release with the same MSI ProductCode and file layout
 
-An eligible installation can jump directly to the latest version. A clean install, a version outside the patch's supported range, or a failed patch download uses the full setup. If Windows Installer cannot apply a downloaded patch, the app reopens and offers the full setup on the next install attempt. The setup remains available on every release page.
+The Windows SDK compresses the Electron executable directly and computes binary differences for the application archive, with progress reports every 30 seconds and a six minute limit on patch creation
+
+Installations through 0.0.6 use the full setup for the first release with the corrected launcher
+
+New installations and players who skipped a release use the full setup, which also remains available if a smaller patch cannot be built or downloaded
+
+If Windows Installer cannot apply a patch, the app offers the full setup on the next attempt
 
 The app and its MSI report the patched version. Windows Installed Apps can show the version of the last full setup because that setup still owns the visible maintenance entry.
 
