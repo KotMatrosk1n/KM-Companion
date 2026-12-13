@@ -71,7 +71,11 @@ Saves and trainer files are processed locally. Teams, boxes, notes, inventory, a
 
 The app checks for updates after launch. **Settings → Updates** also offers a manual check, release notes, and installation after confirmation.
 
-Starting with 0.0.5, the Windows updater can follow GitHub redirects when downloading a smaller patch for a compatible installation. If you are updating from 0.0.3 or 0.0.4, you may still get the full setup to install 0.0.5. The full setup is always available for new installations and repairs.
+The Windows updater uses a smaller patch when your installation qualifies and the patch passes verification
+
+Versions 0.0.3 and 0.0.4 may still download the full setup because the fix for GitHub redirects takes effect in 0.0.5
+
+The full setup remains available for new installations and repairs
 
 ## Supported coverage
 
