@@ -76,6 +76,7 @@ export interface Items {
 
 export interface Item extends Data<ItemName> {
   readonly kind: 'Item';
+  readonly flingPower?: number;
   readonly megaStone?: Readonly<{[megaEvolves: SpeciesName]: SpeciesName}>;
   readonly isBerry?: boolean;
   readonly naturalGift?: Readonly<{basePower: number; type: TypeName}>;

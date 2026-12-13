@@ -1129,7 +1129,15 @@
 			var slot = el("span", "km-trainer-slot");
 			slot.appendChild(el("span", "sr-only", "Slot "));
 			slot.appendChild(document.createTextNode(String(member.slotNumber)));
-			top.appendChild(slot); top.appendChild(el("h3", "", pokemon.pokemon));
+			top.appendChild(slot);
+			var heading = el("h3", "", pokemon.pokemon);
+			if (pokemon.shiny) {
+				var star = el("span", "", "\u2605 ");
+				star.title = "Shiny";
+				star.setAttribute("role", "img"); star.setAttribute("aria-label", "Shiny");
+				heading.prepend(star);
+			}
+			top.appendChild(heading);
 			top.appendChild(el("span", "km-eyebrow", "LEVEL " + pokemon.level)); card.appendChild(top);
 			if (member.owner) card.appendChild(el("p", "km-trainer-party km-muted", member.owner));
 			var identity = el("div", "km-trainer-pokemon");

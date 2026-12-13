@@ -310,13 +310,25 @@ function autosetQP(pokemon) {
 	}
 }
 
-$("#p1 .ability").bind("keyup change", function () {
-	autosetWeather($(this).val(), 0);
-	autosetTerrain($(this).val(), 0);
-	autosetQP($(this).closest(".poke-info"));
+var fieldSources = [null, null];
+var viewingDoublesSlot = false;
+$("#p1 .ability, #p2 .ability").bind("keyup change", function () {
+	var panel = $(this).closest(".poke-info");
+	var side = panel.is("#p1") ? 0 : 1;
+	var source = {set: panel.find("input.set-selector").val(), ability: $(this).val()};
+	var previous = fieldSources[side];
+	fieldSources[side] = source;
+	// Refocusing a combatant or refreshing its controls is not a switch-in.
+	if (!viewingDoublesSlot && (!previous || previous.set !== source.set || previous.ability !== source.ability)) {
+		autosetWeather(source.ability, side);
+		autosetTerrain(source.ability, side);
+	}
+	autosetQP(panel);
 });
 
 $("input[name='weather']").change(function () {
+	lastManualWeather = this.value;
+	lastAutoWeather = ["", ""];
 	var allPokemon = $('.poke-info');
 	allPokemon.each(function () {
 		autosetQP($(this));
@@ -373,13 +385,15 @@ function autosetWeather(ability, i) {
 		break;
 	default:
 		lastAutoWeather[i] = "";
-		var newWeather = lastAutoWeather[1 - i] !== "" ? lastAutoWeather[1 - i] : "";
+		var newWeather = lastAutoWeather[1 - i] || lastManualWeather;
 		$("input:radio[name='weather'][value='" + newWeather + "']").prop("checked", true);
 		break;
 	}
 }
 
 $("input[name='terrain']").change(function () {
+	lastManualTerrain = this.checked ? this.value : "No terrain";
+	lastAutoTerrain = ["", ""];
 	var allPokemon = $('.poke-info');
 	allPokemon.each(function () {
 		autosetQP($(this));
@@ -1257,16 +1271,19 @@ function activateDoublesSlot(side, slot) {
 	if (!doublesSlotState[side] || (slot !== 1 && slot !== 2)) return;
 	setDoublesActiveSlot(side, slot);
 	var selection = doublesSlotState[side][slot];
-	if (selection && side === "player") {
-		loadPlayerPokemonIntoEditor(selection.fullSetName, slot);
-	}
-	if (selection && side === "opponent") {
-		if (selection.trainerId !== undefined && selection.trainerIndex !== undefined &&
+	if (!selection) return;
+	viewingDoublesSlot = true;
+	try {
+		if (side === "player") {
+			loadPlayerPokemonIntoEditor(selection.fullSetName, slot);
+		} else if (selection.trainerId !== undefined && selection.trainerIndex !== undefined &&
 			typeof window.loadTrainerSlotIntoEditor === "function") {
 			window.loadTrainerSlotIntoEditor(selection.trainerId, selection.trainerIndex, slot);
 		} else {
 			loadOpponentPokemonIntoEditor(selection.fullSetName, slot);
 		}
+	} finally {
+		viewingDoublesSlot = false;
 	}
 }
 
@@ -3191,7 +3208,8 @@ $("input.set-selector").change(function () {
 					}
 				}
 			}
-			var moves = selectMovesFromRandomOptions(setMoves);
+			// Fixed trainer slots must match the trainer card and the inactive doubles slot.
+			var moves = isRoyalSwordProfileActive() && set.isTrainerSet ? setMoves : selectMovesFromRandomOptions(setMoves);
 			for (i = 0; i < 4; i++) {
 				moveObj = pokeObj.find(".move" + (i + 1) + " select.move-selector");
 				moveObj.attr('data-prev', moveObj.val());
@@ -3377,7 +3395,8 @@ function stellarButtonsVisibility(pokeObj, vis) {
 }
 
 function setSelectValueIfValid(select, value, fallback) {
-	select.val(!value ? fallback : select.children("option[value='" + value + "']").length ? value : fallback);
+	select.val(value || fallback);
+	if (select.val() === null) select.val(fallback);
 }
 
 $(".teraToggle").change(function () {
@@ -3536,7 +3555,10 @@ function updateRoyalSwordBattleControls(poke) {
 	var trainer = !poke.is("#p1");
 	var preset = trainer && catalog && catalog.byForm.get(selected);
 	var mega = catalog && catalog.byForm.get(current);
-	var choices = catalog && selected && pokedex[selected] && isBattleEditorAssigned(poke) ?
+	var assigned = selected && pokedex && pokedex[selected] && isBattleEditorAssigned(poke);
+	var name = assigned ? current : "";
+	poke.siblings(".km-selected-pokemon").text(name).attr("title", name);
+	var choices = catalog && assigned ?
 		(trainer ? (preset ? [preset] : []) : catalog.byBase.get(mega ? mega.base : current) || []) : [];
 	forme.prop("disabled", !!preset);
 	controls.prop("hidden", !choices.length);
@@ -4262,6 +4284,7 @@ $(".notation").change(function () {
 });
 
 function clearField(preserveFormat) {
+	fieldSources = [null, null];
 	if (!preserveFormat) $("#singles-format").prop("checked", true);
 	$(".field-info input.calc-trigger").each(function () {
 		if (this.name === "format" || this.name === "defaultLevel") return;

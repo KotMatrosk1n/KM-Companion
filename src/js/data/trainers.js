@@ -1813,7 +1813,7 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 2,
-				"species": "Chikorita",
+				"species": "Bayleef",
 				"gender": "M",
 				"level": 21,
 				"ability": "Overgrow",
@@ -17627,6 +17627,9 @@ var TRAINERDEX = [
 					"sa": 31,
 					"sd": 31,
 					"sp": 31
+				},
+				"metadata": {
+					"shiny": true
 				}
 			},
 			{

@@ -716,12 +716,14 @@ function confirmRemoveImportedData() {
 function getTrainerPokemonLabel(pokemon) {
 	var species = getTrainerPokemonSpecies(pokemon);
 	var label = pokemon.nickname ? pokemon.nickname + " (" + species + ")" : species;
+	if (pokemon.metadata && pokemon.metadata.shiny) label = "Shiny " + label;
 	if (pokemon.level !== undefined) label += " Lv" + pokemon.level;
 	return label;
 }
 
 function getTrainerPokemonButtonLabel(pokemon) {
-	return pokemon.nickname || getTrainerPokemonSpecies(pokemon);
+	var name = pokemon.nickname || getTrainerPokemonSpecies(pokemon);
+	return pokemon.metadata && pokemon.metadata.shiny ? "Shiny " + name : name;
 }
 
 function getTrainerTeamSummary(entry) {

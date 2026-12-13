@@ -896,7 +896,8 @@ export function calculateBasePowerSMSSSV(
     }
     break;
   case 'Fling':
-    basePower = getFlingPower(attacker.item, gen.num);
+    basePower = gen.items.get(toID(attacker.item))?.flingPower ??
+      getFlingPower(attacker.item, gen.num);
     desc.moveBP = basePower;
     desc.attackerItem = attacker.item;
     break;
