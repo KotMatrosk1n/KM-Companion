@@ -24,7 +24,7 @@ function getPatch(info, currentVersion) {
 	var patch = info && info.windowsPatch;
 	if (!patch || !isMsiVersion(info.version) || !isMsiVersion(currentVersion) ||
 		info.version.localeCompare(currentVersion, "en", {numeric: true}) <= 0 ||
-		!Array.isArray(patch.from) || !patch.from.includes(currentVersion) ||
+		!Array.isArray(patch.from) || patch.from.length !== 1 || patch.from[0] !== currentVersion ||
 		typeof patch.productCode !== "string" || !productCodePattern.test(patch.productCode) ||
 		typeof patch.sha512 !== "string" || !sha512Pattern.test(patch.sha512)) return null;
 
@@ -95,6 +95,7 @@ async function isEligible(patch, executable, systemDirectory) {
 async function discard(download) {
 	await fs.unlink(download.file).catch(function () {});
 	await fs.unlink(download.file + ".ready").catch(function () {});
+	await fs.unlink(download.file + ".apply").catch(function () {});
 	await fs.rmdir(path.dirname(download.file)).catch(function () {});
 }
 
@@ -188,8 +189,16 @@ async function installPatch(download, options) {
 	await fs.writeFile(getAttemptPath(options.userData), getAttemptKey(patch.from, patch.version), "utf8");
 	await new Promise(function (resolve, reject) {
 		var powershell = path.join(download.systemDirectory, "WindowsPowerShell", "v1.0", "powershell.exe");
-		var child = childProcess.spawn(powershell, ["-NoProfile", "-NonInteractive", "-EncodedCommand",
-			Buffer.from(command, "utf16le").toString("base64")], {windowsHide: true, detached: true, stdio: "ignore"});
+		// Detached Windows PowerShell can exit before it runs a command. A direct
+		// child in Node's Windows job dies on app exit. Let PowerShell start the
+		// independent worker and observe its exit until the worker is ready.
+		var encoded = Buffer.from(command, "utf16le").toString("base64");
+		var launch = "$ErrorActionPreference = 'Stop'\n" +
+			"$worker = Start-Process -FilePath (Join-Path $PSHOME 'powershell.exe') -WindowStyle Hidden " +
+			"-PassThru -ArgumentList '-NoProfile -NonInteractive -EncodedCommand " + encoded + "'\n" +
+			"$worker.WaitForExit()\nexit $worker.ExitCode";
+		var child = childProcess.spawn(powershell, ["-NoProfile", "-NonInteractive", "-Command", launch],
+			{windowsHide: true, stdio: "ignore"});
 		var poll = setInterval(function () {
 			fs.access(download.file + ".ready").then(function () { finish(); }, function () {});
 		}, 100);
@@ -198,7 +207,9 @@ async function installPatch(download, options) {
 			finish(new Error("The Windows patch installer did not become ready."));
 		}, 15000);
 		function finish(error) {
+			if (!poll) return;
 			clearInterval(poll);
+			poll = null;
 			clearTimeout(timeout);
 			child.unref();
 			if (error) reject(error);
@@ -209,6 +220,8 @@ async function installPatch(download, options) {
 			finish(new Error("The Windows patch installer exited before handoff (" + code + ")."));
 		});
 	});
+	// A timeout or crash before this acknowledgement must never start an install.
+	await fs.rename(download.file + ".ready", download.file + ".apply");
 }
 
 module.exports = {getPatch: getPatch, alreadyAttempted: alreadyAttempted, downloadPatch: downloadPatch,

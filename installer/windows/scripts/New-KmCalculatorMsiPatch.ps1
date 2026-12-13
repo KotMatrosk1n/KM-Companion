@@ -2,7 +2,7 @@
 [CmdletBinding()]
 param(
     [Parameter(Mandatory)] [string] $UpdatedImage,
-    [Parameter(Mandatory)] [string[]] $BaselineImages,
+    [Parameter(Mandatory)] [string] $BaselineImage,
     [Parameter(Mandatory)] [string] $OutputPath
 )
 
@@ -12,7 +12,7 @@ Set-StrictMode -Version Latest
 # Patchwiz takes uncompressed administrative images. The finished packages
 # remain embedded in the normal offline setup bundles.
 $updated = (Resolve-Path -LiteralPath $UpdatedImage).Path
-$baselines = @($BaselineImages | ForEach-Object { (Resolve-Path -LiteralPath $_).Path })
+$baseline = (Resolve-Path -LiteralPath $BaselineImage).Path
 $output = [IO.Path]::GetFullPath($OutputPath)
 $folder = Split-Path -Parent $output
 $null = New-Item -ItemType Directory -Path $folder -Force
@@ -44,12 +44,9 @@ function ConvertTo-MsiSqlString([string] $Value) { return "'" + $Value.Replace("
 
 $productCode = Get-MsiProperty $updated 'ProductCode'
 $version = [version](Get-MsiProperty $updated 'ProductVersion')
-$seen = [Collections.Generic.HashSet[version]]::new()
-foreach ($baseline in $baselines) {
-    $baseVersion = [version](Get-MsiProperty $baseline 'ProductVersion')
-    if ((Get-MsiProperty $baseline 'ProductCode') -ne $productCode -or $baseVersion -ge $version -or !$seen.Add($baseVersion)) {
-        throw "MSI patch baseline $baseline does not match the product or has an invalid version."
-    }
+$baseVersion = [version](Get-MsiProperty $baseline 'ProductVersion')
+if ((Get-MsiProperty $baseline 'ProductCode') -ne $productCode -or $baseVersion -ge $version) {
+    throw "MSI patch baseline $baseline does not match the product or has an invalid version."
 }
 
 $pcp = "$output.pcp"
@@ -76,7 +73,6 @@ try {
     }
     $metadata = @{
         AllowRemoval = '0'
-        MinorUpdateTargetRTM = '1'
         ManufacturerName = (Get-MsiProperty $updated 'Manufacturer')
         TargetProductName = (Get-MsiProperty $updated 'ProductName')
         MoreInfoURL = "https://github.com/KotMatrosk1n/KM-Companion/releases/tag/v$version"
@@ -90,11 +86,13 @@ try {
     }
     Invoke-MsiSql $database 'INSERT INTO `ImageFamilies` (`Family`) VALUES (''KMC'')'
     Invoke-MsiSql $database ('INSERT INTO `UpgradedImages` (`Upgraded`, `MsiPath`, `Family`) VALUES (''Latest'', {0}, ''KMC'')' -f (ConvertTo-MsiSqlString $updated))
-    Invoke-MsiSql $database ('INSERT INTO `PatchSequence` (`PatchFamily`, `Sequence`, `Supersede`) VALUES (''KMCompanion'', ''{0}'', 1)' -f $version)
-    for ($index = 0; $index -lt $baselines.Count; $index++) {
-        Invoke-MsiSql $database ('INSERT INTO `TargetImages` (`Target`, `MsiPath`, `Upgraded`, `Order`, `ProductValidateFlags`, `IgnoreMissingSrcFiles`) VALUES (''Base{0}'', {1}, ''Latest'', {2}, ''0x00000922'', 0)' -f
-            $index, (ConvertTo-MsiSqlString $baselines[$index]), ($index + 1))
-    }
+    # Keep earlier patches in the installed sequence when they supplied the previous version.
+    Invoke-MsiSql $database ('INSERT INTO `PatchSequence` (`PatchFamily`, `Sequence`, `Supersede`) VALUES (''KMCompanion'', ''{0}'', 0)' -f $version)
+    Invoke-MsiSql $database ('INSERT INTO `TargetImages` (`Target`, `MsiPath`, `Upgraded`, `Order`, `ProductValidateFlags`, `IgnoreMissingSrcFiles`) VALUES (''Base0'', {0}, ''Latest'', 1, ''0x00000922'', 0)' -f (ConvertTo-MsiSqlString $baseline))
+
+    # Compress the large Electron executable directly. Keep binary differences for app.asar.
+    Invoke-MsiSql $database 'CREATE TABLE `UpgradedFiles_OptionalData` (`Upgraded` CHAR(13) NOT NULL, `FTK` CHAR(72) NOT NULL, `SymbolPaths` CHAR(255), `AllowIgnoreOnPatchError` INT, `IncludeWholeFile` INT PRIMARY KEY `Upgraded`, `FTK`)'
+    Invoke-MsiSql $database 'INSERT INTO `UpgradedFiles_OptionalData` (`Upgraded`, `FTK`, `IncludeWholeFile`) VALUES (''Latest'', ''KmCalculatorMainExecutableFile'', 1)'
     $null = $database.Commit()
     $summary = $database.SummaryInformation(3)
     try {
@@ -106,11 +104,20 @@ try {
 } finally { $null = [Runtime.InteropServices.Marshal]::ReleaseComObject($database) }
 
 $scratch = Join-Path $folder ([Guid]::NewGuid().ToString('N'))
+Write-Host "Creating Windows patch from $baseVersion to $version with the compressed executable and app file differences."
+$timer = [Diagnostics.Stopwatch]::StartNew()
 $process = Start-Process -FilePath $tool -ArgumentList "-s `"$pcp`" -p `"$output`" -l `"$output.log`" -f `"$scratch`" -k" -WindowStyle Hidden -PassThru
-if (!$process.WaitForExit([int][TimeSpan]::FromHours(1).TotalMilliseconds)) {
-    $process.Kill()
-    throw "MSI patch creation timed out. See $output.log."
+while (!$process.WaitForExit(30000)) {
+    if ($timer.Elapsed.TotalMinutes -ge 6) {
+        $process.Kill($true)
+        $process.WaitForExit()
+        throw "MSI patch creation exceeded six minutes. See $output.log."
+    }
+    $phase = Get-Content -LiteralPath "$output.log" -ErrorAction SilentlyContinue |
+        Select-String 'Entering [A-Za-z ]+' | Select-Object -Last 1
+    Write-Host ("Windows patch after {0:N0} seconds. {1}" -f $timer.Elapsed.TotalSeconds, $phase)
 }
 if ($process.ExitCode -ne 0 -or !(Test-Path -LiteralPath $output -PathType Leaf)) {
     throw "MSI patch creation failed ($($process.ExitCode)). See $output.log."
 }
+Write-Host ("Created {0:N1} MB patch in {1:N0} seconds." -f ((Get-Item -LiteralPath $output).Length / 1e6), $timer.Elapsed.TotalSeconds)
