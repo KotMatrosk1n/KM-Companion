@@ -16,11 +16,6 @@ var PC_HANDLER = function () {
 var damageResults;
 var doublesSlot2DamageResults;
 
-$("#p2 .ability").bind("keyup change", function () {
-	autosetWeather($(this).val(), 1);
-	autosetTerrain($(this).val(), 1);
-});
-
 var resultLocations = [[], []];
 var doublesSlot2ResultLocations = [[], []];
 for (var i = 0; i < 4; i++) {
