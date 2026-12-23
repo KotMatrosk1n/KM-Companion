@@ -999,6 +999,31 @@
 		});
 		referenceDetails("Café prize odds", table, parent);
 	}
+	function renderTrainerQuiz(parent, questions) {
+		var quiz = el("section", "km-trainer-quiz");
+		quiz.setAttribute("aria-label", "Battle questions");
+		questions.forEach(function (question) {
+			var group = el("div", "km-quiz-question");
+			group.appendChild(el("h3", "", question.question));
+			// Keep the in-game choice order. Both answers can grant a boost.
+			question.answers.forEach(function (answer) {
+				var boost = answer.stages > 0;
+				var row = el("div", "km-quiz-answer" + (boost ? "" : " km-quiz-drop"));
+				var mark = el("span", "km-quiz-mark", boost ? "\u2713" : "\u00d7");
+				mark.setAttribute("aria-hidden", "true");
+				row.appendChild(mark);
+				row.appendChild(el("span", "sr-only", boost ? "Correct answer: " : "Wrong answer: "));
+				row.appendChild(el("span", "", answer.text));
+				var stages = (boost ? "+" : "") + answer.stages;
+				row.appendChild(el("strong", "", answer.stats.map(function (stat) {
+					return stages + " " + stat;
+				}).join(", ")));
+				group.appendChild(row);
+			});
+			quiz.appendChild(group);
+		});
+		parent.appendChild(quiz);
+	}
 	function renderTrainerStats(card, pokemon) {
 		var text = pokemon.stats || "", values = {}, match;
 		var pattern = /\b(HP|Sp\.?\s*Atk|Sp\.?\s*Def|Atk|Def|Speed)\s*:\s*(\d+|\*)/gi;
@@ -1099,6 +1124,8 @@
 		var prizePool = trainer.rewards && sourceData.trainerPrizePools && sourceData.trainerPrizePools[trainer.rewards.prizePool];
 		info.appendChild(el("p", "km-trainer-rewards km-muted", trainerRewards(trainer, prizePool)));
 		if (prizePool) renderTrainerPrizeOdds(info, prizePool);
+		var questions = sourceData.trainerQuizzes && sourceData.trainerQuizzes[trainer.id];
+		if (questions && questions.length) renderTrainerQuiz(summary, questions);
 		var addToCalculator = button("Add to Calculator", function () {
 			var secondLeadIndex = leads.length > 1 ? trainer.team.indexOf(leads[1]) : undefined;
 			if (typeof window.selectCalculatorTrainer !== "function" ||

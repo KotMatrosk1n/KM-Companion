@@ -111,6 +111,8 @@ const srcRuntimeFiles = new Set([
 	'img/trainers/swsh-rose.png',
 	'img/trainers/swsh-schoolboy.png',
 	'img/trainers/swsh-schoolgirl.png',
+	'img/trainers/swsh-shielbert.png',
+	'img/trainers/swsh-sordward.png',
 	'img/trainers/swsh-swimmer-female.png',
 	'img/trainers/swsh-swimmer-male.png',
 	'img/trainers/swsh-team-yell-female.png',

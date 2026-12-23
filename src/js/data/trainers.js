@@ -19631,6 +19631,1700 @@ var TRAINERDEX = [
 		"id": "trainer-152"
 	},
 	{
+		"id": "trainer-sword-214",
+		"area": "Slumbering Weald",
+		"trainer": "Hop After Leon (Turtwig starter)",
+		"battleType": "Single",
+		"pokemon": [
+			{
+				"slot": 1,
+				"species": "Grimmsnarl",
+				"gender": "M",
+				"level": 87,
+				"ability": "Prankster",
+				"item": "Light Clay",
+				"nature": "Careful",
+				"moves": [
+					"Reflect",
+					"Light Screen",
+					"Taunt",
+					"Spirit Break"
+				],
+				"ivs": {
+					"hp": 31,
+					"at": 31,
+					"df": 31,
+					"sa": 31,
+					"sd": 31,
+					"sp": 31
+				}
+			},
+			{
+				"slot": 2,
+				"species": "Thundurus-Therian",
+				"gender": "M",
+				"level": 87,
+				"ability": "Volt Absorb",
+				"item": "Life Orb",
+				"nature": "Timid",
+				"moves": [
+					"Thunderbolt",
+					"Volt Switch",
+					"Grass Knot",
+					"Focus Blast"
+				],
+				"ivs": {
+					"hp": 31,
+					"at": 31,
+					"df": 31,
+					"sa": 31,
+					"sd": 31,
+					"sp": 31
+				}
+			},
+			{
+				"slot": 3,
+				"species": "Dubwool",
+				"gender": "F",
+				"level": 87,
+				"ability": "Fluffy",
+				"item": "Chesto Berry",
+				"nature": "Impish",
+				"moves": [
+					"Cotton Guard",
+					"Body Press",
+					"Payback",
+					"Rest"
+				],
+				"ivs": {
+					"hp": 31,
+					"at": 31,
+					"df": 31,
+					"sa": 31,
+					"sd": 31,
+					"sp": 31
+				}
+			},
+			{
+				"slot": 4,
+				"species": "Mamoswine",
+				"gender": "M",
+				"level": 87,
+				"ability": "Thick Fat",
+				"item": "Choice Band",
+				"nature": "Adamant",
+				"moves": [
+					"Icicle Crash",
+					"High Horsepower",
+					"Ice Shard",
+					"Knock Off"
+				],
+				"ivs": {
+					"hp": 31,
+					"at": 31,
+					"df": 31,
+					"sa": 31,
+					"sd": 31,
+					"sp": 31
+				}
+			},
+			{
+				"slot": 5,
+				"species": "Staraptor-Mega",
+				"gender": "M",
+				"level": 87,
+				"ability": "Contrary",
+				"item": "Staraptite",
+				"nature": "Jolly",
+				"moves": [
+					"Brave Bird",
+					"Superpower",
+					"Roost",
+					"U-turn"
+				],
+				"ivs": {
+					"hp": 31,
+					"at": 31,
+					"df": 31,
+					"sa": 31,
+					"sd": 31,
+					"sp": 31
+				}
+			},
+			{
+				"slot": 6,
+				"species": "Primarina",
+				"gender": "M",
+				"level": 87,
+				"ability": "Torrent",
+				"item": "Throat Spray",
+				"nature": "Modest",
+				"moves": [
+					"Sparkling Aria",
+					"Moonblast",
+					"Ice Beam",
+					"Encore"
+				],
+				"ivs": {
+					"hp": 31,
+					"at": 31,
+					"df": 31,
+					"sa": 31,
+					"sd": 31,
+					"sp": 31
+				}
+			}
+		]
+	},
+	{
+		"id": "trainer-sword-215",
+		"area": "Slumbering Weald",
+		"trainer": "Hop After Leon (Cyndaquil starter)",
+		"battleType": "Single",
+		"pokemon": [
+			{
+				"slot": 1,
+				"species": "Grimmsnarl",
+				"gender": "M",
+				"level": 87,
+				"ability": "Prankster",
+				"item": "Light Clay",
+				"nature": "Careful",
+				"moves": [
+					"Reflect",
+					"Light Screen",
+					"Taunt",
+					"Spirit Break"
+				],
+				"ivs": {
+					"hp": 31,
+					"at": 31,
+					"df": 31,
+					"sa": 31,
+					"sd": 31,
+					"sp": 31
+				}
+			},
+			{
+				"slot": 2,
+				"species": "Metagross",
+				"gender": "N",
+				"level": 87,
+				"ability": "Clear Body",
+				"item": "Assault Vest",
+				"nature": "Adamant",
+				"moves": [
+					"Meteor Mash",
+					"Zen Headbutt",
+					"Earthquake",
+					"Bullet Punch"
+				],
+				"ivs": {
+					"hp": 31,
+					"at": 31,
+					"df": 31,
+					"sa": 31,
+					"sd": 31,
+					"sp": 31
+				}
+			},
+			{
+				"slot": 3,
+				"species": "Dubwool",
+				"gender": "F",
+				"level": 87,
+				"ability": "Fluffy",
+				"item": "Chesto Berry",
+				"nature": "Impish",
+				"moves": [
+					"Cotton Guard",
+					"Body Press",
+					"Payback",
+					"Rest"
+				],
+				"ivs": {
+					"hp": 31,
+					"at": 31,
+					"df": 31,
+					"sa": 31,
+					"sd": 31,
+					"sp": 31
+				}
+			},
+			{
+				"slot": 4,
+				"species": "Chandelure",
+				"gender": "F",
+				"level": 87,
+				"ability": "Flash Fire",
+				"item": "Choice Scarf",
+				"nature": "Timid",
+				"moves": [
+					"Flamethrower",
+					"Shadow Ball",
+					"Energy Ball",
+					"Trick"
+				],
+				"ivs": {
+					"hp": 31,
+					"at": 31,
+					"df": 31,
+					"sa": 31,
+					"sd": 31,
+					"sp": 31
+				}
+			},
+			{
+				"slot": 5,
+				"species": "Staraptor-Mega",
+				"gender": "M",
+				"level": 87,
+				"ability": "Contrary",
+				"item": "Staraptite",
+				"nature": "Jolly",
+				"moves": [
+					"Brave Bird",
+					"Superpower",
+					"Roost",
+					"U-turn"
+				],
+				"ivs": {
+					"hp": 31,
+					"at": 31,
+					"df": 31,
+					"sa": 31,
+					"sd": 31,
+					"sp": 31
+				}
+			},
+			{
+				"slot": 6,
+				"species": "Torterra",
+				"gender": "M",
+				"level": 87,
+				"ability": "Shell Armor",
+				"item": "Yache Berry",
+				"nature": "Adamant",
+				"moves": [
+					"Wood Hammer",
+					"High Horsepower",
+					"Stone Edge",
+					"Synthesis"
+				],
+				"ivs": {
+					"hp": 31,
+					"at": 31,
+					"df": 31,
+					"sa": 31,
+					"sd": 31,
+					"sp": 31
+				}
+			}
+		]
+	},
+	{
+		"id": "trainer-sword-216",
+		"area": "Slumbering Weald",
+		"trainer": "Hop After Leon (Popplio starter)",
+		"battleType": "Single",
+		"pokemon": [
+			{
+				"slot": 1,
+				"species": "Grimmsnarl",
+				"gender": "M",
+				"level": 87,
+				"ability": "Prankster",
+				"item": "Light Clay",
+				"nature": "Careful",
+				"moves": [
+					"Reflect",
+					"Light Screen",
+					"Taunt",
+					"Spirit Break"
+				],
+				"ivs": {
+					"hp": 31,
+					"at": 31,
+					"df": 31,
+					"sa": 31,
+					"sd": 31,
+					"sp": 31
+				}
+			},
+			{
+				"slot": 2,
+				"species": "Raging Bolt",
+				"gender": "N",
+				"level": 87,
+				"ability": "Protosynthesis",
+				"item": "Assault Vest",
+				"nature": "Modest",
+				"moves": [
+					"Thunderbolt",
+					"Draco Meteor",
+					"Flamethrower",
+					"Volt Switch"
+				],
+				"ivs": {
+					"hp": 31,
+					"at": 31,
+					"df": 31,
+					"sa": 31,
+					"sd": 31,
+					"sp": 31
+				}
+			},
+			{
+				"slot": 3,
+				"species": "Dubwool",
+				"gender": "F",
+				"level": 87,
+				"ability": "Fluffy",
+				"item": "Chesto Berry",
+				"nature": "Impish",
+				"moves": [
+					"Cotton Guard",
+					"Body Press",
+					"Payback",
+					"Rest"
+				],
+				"ivs": {
+					"hp": 31,
+					"at": 31,
+					"df": 31,
+					"sa": 31,
+					"sd": 31,
+					"sp": 31
+				}
+			},
+			{
+				"slot": 4,
+				"species": "Gyarados",
+				"gender": "M",
+				"level": 87,
+				"ability": "Intimidate",
+				"item": "Lum Berry",
+				"nature": "Jolly",
+				"moves": [
+					"Dragon Dance",
+					"Waterfall",
+					"Power Whip",
+					"Earthquake"
+				],
+				"ivs": {
+					"hp": 31,
+					"at": 31,
+					"df": 31,
+					"sa": 31,
+					"sd": 31,
+					"sp": 31
+				}
+			},
+			{
+				"slot": 5,
+				"species": "Staraptor-Mega",
+				"gender": "M",
+				"level": 87,
+				"ability": "Contrary",
+				"item": "Staraptite",
+				"nature": "Jolly",
+				"moves": [
+					"Brave Bird",
+					"Superpower",
+					"Roost",
+					"U-turn"
+				],
+				"ivs": {
+					"hp": 31,
+					"at": 31,
+					"df": 31,
+					"sa": 31,
+					"sd": 31,
+					"sp": 31
+				}
+			},
+			{
+				"slot": 6,
+				"species": "Typhlosion-Hisui",
+				"gender": "M",
+				"level": 87,
+				"ability": "Blaze",
+				"item": "Life Orb",
+				"nature": "Modest",
+				"moves": [
+					"Flamethrower",
+					"Shadow Ball",
+					"Focus Blast",
+					"Will-O-Wisp"
+				],
+				"ivs": {
+					"hp": 31,
+					"at": 31,
+					"df": 31,
+					"sa": 31,
+					"sd": 31,
+					"sp": 31
+				}
+			}
+		]
+	},
+	{
+		"id": "trainer-sword-221",
+		"area": "Slumbering Weald",
+		"trainer": "Sordward 1",
+		"battleType": "Single",
+		"pokemon": [
+			{
+				"slot": 1,
+				"species": "Samurott-Hisui",
+				"gender": "M",
+				"level": 87,
+				"ability": "Torrent",
+				"item": "Focus Sash",
+				"nature": "Jolly",
+				"moves": [
+					"Spikes",
+					"Knock Off",
+					"Razor Shell",
+					"Aqua Jet"
+				],
+				"ivs": {
+					"hp": 31,
+					"at": 31,
+					"df": 31,
+					"sa": 31,
+					"sd": 31,
+					"sp": 31
+				}
+			},
+			{
+				"slot": 2,
+				"species": "Latios",
+				"gender": "M",
+				"level": 87,
+				"ability": "Levitate",
+				"item": "Life Orb",
+				"nature": "Timid",
+				"moves": [
+					"Draco Meteor",
+					"Psyshock",
+					"Mystical Fire",
+					"Roost"
+				],
+				"ivs": {
+					"hp": 31,
+					"at": 31,
+					"df": 31,
+					"sa": 31,
+					"sd": 31,
+					"sp": 31
+				}
+			},
+			{
+				"slot": 3,
+				"species": "Bisharp",
+				"gender": "M",
+				"level": 87,
+				"ability": "Defiant",
+				"item": "Black Glasses",
+				"nature": "Adamant",
+				"moves": [
+					"Knock Off",
+					"Sucker Punch",
+					"Iron Head",
+					"Swords Dance"
+				],
+				"ivs": {
+					"hp": 31,
+					"at": 31,
+					"df": 31,
+					"sa": 31,
+					"sd": 31,
+					"sp": 31
+				}
+			},
+			{
+				"slot": 4,
+				"species": "Aegislash",
+				"gender": "M",
+				"level": 87,
+				"ability": "Stance Change",
+				"item": "Weakness Policy",
+				"nature": "Quiet",
+				"moves": [
+					"King's Shield",
+					"Shadow Ball",
+					"Flash Cannon",
+					"Shadow Sneak"
+				],
+				"ivs": {
+					"hp": 31,
+					"at": 31,
+					"df": 31,
+					"sa": 31,
+					"sd": 31,
+					"sp": 31
+				}
+			},
+			{
+				"slot": 5,
+				"species": "Gallade-Mega",
+				"gender": "M",
+				"level": 87,
+				"ability": "Inner Focus",
+				"item": "Galladite",
+				"nature": "Jolly",
+				"moves": [
+					"Swords Dance",
+					"Close Combat",
+					"Zen Headbutt",
+					"Knock Off"
+				],
+				"ivs": {
+					"hp": 31,
+					"at": 31,
+					"df": 31,
+					"sa": 31,
+					"sd": 31,
+					"sp": 31
+				}
+			},
+			{
+				"slot": 6,
+				"species": "Melmetal",
+				"gender": "N",
+				"level": 87,
+				"ability": "Iron Fist",
+				"item": "Assault Vest",
+				"nature": "Adamant",
+				"moves": [
+					"Double Iron Bash",
+					"Earthquake",
+					"Thunder Punch",
+					"Ice Punch"
+				],
+				"ivs": {
+					"hp": 31,
+					"at": 31,
+					"df": 31,
+					"sa": 31,
+					"sd": 31,
+					"sp": 31
+				}
+			}
+		]
+	},
+	{
+		"id": "trainer-sword-225",
+		"area": "Wedgehurst Research Lab",
+		"trainer": "Hop Lab Partner (Turtwig starter)",
+		"battleType": "Double",
+		"pokemon": [
+			{
+				"slot": 1,
+				"species": "Corviknight",
+				"gender": "M",
+				"level": 88,
+				"ability": "Mirror Armor",
+				"item": "Sitrus Berry",
+				"nature": "Careful",
+				"moves": [
+					"Tailwind",
+					"Iron Head",
+					"Brave Bird",
+					"Body Press"
+				],
+				"ivs": {
+					"hp": 31,
+					"at": 31,
+					"df": 31,
+					"sa": 31,
+					"sd": 31,
+					"sp": 31
+				}
+			},
+			{
+				"slot": 2,
+				"species": "Primarina",
+				"gender": "M",
+				"level": 88,
+				"ability": "Torrent",
+				"item": "Assault Vest",
+				"nature": "Modest",
+				"moves": [
+					"Scald",
+					"Moonblast",
+					"Energy Ball",
+					"Icy Wind"
+				],
+				"ivs": {
+					"hp": 31,
+					"at": 31,
+					"df": 31,
+					"sa": 31,
+					"sd": 31,
+					"sp": 31
+				}
+			},
+			{
+				"slot": 3,
+				"species": "Staraptor-Mega",
+				"gender": "M",
+				"level": 88,
+				"ability": "Contrary",
+				"item": "Staraptite",
+				"nature": "Jolly",
+				"moves": [
+					"Brave Bird",
+					"Superpower",
+					"Roost",
+					"U-turn"
+				],
+				"ivs": {
+					"hp": 31,
+					"at": 31,
+					"df": 31,
+					"sa": 31,
+					"sd": 31,
+					"sp": 31
+				}
+			}
+		]
+	},
+	{
+		"id": "trainer-sword-226",
+		"area": "Wedgehurst Research Lab",
+		"trainer": "Hop Lab Partner (Cyndaquil starter)",
+		"battleType": "Double",
+		"pokemon": [
+			{
+				"slot": 1,
+				"species": "Corviknight",
+				"gender": "M",
+				"level": 88,
+				"ability": "Mirror Armor",
+				"item": "Sitrus Berry",
+				"nature": "Careful",
+				"moves": [
+					"Tailwind",
+					"Iron Head",
+					"Brave Bird",
+					"Body Press"
+				],
+				"ivs": {
+					"hp": 31,
+					"at": 31,
+					"df": 31,
+					"sa": 31,
+					"sd": 31,
+					"sp": 31
+				}
+			},
+			{
+				"slot": 2,
+				"species": "Torterra",
+				"gender": "M",
+				"level": 88,
+				"ability": "Shell Armor",
+				"item": "Yache Berry",
+				"nature": "Adamant",
+				"moves": [
+					"Seed Bomb",
+					"High Horsepower",
+					"Crunch",
+					"Rock Slide"
+				],
+				"ivs": {
+					"hp": 31,
+					"at": 31,
+					"df": 31,
+					"sa": 31,
+					"sd": 31,
+					"sp": 31
+				}
+			},
+			{
+				"slot": 3,
+				"species": "Staraptor-Mega",
+				"gender": "M",
+				"level": 88,
+				"ability": "Contrary",
+				"item": "Staraptite",
+				"nature": "Jolly",
+				"moves": [
+					"Brave Bird",
+					"Superpower",
+					"Roost",
+					"U-turn"
+				],
+				"ivs": {
+					"hp": 31,
+					"at": 31,
+					"df": 31,
+					"sa": 31,
+					"sd": 31,
+					"sp": 31
+				}
+			}
+		]
+	},
+	{
+		"id": "trainer-sword-227",
+		"area": "Wedgehurst Research Lab",
+		"trainer": "Hop Lab Partner (Popplio starter)",
+		"battleType": "Double",
+		"pokemon": [
+			{
+				"slot": 1,
+				"species": "Corviknight",
+				"gender": "M",
+				"level": 88,
+				"ability": "Mirror Armor",
+				"item": "Sitrus Berry",
+				"nature": "Careful",
+				"moves": [
+					"Tailwind",
+					"Iron Head",
+					"Brave Bird",
+					"Body Press"
+				],
+				"ivs": {
+					"hp": 31,
+					"at": 31,
+					"df": 31,
+					"sa": 31,
+					"sd": 31,
+					"sp": 31
+				}
+			},
+			{
+				"slot": 2,
+				"species": "Typhlosion-Hisui",
+				"gender": "M",
+				"level": 88,
+				"ability": "Blaze",
+				"item": "Charcoal",
+				"nature": "Modest",
+				"moves": [
+					"Heat Wave",
+					"Shadow Ball",
+					"Scorching Sands",
+					"Will-O-Wisp"
+				],
+				"ivs": {
+					"hp": 31,
+					"at": 31,
+					"df": 31,
+					"sa": 31,
+					"sd": 31,
+					"sp": 31
+				}
+			},
+			{
+				"slot": 3,
+				"species": "Staraptor-Mega",
+				"gender": "M",
+				"level": 88,
+				"ability": "Contrary",
+				"item": "Staraptite",
+				"nature": "Jolly",
+				"moves": [
+					"Brave Bird",
+					"Superpower",
+					"Roost",
+					"U-turn"
+				],
+				"ivs": {
+					"hp": 31,
+					"at": 31,
+					"df": 31,
+					"sa": 31,
+					"sd": 31,
+					"sp": 31
+				}
+			}
+		]
+	},
+	{
+		"id": "trainer-sword-224",
+		"area": "Wedgehurst Research Lab",
+		"trainer": "Shielbert & Sordward",
+		"battleType": "Double",
+		"pokemon": [
+			{
+				"slot": 1,
+				"species": "Tapu Lele",
+				"gender": "N",
+				"level": 88,
+				"ability": "Psychic Surge",
+				"item": "Life Orb",
+				"nature": "Timid",
+				"moves": [
+					"Expanding Force",
+					"Moonblast",
+					"Thunderbolt",
+					"Protect"
+				],
+				"ivs": {
+					"hp": 31,
+					"at": 31,
+					"df": 31,
+					"sa": 31,
+					"sd": 31,
+					"sp": 31
+				}
+			},
+			{
+				"slot": 2,
+				"species": "Bronzong",
+				"gender": "N",
+				"level": 88,
+				"ability": "Levitate",
+				"item": "Light Clay",
+				"nature": "Relaxed",
+				"moves": [
+					"Reflect",
+					"Light Screen",
+					"Body Press",
+					"Gyro Ball"
+				],
+				"ivs": {
+					"hp": 31,
+					"at": 31,
+					"df": 31,
+					"sa": 31,
+					"sd": 31,
+					"sp": 31
+				}
+			},
+			{
+				"slot": 3,
+				"species": "Blastoise-Mega",
+				"gender": "M",
+				"level": 88,
+				"ability": "Mega Launcher",
+				"item": "Blastoisinite",
+				"nature": "Modest",
+				"moves": [
+					"Water Pulse",
+					"Dark Pulse",
+					"Aura Sphere",
+					"Ice Beam"
+				],
+				"ivs": {
+					"hp": 31,
+					"at": 31,
+					"df": 31,
+					"sa": 31,
+					"sd": 31,
+					"sp": 31
+				}
+			},
+			{
+				"slot": 4,
+				"species": "Gallade-Mega",
+				"gender": "M",
+				"level": 88,
+				"ability": "Inner Focus",
+				"item": "Galladite",
+				"nature": "Jolly",
+				"moves": [
+					"Psycho Cut",
+					"Close Combat",
+					"Knock Off",
+					"Protect"
+				],
+				"ivs": {
+					"hp": 31,
+					"at": 31,
+					"df": 31,
+					"sa": 31,
+					"sd": 31,
+					"sp": 31
+				}
+			},
+			{
+				"slot": 5,
+				"species": "Samurott-Hisui",
+				"gender": "M",
+				"level": 88,
+				"ability": "Torrent",
+				"item": "Focus Sash",
+				"nature": "Jolly",
+				"moves": [
+					"Razor Shell",
+					"Knock Off",
+					"Sacred Sword",
+					"Icy Wind"
+				],
+				"ivs": {
+					"hp": 31,
+					"at": 31,
+					"df": 31,
+					"sa": 31,
+					"sd": 31,
+					"sp": 31
+				}
+			},
+			{
+				"slot": 6,
+				"species": "Aegislash",
+				"gender": "M",
+				"level": 88,
+				"ability": "Stance Change",
+				"item": "Leftovers",
+				"nature": "Quiet",
+				"moves": [
+					"Shadow Ball",
+					"Flash Cannon",
+					"Wide Guard",
+					"King's Shield"
+				],
+				"ivs": {
+					"hp": 31,
+					"at": 31,
+					"df": 31,
+					"sa": 31,
+					"sd": 31,
+					"sp": 31
+				}
+			}
+		]
+	},
+	{
+		"id": "trainer-sword-231",
+		"area": "Ballonlea Stadium",
+		"trainer": "Bede 5",
+		"battleType": "Single",
+		"pokemon": [
+			{
+				"slot": 1,
+				"species": "Ribombee",
+				"gender": "F",
+				"level": 89,
+				"ability": "Shield Dust",
+				"item": "Focus Sash",
+				"nature": "Timid",
+				"moves": [
+					"Sticky Web",
+					"Moonblast",
+					"Stun Spore",
+					"U-turn"
+				],
+				"ivs": {
+					"hp": 31,
+					"at": 31,
+					"df": 31,
+					"sa": 31,
+					"sd": 31,
+					"sp": 31
+				}
+			},
+			{
+				"slot": 2,
+				"species": "Azumarill",
+				"gender": "F",
+				"level": 89,
+				"ability": "Huge Power",
+				"item": "Choice Band",
+				"nature": "Adamant",
+				"moves": [
+					"Aqua Jet",
+					"Liquidation",
+					"Play Rough",
+					"Knock Off"
+				],
+				"ivs": {
+					"hp": 31,
+					"at": 31,
+					"df": 31,
+					"sa": 31,
+					"sd": 31,
+					"sp": 31
+				}
+			},
+			{
+				"slot": 3,
+				"species": "Magearna",
+				"gender": "N",
+				"level": 89,
+				"ability": "Soul-Heart",
+				"item": "Assault Vest",
+				"nature": "Modest",
+				"moves": [
+					"Fleur Cannon",
+					"Flash Cannon",
+					"Aura Sphere",
+					"Volt Switch"
+				],
+				"ivs": {
+					"hp": 31,
+					"at": 31,
+					"df": 31,
+					"sa": 31,
+					"sd": 31,
+					"sp": 31
+				}
+			},
+			{
+				"slot": 4,
+				"species": "Gardevoir-Mega",
+				"gender": "M",
+				"level": 89,
+				"ability": "Pixilate",
+				"item": "Gardevoirite",
+				"nature": "Timid",
+				"moves": [
+					"Hyper Voice",
+					"Psyshock",
+					"Mystical Fire",
+					"Taunt"
+				],
+				"ivs": {
+					"hp": 31,
+					"at": 31,
+					"df": 31,
+					"sa": 31,
+					"sd": 31,
+					"sp": 31
+				}
+			},
+			{
+				"slot": 5,
+				"species": "Xerneas",
+				"gender": "N",
+				"level": 89,
+				"ability": "Fairy Aura",
+				"item": "Power Herb",
+				"nature": "Modest",
+				"moves": [
+					"Geomancy",
+					"Moonblast",
+					"Thunderbolt",
+					"Focus Blast"
+				],
+				"ivs": {
+					"hp": 31,
+					"at": 31,
+					"df": 31,
+					"sa": 31,
+					"sd": 31,
+					"sp": 31
+				}
+			},
+			{
+				"slot": 6,
+				"species": "Hatterene",
+				"gender": "F",
+				"level": 89,
+				"ability": "Magic Bounce",
+				"item": "Life Orb",
+				"nature": "Modest",
+				"moves": [
+					"Psychic",
+					"Dazzling Gleam",
+					"Mystical Fire",
+					"Giga Drain"
+				],
+				"ivs": {
+					"hp": 31,
+					"at": 31,
+					"df": 31,
+					"sa": 31,
+					"sd": 31,
+					"sp": 31
+				},
+				"metadata": {
+					"gigantamax": true
+				}
+			}
+		]
+	},
+	{
+		"id": "trainer-sword-232",
+		"area": "Hammerlocke Stadium",
+		"trainer": "Sordward 2",
+		"battleType": "Single",
+		"pokemon": [
+			{
+				"slot": 1,
+				"species": "Tyranitar",
+				"gender": "M",
+				"level": 89,
+				"ability": "Sand Stream",
+				"item": "Smooth Rock",
+				"nature": "Careful",
+				"moves": [
+					"Stealth Rock",
+					"Rock Blast",
+					"Crunch",
+					"Thunder Wave"
+				],
+				"ivs": {
+					"hp": 31,
+					"at": 31,
+					"df": 31,
+					"sa": 31,
+					"sd": 31,
+					"sp": 31
+				}
+			},
+			{
+				"slot": 2,
+				"species": "Aegislash",
+				"gender": "M",
+				"level": 89,
+				"ability": "Stance Change",
+				"item": "Air Balloon",
+				"nature": "Quiet",
+				"moves": [
+					"King's Shield",
+					"Shadow Ball",
+					"Flash Cannon",
+					"Close Combat"
+				],
+				"ivs": {
+					"hp": 31,
+					"at": 31,
+					"df": 31,
+					"sa": 31,
+					"sd": 31,
+					"sp": 31
+				}
+			},
+			{
+				"slot": 3,
+				"species": "Excadrill",
+				"gender": "M",
+				"level": 89,
+				"ability": "Sand Rush",
+				"item": "Life Orb",
+				"nature": "Jolly",
+				"moves": [
+					"Earthquake",
+					"Iron Head",
+					"Rock Slide",
+					"Swords Dance"
+				],
+				"ivs": {
+					"hp": 31,
+					"at": 31,
+					"df": 31,
+					"sa": 31,
+					"sd": 31,
+					"sp": 31
+				}
+			},
+			{
+				"slot": 4,
+				"species": "Keldeo-Resolute",
+				"gender": "N",
+				"level": 89,
+				"ability": "Justified",
+				"item": "Choice Specs",
+				"nature": "Timid",
+				"moves": [
+					"Hydro Pump",
+					"Secret Sword",
+					"Icy Wind",
+					"Flip Turn"
+				],
+				"ivs": {
+					"hp": 31,
+					"at": 31,
+					"df": 31,
+					"sa": 31,
+					"sd": 31,
+					"sp": 31
+				}
+			},
+			{
+				"slot": 5,
+				"species": "Garchomp-Mega",
+				"gender": "M",
+				"level": 89,
+				"ability": "Sand Force",
+				"item": "Garchompite",
+				"nature": "Naive",
+				"moves": [
+					"Earthquake",
+					"Stone Edge",
+					"Draco Meteor",
+					"Fire Blast"
+				],
+				"ivs": {
+					"hp": 31,
+					"at": 31,
+					"df": 31,
+					"sa": 31,
+					"sd": 31,
+					"sp": 31
+				}
+			},
+			{
+				"slot": 6,
+				"species": "Necrozma-Dusk-Mane",
+				"gender": "N",
+				"level": 89,
+				"ability": "Prism Armor",
+				"item": "Weakness Policy",
+				"nature": "Jolly",
+				"moves": [
+					"Dragon Dance",
+					"Sunsteel Strike",
+					"Photon Geyser",
+					"Earthquake"
+				],
+				"ivs": {
+					"hp": 31,
+					"at": 31,
+					"df": 31,
+					"sa": 31,
+					"sd": 31,
+					"sp": 31
+				}
+			}
+		]
+	},
+	{
+		"id": "trainer-sword-234",
+		"area": "Slumbering Weald",
+		"trainer": "Hop Final (Turtwig starter)",
+		"battleType": "Single",
+		"pokemon": [
+			{
+				"slot": 1,
+				"species": "Kyogre",
+				"gender": "N",
+				"level": 90,
+				"ability": "Drizzle",
+				"item": "Damp Rock",
+				"nature": "Modest",
+				"moves": [
+					"Origin Pulse",
+					"Thunder",
+					"Ice Beam",
+					"Water Spout"
+				],
+				"ivs": {
+					"hp": 31,
+					"at": 31,
+					"df": 31,
+					"sa": 31,
+					"sd": 31,
+					"sp": 31
+				}
+			},
+			{
+				"slot": 2,
+				"species": "Ferrothorn",
+				"gender": "M",
+				"level": 90,
+				"ability": "Iron Barbs",
+				"item": "Rocky Helmet",
+				"nature": "Relaxed",
+				"moves": [
+					"Stealth Rock",
+					"Leech Seed",
+					"Power Whip",
+					"Knock Off"
+				],
+				"ivs": {
+					"hp": 31,
+					"at": 31,
+					"df": 31,
+					"sa": 31,
+					"sd": 31,
+					"sp": 31
+				}
+			},
+			{
+				"slot": 3,
+				"species": "Thundurus-Therian",
+				"gender": "M",
+				"level": 90,
+				"ability": "Volt Absorb",
+				"item": "Life Orb",
+				"nature": "Timid",
+				"moves": [
+					"Thunder",
+					"Volt Switch",
+					"Weather Ball",
+					"Focus Blast"
+				],
+				"ivs": {
+					"hp": 31,
+					"at": 31,
+					"df": 31,
+					"sa": 31,
+					"sd": 31,
+					"sp": 31
+				}
+			},
+			{
+				"slot": 4,
+				"species": "Primarina",
+				"gender": "M",
+				"level": 90,
+				"ability": "Torrent",
+				"item": "Throat Spray",
+				"nature": "Modest",
+				"moves": [
+					"Sparkling Aria",
+					"Moonblast",
+					"Ice Beam",
+					"Psychic"
+				],
+				"ivs": {
+					"hp": 31,
+					"at": 31,
+					"df": 31,
+					"sa": 31,
+					"sd": 31,
+					"sp": 31
+				}
+			},
+			{
+				"slot": 5,
+				"species": "Staraptor-Mega",
+				"gender": "M",
+				"level": 90,
+				"ability": "Contrary",
+				"item": "Staraptite",
+				"nature": "Jolly",
+				"moves": [
+					"Brave Bird",
+					"Superpower",
+					"Roost",
+					"U-turn"
+				],
+				"ivs": {
+					"hp": 31,
+					"at": 31,
+					"df": 31,
+					"sa": 31,
+					"sd": 31,
+					"sp": 31
+				}
+			},
+			{
+				"slot": 6,
+				"species": "Zamazenta",
+				"gender": "N",
+				"level": 90,
+				"ability": "Dauntless Shield",
+				"item": "Rusted Shield",
+				"nature": "Jolly",
+				"moves": [
+					"Iron Head",
+					"Body Press",
+					"Crunch",
+					"Wild Charge"
+				],
+				"ivs": {
+					"hp": 31,
+					"at": 31,
+					"df": 31,
+					"sa": 31,
+					"sd": 31,
+					"sp": 31
+				}
+			}
+		]
+	},
+	{
+		"id": "trainer-sword-236",
+		"area": "Slumbering Weald",
+		"trainer": "Hop Final (Cyndaquil starter)",
+		"battleType": "Single",
+		"pokemon": [
+			{
+				"slot": 1,
+				"species": "Tapu Bulu",
+				"gender": "N",
+				"level": 90,
+				"ability": "Grassy Surge",
+				"item": "Terrain Extender",
+				"nature": "Adamant",
+				"moves": [
+					"Wood Hammer",
+					"Grassy Glide",
+					"Close Combat",
+					"Stone Edge"
+				],
+				"ivs": {
+					"hp": 31,
+					"at": 31,
+					"df": 31,
+					"sa": 31,
+					"sd": 31,
+					"sp": 31
+				}
+			},
+			{
+				"slot": 2,
+				"species": "Heatran",
+				"gender": "M",
+				"level": 90,
+				"ability": "Flash Fire",
+				"item": "Air Balloon",
+				"nature": "Timid",
+				"moves": [
+					"Magma Storm",
+					"Earth Power",
+					"Taunt",
+					"Stealth Rock"
+				],
+				"ivs": {
+					"hp": 31,
+					"at": 31,
+					"df": 31,
+					"sa": 31,
+					"sd": 31,
+					"sp": 31
+				}
+			},
+			{
+				"slot": 3,
+				"species": "Yveltal",
+				"gender": "N",
+				"level": 90,
+				"ability": "Dark Aura",
+				"item": "Life Orb",
+				"nature": "Timid",
+				"moves": [
+					"Oblivion Wing",
+					"Dark Pulse",
+					"Heat Wave",
+					"Taunt"
+				],
+				"ivs": {
+					"hp": 31,
+					"at": 31,
+					"df": 31,
+					"sa": 31,
+					"sd": 31,
+					"sp": 31
+				}
+			},
+			{
+				"slot": 4,
+				"species": "Torterra",
+				"gender": "M",
+				"level": 90,
+				"ability": "Shell Armor",
+				"item": "White Herb",
+				"nature": "Adamant",
+				"moves": [
+					"Shell Smash",
+					"Seed Bomb",
+					"High Horsepower",
+					"Stone Edge"
+				],
+				"ivs": {
+					"hp": 31,
+					"at": 31,
+					"df": 31,
+					"sa": 31,
+					"sd": 31,
+					"sp": 31
+				}
+			},
+			{
+				"slot": 5,
+				"species": "Staraptor-Mega",
+				"gender": "M",
+				"level": 90,
+				"ability": "Contrary",
+				"item": "Staraptite",
+				"nature": "Jolly",
+				"moves": [
+					"Brave Bird",
+					"Superpower",
+					"Roost",
+					"U-turn"
+				],
+				"ivs": {
+					"hp": 31,
+					"at": 31,
+					"df": 31,
+					"sa": 31,
+					"sd": 31,
+					"sp": 31
+				}
+			},
+			{
+				"slot": 6,
+				"species": "Zamazenta",
+				"gender": "N",
+				"level": 90,
+				"ability": "Dauntless Shield",
+				"item": "Rusted Shield",
+				"nature": "Jolly",
+				"moves": [
+					"Iron Head",
+					"Body Press",
+					"Crunch",
+					"Wild Charge"
+				],
+				"ivs": {
+					"hp": 31,
+					"at": 31,
+					"df": 31,
+					"sa": 31,
+					"sd": 31,
+					"sp": 31
+				}
+			}
+		]
+	},
+	{
+		"id": "trainer-sword-238",
+		"area": "Slumbering Weald",
+		"trainer": "Hop Final (Popplio starter)",
+		"battleType": "Single",
+		"pokemon": [
+			{
+				"slot": 1,
+				"species": "Groudon",
+				"gender": "N",
+				"level": 90,
+				"ability": "Drought",
+				"item": "Heat Rock",
+				"nature": "Adamant",
+				"moves": [
+					"Precipice Blades",
+					"Fire Punch",
+					"Stone Edge",
+					"Stealth Rock"
+				],
+				"ivs": {
+					"hp": 31,
+					"at": 31,
+					"df": 31,
+					"sa": 31,
+					"sd": 31,
+					"sp": 31
+				}
+			},
+			{
+				"slot": 2,
+				"species": "Venusaur",
+				"gender": "M",
+				"level": 90,
+				"ability": "Chlorophyll",
+				"item": "Life Orb",
+				"nature": "Modest",
+				"moves": [
+					"Growth",
+					"Giga Drain",
+					"Sludge Bomb",
+					"Weather Ball"
+				],
+				"ivs": {
+					"hp": 31,
+					"at": 31,
+					"df": 31,
+					"sa": 31,
+					"sd": 31,
+					"sp": 31
+				}
+			},
+			{
+				"slot": 3,
+				"species": "Raging Bolt",
+				"gender": "N",
+				"level": 90,
+				"ability": "Protosynthesis",
+				"item": "Assault Vest",
+				"nature": "Modest",
+				"moves": [
+					"Thunderbolt",
+					"Draco Meteor",
+					"Flamethrower",
+					"Volt Switch"
+				],
+				"ivs": {
+					"hp": 31,
+					"at": 31,
+					"df": 31,
+					"sa": 31,
+					"sd": 31,
+					"sp": 31
+				}
+			},
+			{
+				"slot": 4,
+				"species": "Typhlosion-Hisui",
+				"gender": "M",
+				"level": 90,
+				"ability": "Blaze",
+				"item": "Choice Scarf",
+				"nature": "Modest",
+				"moves": [
+					"Eruption",
+					"Flamethrower",
+					"Shadow Ball",
+					"Focus Blast"
+				],
+				"ivs": {
+					"hp": 31,
+					"at": 31,
+					"df": 31,
+					"sa": 31,
+					"sd": 31,
+					"sp": 31
+				}
+			},
+			{
+				"slot": 5,
+				"species": "Staraptor-Mega",
+				"gender": "M",
+				"level": 90,
+				"ability": "Contrary",
+				"item": "Staraptite",
+				"nature": "Jolly",
+				"moves": [
+					"Brave Bird",
+					"Superpower",
+					"Roost",
+					"U-turn"
+				],
+				"ivs": {
+					"hp": 31,
+					"at": 31,
+					"df": 31,
+					"sa": 31,
+					"sd": 31,
+					"sp": 31
+				}
+			},
+			{
+				"slot": 6,
+				"species": "Zamazenta",
+				"gender": "N",
+				"level": 90,
+				"ability": "Dauntless Shield",
+				"item": "Rusted Shield",
+				"nature": "Jolly",
+				"moves": [
+					"Iron Head",
+					"Body Press",
+					"Crunch",
+					"Wild Charge"
+				],
+				"ivs": {
+					"hp": 31,
+					"at": 31,
+					"df": 31,
+					"sa": 31,
+					"sd": 31,
+					"sp": 31
+				}
+			}
+		]
+	},
+	{
 		"id": "hop-partner-elevator",
 		"area": "Rose Tower Elevator",
 		"trainer": "Hop Partner Elevator Team",

@@ -66,7 +66,7 @@ export const SPECIES_DATA = [
     [78, 84, 78, 109, 85, 100],
     ['Fire', 'Flying'],
     90.5,
-    ['Drought', 'Drought', 'Drought'],
+    ['Blaze', 'Blaze', 'Solar Power'],
     null,
     false,
   ],
