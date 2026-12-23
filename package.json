@@ -1,7 +1,7 @@
 {
   "name": "km-companion",
   "productName": "KM Companion",
-  "version": "0.0.6",
+  "version": "0.0.7",
   "description": "A Pokemon companion for damage calculations, encounter tracking, and run planning.",
   "private": true,
   "main": "electron/main.js",
