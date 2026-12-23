@@ -132,7 +132,9 @@ function eggMoves(index, form, sameIndex, formeIndex) {
   if (!bytes) return [];
   if (form) {
     const separate = bytes.readUInt16LE(0);
-    const dedicated = index > 898 || !sameIndex ? readEgg(formeIndex, true) : null;
+    // Relocated egg tables outside the personal table take priority. A form's
+    // personal index can also be the egg index of an unrelated species.
+    const dedicated = separate < records && (index > 898 || !sameIndex) ? readEgg(formeIndex, true) : null;
     if (dedicated) bytes = dedicated;
     else if (separate) bytes = readEgg(separate + form - 1, !sameIndex);
   }

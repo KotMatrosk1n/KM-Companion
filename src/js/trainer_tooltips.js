@@ -147,8 +147,9 @@
 			var type = node("span", "km-tooltip-type km-type-badge", detail.type);
 			type.setAttribute("data-type", detail.type); facts.appendChild(type);
 			var metrics = node("span", "km-tooltip-move-metrics");
-			metrics.appendChild(node("span", "", "Power " + (detail.category === "Status" ? "None" : detail.power || detail.powerLabel || "Varies")));
-			metrics.appendChild(node("span", "", "Accuracy " + (detail.accuracy === true ? "No check" : typeof detail.accuracy === "number" ? detail.accuracy + "%" : "Unknown")));
+			var values = window.KMPokedexData.moveMetrics(detail);
+			metrics.appendChild(node("span", "", "Power " + values.power));
+			metrics.appendChild(node("span", "", "Accuracy " + values.accuracy));
 			facts.appendChild(metrics);
 			popup.appendChild(facts);
 			popup.appendChild(node("p", "km-tooltip-description", descriptionText(detail.effects || "Move effect text is not recorded.")));

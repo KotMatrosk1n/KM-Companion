@@ -74,6 +74,13 @@ export function display(
   const desc = buildDescription(rawDesc, attacker, defender);
   const damageText = `${min}-${max} (${minDisplay} - ${maxDisplay}${notation})`;
 
+  if (gen.game === 'royal-sword' && move.bp === 1) {
+    // These effects cannot be projected as repeated rolls of the same damage.
+    if (move.named('Super Fang', "Nature's Madness", 'Endeavor')) return `${desc}: ${damageText}`;
+    if (max && move.named('Guillotine', 'Horn Drill', 'Fissure', 'Sheer Cold')) {
+      return `${desc}: ${damageText} on hit`;
+    }
+  }
   if (move.category === 'Status' && !move.named('Nature Power')) return `${desc}: ${damageText}`;
   const koChanceText = getKOChance(gen, attacker, defender, move, field, damage, err).text;
   return koChanceText ? `${desc}: ${damageText} -- ${koChanceText}` : `${desc}: ${damageText}`;
