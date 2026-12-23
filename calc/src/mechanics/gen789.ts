@@ -517,6 +517,35 @@ export function calculateSMSSSV(
 
   desc.HPEVs = getStatDescriptionText(gen, defender, 'hp');
 
+  // Sword's power of 1 is a marker for effect-based damage. Resolve it only
+  // after protection and immunities, and leave Max Moves and manual powers alone.
+  if (gen.game === 'royal-sword' && move.bp === 1) {
+    if (move.named('Guillotine', 'Horn Drill', 'Fissure', 'Sheer Cold')) {
+      const immune = defender.hasAbility('Sturdy') ||
+        (move.named('Sheer Cold') && defender.hasType('Ice'));
+      if (attacker.level >= defender.level && !defender.isDynamaxed && !immune) {
+        result.damage = defender.maxHP();
+      }
+      return result;
+    }
+    if (move.named('Super Fang', "Nature's Madness")) {
+      result.damage = Math.max(1, Math.floor(defender.curHP(true) / 2));
+      return result;
+    }
+    if (move.named('Endeavor')) {
+      result.damage = Math.max(0, defender.curHP(true) - attacker.curHP());
+      return result;
+    }
+    if (move.named('Counter', 'Mirror Coat', 'Metal Burst')) {
+      result.damageRequirement = 'prior damage';
+    } else if (move.named('Beat Up')) {
+      result.damageRequirement = 'party stats';
+    } else if (move.named('Spit Up')) {
+      result.damageRequirement = 'Stockpile count';
+    }
+    if (result.damageRequirement) return result;
+  }
+
   const fixedDamage = handleFixedDamageMoves(attacker, move);
   if (fixedDamage) {
     if (piercingDrill && field.defenderSide.isProtected) {
@@ -967,15 +996,15 @@ export function calculateBasePowerSMSSSV(
     basePower = attacker.named('Greninja-Ash') && attacker.hasAbility('Battle Bond') ? 20 : 15;
     desc.moveBP = basePower;
     break;
-  // Triple Axel's damage increases after each consecutive hit (20, 40, 60)
-  case 'Triple Axel':
-    basePower = hit * 20;
-    desc.moveBP = move.hits === 2 ? 60 : move.hits === 3 ? 120 : 20;
+  case 'Present':
+    // Match the editor's default damaging outcome when no power was selected.
+    basePower = gen.game === 'royal-sword' && move.bp === 1 ? 40 : move.bp;
+    desc.moveBP = basePower;
     break;
-  // Triple Kick's damage increases after each consecutive hit (10, 20, 30)
+  case 'Triple Axel':
   case 'Triple Kick':
-    basePower = hit * 10;
-    desc.moveBP = move.hits === 2 ? 30 : move.hits === 3 ? 60 : 10;
+    basePower = hit * move.bp;
+    desc.moveBP = move.bp * move.hits * (move.hits + 1) / 2;
     break;
   case 'Crush Grip':
   case 'Wring Out':

@@ -277,6 +277,10 @@ function getRoyalSwordFullDesc(result) {
 }
 
 function renderMainResult(result, targets) {
+	if (result.damageRequirement) {
+		setMainResultText(targets, result.fullDesc());
+		return;
+	}
 	var desc = getRoyalSwordFullDesc(result);
 	$(targets.main).text(formatDamageResultText(desc));
 	var summary = displayDamageHits(result.damage);
@@ -325,7 +329,7 @@ function renderMovePanel(panel, locations, headerSelector, emptyLabel, alertStat
 		if (result.attacker && result.attacker.stats && result.attacker.stats.spe !== undefined) {
 			attackerSpeed = result.attacker.stats.spe;
 		}
-		var maxDamage = result.range()[1] * move.hits;
+		var maxDamage = result.range()[1];
 		if (!alertState.zProtectAlerted && maxDamage > 0 && panel.attacker.item.indexOf(" Z") === -1 && panel.field.defenderSide.isProtected && move.isZ) {
 			alert('Although only possible while hacking, Z-Moves fully damage through protect without a Z-Crystal');
 			alertState.zProtectAlerted = true;
@@ -422,27 +426,9 @@ function performCalculations() {
 	syncDoublesTargetControls(slot2Panels ? panels.concat(slot2Panels) : null);
 }
 
-function getDamageRoll(damage, highRoll) {
-	if (typeof damage === 'number') return damage;
-	if (!damage || !damage.length) return 0;
-	if (typeof damage[0] === 'number') return highRoll ? damage[damage.length - 1] : damage[0];
-	var total = 0;
-	for (var i = 0; i < damage.length; i++) {
-		if (typeof damage[i] === 'number') {
-			total += damage[i];
-		} else if (damage[i] && damage[i].length) {
-			total += highRoll ? damage[i][damage[i].length - 1] : damage[i][0];
-		}
-	}
-	return total;
-}
-
 function getDamagePercent(result, move, defender, highRoll) {
 	if (!result || !move || !defender || !defender.stats || !defender.stats.hp) return 0;
-	var damage = getDamageRoll(result.damage, highRoll);
-	if (result.damage && result.damage.length && typeof result.damage[0] === 'number') {
-		damage *= move.hits || 1;
-	}
+	var damage = result.range()[highRoll ? 1 : 0];
 	return damage / defender.stats.hp * 100;
 }
 

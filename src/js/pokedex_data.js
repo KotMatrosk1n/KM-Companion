@@ -13,6 +13,22 @@
 		return normalize(value).replace(/^nidoranf$/, "nidoranfemale").replace(/^nidoranm$/, "nidoranmale").replace(/galarian/, "galar").replace(/alolan/, "alola");
 	}
 	function hasData(entry) { return !!entry && entry.stats.length === 6 && entry.stats.every(function (value) { return value > 0; }); }
+	function moveMetrics(move) {
+		var power = move.power || move.powerLabel || "Varies";
+		var accuracy = move.accuracy === true || move.accuracy === 101 ? "No check" :
+			typeof move.accuracy === "number" ? move.accuracy + "%" : "Unknown";
+		if (move.category === "Status") power = "None";
+		else if (move.power === 1) {
+			// Sword uses 1 for moves whose effect determines the damage.
+			power = "Varies";
+			if (["Fissure", "Guillotine", "Horn Drill", "Sheer Cold"].indexOf(move.name) !== -1) power = "OHKO";
+			if (move.name === "Present") power = "40/80/120";
+		} else if (move.name === "Triple Axel" || move.name === "Triple Kick") {
+			power = [power, power * 2, power * 3].join("/");
+			accuracy += " per hit";
+		}
+		return {power: power, accuracy: accuracy};
+	}
 	function searchNames(name) {
 		var alternate = name.replace(/^(.*)-Mega(?:-([XYZ]))?$/, function (match, base, suffix) { return "Mega " + base + (suffix ? " " + suffix : ""); });
 		return normalize(name) + " " + normalize(alternate.replace(/(.+)-(Alola|Galar|Hisui)$/, function (match, base, region) {
@@ -221,5 +237,5 @@
 		var min = Math.floor(2 * base * level / 100), max = Math.floor((2 * base + 31 + (evs ? 63 : 0)) * level / 100);
 		return stat === 0 ? [min + level + 10, max + level + 10] : [Math.floor((min + 5) * 0.9), Math.floor((max + 5) * 1.1)];
 	}
-	return {normalize: normalize, searchNames: searchNames, identity: identity, activeEncounterGroups: activeEncounterGroups, encounterRows: encounterRows, catchBadgeText: catchBadgeText, encounterTiming: encounterTiming, encounterRequirement: encounterRequirement, encounterRewardText: encounterRewardText, shopPriceText: shopPriceText, createIndex: createIndex, search: search, hasData: hasData, evolutionFamily: evolutionFamily, evolutionItems: evolutionItems, evolutionText: evolutionText, defenses: defenses, gender: gender, statNames: statNames, statRange: statRange};
+	return {normalize: normalize, searchNames: searchNames, identity: identity, moveMetrics: moveMetrics, activeEncounterGroups: activeEncounterGroups, encounterRows: encounterRows, catchBadgeText: catchBadgeText, encounterTiming: encounterTiming, encounterRequirement: encounterRequirement, encounterRewardText: encounterRewardText, shopPriceText: shopPriceText, createIndex: createIndex, search: search, hasData: hasData, evolutionFamily: evolutionFamily, evolutionItems: evolutionItems, evolutionText: evolutionText, defenses: defenses, gender: gender, statNames: statNames, statRange: statRange};
 });

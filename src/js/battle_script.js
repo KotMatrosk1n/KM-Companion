@@ -1138,7 +1138,7 @@ function getBattleScriptHPText(range, maxHP) {
 	return range.min + " to " + range.max + "/" + maxHP + " (" + minPercent + " to " + maxPercent + "%)";
 }
 
-function getBattleScriptDamageRange(result, move) {
+function getBattleScriptDamageRange(result) {
 	if (result && result.battleScriptDamageRange) {
 		return {
 			min: result.battleScriptDamageRange.min,
@@ -1146,32 +1146,28 @@ function getBattleScriptDamageRange(result, move) {
 		};
 	}
 	if (!result || typeof result.range !== "function") return null;
+	// The engine already totals all selected hits, including rising power per hit.
 	var range = result.range();
-	var hits = move && move.hits ? move.hits : 1;
 	return {
-		min: Math.max(0, range[0] * hits),
-		max: Math.max(0, range[1] * hits)
+		min: Math.max(0, range[0]),
+		max: Math.max(0, range[1])
 	};
 }
 
-function getBattleScriptDamageRolls(result, move) {
+function getBattleScriptDamageRolls(result) {
 	if (result && result.battleScriptDamageRolls) return result.battleScriptDamageRolls.slice(0);
 	var damage = result ? result.damage : null;
-	var hits = move && move.hits ? move.hits : 1;
 	var rolls = [];
 	var sum = 0;
-	if (typeof damage === "number") return [damage * hits];
+	if (typeof damage === "number") return [damage];
 	if (!$.isArray(damage) || !damage.length) return rolls;
 	if (typeof damage[0] === "number") {
-		if (damage.length >= 16) {
-			for (var i = 0; i < damage.length; i++) rolls.push(damage[i] * hits);
-			return rolls;
-		}
+		if (damage.length >= 16) return damage.slice();
 		for (var j = 0; j < damage.length; j++) sum += damage[j];
-		return [sum * hits];
+		return [sum];
 	}
 	if ($.isArray(damage[0])) {
-		var range = getBattleScriptDamageRange(result, move);
+		var range = getBattleScriptDamageRange(result);
 		if (range) return [range.min, range.max];
 	}
 	return rolls;
@@ -1212,11 +1208,38 @@ function getBattleScriptMoveDamageResult(attackerSide, attackerState, defenderSt
 			}));
 		}
 	}
-	result = results.length === 1 ? results[0] : createBattleScriptAggregateDamageResult(results, move);
+	result = results.length === 1 ? results[0] : createBattleScriptAggregateDamageResult(results);
 	return {
 		result: result,
-		damage: getBattleScriptDamageRange(result, move)
+		damage: getBattleScriptDamageRange(result)
 	};
+}
+
+// Triple Kick and Triple Axel stop on a miss. Only require the checks up
+// to the hit that actually knocks out the target for each damage roll.
+function getBattleScriptConsecutiveKO(hits, targetHP, accuracy, skillLink) {
+	var firstKO = hits.map(function () { return 0; });
+	function count(hit, hp, weight) {
+		var rolls = hits[hit];
+		var share = weight / rolls.length;
+		for (var i = 0; i < rolls.length; i++) {
+			if (rolls[i] >= hp) {
+				// Damage rolls are sorted, so all remaining rolls also knock out.
+				firstKO[hit] += share * (rolls.length - i);
+				break;
+			} else if (hit + 1 < hits.length) {
+				count(hit + 1, hp - rolls[i], share);
+			}
+		}
+	}
+	count(0, targetHP, 1);
+	var damageChance = 0;
+	var totalChance = 0;
+	firstKO.forEach(function (chance, hit) {
+		damageChance += chance;
+		totalChance += chance * Math.pow(accuracy, skillLink ? 1 : hit + 1);
+	});
+	return {damageChance: damageChance, totalChance: totalChance};
 }
 
 function getBattleScriptKOChanceInfo(result, damage, targetState, attackerState, defenderState, move, state) {
@@ -1235,10 +1258,17 @@ function getBattleScriptKOChanceInfo(result, damage, targetState, attackerState,
 			riskText: ""
 		};
 	}
-	if (damage.min >= targetHP) {
+	var consecutive = move && (move.name === "Triple Axel" || move.name === "Triple Kick") &&
+		result && Array.isArray(result.damage) && Array.isArray(result.damage[0]);
+	var skillLink = consecutive && hasBattleScriptEffectiveAbility(attackerState, ["Skill Link"], {state: state});
+	if (consecutive) {
+		var chances = getBattleScriptConsecutiveKO(result.damage, targetHP, accuracy.chance, skillLink);
+		damageKOChance = chances.damageChance;
+		finalKOChance = chances.totalChance;
+	} else if (damage.min >= targetHP) {
 		damageKOChance = 1;
 	} else {
-		rolls = getBattleScriptDamageRolls(result, move);
+		rolls = getBattleScriptDamageRolls(result);
 		if (rolls.length) {
 			for (var i = 0; i < rolls.length; i++) {
 				if (rolls[i] >= targetHP) koRolls++;
@@ -1248,11 +1278,12 @@ function getBattleScriptKOChanceInfo(result, damage, targetState, attackerState,
 			damageKOChance = 0.5;
 		}
 	}
-	finalKOChance = damageKOChance * accuracy.chance;
+	if (!consecutive) finalKOChance = damageKOChance * accuracy.chance;
 	if (finalKOChance > 0 && finalKOChance < 1) {
 		var pieces = [];
 		if (damageKOChance < 1) pieces.push(formatBattleScriptChanceValue(damageKOChance) + " damage rolls KO");
-		if (accuracy.chance < 1) pieces.push(formatBattleScriptChanceValue(accuracy.chance) + " effective accuracy" + (accuracy.text ? " from " + accuracy.text : ""));
+		if (accuracy.chance < 1) pieces.push(formatBattleScriptChanceValue(accuracy.chance) +
+			(consecutive && !skillLink ? " accuracy per hit" : " effective accuracy") + (accuracy.text ? " from " + accuracy.text : ""));
 		riskText = formatBattleScriptChanceValue(1 - finalKOChance) + " chance not to KO" + (pieces.length ? " (" + pieces.join("; ") + ")" : "");
 	}
 	return {
@@ -1895,14 +1926,14 @@ function getBattleScriptHPValuesForDamage(entry) {
 	return values.length ? values : [0];
 }
 
-function createBattleScriptAggregateDamageResult(results, move) {
+function createBattleScriptAggregateDamageResult(results) {
 	var min = Infinity;
 	var max = 0;
 	var rolls = [];
 	var seenRolls = {};
 	for (var i = 0; i < (results || []).length; i++) {
-		var damage = getBattleScriptDamageRange(results[i], move);
-		var resultRolls = getBattleScriptDamageRolls(results[i], move);
+		var damage = getBattleScriptDamageRange(results[i]);
+		var resultRolls = getBattleScriptDamageRolls(results[i]);
 		if (!damage) continue;
 		min = Math.min(min, damage.min);
 		max = Math.max(max, damage.max);

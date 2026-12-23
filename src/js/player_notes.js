@@ -361,8 +361,9 @@
 
 	function openNotesWindow() {
 		createNotesWindow();
-		refreshTrainerOptions(activeTrainerId);
-		if (activeScope === "trainer") loadNotes("trainer");
+		if (pendingSaveKey) saveNotesNow();
+		activeTrainerId = getCurrentTrainerId();
+		loadNotes(activeTrainerId ? "trainer" : DEFAULT_SCOPE);
 		notesWindow.prop("hidden", false);
 		restoreWindowState();
 		notesTextarea.focus();

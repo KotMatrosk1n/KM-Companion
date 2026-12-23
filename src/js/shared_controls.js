@@ -59,6 +59,7 @@ for (var bounded in bounds) {
 }
 function attachValidation(clazz, min, max) {
 	$("." + clazz).keyup(function () {
+		if (clazz === "move-bp" && !this.value && this.placeholder) return;
 		validate($(this), min, max);
 	});
 }
@@ -459,7 +460,16 @@ $(".move-selector").change(function () {
 	var moveName = $(this).val();
 	var move = moves[moveName] || moves['(No Move)'];
 	var moveGroupObj = $(this).parent();
-	moveGroupObj.children(".move-bp").val(moveName === 'Present' ? 40 : move.bp);
+	var powerInput = moveGroupObj.children(".move-bp");
+	var power = moveName === 'Present' ? 40 : move.bp;
+	var royal = isRoyalSwordProfileActive();
+	var variable = royal && power === 1;
+	var title = "Base power";
+	if (royal && moveName !== "(No Move)") {
+		var values = window.KMPokedexData.moveMetrics({name: moveName, category: move.category, power: move.bp, accuracy: move.accuracy});
+		title = "Power " + values.power + " / Accuracy " + values.accuracy;
+	}
+	powerInput.attr({placeholder: variable ? "Var" : "", title: title}).val(variable ? "" : power);
 	var m = moveName.match(HIDDEN_POWER_REGEX);
 	if (m) {
 		var pokeObj = $(this).closest(".poke-info");
@@ -1092,6 +1102,7 @@ function getMoveResultMaxDamage(result) {
 function getMoveResultState(result, move) {
 	if (!result) return "pending";
 	if (!move || move.name === "(No Move)") return "invalid";
+	if (result.damageRequirement) return "pending";
 	if (isDisplayStatusMove(move)) return "status";
 	return getMoveResultMaxDamage(result) <= 0 ? "no-effect" : "";
 }
@@ -3879,10 +3890,10 @@ function getMoveDetails(moveInfo, opts) {
 	var hits = +moveInfo.find(".move-hits").val();
 	var timesUsed = +moveInfo.find(".move-times").val();
 	var timesUsedWithMetronome = moveInfo.find(".metronome").is(':visible') ? +moveInfo.find(".metronome").val() : 1;
-	var overrides = {
-		basePower: +moveInfo.find(".move-bp").val(),
-		type: moveInfo.find(".move-type").val()
-	};
+	var power = moveInfo.find(".move-bp");
+	var overrides = {type: moveInfo.find(".move-type").val()};
+	// Clearing a manual override restores the move's own damage rule.
+	if (power.val() !== "" || !power.attr("placeholder")) overrides.basePower = +power.val();
 	if (moveName === 'Tera Blast') {
 		// custom logic for stellar type tera blast
 		var isStellar = opts.teraType === 'Stellar';

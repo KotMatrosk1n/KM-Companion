@@ -328,7 +328,8 @@
 					}
 					disclosure.appendChild(el("p", "km-muted", text || "Move effect text is not recorded.")); disclosure.appendChild(el("small", "km-muted", "Priority: " + details.priority)); cell.appendChild(disclosure); row.appendChild(cell);
 					cell = el("td"); cell.appendChild(badge(details.type)); row.appendChild(cell);
-					[details.category, details.category === "Status" ? "None" : details.power || "Varies", details.accuracy > 100 ? "Always" : details.accuracy + "%", details.pp].forEach(function (value) { row.appendChild(el("td", "", value)); }); body.appendChild(row);
+					var metrics = data.moveMetrics(details);
+					[details.category, metrics.power, metrics.accuracy, details.pp].forEach(function (value) { row.appendChild(el("td", "", value)); }); body.appendChild(row);
 				});
 				output.appendChild(table);
 				if (!rows.length) output.appendChild(el("p", "km-dex-empty", cap ? "No level up moves match at this cap." : query.value ? "No " + active[1] + " moves match this search." : "No " + active[1] + " moves are recorded for this form."));

@@ -13,6 +13,7 @@ export class Result {
   move: Move;
   field: Field;
   damage: number | number[] | number[][];
+  damageRequirement?: string;
   rawDesc: RawDesc;
 
   constructor(
@@ -43,6 +44,7 @@ export class Result {
   }
 
   fullDesc(notation = '%', err = true) {
+    if (this.damageRequirement) return `${this.move.name} requires ${this.damageRequirement}`;
     return display(
       this.gen,
       this.attacker,
@@ -57,6 +59,7 @@ export class Result {
   }
 
   moveDesc(notation = '%') {
+    if (this.damageRequirement) return `Needs ${this.damageRequirement}`;
     return displayMove(this.gen, this.attacker, this.defender, this.move, this.damage, notation);
   }
 

@@ -2219,17 +2219,17 @@ var TRAINERDEX = [
 		"pokemon": [
 			{
 				"slot": 1,
-				"species": "Heliolisk",
-				"gender": "F",
+				"species": "Lanturn",
+				"gender": "M",
 				"level": 24,
-				"ability": "Dry Skin",
-				"item": "Magnet",
-				"nature": "Mild",
+				"ability": "Volt Absorb",
+				"item": "Sitrus Berry",
+				"nature": "Calm",
 				"moves": [
-					"Earth Power",
-					"Electroweb",
-					"Parabolic Charge",
-					"Hyper Voice"
+					"Icy Wind",
+					"Scald",
+					"Thunderbolt",
+					"Eerie Impulse"
 				],
 				"ivs": {
 					"hp": 31,
@@ -2242,29 +2242,6 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 2,
-				"species": "Exploud",
-				"gender": "F",
-				"level": 24,
-				"ability": "Scrappy",
-				"item": "Throat Spray",
-				"nature": "Modest",
-				"moves": [
-					"Hyper Voice",
-					"Flamethrower",
-					"Ice Beam",
-					"Focus Blast"
-				],
-				"ivs": {
-					"hp": 31,
-					"at": 31,
-					"df": 31,
-					"sa": 31,
-					"sd": 31,
-					"sp": 31
-				}
-			},
-			{
-				"slot": 3,
 				"species": "Raichu-Alola",
 				"gender": "F",
 				"level": 24,
@@ -2287,18 +2264,41 @@ var TRAINERDEX = [
 				}
 			},
 			{
-				"slot": 4,
-				"species": "Lanturn",
-				"gender": "M",
+				"slot": 3,
+				"species": "Heliolisk",
+				"gender": "F",
 				"level": 24,
-				"ability": "Volt Absorb",
-				"item": "Sitrus Berry",
-				"nature": "Calm",
+				"ability": "Dry Skin",
+				"item": "Magnet",
+				"nature": "Mild",
 				"moves": [
-					"Icy Wind",
-					"Scald",
-					"Thunderbolt",
-					"Eerie Impulse"
+					"Earth Power",
+					"Electroweb",
+					"Parabolic Charge",
+					"Hyper Voice"
+				],
+				"ivs": {
+					"hp": 31,
+					"at": 31,
+					"df": 31,
+					"sa": 31,
+					"sd": 31,
+					"sp": 31
+				}
+			},
+			{
+				"slot": 4,
+				"species": "Exploud",
+				"gender": "F",
+				"level": 24,
+				"ability": "Scrappy",
+				"item": "Throat Spray",
+				"nature": "Modest",
+				"moves": [
+					"Hyper Voice",
+					"Flamethrower",
+					"Ice Beam",
+					"Focus Blast"
 				],
 				"ivs": {
 					"hp": 31,
@@ -4118,7 +4118,7 @@ var TRAINERDEX = [
 					"Heavy Slam",
 					"Rock Slide",
 					"Body Press",
-					"Roar"
+					"Sandstorm"
 				],
 				"ivs": {
 					"hp": 31,
@@ -4461,7 +4461,7 @@ var TRAINERDEX = [
 					"Iron Head",
 					"Rock Tomb",
 					"Body Press",
-					"Roar"
+					"Iron Defense"
 				],
 				"ivs": {
 					"hp": 31,
@@ -4560,7 +4560,7 @@ var TRAINERDEX = [
 					"Headbutt",
 					"Crunch",
 					"Baby-Doll Eyes",
-					"Roar"
+					"Stomping Tantrum"
 				],
 				"ivs": {
 					"hp": 31,
@@ -5823,7 +5823,7 @@ var TRAINERDEX = [
 					"Play Rough",
 					"Crunch",
 					"Snarl",
-					"Roar"
+					"Fire Fang"
 				],
 				"ivs": {
 					"hp": 31,
@@ -5846,7 +5846,7 @@ var TRAINERDEX = [
 					"Scald",
 					"Recover",
 					"Ice Beam",
-					"Dragon Tail"
+					"Haze"
 				],
 				"ivs": {
 					"hp": 31,
@@ -5942,7 +5942,7 @@ var TRAINERDEX = [
 				"item": "Flame Orb",
 				"nature": "Careful",
 				"moves": [
-					"Circle Throw",
+					"Drain Punch",
 					"Knock Off",
 					"Bulk Up",
 					"Facade"
@@ -6620,14 +6620,14 @@ var TRAINERDEX = [
 				"species": "Hitmontop",
 				"gender": "M",
 				"level": 39,
-				"ability": "Intimidate",
-				"item": "Black Belt",
-				"nature": "Careful",
+				"ability": "Technician",
+				"item": "Assault Vest",
+				"nature": "Adamant",
 				"moves": [
 					"Fake Out",
+					"Mach Punch",
 					"Triple Axel",
-					"Brick Break",
-					"Bullet Punch"
+					"Bulldoze"
 				],
 				"ivs": {
 					"hp": 31,
@@ -6640,17 +6640,17 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 2,
-				"species": "Hariyama",
+				"species": "Conkeldurr",
 				"gender": "M",
 				"level": 39,
-				"ability": "Thick Fat",
-				"item": "Sitrus Berry",
+				"ability": "Guts",
+				"item": "Flame Orb",
 				"nature": "Adamant",
 				"moves": [
 					"Drain Punch",
+					"Mach Punch",
 					"Knock Off",
-					"Rock Slide",
-					"Bullet Punch"
+					"Ice Punch"
 				],
 				"ivs": {
 					"hp": 31,
@@ -6689,14 +6689,14 @@ var TRAINERDEX = [
 				"species": "Hitmonlee",
 				"gender": "M",
 				"level": 39,
-				"ability": "Limber",
-				"item": "Black Belt",
-				"nature": "Jolly",
+				"ability": "Unburden",
+				"item": "White Herb",
+				"nature": "Adamant",
 				"moves": [
-					"Brick Break",
-					"Triple Axel",
-					"Poison Jab",
-					"Rapid Spin"
+					"Close Combat",
+					"Acrobatics",
+					"Stone Edge",
+					"Poison Jab"
 				],
 				"ivs": {
 					"hp": 31,
@@ -6709,17 +6709,17 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 5,
-				"species": "Falinks",
-				"gender": "N",
+				"species": "Lucario",
+				"gender": "M",
 				"level": 39,
-				"ability": "Battle Armor",
-				"item": "Lum Berry",
-				"nature": "Adamant",
+				"ability": "Inner Focus",
+				"item": "Life Orb",
+				"nature": "Timid",
 				"moves": [
-					"No Retreat",
-					"First Impression",
-					"Close Combat",
-					"Smart Strike"
+					"Aura Sphere",
+					"Flash Cannon",
+					"Dark Pulse",
+					"Vacuum Wave"
 				],
 				"ivs": {
 					"hp": 31,
@@ -6739,17 +6739,17 @@ var TRAINERDEX = [
 		"pokemon": [
 			{
 				"slot": 1,
-				"species": "Scrafty",
+				"species": "Mienshao",
 				"gender": "F",
 				"level": 39,
-				"ability": "Intimidate",
-				"item": "Roseli Berry",
-				"nature": "Careful",
+				"ability": "Regenerator",
+				"item": "Expert Belt",
+				"nature": "Jolly",
 				"moves": [
 					"Fake Out",
-					"Drain Punch",
-					"Crunch",
-					"Bulk Up"
+					"U-turn",
+					"Close Combat",
+					"Poison Jab"
 				],
 				"ivs": {
 					"hp": 31,
@@ -6772,7 +6772,7 @@ var TRAINERDEX = [
 					"Ice Punch",
 					"Drain Punch",
 					"Thunder Punch",
-					"Protect"
+					"Mach Punch"
 				],
 				"ivs": {
 					"hp": 31,
@@ -6788,14 +6788,14 @@ var TRAINERDEX = [
 				"species": "Primeape",
 				"gender": "F",
 				"level": 39,
-				"ability": "Vital Spirit",
-				"item": "Black Belt",
+				"ability": "Defiant",
+				"item": "Choice Scarf",
 				"nature": "Jolly",
 				"moves": [
-					"Cross Chop",
-					"Rock Tomb",
-					"Assurance",
-					"U-turn"
+					"Close Combat",
+					"Rock Slide",
+					"U-turn",
+					"Gunk Shot"
 				],
 				"ivs": {
 					"hp": 31,
@@ -6831,17 +6831,17 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 5,
-				"species": "Sirfetch’d",
-				"gender": "M",
+				"species": "Blaziken",
+				"gender": "F",
 				"level": 39,
-				"ability": "Scrappy",
-				"item": "Leek",
-				"nature": "Adamant",
+				"ability": "Speed Boost",
+				"item": "Life Orb",
+				"nature": "Timid",
 				"moves": [
-					"Meteor Assault",
-					"First Impression",
-					"Knock Off",
-					"Brave Bird"
+					"Flamethrower",
+					"Aura Sphere",
+					"Shadow Ball",
+					"Protect"
 				],
 				"ivs": {
 					"hp": 31,
@@ -6864,14 +6864,14 @@ var TRAINERDEX = [
 				"species": "Breloom",
 				"gender": "M",
 				"level": 39,
-				"ability": "Effect Spore",
-				"item": "Miracle Seed",
-				"nature": "Adamant",
+				"ability": "Technician",
+				"item": "Focus Sash",
+				"nature": "Jolly",
 				"moves": [
+					"Spikes",
+					"Bullet Seed",
 					"Mach Punch",
-					"Seed Bomb",
-					"Rock Tomb",
-					"Leech Seed"
+					"Rock Tomb"
 				],
 				"ivs": {
 					"hp": 31,
@@ -7125,6 +7125,524 @@ var TRAINERDEX = [
 		]
 	},
 	{
+		"id": "trainer-sword-65",
+		"area": "Ghost Gym Trainers",
+		"trainer": "Gym Trainer Clive",
+		"battleType": "Single",
+		"pokemon": [
+			{
+				"slot": 1,
+				"species": "Mismagius",
+				"gender": "M",
+				"level": 39,
+				"ability": "Levitate",
+				"item": "Focus Sash",
+				"nature": "Timid",
+				"moves": [
+					"Will-O-Wisp",
+					"Hex",
+					"Dazzling Gleam",
+					"Taunt"
+				],
+				"ivs": {
+					"hp": 31,
+					"at": 31,
+					"df": 31,
+					"sa": 31,
+					"sd": 31,
+					"sp": 31
+				}
+			},
+			{
+				"slot": 2,
+				"species": "Trevenant",
+				"gender": "M",
+				"level": 39,
+				"ability": "Harvest",
+				"item": "Sitrus Berry",
+				"nature": "Careful",
+				"moves": [
+					"Horn Leech",
+					"Shadow Claw",
+					"Leech Seed",
+					"Will-O-Wisp"
+				],
+				"ivs": {
+					"hp": 31,
+					"at": 31,
+					"df": 31,
+					"sa": 31,
+					"sd": 31,
+					"sp": 31
+				}
+			},
+			{
+				"slot": 3,
+				"species": "Golurk",
+				"gender": "N",
+				"level": 39,
+				"ability": "Iron Fist",
+				"item": "Assault Vest",
+				"nature": "Adamant",
+				"moves": [
+					"Earthquake",
+					"Shadow Punch",
+					"Drain Punch",
+					"Ice Punch"
+				],
+				"ivs": {
+					"hp": 31,
+					"at": 31,
+					"df": 31,
+					"sa": 31,
+					"sd": 31,
+					"sp": 31
+				}
+			},
+			{
+				"slot": 4,
+				"species": "Jellicent",
+				"gender": "F",
+				"level": 39,
+				"ability": "Water Absorb",
+				"item": "Colbur Berry",
+				"nature": "Bold",
+				"moves": [
+					"Scald",
+					"Hex",
+					"Will-O-Wisp",
+					"Recover"
+				],
+				"ivs": {
+					"hp": 31,
+					"at": 31,
+					"df": 31,
+					"sa": 31,
+					"sd": 31,
+					"sp": 31
+				}
+			},
+			{
+				"slot": 5,
+				"species": "Typhlosion-Hisui",
+				"gender": "M",
+				"level": 39,
+				"ability": "Blaze",
+				"item": "Life Orb",
+				"nature": "Timid",
+				"moves": [
+					"Flamethrower",
+					"Hex",
+					"Aura Sphere",
+					"Energy Ball"
+				],
+				"ivs": {
+					"hp": 31,
+					"at": 31,
+					"df": 31,
+					"sa": 31,
+					"sd": 31,
+					"sp": 31
+				}
+			}
+		]
+	},
+	{
+		"id": "trainer-sword-67",
+		"area": "Ghost Gym Trainers",
+		"trainer": "Gym Trainer Lynne",
+		"battleType": "Double",
+		"pokemon": [
+			{
+				"slot": 1,
+				"species": "Sableye",
+				"gender": "F",
+				"level": 39,
+				"ability": "Prankster",
+				"item": "Roseli Berry",
+				"nature": "Careful",
+				"moves": [
+					"Fake Out",
+					"Will-O-Wisp",
+					"Foul Play",
+					"Helping Hand"
+				],
+				"ivs": {
+					"hp": 31,
+					"at": 31,
+					"df": 31,
+					"sa": 31,
+					"sd": 31,
+					"sp": 31
+				}
+			},
+			{
+				"slot": 2,
+				"species": "Cofagrigus",
+				"gender": "F",
+				"level": 39,
+				"ability": "Mummy",
+				"item": "Mental Herb",
+				"nature": "Relaxed",
+				"moves": [
+					"Trick Room",
+					"Shadow Ball",
+					"Body Press",
+					"Energy Ball"
+				],
+				"ivs": {
+					"hp": 31,
+					"at": 31,
+					"df": 31,
+					"sa": 31,
+					"sd": 31,
+					"sp": 31
+				}
+			},
+			{
+				"slot": 3,
+				"species": "Palossand",
+				"gender": "F",
+				"level": 39,
+				"ability": "Water Compaction",
+				"item": "Life Orb",
+				"nature": "Quiet",
+				"moves": [
+					"Earth Power",
+					"Shadow Ball",
+					"Sludge Bomb",
+					"Giga Drain"
+				],
+				"ivs": {
+					"hp": 31,
+					"at": 31,
+					"df": 31,
+					"sa": 31,
+					"sd": 31,
+					"sp": 31
+				}
+			},
+			{
+				"slot": 4,
+				"species": "Dhelmise",
+				"gender": "N",
+				"level": 39,
+				"ability": "Steelworker",
+				"item": "Assault Vest",
+				"nature": "Brave",
+				"moves": [
+					"Power Whip",
+					"Anchor Shot",
+					"Shadow Claw",
+					"Brick Break"
+				],
+				"ivs": {
+					"hp": 31,
+					"at": 31,
+					"df": 31,
+					"sa": 31,
+					"sd": 31,
+					"sp": 31
+				}
+			},
+			{
+				"slot": 5,
+				"species": "Marowak-Alola",
+				"gender": "M",
+				"level": 39,
+				"ability": "Rock Head",
+				"item": "Thick Club",
+				"nature": "Brave",
+				"moves": [
+					"Flare Blitz",
+					"Shadow Bone",
+					"Bonemerang",
+					"Protect"
+				],
+				"ivs": {
+					"hp": 31,
+					"at": 31,
+					"df": 31,
+					"sa": 31,
+					"sd": 31,
+					"sp": 31
+				}
+			}
+		]
+	},
+	{
+		"id": "trainer-sword-66",
+		"area": "Ghost Gym Trainers",
+		"trainer": "Gym Trainer Roy",
+		"battleType": "Double",
+		"pokemon": [
+			{
+				"slot": 1,
+				"species": "Drifblim",
+				"gender": "M",
+				"level": 39,
+				"ability": "Unburden",
+				"item": "Sitrus Berry",
+				"nature": "Timid",
+				"moves": [
+					"Tailwind",
+					"Air Slash",
+					"Shadow Ball",
+					"Strength Sap"
+				],
+				"ivs": {
+					"hp": 31,
+					"at": 31,
+					"df": 31,
+					"sa": 31,
+					"sd": 31,
+					"sp": 31
+				}
+			},
+			{
+				"slot": 2,
+				"species": "Jellicent",
+				"gender": "M",
+				"level": 39,
+				"ability": "Water Absorb",
+				"item": "Mystic Water",
+				"nature": "Timid",
+				"moves": [
+					"Water Spout",
+					"Scald",
+					"Shadow Ball",
+					"Dazzling Gleam"
+				],
+				"ivs": {
+					"hp": 31,
+					"at": 31,
+					"df": 31,
+					"sa": 31,
+					"sd": 31,
+					"sp": 31
+				}
+			},
+			{
+				"slot": 3,
+				"species": "Gourgeist-Small",
+				"gender": "F",
+				"level": 39,
+				"ability": "Frisk",
+				"item": "Focus Sash",
+				"nature": "Jolly",
+				"moves": [
+					"Rage Powder",
+					"Seed Bomb",
+					"Shadow Sneak",
+					"Helping Hand"
+				],
+				"ivs": {
+					"hp": 31,
+					"at": 31,
+					"df": 31,
+					"sa": 31,
+					"sd": 31,
+					"sp": 31
+				}
+			},
+			{
+				"slot": 4,
+				"species": "Aegislash",
+				"gender": "M",
+				"level": 39,
+				"ability": "Stance Change",
+				"item": "Weakness Policy",
+				"nature": "Quiet",
+				"moves": [
+					"King's Shield",
+					"Flash Cannon",
+					"Shadow Ball",
+					"Sacred Sword"
+				],
+				"ivs": {
+					"hp": 31,
+					"at": 31,
+					"df": 31,
+					"sa": 31,
+					"sd": 31,
+					"sp": 31
+				}
+			},
+			{
+				"slot": 5,
+				"species": "Polteageist",
+				"gender": "N",
+				"level": 39,
+				"ability": "Cursed Body",
+				"item": "White Herb",
+				"nature": "Timid",
+				"moves": [
+					"Shell Smash",
+					"Shadow Ball",
+					"Stored Power",
+					"Giga Drain"
+				],
+				"ivs": {
+					"hp": 31,
+					"at": 31,
+					"df": 31,
+					"sa": 31,
+					"sd": 31,
+					"sp": 31
+				}
+			}
+		]
+	},
+	{
+		"id": "trainer-sword-78",
+		"area": "Allister",
+		"trainer": "Allister 1",
+		"battleType": "Double",
+		"pokemon": [
+			{
+				"slot": 1,
+				"species": "Blacephalon",
+				"gender": "N",
+				"level": 40,
+				"ability": "Beast Boost",
+				"item": "Focus Sash",
+				"nature": "Timid",
+				"moves": [
+					"Heat Wave",
+					"Hex",
+					"Dazzling Gleam",
+					"Protect"
+				],
+				"ivs": {
+					"hp": 31,
+					"at": 31,
+					"df": 31,
+					"sa": 31,
+					"sd": 31,
+					"sp": 31
+				}
+			},
+			{
+				"slot": 2,
+				"species": "Banette-Mega",
+				"gender": "F",
+				"level": 40,
+				"ability": "Prankster",
+				"item": "Banettite",
+				"nature": "Adamant",
+				"moves": [
+					"Will-O-Wisp",
+					"Taunt",
+					"Shadow Claw",
+					"Play Rough"
+				],
+				"ivs": {
+					"hp": 31,
+					"at": 31,
+					"df": 31,
+					"sa": 31,
+					"sd": 31,
+					"sp": 31
+				}
+			},
+			{
+				"slot": 3,
+				"species": "Marshadow",
+				"gender": "N",
+				"level": 40,
+				"ability": "Technician",
+				"item": "Spell Tag",
+				"nature": "Jolly",
+				"moves": [
+					"Fake Out",
+					"Spectral Thief",
+					"Close Combat",
+					"Shadow Sneak"
+				],
+				"ivs": {
+					"hp": 31,
+					"at": 31,
+					"df": 31,
+					"sa": 31,
+					"sd": 31,
+					"sp": 31
+				}
+			},
+			{
+				"slot": 4,
+				"species": "Mimikyu",
+				"gender": "M",
+				"level": 40,
+				"ability": "Disguise",
+				"item": "Lum Berry",
+				"nature": "Jolly",
+				"moves": [
+					"Swords Dance",
+					"Play Rough",
+					"Shadow Sneak",
+					"Drain Punch"
+				],
+				"ivs": {
+					"hp": 31,
+					"at": 31,
+					"df": 31,
+					"sa": 31,
+					"sd": 31,
+					"sp": 31
+				}
+			},
+			{
+				"slot": 5,
+				"species": "Basculegion",
+				"gender": "M",
+				"level": 40,
+				"ability": "Adaptability",
+				"item": "Mystic Water",
+				"nature": "Adamant",
+				"moves": [
+					"Liquidation",
+					"Aqua Jet",
+					"Poltergeist",
+					"Protect"
+				],
+				"ivs": {
+					"hp": 31,
+					"at": 31,
+					"df": 31,
+					"sa": 31,
+					"sd": 31,
+					"sp": 31
+				}
+			},
+			{
+				"slot": 6,
+				"species": "Gengar",
+				"gender": "M",
+				"level": 40,
+				"ability": "Cursed Body",
+				"item": "Life Orb",
+				"nature": "Timid",
+				"moves": [
+					"Shadow Ball",
+					"Sludge Bomb",
+					"Dazzling Gleam",
+					"Focus Blast"
+				],
+				"ivs": {
+					"hp": 31,
+					"at": 31,
+					"df": 31,
+					"sa": 31,
+					"sd": 31,
+					"sp": 31
+				},
+				"metadata": {
+					"gigantamax": true
+				}
+			}
+		]
+	},
+	{
 		"area": "Bede 3",
 		"trainer": "Bede 3",
 		"battleType": "Single",
@@ -7267,7 +7785,8 @@ var TRAINERDEX = [
 					"sp": 31
 				}
 			}
-		]
+		],
+		"id": "trainer-76"
 	},
 	{
 		"area": "Glimwood Tangle",
@@ -7389,7 +7908,8 @@ var TRAINERDEX = [
 					"sp": 31
 				}
 			}
-		]
+		],
+		"id": "trainer-77"
 	},
 	{
 		"area": "Glimwood Tangle",
@@ -7534,7 +8054,8 @@ var TRAINERDEX = [
 					"sp": 31
 				}
 			}
-		]
+		],
+		"id": "trainer-78"
 	},
 	{
 		"area": "Glimwood Tangle",
@@ -7656,7 +8177,8 @@ var TRAINERDEX = [
 					"sp": 31
 				}
 			}
-		]
+		],
+		"id": "trainer-79"
 	},
 	{
 		"area": "Ballonlea",
@@ -7801,7 +8323,8 @@ var TRAINERDEX = [
 					"sp": 31
 				}
 			}
-		]
+		],
+		"id": "trainer-80"
 	},
 	{
 		"area": "Fairy Gym Trainers",
@@ -7901,7 +8424,8 @@ var TRAINERDEX = [
 					"sp": 31
 				}
 			}
-		]
+		],
+		"id": "trainer-81"
 	},
 	{
 		"area": "Fairy Gym Trainers",
@@ -8001,7 +8525,8 @@ var TRAINERDEX = [
 					"sp": 31
 				}
 			}
-		]
+		],
+		"id": "trainer-82"
 	},
 	{
 		"area": "Fairy Gym Trainers",
@@ -8101,7 +8626,8 @@ var TRAINERDEX = [
 					"sp": 31
 				}
 			}
-		]
+		],
+		"id": "trainer-83"
 	},
 	{
 		"area": "Opal",
@@ -8249,7 +8775,8 @@ var TRAINERDEX = [
 					"gigantamax": true
 				}
 			}
-		]
+		],
+		"id": "trainer-84"
 	},
 	{
 		"area": "Hop 5",
@@ -8395,7 +8922,8 @@ var TRAINERDEX = [
 					"sp": 31
 				}
 			}
-		]
+		],
+		"id": "trainer-85"
 	},
 	{
 		"area": "Hop 5",
@@ -8541,7 +9069,8 @@ var TRAINERDEX = [
 					"sp": 31
 				}
 			}
-		]
+		],
+		"id": "trainer-86"
 	},
 	{
 		"area": "Hop 5",
@@ -8687,7 +9216,8 @@ var TRAINERDEX = [
 					"sp": 31
 				}
 			}
-		]
+		],
+		"id": "trainer-87"
 	},
 	{
 		"area": "Route 7",
@@ -8832,7 +9362,8 @@ var TRAINERDEX = [
 					"sp": 31
 				}
 			}
-		]
+		],
+		"id": "trainer-88"
 	},
 	{
 		"area": "Route 7",
@@ -8977,7 +9508,8 @@ var TRAINERDEX = [
 					"sp": 31
 				}
 			}
-		]
+		],
+		"id": "trainer-89"
 	},
 	{
 		"area": "Route 8",
@@ -9122,7 +9654,8 @@ var TRAINERDEX = [
 					"sp": 31
 				}
 			}
-		]
+		],
+		"id": "trainer-90"
 	},
 	{
 		"area": "Route 8",
@@ -9267,7 +9800,8 @@ var TRAINERDEX = [
 					"sp": 31
 				}
 			}
-		]
+		],
+		"id": "trainer-91"
 	},
 	{
 		"area": "Route 8",
@@ -9412,7 +9946,8 @@ var TRAINERDEX = [
 					"sp": 31
 				}
 			}
-		]
+		],
+		"id": "trainer-92"
 	},
 	{
 		"area": "Route 8",
@@ -9557,7 +10092,8 @@ var TRAINERDEX = [
 					"sp": 31
 				}
 			}
-		]
+		],
+		"id": "trainer-93"
 	},
 	{
 		"area": "Route 8",
@@ -9702,7 +10238,8 @@ var TRAINERDEX = [
 					"sp": 31
 				}
 			}
-		]
+		],
+		"id": "trainer-94"
 	},
 	{
 		"area": "Rock Gym Trainers",
@@ -9803,17 +10340,17 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 5,
-				"species": "Barbaracle",
-				"gender": "M",
+				"species": "Lunatone",
+				"gender": "N",
 				"level": 49,
-				"ability": "Tough Claws",
-				"item": "Razor Claw",
-				"nature": "Jolly",
+				"ability": "Levitate",
+				"item": "Power Herb",
+				"nature": "Modest",
 				"moves": [
-					"Stone Edge",
-					"Razor Shell",
-					"Cross Chop",
-					"Shadow Claw"
+					"Meteor Beam",
+					"Psychic",
+					"Earth Power",
+					"Ice Beam"
 				],
 				"ivs": {
 					"hp": 31,
@@ -9826,16 +10363,16 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 6,
-				"species": "Gigalith",
-				"gender": "M",
+				"species": "Iron Thorns",
+				"gender": "N",
 				"level": 49,
-				"ability": "Sand Stream",
-				"item": "Assault Vest",
-				"nature": "Careful",
+				"ability": "Quark Drive",
+				"item": "Air Balloon",
+				"nature": "Adamant",
 				"moves": [
+					"Electric Terrain",
+					"Thunder Punch",
 					"Rock Slide",
-					"Body Press",
-					"Heavy Slam",
 					"Earthquake"
 				],
 				"ivs": {
@@ -9847,7 +10384,8 @@ var TRAINERDEX = [
 					"sp": 31
 				}
 			}
-		]
+		],
+		"id": "trainer-95"
 	},
 	{
 		"area": "Rock Gym Trainers",
@@ -9856,16 +10394,16 @@ var TRAINERDEX = [
 		"pokemon": [
 			{
 				"slot": 1,
-				"species": "Lycanroc-Midnight",
-				"gender": "M",
+				"species": "Nihilego",
+				"gender": "N",
 				"level": 49,
-				"ability": "Adaptability",
-				"item": "Black Glasses",
-				"nature": "Jolly",
+				"ability": "Beast Boost",
+				"item": "Life Orb",
+				"nature": "Timid",
 				"moves": [
-					"Stone Edge",
-					"Crunch",
-					"Sucker Punch",
+					"Power Gem",
+					"Sludge Wave",
+					"Grass Knot",
 					"Taunt"
 				],
 				"ivs": {
@@ -9879,17 +10417,17 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 2,
-				"species": "Barbaracle",
+				"species": "Magcargo",
 				"gender": "F",
 				"level": 49,
-				"ability": "Tough Claws",
-				"item": "White Herb",
-				"nature": "Jolly",
+				"ability": "Weak Armor",
+				"item": "Focus Sash",
+				"nature": "Timid",
 				"moves": [
 					"Shell Smash",
-					"Liquidation",
-					"Stone Edge",
-					"X-Scissor"
+					"Flamethrower",
+					"Power Gem",
+					"Earth Power"
 				],
 				"ivs": {
 					"hp": 31,
@@ -9992,7 +10530,8 @@ var TRAINERDEX = [
 					"sp": 31
 				}
 			}
-		]
+		],
+		"id": "trainer-96"
 	},
 	{
 		"area": "Rock Gym Trainers",
@@ -10047,17 +10586,17 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 3,
-				"species": "Gigalith",
-				"gender": "F",
+				"species": "Regirock",
+				"gender": "N",
 				"level": 49,
-				"ability": "Sand Stream",
+				"ability": "Clear Body",
 				"item": "Smooth Rock",
-				"nature": "Adamant",
+				"nature": "Impish",
 				"moves": [
+					"Sandstorm",
 					"Stone Edge",
-					"Heavy Slam",
-					"High Horsepower",
-					"Stealth Rock"
+					"Body Press",
+					"Thunder Wave"
 				],
 				"ivs": {
 					"hp": 31,
@@ -10137,7 +10676,8 @@ var TRAINERDEX = [
 					"sp": 31
 				}
 			}
-		]
+		],
+		"id": "trainer-97"
 	},
 	{
 		"area": "Rock Gym Trainers",
@@ -10146,17 +10686,17 @@ var TRAINERDEX = [
 		"pokemon": [
 			{
 				"slot": 1,
-				"species": "Lycanroc-Dusk",
-				"gender": "M",
+				"species": "Terrakion",
+				"gender": "N",
 				"level": 49,
-				"ability": "Tough Claws",
+				"ability": "Justified",
 				"item": "Life Orb",
 				"nature": "Jolly",
 				"moves": [
-					"Accelerock",
+					"Close Combat",
 					"Stone Edge",
-					"Psychic Fangs",
-					"Close Combat"
+					"Earthquake",
+					"Accelerock"
 				],
 				"ivs": {
 					"hp": 31,
@@ -10215,17 +10755,17 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 4,
-				"species": "Tyranitar",
-				"gender": "F",
+				"species": "Carbink",
+				"gender": "N",
 				"level": 49,
-				"ability": "Sand Stream",
-				"item": "Assault Vest",
-				"nature": "Adamant",
+				"ability": "Sturdy",
+				"item": "Light Clay",
+				"nature": "Bold",
 				"moves": [
-					"Stone Edge",
-					"Crunch",
-					"Ice Punch",
-					"High Horsepower"
+					"Reflect",
+					"Light Screen",
+					"Moonblast",
+					"Body Press"
 				],
 				"ivs": {
 					"hp": 31,
@@ -10261,17 +10801,17 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 6,
-				"species": "Steelix",
-				"gender": "M",
+				"species": "Stakataka",
+				"gender": "N",
 				"level": 49,
-				"ability": "Sturdy",
-				"item": "Lum Berry",
-				"nature": "Adamant",
+				"ability": "Beast Boost",
+				"item": "Mental Herb",
+				"nature": "Brave",
 				"moves": [
-					"Stealth Rock",
-					"Earthquake",
-					"Iron Head",
-					"Dragon Dance"
+					"Trick Room",
+					"Gyro Ball",
+					"Stone Edge",
+					"Body Press"
 				],
 				"ivs": {
 					"hp": 31,
@@ -10282,7 +10822,8 @@ var TRAINERDEX = [
 					"sp": 31
 				}
 			}
-		]
+		],
+		"id": "trainer-98"
 	},
 	{
 		"area": "Gordie",
@@ -10417,6 +10958,740 @@ var TRAINERDEX = [
 					"Heat Wave",
 					"Earth Power",
 					"Ancient Power"
+				],
+				"ivs": {
+					"hp": 31,
+					"at": 31,
+					"df": 31,
+					"sa": 31,
+					"sd": 31,
+					"sp": 31
+				},
+				"metadata": {
+					"gigantamax": true
+				}
+			}
+		],
+		"id": "trainer-99"
+	},
+	{
+		"id": "trainer-sword-83",
+		"area": "Ice Gym Trainers",
+		"trainer": "Gym Trainer Lewis",
+		"battleType": "Single",
+		"pokemon": [
+			{
+				"slot": 1,
+				"species": "Articuno",
+				"gender": "N",
+				"level": 49,
+				"ability": "Pressure",
+				"item": "Damp Rock",
+				"nature": "Timid",
+				"moves": [
+					"Rain Dance",
+					"Hurricane",
+					"Freeze-Dry",
+					"Weather Ball"
+				],
+				"ivs": {
+					"hp": 31,
+					"at": 31,
+					"df": 31,
+					"sa": 31,
+					"sd": 31,
+					"sp": 31
+				}
+			},
+			{
+				"slot": 2,
+				"species": "Walrein",
+				"gender": "M",
+				"level": 49,
+				"ability": "Thick Fat",
+				"item": "Leftovers",
+				"nature": "Modest",
+				"moves": [
+					"Surf",
+					"Ice Beam",
+					"Yawn",
+					"Rain Dance"
+				],
+				"ivs": {
+					"hp": 31,
+					"at": 31,
+					"df": 31,
+					"sa": 31,
+					"sd": 31,
+					"sp": 31
+				}
+			},
+			{
+				"slot": 3,
+				"species": "Jynx",
+				"gender": "F",
+				"level": 49,
+				"ability": "Dry Skin",
+				"item": "Expert Belt",
+				"nature": "Timid",
+				"moves": [
+					"Psychic",
+					"Ice Beam",
+					"Thunder",
+					"Aura Sphere"
+				],
+				"ivs": {
+					"hp": 31,
+					"at": 31,
+					"df": 31,
+					"sa": 31,
+					"sd": 31,
+					"sp": 31
+				}
+			},
+			{
+				"slot": 4,
+				"species": "Regice",
+				"gender": "N",
+				"level": 49,
+				"ability": "Clear Body",
+				"item": "Assault Vest",
+				"nature": "Modest",
+				"moves": [
+					"Ice Beam",
+					"Thunder",
+					"Focus Blast",
+					"Flash Cannon"
+				],
+				"ivs": {
+					"hp": 31,
+					"at": 31,
+					"df": 31,
+					"sa": 31,
+					"sd": 31,
+					"sp": 31
+				}
+			},
+			{
+				"slot": 5,
+				"species": "Cloyster",
+				"gender": "F",
+				"level": 49,
+				"ability": "Skill Link",
+				"item": "Choice Scarf",
+				"nature": "Jolly",
+				"moves": [
+					"Icicle Spear",
+					"Rock Blast",
+					"Liquidation",
+					"Drill Run"
+				],
+				"ivs": {
+					"hp": 31,
+					"at": 31,
+					"df": 31,
+					"sa": 31,
+					"sd": 31,
+					"sp": 31
+				}
+			},
+			{
+				"slot": 6,
+				"species": "Beartic",
+				"gender": "M",
+				"level": 49,
+				"ability": "Swift Swim",
+				"item": "Life Orb",
+				"nature": "Adamant",
+				"moves": [
+					"Icicle Crash",
+					"Liquidation",
+					"Close Combat",
+					"Aqua Jet"
+				],
+				"ivs": {
+					"hp": 31,
+					"at": 31,
+					"df": 31,
+					"sa": 31,
+					"sd": 31,
+					"sp": 31
+				}
+			}
+		]
+	},
+	{
+		"id": "trainer-sword-84",
+		"area": "Ice Gym Trainers",
+		"trainer": "Gym Trainer Liana",
+		"battleType": "Single",
+		"pokemon": [
+			{
+				"slot": 1,
+				"species": "Abomasnow",
+				"gender": "F",
+				"level": 49,
+				"ability": "Snow Warning",
+				"item": "Icy Rock",
+				"nature": "Modest",
+				"moves": [
+					"Blizzard",
+					"Giga Drain",
+					"Earth Power",
+					"Leech Seed"
+				],
+				"ivs": {
+					"hp": 31,
+					"at": 31,
+					"df": 31,
+					"sa": 31,
+					"sd": 31,
+					"sp": 31
+				}
+			},
+			{
+				"slot": 2,
+				"species": "Sandslash-Alola",
+				"gender": "M",
+				"level": 49,
+				"ability": "Slush Rush",
+				"item": "Life Orb",
+				"nature": "Adamant",
+				"moves": [
+					"Icicle Crash",
+					"Iron Head",
+					"Earthquake",
+					"Swords Dance"
+				],
+				"ivs": {
+					"hp": 31,
+					"at": 31,
+					"df": 31,
+					"sa": 31,
+					"sd": 31,
+					"sp": 31
+				}
+			},
+			{
+				"slot": 3,
+				"species": "Arctovish",
+				"gender": "N",
+				"level": 49,
+				"ability": "Slush Rush",
+				"item": "Mystic Water",
+				"nature": "Adamant",
+				"moves": [
+					"Fishious Rend",
+					"Icicle Crash",
+					"Psychic Fangs",
+					"Crunch"
+				],
+				"ivs": {
+					"hp": 31,
+					"at": 31,
+					"df": 31,
+					"sa": 31,
+					"sd": 31,
+					"sp": 31
+				}
+			},
+			{
+				"slot": 4,
+				"species": "Silvally-Ice",
+				"gender": "N",
+				"level": 49,
+				"ability": "RKS System",
+				"item": "Ice Memory",
+				"nature": "Naive",
+				"moves": [
+					"Multi-Attack",
+					"Thunderbolt",
+					"Flamethrower",
+					"Parting Shot"
+				],
+				"ivs": {
+					"hp": 31,
+					"at": 31,
+					"df": 31,
+					"sa": 31,
+					"sd": 31,
+					"sp": 31
+				}
+			},
+			{
+				"slot": 5,
+				"species": "Mamoswine",
+				"gender": "F",
+				"level": 49,
+				"ability": "Thick Fat",
+				"item": "Assault Vest",
+				"nature": "Adamant",
+				"moves": [
+					"Earthquake",
+					"Icicle Crash",
+					"Ice Shard",
+					"Knock Off"
+				],
+				"ivs": {
+					"hp": 31,
+					"at": 31,
+					"df": 31,
+					"sa": 31,
+					"sd": 31,
+					"sp": 31
+				}
+			},
+			{
+				"slot": 6,
+				"species": "Beartic",
+				"gender": "F",
+				"level": 49,
+				"ability": "Slush Rush",
+				"item": "Lum Berry",
+				"nature": "Adamant",
+				"moves": [
+					"Swords Dance",
+					"Icicle Crash",
+					"Drain Punch",
+					"Play Rough"
+				],
+				"ivs": {
+					"hp": 31,
+					"at": 31,
+					"df": 31,
+					"sa": 31,
+					"sd": 31,
+					"sp": 31
+				}
+			}
+		]
+	},
+	{
+		"id": "trainer-sword-85",
+		"area": "Ice Gym Trainers",
+		"trainer": "Gym Trainer Alexander",
+		"battleType": "Single",
+		"pokemon": [
+			{
+				"slot": 1,
+				"species": "Cryogonal",
+				"gender": "N",
+				"level": 49,
+				"ability": "Levitate",
+				"item": "Light Clay",
+				"nature": "Timid",
+				"moves": [
+					"Reflect",
+					"Light Screen",
+					"Freeze-Dry",
+					"Rapid Spin"
+				],
+				"ivs": {
+					"hp": 31,
+					"at": 31,
+					"df": 31,
+					"sa": 31,
+					"sd": 31,
+					"sp": 31
+				}
+			},
+			{
+				"slot": 2,
+				"species": "Aurorus",
+				"gender": "M",
+				"level": 49,
+				"ability": "Snow Warning",
+				"item": "Power Herb",
+				"nature": "Modest",
+				"moves": [
+					"Meteor Beam",
+					"Blizzard",
+					"Earth Power",
+					"Freeze-Dry"
+				],
+				"ivs": {
+					"hp": 31,
+					"at": 31,
+					"df": 31,
+					"sa": 31,
+					"sd": 31,
+					"sp": 31
+				}
+			},
+			{
+				"slot": 3,
+				"species": "Glastrier",
+				"gender": "N",
+				"level": 49,
+				"ability": "Chilling Neigh",
+				"item": "Lum Berry",
+				"nature": "Adamant",
+				"moves": [
+					"Icicle Crash",
+					"High Horsepower",
+					"Close Combat",
+					"Heavy Slam"
+				],
+				"ivs": {
+					"hp": 31,
+					"at": 31,
+					"df": 31,
+					"sa": 31,
+					"sd": 31,
+					"sp": 31
+				}
+			},
+			{
+				"slot": 4,
+				"species": "Avalugg",
+				"gender": "F",
+				"level": 49,
+				"ability": "Sturdy",
+				"item": "Rocky Helmet",
+				"nature": "Impish",
+				"moves": [
+					"Iron Defense",
+					"Body Press",
+					"Avalanche",
+					"Recover"
+				],
+				"ivs": {
+					"hp": 31,
+					"at": 31,
+					"df": 31,
+					"sa": 31,
+					"sd": 31,
+					"sp": 31
+				}
+			},
+			{
+				"slot": 5,
+				"species": "Crabominable",
+				"gender": "M",
+				"level": 49,
+				"ability": "Iron Fist",
+				"item": "Life Orb",
+				"nature": "Jolly",
+				"moves": [
+					"Agility",
+					"Ice Punch",
+					"Drain Punch",
+					"Thunder Punch"
+				],
+				"ivs": {
+					"hp": 31,
+					"at": 31,
+					"df": 31,
+					"sa": 31,
+					"sd": 31,
+					"sp": 31
+				}
+			},
+			{
+				"slot": 6,
+				"species": "Glaceon",
+				"gender": "F",
+				"level": 49,
+				"ability": "Ice Body",
+				"item": "Sitrus Berry",
+				"nature": "Modest",
+				"moves": [
+					"Calm Mind",
+					"Freeze-Dry",
+					"Shadow Ball",
+					"Earth Power"
+				],
+				"ivs": {
+					"hp": 31,
+					"at": 31,
+					"df": 31,
+					"sa": 31,
+					"sd": 31,
+					"sp": 31
+				}
+			}
+		]
+	},
+	{
+		"id": "trainer-sword-86",
+		"area": "Ice Gym Trainers",
+		"trainer": "Gym Trainer Micah",
+		"battleType": "Single",
+		"pokemon": [
+			{
+				"slot": 1,
+				"species": "Glalie",
+				"gender": "F",
+				"level": 49,
+				"ability": "Intimidate",
+				"item": "Focus Sash",
+				"nature": "Timid",
+				"moves": [
+					"Spikes",
+					"Thunder Wave",
+					"Taunt",
+					"Freeze-Dry"
+				],
+				"ivs": {
+					"hp": 31,
+					"at": 31,
+					"df": 31,
+					"sa": 31,
+					"sd": 31,
+					"sp": 31
+				}
+			},
+			{
+				"slot": 2,
+				"species": "Chien-Pao",
+				"gender": "N",
+				"level": 49,
+				"ability": "Sword of Ruin",
+				"item": "Expert Belt",
+				"nature": "Jolly",
+				"moves": [
+					"Icicle Crash",
+					"Crunch",
+					"Sacred Sword",
+					"Ice Shard"
+				],
+				"ivs": {
+					"hp": 31,
+					"at": 31,
+					"df": 31,
+					"sa": 31,
+					"sd": 31,
+					"sp": 31
+				}
+			},
+			{
+				"slot": 3,
+				"species": "Jynx",
+				"gender": "F",
+				"level": 49,
+				"ability": "Dry Skin",
+				"item": "Colbur Berry",
+				"nature": "Timid",
+				"moves": [
+					"Nasty Plot",
+					"Ice Beam",
+					"Psyshock",
+					"Focus Blast"
+				],
+				"ivs": {
+					"hp": 31,
+					"at": 31,
+					"df": 31,
+					"sa": 31,
+					"sd": 31,
+					"sp": 31
+				}
+			},
+			{
+				"slot": 4,
+				"species": "Crabominable",
+				"gender": "F",
+				"level": 49,
+				"ability": "Iron Fist",
+				"item": "Choice Band",
+				"nature": "Adamant",
+				"moves": [
+					"Ice Punch",
+					"Close Combat",
+					"Thunder Punch",
+					"Mach Punch"
+				],
+				"ivs": {
+					"hp": 31,
+					"at": 31,
+					"df": 31,
+					"sa": 31,
+					"sd": 31,
+					"sp": 31
+				}
+			},
+			{
+				"slot": 5,
+				"species": "Mamoswine",
+				"gender": "M",
+				"level": 49,
+				"ability": "Thick Fat",
+				"item": "Life Orb",
+				"nature": "Jolly",
+				"moves": [
+					"Earthquake",
+					"Icicle Crash",
+					"Ice Shard",
+					"Superpower"
+				],
+				"ivs": {
+					"hp": 31,
+					"at": 31,
+					"df": 31,
+					"sa": 31,
+					"sd": 31,
+					"sp": 31
+				}
+			},
+			{
+				"slot": 6,
+				"species": "Cloyster",
+				"gender": "M",
+				"level": 49,
+				"ability": "Skill Link",
+				"item": "White Herb",
+				"nature": "Jolly",
+				"moves": [
+					"Shell Smash",
+					"Icicle Spear",
+					"Rock Blast",
+					"Liquidation"
+				],
+				"ivs": {
+					"hp": 31,
+					"at": 31,
+					"df": 31,
+					"sa": 31,
+					"sd": 31,
+					"sp": 31
+				}
+			}
+		]
+	},
+	{
+		"id": "trainer-sword-136",
+		"area": "Melony",
+		"trainer": "Melony",
+		"battleType": "Single",
+		"pokemon": [
+			{
+				"slot": 1,
+				"species": "Ninetales-Alola",
+				"gender": "F",
+				"level": 50,
+				"ability": "Snow Warning",
+				"item": "Icy Rock",
+				"nature": "Timid",
+				"moves": [
+					"Aurora Veil",
+					"Freeze-Dry",
+					"Moonblast",
+					"Encore"
+				],
+				"ivs": {
+					"hp": 31,
+					"at": 31,
+					"df": 31,
+					"sa": 31,
+					"sd": 31,
+					"sp": 31
+				}
+			},
+			{
+				"slot": 2,
+				"species": "Arctozolt",
+				"gender": "N",
+				"level": 50,
+				"ability": "Slush Rush",
+				"item": "Life Orb",
+				"nature": "Jolly",
+				"moves": [
+					"Bolt Beak",
+					"Icicle Crash",
+					"High Horsepower",
+					"Electric Terrain"
+				],
+				"ivs": {
+					"hp": 31,
+					"at": 31,
+					"df": 31,
+					"sa": 31,
+					"sd": 31,
+					"sp": 31
+				}
+			},
+			{
+				"slot": 3,
+				"species": "Darmanitan-Galar",
+				"gender": "F",
+				"level": 50,
+				"ability": "Gorilla Tactics",
+				"item": "Choice Scarf",
+				"nature": "Jolly",
+				"moves": [
+					"Icicle Crash",
+					"Flare Blitz",
+					"Earthquake",
+					"U-turn"
+				],
+				"ivs": {
+					"hp": 31,
+					"at": 31,
+					"df": 31,
+					"sa": 31,
+					"sd": 31,
+					"sp": 31
+				}
+			},
+			{
+				"slot": 4,
+				"species": "Froslass-Mega",
+				"gender": "F",
+				"level": 50,
+				"ability": "Snow Warning",
+				"item": "Froslassite",
+				"nature": "Timid",
+				"moves": [
+					"Blizzard",
+					"Shadow Ball",
+					"Thunderbolt",
+					"Taunt"
+				],
+				"ivs": {
+					"hp": 31,
+					"at": 31,
+					"df": 31,
+					"sa": 31,
+					"sd": 31,
+					"sp": 31
+				}
+			},
+			{
+				"slot": 5,
+				"species": "Iron Bundle",
+				"gender": "N",
+				"level": 50,
+				"ability": "Quark Drive",
+				"item": "Heavy-Duty Boots",
+				"nature": "Timid",
+				"moves": [
+					"Freeze-Dry",
+					"Hydro Pump",
+					"Flip Turn",
+					"Encore"
+				],
+				"ivs": {
+					"hp": 31,
+					"at": 31,
+					"df": 31,
+					"sa": 31,
+					"sd": 31,
+					"sp": 31
+				}
+			},
+			{
+				"slot": 6,
+				"species": "Lapras",
+				"gender": "F",
+				"level": 50,
+				"ability": "Shell Armor",
+				"item": "Weakness Policy",
+				"nature": "Modest",
+				"moves": [
+					"Freeze-Dry",
+					"Surf",
+					"Thunderbolt",
+					"Psychic"
 				],
 				"ivs": {
 					"hp": 31,
@@ -10576,7 +11851,8 @@ var TRAINERDEX = [
 					"sp": 31
 				}
 			}
-		]
+		],
+		"id": "trainer-100"
 	},
 	{
 		"area": "Hop 6",
@@ -10722,7 +11998,8 @@ var TRAINERDEX = [
 					"sp": 31
 				}
 			}
-		]
+		],
+		"id": "trainer-101"
 	},
 	{
 		"area": "Hop 6",
@@ -10868,7 +12145,8 @@ var TRAINERDEX = [
 					"sp": 31
 				}
 			}
-		]
+		],
+		"id": "trainer-102"
 	},
 	{
 		"area": "Route 9",
@@ -11013,7 +12291,8 @@ var TRAINERDEX = [
 					"sp": 31
 				}
 			}
-		]
+		],
+		"id": "trainer-103"
 	},
 	{
 		"area": "Route 9",
@@ -11158,7 +12437,8 @@ var TRAINERDEX = [
 					"sp": 31
 				}
 			}
-		]
+		],
+		"id": "trainer-104"
 	},
 	{
 		"area": "Route 9",
@@ -11303,7 +12583,8 @@ var TRAINERDEX = [
 					"sp": 31
 				}
 			}
-		]
+		],
+		"id": "trainer-105"
 	},
 	{
 		"area": "Route 9",
@@ -11448,7 +12729,8 @@ var TRAINERDEX = [
 					"sp": 31
 				}
 			}
-		]
+		],
+		"id": "trainer-106"
 	},
 	{
 		"area": "Route 9",
@@ -11593,7 +12875,8 @@ var TRAINERDEX = [
 					"sp": 31
 				}
 			}
-		]
+		],
+		"id": "trainer-107"
 	},
 	{
 		"area": "Route 9",
@@ -11738,7 +13021,8 @@ var TRAINERDEX = [
 					"sp": 31
 				}
 			}
-		]
+		],
+		"id": "trainer-108"
 	},
 	{
 		"area": "Route 9",
@@ -11883,7 +13167,8 @@ var TRAINERDEX = [
 					"sp": 31
 				}
 			}
-		]
+		],
+		"id": "trainer-109"
 	},
 	{
 		"area": "Route 9",
@@ -12028,7 +13313,8 @@ var TRAINERDEX = [
 					"sp": 31
 				}
 			}
-		]
+		],
+		"id": "trainer-110"
 	},
 	{
 		"area": "Route 9",
@@ -12173,7 +13459,8 @@ var TRAINERDEX = [
 					"sp": 31
 				}
 			}
-		]
+		],
+		"id": "trainer-111"
 	},
 	{
 		"area": "Route 9",
@@ -12318,7 +13605,8 @@ var TRAINERDEX = [
 					"sp": 31
 				}
 			}
-		]
+		],
+		"id": "trainer-112"
 	},
 	{
 		"area": "Route 7 (Post Gym 6)",
@@ -12463,7 +13751,8 @@ var TRAINERDEX = [
 					"sp": 31
 				}
 			}
-		]
+		],
+		"id": "trainer-113"
 	},
 	{
 		"area": "Marnie 2",
@@ -12608,7 +13897,8 @@ var TRAINERDEX = [
 					"sp": 31
 				}
 			}
-		]
+		],
+		"id": "trainer-114"
 	},
 	{
 		"area": "Dark Gym Trainers",
@@ -12753,7 +14043,8 @@ var TRAINERDEX = [
 					"sp": 31
 				}
 			}
-		]
+		],
+		"id": "trainer-115"
 	},
 	{
 		"area": "Dark Gym Trainers",
@@ -12898,7 +14189,8 @@ var TRAINERDEX = [
 					"sp": 31
 				}
 			}
-		]
+		],
+		"id": "trainer-116"
 	},
 	{
 		"area": "Dark Gym Trainers",
@@ -13043,7 +14335,8 @@ var TRAINERDEX = [
 					"sp": 31
 				}
 			}
-		]
+		],
+		"id": "trainer-117"
 	},
 	{
 		"area": "Dark Gym Trainers",
@@ -13062,7 +14355,7 @@ var TRAINERDEX = [
 					"Stealth Rock",
 					"Crunch",
 					"Rock Slide",
-					"Dragon Tail"
+					"Earthquake"
 				],
 				"ivs": {
 					"hp": 31,
@@ -13188,7 +14481,8 @@ var TRAINERDEX = [
 					"sp": 31
 				}
 			}
-		]
+		],
+		"id": "trainer-118"
 	},
 	{
 		"area": "Dark Gym Trainers",
@@ -13333,7 +14627,8 @@ var TRAINERDEX = [
 					"sp": 31
 				}
 			}
-		]
+		],
+		"id": "trainer-119"
 	},
 	{
 		"area": "Piers",
@@ -13478,7 +14773,8 @@ var TRAINERDEX = [
 					"sp": 31
 				}
 			}
-		]
+		],
+		"id": "trainer-120"
 	},
 	{
 		"area": "Dragon Gym Trainers",
@@ -13623,7 +14919,8 @@ var TRAINERDEX = [
 					"sp": 31
 				}
 			}
-		]
+		],
+		"id": "trainer-121"
 	},
 	{
 		"area": "Dragon Gym Trainers",
@@ -13768,7 +15065,8 @@ var TRAINERDEX = [
 					"sp": 0
 				}
 			}
-		]
+		],
+		"id": "trainer-122"
 	},
 	{
 		"area": "Dragon Gym Trainers",
@@ -13913,7 +15211,8 @@ var TRAINERDEX = [
 					"sp": 31
 				}
 			}
-		]
+		],
+		"id": "trainer-123"
 	},
 	{
 		"area": "Raihan",
@@ -14058,7 +15357,8 @@ var TRAINERDEX = [
 					"sp": 31
 				}
 			}
-		]
+		],
+		"id": "trainer-124"
 	},
 	{
 		"area": "Route 10",
@@ -14200,7 +15500,8 @@ var TRAINERDEX = [
 					"sp": 31
 				}
 			}
-		]
+		],
+		"id": "trainer-125"
 	},
 	{
 		"area": "Route 10",
@@ -14345,7 +15646,8 @@ var TRAINERDEX = [
 					"sp": 31
 				}
 			}
-		]
+		],
+		"id": "trainer-126"
 	},
 	{
 		"area": "Route 10",
@@ -14490,7 +15792,8 @@ var TRAINERDEX = [
 					"sp": 0
 				}
 			}
-		]
+		],
+		"id": "trainer-127"
 	},
 	{
 		"area": "Route 10",
@@ -14635,7 +15938,8 @@ var TRAINERDEX = [
 					"sp": 31
 				}
 			}
-		]
+		],
+		"id": "trainer-128"
 	},
 	{
 		"area": "Route 10",
@@ -14780,7 +16084,8 @@ var TRAINERDEX = [
 					"sp": 0
 				}
 			}
-		]
+		],
+		"id": "trainer-129"
 	},
 	{
 		"area": "Route 10",
@@ -14925,7 +16230,8 @@ var TRAINERDEX = [
 					"sp": 31
 				}
 			}
-		]
+		],
+		"id": "trainer-130"
 	},
 	{
 		"area": "Route 10",
@@ -15070,7 +16376,8 @@ var TRAINERDEX = [
 					"sp": 31
 				}
 			}
-		]
+		],
+		"id": "trainer-131"
 	},
 	{
 		"area": "Route 10",
@@ -15215,7 +16522,8 @@ var TRAINERDEX = [
 					"sp": 31
 				}
 			}
-		]
+		],
+		"id": "trainer-132"
 	},
 	{
 		"area": "Wyndon 1 Battles",
@@ -15363,7 +16671,8 @@ var TRAINERDEX = [
 					"gigantamax": true
 				}
 			}
-		]
+		],
+		"id": "trainer-133"
 	},
 	{
 		"area": "Wyndon 1 Battles",
@@ -15509,7 +16818,8 @@ var TRAINERDEX = [
 					"sp": 31
 				}
 			}
-		]
+		],
+		"id": "trainer-134"
 	},
 	{
 		"area": "Wyndon 1 Battles",
@@ -15655,7 +16965,8 @@ var TRAINERDEX = [
 					"sp": 31
 				}
 			}
-		]
+		],
+		"id": "trainer-135"
 	},
 	{
 		"area": "Wyndon 1 Battles",
@@ -15767,7 +17078,7 @@ var TRAINERDEX = [
 					"Stealth Rock",
 					"Heavy Slam",
 					"Rock Tomb",
-					"Roar"
+					"Body Press"
 				],
 				"ivs": {
 					"hp": 31,
@@ -15801,7 +17112,8 @@ var TRAINERDEX = [
 					"sp": 31
 				}
 			}
-		]
+		],
+		"id": "trainer-136"
 	},
 	{
 		"area": "Oleana Split",
@@ -15946,7 +17258,8 @@ var TRAINERDEX = [
 					"sp": 31
 				}
 			}
-		]
+		],
+		"id": "trainer-137"
 	},
 	{
 		"area": "Oleana Split",
@@ -16091,7 +17404,8 @@ var TRAINERDEX = [
 					"sp": 31
 				}
 			}
-		]
+		],
+		"id": "trainer-138"
 	},
 	{
 		"area": "Oleana Split",
@@ -16233,7 +17547,8 @@ var TRAINERDEX = [
 					"sp": 31
 				}
 			}
-		]
+		],
+		"id": "trainer-139"
 	},
 	{
 		"area": "Oleana Split",
@@ -16251,7 +17566,7 @@ var TRAINERDEX = [
 				"moves": [
 					"Spikes",
 					"Iron Head",
-					"Whirlwind",
+					"Taunt",
 					"Roost"
 				],
 				"ivs": {
@@ -16378,7 +17693,8 @@ var TRAINERDEX = [
 					"sp": 31
 				}
 			}
-		]
+		],
+		"id": "trainer-140"
 	},
 	{
 		"area": "Oleana Split",
@@ -16524,7 +17840,8 @@ var TRAINERDEX = [
 					"sp": 31
 				}
 			}
-		]
+		],
+		"id": "trainer-141"
 	},
 	{
 		"area": "Oleana Split",
@@ -16670,7 +17987,8 @@ var TRAINERDEX = [
 					"sp": 0
 				}
 			}
-		]
+		],
+		"id": "trainer-142"
 	},
 	{
 		"area": "Oleana Split",
@@ -16816,7 +18134,8 @@ var TRAINERDEX = [
 					"sp": 31
 				}
 			}
-		]
+		],
+		"id": "trainer-143"
 	},
 	{
 		"area": "Oleana Split",
@@ -16825,16 +18144,16 @@ var TRAINERDEX = [
 		"pokemon": [
 			{
 				"slot": 1,
-				"species": "Slowking",
+				"species": "Latias",
 				"gender": "F",
 				"level": 70,
-				"ability": "Own Tempo",
-				"item": "Mental Herb",
-				"nature": "Sassy",
+				"ability": "Levitate",
+				"item": "Soul Dew",
+				"nature": "Timid",
 				"moves": [
-					"Trick Room",
-					"Psychic",
-					"Hydro Pump",
+					"Mist Ball",
+					"Draco Meteor",
+					"Tailwind",
 					"Helping Hand"
 				],
 				"ivs": {
@@ -16848,17 +18167,17 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 2,
-				"species": "Landorus-Therian",
-				"gender": "M",
+				"species": "Tsareena",
+				"gender": "F",
 				"level": 70,
-				"ability": "Intimidate",
+				"ability": "Queenly Majesty",
 				"item": "Assault Vest",
 				"nature": "Adamant",
 				"moves": [
+					"Trop Kick",
 					"High Horsepower",
-					"Rock Slide",
-					"U-turn",
-					"Knock Off"
+					"Knock Off",
+					"Triple Axel"
 				],
 				"ivs": {
 					"hp": 31,
@@ -16917,16 +18236,16 @@ var TRAINERDEX = [
 			},
 			{
 				"slot": 5,
-				"species": "Scizor-Mega",
-				"gender": "F",
+				"species": "Diancie-Mega",
+				"gender": "N",
 				"level": 70,
-				"ability": "Technician",
-				"item": "Scizorite",
-				"nature": "Brave",
+				"ability": "Magic Bounce",
+				"item": "Diancite",
+				"nature": "Naive",
 				"moves": [
-					"Bullet Punch",
-					"Bug Bite",
-					"Swords Dance",
+					"Diamond Storm",
+					"Moonblast",
+					"Earth Power",
 					"Protect"
 				],
 				"ivs": {
@@ -16964,7 +18283,8 @@ var TRAINERDEX = [
 					"gigantamax": true
 				}
 			}
-		]
+		],
+		"id": "trainer-144"
 	},
 	{
 		"area": "Wyndon 2 Battles",
@@ -17112,7 +18432,8 @@ var TRAINERDEX = [
 					"gigantamax": true
 				}
 			}
-		]
+		],
+		"id": "trainer-145"
 	},
 	{
 		"area": "Wyndon 2 Battles",
@@ -17260,7 +18581,8 @@ var TRAINERDEX = [
 					"gigantamax": true
 				}
 			}
-		]
+		],
+		"id": "trainer-146"
 	},
 	{
 		"area": "Wyndon 2 Battles",
@@ -17395,6 +18717,156 @@ var TRAINERDEX = [
 					"Close Combat",
 					"Aqua Jet",
 					"U-turn"
+				],
+				"ivs": {
+					"hp": 31,
+					"at": 31,
+					"df": 31,
+					"sa": 31,
+					"sd": 31,
+					"sp": 31
+				},
+				"metadata": {
+					"gigantamax": true
+				}
+			}
+		],
+		"id": "trainer-147"
+	},
+	{
+		"id": "trainer-sword-212",
+		"area": "Wyndon 2 Battles",
+		"trainer": "Allister 2",
+		"battleType": "Double",
+		"pokemon": [
+			{
+				"slot": 1,
+				"species": "Gholdengo",
+				"gender": "N",
+				"level": 75,
+				"ability": "Good as Gold",
+				"item": "Air Balloon",
+				"nature": "Timid",
+				"moves": [
+					"Flash Cannon",
+					"Shadow Ball",
+					"Icy Wind",
+					"Protect"
+				],
+				"ivs": {
+					"hp": 31,
+					"at": 31,
+					"df": 31,
+					"sa": 31,
+					"sd": 31,
+					"sp": 31
+				}
+			},
+			{
+				"slot": 2,
+				"species": "Runerigus",
+				"gender": "M",
+				"level": 75,
+				"ability": "Wandering Spirit",
+				"item": "Kasib Berry",
+				"nature": "Impish",
+				"moves": [
+					"High Horsepower",
+					"Body Press",
+					"Wide Guard",
+					"Will-O-Wisp"
+				],
+				"ivs": {
+					"hp": 31,
+					"at": 31,
+					"df": 31,
+					"sa": 31,
+					"sd": 31,
+					"sp": 31
+				}
+			},
+			{
+				"slot": 3,
+				"species": "Necrozma-Dawn-Wings",
+				"gender": "N",
+				"level": 75,
+				"ability": "Prism Armor",
+				"item": "Colbur Berry",
+				"nature": "Modest",
+				"moves": [
+					"Moongeist Beam",
+					"Psyshock",
+					"Heat Wave",
+					"Aura Sphere"
+				],
+				"ivs": {
+					"hp": 31,
+					"at": 31,
+					"df": 31,
+					"sa": 31,
+					"sd": 31,
+					"sp": 31
+				}
+			},
+			{
+				"slot": 4,
+				"species": "Banette-Mega",
+				"gender": "F",
+				"level": 75,
+				"ability": "Prankster",
+				"item": "Banettite",
+				"nature": "Adamant",
+				"moves": [
+					"Sunny Day",
+					"Knock Off",
+					"Play Rough",
+					"Shadow Sneak"
+				],
+				"ivs": {
+					"hp": 31,
+					"at": 31,
+					"df": 31,
+					"sa": 31,
+					"sd": 31,
+					"sp": 31
+				}
+			},
+			{
+				"slot": 5,
+				"species": "Flutter Mane",
+				"gender": "N",
+				"level": 75,
+				"ability": "Protosynthesis",
+				"item": "Focus Sash",
+				"nature": "Modest",
+				"moves": [
+					"Dazzling Gleam",
+					"Shadow Ball",
+					"Mystical Fire",
+					"Moonblast"
+				],
+				"ivs": {
+					"hp": 31,
+					"at": 31,
+					"df": 31,
+					"sa": 31,
+					"sd": 31,
+					"sp": 31
+				}
+			},
+			{
+				"slot": 6,
+				"species": "Gengar",
+				"gender": "M",
+				"level": 75,
+				"ability": "Cursed Body",
+				"item": "Life Orb",
+				"nature": "Timid",
+				"moves": [
+					"Shadow Ball",
+					"Sludge Bomb",
+					"Dazzling Gleam",
+					"Protect"
 				],
 				"ivs": {
 					"hp": 31,
@@ -17553,7 +19025,8 @@ var TRAINERDEX = [
 					"gigantamax": true
 				}
 			}
-		]
+		],
+		"id": "trainer-148"
 	},
 	{
 		"area": "Rose",
@@ -17704,7 +19177,8 @@ var TRAINERDEX = [
 					"gigantamax": true
 				}
 			}
-		]
+		],
+		"id": "trainer-149"
 	},
 	{
 		"area": "Leon",
@@ -17853,7 +19327,8 @@ var TRAINERDEX = [
 					"gigantamax": true
 				}
 			}
-		]
+		],
+		"id": "trainer-150"
 	},
 	{
 		"area": "Leon",
@@ -18002,7 +19477,8 @@ var TRAINERDEX = [
 					"gigantamax": true
 				}
 			}
-		]
+		],
+		"id": "trainer-151"
 	},
 	{
 		"area": "Leon",
@@ -18151,7 +19627,8 @@ var TRAINERDEX = [
 					"gigantamax": true
 				}
 			}
-		]
+		],
+		"id": "trainer-152"
 	},
 	{
 		"id": "hop-partner-elevator",
