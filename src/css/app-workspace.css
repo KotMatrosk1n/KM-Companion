@@ -507,14 +507,14 @@ body.km-app .doubles-slot-card.active-doubles-slot { border-color: var(--km-acce
 .km-results-heading h2 { font-size: 16px; line-height: 24px; margin: 0; }
 .km-result-slots { display: none; gap: 4px; }
 body.km-app.doubles-format-selected .km-result-slots { display: flex; }
-.km-result-side { color: var(--km-accent); margin: 0; font-size: 12px; font-weight: 700; flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.km-result-side { color: var(--km-accent); margin: 0; font-size: 12px; font-weight: 700; max-width: 100%; }
 body.km-app .km-results-column .move-result-group { display: grid; gap: 10px; width: 100%; min-width: 0; margin: 0; }
 body.km-app .km-results-column .move-result-column { display: block; width: 100%; float: none; }
 body.km-app .km-results-column .move-result-subgroup > div:not(.result-move-header) { display: grid; grid-template-columns: minmax(100px, 1fr) minmax(0, 1.1fr); gap: 8px; align-items: center; margin: 3px 0; font-size: 12px; }
 body.km-app .km-results-column .move-result-group .btn { width: 100%; height: auto; min-height: 28px; margin: 0; padding: 4px 7px; text-align: left; white-space: normal; }
 body.km-app .km-results-column .result-move-header { display: flex; justify-content: space-between; align-items: center; font-size: 11px; color: var(--km-muted); margin: 0 0 5px; gap: 5px; }
-body.km-app .km-results-column .doubles-target-control { margin: 0; font-size: 11px; }
-body.km-app .km-results-column .doubles-target-control select { height: 26px; }
+body.km-app .km-results-column .doubles-target-control { flex-wrap: wrap; margin: 0; max-width: 100%; font-size: 11px; }
+body.km-app .km-results-column .doubles-target-control select { min-width: 0; height: 26px; }
 body.km-app .km-results-column:not(.km-results-expanded):not(.km-show-slot-2) .move-result-subgroup.doubles-result-only, body.km-app .km-results-column:not(.km-show-slot-2) .main-result-group.doubles-result-only { display: none !important; }
 body.km-app .km-results-column:not(.km-results-expanded).km-show-slot-2 .move-result-subgroup:not(.doubles-result-only), body.km-app .km-results-column.km-show-slot-2 .main-result-group:not(.doubles-result-only) { display: none !important; }
 body.km-app .km-results-column .main-result-group { border-top: 0; border-bottom: 1px solid var(--km-line); padding: 0 0 10px; margin: 0 0 12px; overflow-wrap: anywhere; }
@@ -615,7 +615,7 @@ body.km-app .km-stats-content tbody th label { width: auto; font-size: 12px; fon
 body.km-app .km-stats-content tbody tr + tr { border-top: 1px solid color-mix(in srgb, var(--km-line) 45%, transparent); }
 body.km-app .poke-info .km-stats-content td input, body.km-app .poke-info .km-stats-content td select { box-sizing: border-box; width: 100%; min-width: 0; max-width: none; height: 26px; margin: 0; padding: 3px 5px; font-size: 12px; text-align: center; }
 body.km-app .km-stats-content td .total, body.km-app .km-stats-content td .totalMod { width: auto; font-weight: 600; }
-body.km-app.doubles-format-selected .km-result-slot-number { display: inline; font-size: 11px; }
+body.km-app.doubles-format-selected .km-result-slot-number { display: inline; margin-right: auto; font-size: 11px; }
 body.km-app .km-results-expanded .km-result-slots { display: none; }
 body.km-app.doubles-format-selected .km-results-expanded .move-result-subgroup { display: block !important; margin-bottom: 8px; }
 body.km-app .km-results-expanded .move-result-group .btn { min-height: 26px; padding-top: 3px; padding-bottom: 3px; }
