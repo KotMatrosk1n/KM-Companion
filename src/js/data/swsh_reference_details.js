@@ -38,9 +38,17 @@ window.KMCalculatorTooltipData.swsh = {
 			"name": "Adaptability",
 			"description": "Powers up moves of the same type as the Pokemon."
 		},
+		"aerilate": {
+			"name": "Aerilate",
+			"description": "Normal-type moves become Flying-type moves. The power of those moves is boosted a little."
+		},
 		"aftermath": {
 			"name": "Aftermath",
 			"description": "Damages the attacker if it contacts the Pokemon with a finishing hit."
+		},
+		"airlock": {
+			"name": "Air Lock",
+			"description": "Eliminates the effects of weather."
 		},
 		"analytic": {
 			"name": "Analytic",
@@ -49,6 +57,10 @@ window.KMCalculatorTooltipData.swsh = {
 		"angerpoint": {
 			"name": "Anger Point",
 			"description": "The Pokemon is angered when it takes a critical hit, and that maxes its Attack stat."
+		},
+		"anticipation": {
+			"name": "Anticipation",
+			"description": "The Pokemon can sense an opposing Pokemon’s dangerous moves."
 		},
 		"arenatrap": {
 			"name": "Arena Trap",
@@ -66,13 +78,37 @@ window.KMCalculatorTooltipData.swsh = {
 				"calyrex-shadow": "This Ability combines the effects of both Calyrex’s Unnerve Ability and Spectrier’s Grim Neigh Ability."
 			}
 		},
+		"asoneglastrier": {
+			"name": "As One (Glastrier)",
+			"description": "This Ability combines the effects of both Calyrex’s Unnerve Ability and Glastrier’s Chilling Neigh Ability."
+		},
+		"asonespectrier": {
+			"name": "As One (Spectrier)",
+			"description": "This Ability combines the effects of both Calyrex’s Unnerve Ability and Spectrier’s Grim Neigh Ability."
+		},
 		"aurabreak": {
 			"name": "Aura Break",
 			"description": "The effects of “Aura” Abilities are reversed to lower the power of affected moves."
 		},
+		"baddreams": {
+			"name": "Bad Dreams",
+			"description": "Reduces the HP of sleeping opposing Pokemon."
+		},
+		"ballfetch": {
+			"name": "Ball Fetch",
+			"description": "If the Pokemon is not holding an item, it will fetch the Poke Ball from the first failed throw of the battle."
+		},
+		"battery": {
+			"name": "Battery",
+			"description": "Powers up ally Pokemon’s special moves."
+		},
 		"battlearmor": {
 			"name": "Battle Armor",
 			"description": "Hard armor protects the Pokemon from critical hits."
+		},
+		"battlebond": {
+			"name": "Battle Bond",
+			"description": "Defeating an opposing Pokemon strengthens the Pokemon’s bond with its Trainer, and it becomes Ash-Greninja. Water Shuriken gets more powerful."
 		},
 		"beastboost": {
 			"name": "Beast Boost",
@@ -86,6 +122,10 @@ window.KMCalculatorTooltipData.swsh = {
 			"name": "Big Pecks",
 			"description": "Protects the Pokemon from Defense-lowering effects."
 		},
+		"blaze": {
+			"name": "Blaze",
+			"description": "Powers up Fire-type moves when the Pokemon’s HP is low."
+		},
 		"bulletproof": {
 			"name": "Bulletproof",
 			"description": "Protects the Pokemon from some ball and bomb moves."
@@ -94,6 +134,10 @@ window.KMCalculatorTooltipData.swsh = {
 			"name": "Cheek Pouch",
 			"description": "Restores HP as well when the Pokemon eats a Berry."
 		},
+		"chillingneigh": {
+			"name": "Chilling Neigh",
+			"description": "When the Pokemon knocks out a target, it utters a chilling neigh, which boosts its Attack stat."
+		},
 		"chlorophyll": {
 			"name": "Chlorophyll",
 			"description": "Boosts the Pokemon’s Speed stat in harsh sunlight."
@@ -101,6 +145,18 @@ window.KMCalculatorTooltipData.swsh = {
 		"clearbody": {
 			"name": "Clear Body",
 			"description": "Prevents other Pokemon’s moves or Abilities from lowering the Pokemon’s stats."
+		},
+		"cloudnine": {
+			"name": "Cloud Nine",
+			"description": "Eliminates the effects of weather."
+		},
+		"colorchange": {
+			"name": "Color Change",
+			"description": "The Pokemon’s type becomes the type of the move used on it."
+		},
+		"comatose": {
+			"name": "Comatose",
+			"description": "It’s always drowsing and will never wake up. It can attack without waking up."
 		},
 		"competitive": {
 			"name": "Competitive",
@@ -122,6 +178,10 @@ window.KMCalculatorTooltipData.swsh = {
 			"name": "Cotton Down",
 			"description": "When the Pokemon is hit by an attack, it scatters cotton fluff around and lowers the Speed stat of all Pokemon except itself."
 		},
+		"curiousmedicine": {
+			"name": "Curious Medicine",
+			"description": "When the Pokemon enters a battle, it scatters medicine from its shell, which removes all stat changes from allies."
+		},
 		"cursedbody": {
 			"name": "Cursed Body",
 			"description": "May disable a move used on the Pokemon."
@@ -130,6 +190,14 @@ window.KMCalculatorTooltipData.swsh = {
 			"name": "Cute Charm",
 			"description": "Contact with the Pokemon may cause infatuation."
 		},
+		"damp": {
+			"name": "Damp",
+			"description": "Prevents the use of explosive moves, such as Self-Destruct, by dampening its surroundings."
+		},
+		"dancer": {
+			"name": "Dancer",
+			"description": "When another Pokemon uses a dance move, it can use a dance move following it regardless of its Speed."
+		},
 		"darkaura": {
 			"name": "Dark Aura",
 			"description": "Powers up each Pokemon’s Dark-type moves."
@@ -137,6 +205,10 @@ window.KMCalculatorTooltipData.swsh = {
 		"dauntlessshield": {
 			"name": "Dauntless Shield",
 			"description": "Boosts the Pokemon’s Defense stat when the Pokemon enters a battle."
+		},
+		"dazzling": {
+			"name": "Dazzling",
+			"description": "Surprises the opposing Pokemon, making it unable to attack using priority moves."
 		},
 		"defeatist": {
 			"name": "Defeatist",
@@ -178,6 +250,10 @@ window.KMCalculatorTooltipData.swsh = {
 			"name": "Dry Skin",
 			"description": "Restores HP in rain or when hit by Water-type moves. Reduces HP in harsh sunlight, and increases the damage received from Fire-type moves."
 		},
+		"earlybird": {
+			"name": "Early Bird",
+			"description": "The Pokemon awakens from sleep twice as fast as other Pokemon."
+		},
 		"effectspore": {
 			"name": "Effect Spore",
 			"description": "Contact with the Pokemon may inflict poison, sleep, or paralysis on its attacker."
@@ -202,6 +278,10 @@ window.KMCalculatorTooltipData.swsh = {
 			"name": "Flame Body",
 			"description": "Contact with the Pokemon may burn the attacker."
 		},
+		"flareboost": {
+			"name": "Flare Boost",
+			"description": "Powers up special attacks when the Pokemon is burned."
+		},
 		"flashfire": {
 			"name": "Flash Fire",
 			"description": "Powers up the Pokemon’s Fire-type moves if it’s hit by one."
@@ -210,13 +290,33 @@ window.KMCalculatorTooltipData.swsh = {
 			"name": "Flower Gift",
 			"description": "Boosts the Attack and Sp. Def stats of itself and allies in harsh sunlight."
 		},
+		"flowerveil": {
+			"name": "Flower Veil",
+			"description": "Ally Grass-type Pokemon are protected from status conditions and the lowering of their stats."
+		},
 		"fluffy": {
 			"name": "Fluffy",
 			"description": "Halves the damage taken from moves that make direct contact, but doubles that of Fire-type moves."
 		},
+		"forecast": {
+			"name": "Forecast",
+			"description": "The Pokemon transforms with the weather to change its type to Water, Fire, or Ice."
+		},
+		"forewarn": {
+			"name": "Forewarn",
+			"description": "When it enters a battle, the Pokemon can tell one of the moves an opposing Pokemon has."
+		},
+		"friendguard": {
+			"name": "Friend Guard",
+			"description": "Reduces damage done to allies."
+		},
 		"frisk": {
 			"name": "Frisk",
 			"description": "When it enters a battle, the Pokemon can check an opposing Pokemon’s held item."
+		},
+		"fullmetalbody": {
+			"name": "Full Metal Body",
+			"description": "Prevents other Pokemon’s moves or Abilities from lowering the Pokemon’s stats."
 		},
 		"furcoat": {
 			"name": "Fur Coat",
@@ -226,6 +326,10 @@ window.KMCalculatorTooltipData.swsh = {
 			"name": "Gale Wings",
 			"description": "Gives priority to Flying-type moves when the Pokemon’s HP is full."
 		},
+		"galvanize": {
+			"name": "Galvanize",
+			"description": "Normal-type moves become Electric-type moves. The power of those moves is boosted a little."
+		},
 		"gluttony": {
 			"name": "Gluttony",
 			"description": "Makes the Pokemon eat a held Berry when its HP drops to half or less, which is sooner than usual."
@@ -233,6 +337,14 @@ window.KMCalculatorTooltipData.swsh = {
 		"gooey": {
 			"name": "Gooey",
 			"description": "Contact with the Pokemon lowers the attacker’s Speed stat."
+		},
+		"gorillatactics": {
+			"name": "Gorilla Tactics",
+			"description": "Boosts the Pokemon’s Attack stat but only allows the use of the first selected move."
+		},
+		"grasspelt": {
+			"name": "Grass Pelt",
+			"description": "Boosts the Pokemon’s Defense stat on Grassy Terrain."
 		},
 		"grassysurge": {
 			"name": "Grassy Surge",
@@ -266,6 +378,10 @@ window.KMCalculatorTooltipData.swsh = {
 			"name": "Heavy Metal",
 			"description": "Doubles the Pokemon’s weight."
 		},
+		"honeygather": {
+			"name": "Honey Gather",
+			"description": "The Pokemon may gather Honey after a battle."
+		},
 		"hugepower": {
 			"name": "Huge Power",
 			"description": "Doubles the Pokemon’s Attack stat."
@@ -282,6 +398,10 @@ window.KMCalculatorTooltipData.swsh = {
 			"name": "Hydration",
 			"description": "Heals status conditions if it’s raining."
 		},
+		"hypercutter": {
+			"name": "Hyper Cutter",
+			"description": "The Pokemon’s proud of its powerful pincers. They prevent other Pokemon from lowering its Attack stat."
+		},
 		"icebody": {
 			"name": "Ice Body",
 			"description": "The Pokemon gradually regains HP in a hailstorm."
@@ -294,9 +414,17 @@ window.KMCalculatorTooltipData.swsh = {
 			"name": "Ice Scales",
 			"description": "The Pokemon is protected by ice scales, which halve the damage taken from special moves."
 		},
+		"illuminate": {
+			"name": "Illuminate",
+			"description": "Raises the likelihood of meeting wild Pokemon by illuminating the surroundings."
+		},
 		"illusion": {
 			"name": "Illusion",
 			"description": "Comes out disguised as the Pokemon in the party’s last spot."
+		},
+		"immunity": {
+			"name": "Immunity",
+			"description": "The immune system of the Pokemon prevents it from getting poisoned."
 		},
 		"imposter": {
 			"name": "Imposter",
@@ -313,6 +441,10 @@ window.KMCalculatorTooltipData.swsh = {
 		"innerfocus": {
 			"name": "Inner Focus",
 			"description": "The Pokemon’s intensely focused, and that protects the Pokemon from flinching."
+		},
+		"insomnia": {
+			"name": "Insomnia",
+			"description": "The Pokemon is suffering from insomnia and cannot fall asleep."
 		},
 		"intimidate": {
 			"name": "Intimidate",
@@ -333,6 +465,10 @@ window.KMCalculatorTooltipData.swsh = {
 		"justified": {
 			"name": "Justified",
 			"description": "Being hit by a Dark-type move boosts the Attack stat of the Pokemon, for justice."
+		},
+		"keeneye": {
+			"name": "Keen Eye",
+			"description": "Keen eyes prevent other Pokemon from lowering this Pokemon’s accuracy."
 		},
 		"klutz": {
 			"name": "Klutz",
@@ -370,6 +506,10 @@ window.KMCalculatorTooltipData.swsh = {
 			"name": "Liquid Voice",
 			"description": "All sound-based moves become Water-type moves."
 		},
+		"longreach": {
+			"name": "Long Reach",
+			"description": "The Pokemon uses its moves without making contact with the target."
+		},
 		"magicbounce": {
 			"name": "Magic Bounce",
 			"description": "Reflects status moves instead of getting hit by them."
@@ -378,6 +518,18 @@ window.KMCalculatorTooltipData.swsh = {
 			"name": "Magic Guard",
 			"description": "The Pokemon only takes damage from attacks."
 		},
+		"magician": {
+			"name": "Magician",
+			"description": "The Pokemon steals the held item of a Pokemon it hits with a move."
+		},
+		"magmaarmor": {
+			"name": "Magma Armor",
+			"description": "The Pokemon is covered with hot magma, which prevents the Pokemon from becoming frozen."
+		},
+		"magnetpull": {
+			"name": "Magnet Pull",
+			"description": "Prevents Steel-type Pokemon from escaping using its magnetic force."
+		},
 		"marvelscale": {
 			"name": "Marvel Scale",
 			"description": "The Pokemon’s marvelous scales boost the Defense stat if it has a status condition."
@@ -385,6 +537,10 @@ window.KMCalculatorTooltipData.swsh = {
 		"megalauncher": {
 			"name": "Mega Launcher",
 			"description": "Powers up aura and pulse moves."
+		},
+		"merciless": {
+			"name": "Merciless",
+			"description": "The Pokemon’s attacks become critical hits if the target is poisoned."
 		},
 		"mimicry": {
 			"name": "Mimicry",
@@ -406,6 +562,10 @@ window.KMCalculatorTooltipData.swsh = {
 			"name": "Mold Breaker",
 			"description": "Moves can be used on the target regardless of its Abilities."
 		},
+		"moody": {
+			"name": "Moody",
+			"description": "Raises one stat sharply and lowers another every turn."
+		},
 		"motordrive": {
 			"name": "Motor Drive",
 			"description": "Boosts its Speed stat if hit by an Electric-type move instead of taking damage."
@@ -418,6 +578,10 @@ window.KMCalculatorTooltipData.swsh = {
 			"name": "Multiscale",
 			"description": "Reduces the amount of damage the Pokemon takes while its HP is full."
 		},
+		"multitype": {
+			"name": "Multitype",
+			"description": "Changes the Pokemon’s type to match the Plate or Z-Crystal it holds."
+		},
 		"mummy": {
 			"name": "Mummy",
 			"description": "Contact with the Pokemon changes the attacker’s Ability to Mummy."
@@ -425,6 +589,10 @@ window.KMCalculatorTooltipData.swsh = {
 		"naturalcure": {
 			"name": "Natural Cure",
 			"description": "All status conditions heal when the Pokemon switches out."
+		},
+		"neuroforce": {
+			"name": "Neuroforce",
+			"description": "Powers up moves that are super effective."
 		},
 		"neutralizinggas": {
 			"name": "Neutralizing Gas",
@@ -434,9 +602,21 @@ window.KMCalculatorTooltipData.swsh = {
 			"name": "No Guard",
 			"description": "The Pokemon employs no-guard tactics to ensure incoming and outgoing attacks always land."
 		},
+		"normalize": {
+			"name": "Normalize",
+			"description": "All the Pokemon’s moves become Normal type. The power of those moves is boosted a little."
+		},
+		"oblivious": {
+			"name": "Oblivious",
+			"description": "The Pokemon is oblivious, and that keeps it from being infatuated or falling for taunts."
+		},
 		"overcoat": {
 			"name": "Overcoat",
 			"description": "Protects the Pokemon from things like sand, hail, and powder."
+		},
+		"overgrow": {
+			"name": "Overgrow",
+			"description": "Powers up Grass-type moves when the Pokemon’s HP is low."
 		},
 		"owntempo": {
 			"name": "Own Tempo",
@@ -450,9 +630,17 @@ window.KMCalculatorTooltipData.swsh = {
 			"name": "Pastel Veil",
 			"description": "Protects the Pokemon and its ally Pokemon from being poisoned."
 		},
+		"perishbody": {
+			"name": "Perish Body",
+			"description": "When hit by a move that makes direct contact, the Pokemon and the attacker will faint after three turns unless they switch out of battle."
+		},
 		"pickpocket": {
 			"name": "Pickpocket",
 			"description": "Steals an item from an attacker that made direct contact."
+		},
+		"pickup": {
+			"name": "Pickup",
+			"description": "The Pokemon may pick up the item an opposing Pokemon used during a battle. It may pick up items outside of battle, too."
 		},
 		"pixilate": {
 			"name": "Pixilate",
@@ -462,9 +650,25 @@ window.KMCalculatorTooltipData.swsh = {
 			"name": "Plus",
 			"description": "Boosts the Sp. Atk stat of the Pokemon if an ally with the Plus or Minus Ability is also in battle."
 		},
+		"poisonheal": {
+			"name": "Poison Heal",
+			"description": "Restores HP if the Pokemon is poisoned instead of losing HP."
+		},
 		"poisonpoint": {
 			"name": "Poison Point",
 			"description": "Contact with the Pokemon may poison the attacker."
+		},
+		"poisontouch": {
+			"name": "Poison Touch",
+			"description": "May poison a target when the Pokemon makes contact."
+		},
+		"powerconstruct": {
+			"name": "Power Construct",
+			"description": "Other Cells gather to aid when its HP becomes half or less. Then the Pokemon changes its form to Complete Forme."
+		},
+		"powerofalchemy": {
+			"name": "Power of Alchemy",
+			"description": "The Pokemon copies the Ability of a defeated ally."
 		},
 		"powerspot": {
 			"name": "Power Spot",
@@ -486,6 +690,14 @@ window.KMCalculatorTooltipData.swsh = {
 			"name": "Prism Armor",
 			"description": "Reduces the power of supereffective attacks taken."
 		},
+		"propellertail": {
+			"name": "Propeller Tail",
+			"description": "Ignores the effects of opposing Pokemon’s Abilities and moves that draw in moves."
+		},
+		"protean": {
+			"name": "Protean",
+			"description": "Changes the Pokemon’s type to the type of the move it’s about to use."
+		},
 		"psychicsurge": {
 			"name": "Psychic Surge",
 			"description": "Turns the ground into Psychic Terrain when the Pokemon enters a battle."
@@ -493,6 +705,10 @@ window.KMCalculatorTooltipData.swsh = {
 		"punkrock": {
 			"name": "Punk Rock",
 			"description": "Boosts the power of sound-based moves. The Pokemon also takes half the damage from these kinds of moves."
+		},
+		"purepower": {
+			"name": "Pure Power",
+			"description": "Using its pure power, the Pokemon doubles its Attack stat."
 		},
 		"queenlymajesty": {
 			"name": "Queenly Majesty",
@@ -510,6 +726,18 @@ window.KMCalculatorTooltipData.swsh = {
 			"name": "Rain Dish",
 			"description": "The Pokemon gradually regains HP in rain."
 		},
+		"rattled": {
+			"name": "Rattled",
+			"description": "Dark-, Ghost-, and Bug-type moves scare the Pokemon and boost its Speed stat."
+		},
+		"receiver": {
+			"name": "Receiver",
+			"description": "The Pokemon copies the Ability of a defeated ally."
+		},
+		"reckless": {
+			"name": "Reckless",
+			"description": "Powers up moves that have recoil damage."
+		},
 		"refrigerate": {
 			"name": "Refrigerate",
 			"description": "Normal-type moves become Ice-type moves. The power of those moves is boosted a little."
@@ -522,6 +750,14 @@ window.KMCalculatorTooltipData.swsh = {
 			"name": "Ripen",
 			"description": "Ripens Berries and doubles their effect."
 		},
+		"rivalry": {
+			"name": "Rivalry",
+			"description": "Becomes competitive and deals more damage to Pokemon of the same gender, but deals less to Pokemon of the opposite gender."
+		},
+		"rkssystem": {
+			"name": "RKS System",
+			"description": "Changes the Pokemon’s type to match the memory disc it holds."
+		},
 		"rockhead": {
 			"name": "Rock Head",
 			"description": "Protects the Pokemon from recoil damage."
@@ -529,6 +765,10 @@ window.KMCalculatorTooltipData.swsh = {
 		"roughskin": {
 			"name": "Rough Skin",
 			"description": "This Pokemon inflicts damage with its rough skin to the attacker on contact."
+		},
+		"runaway": {
+			"name": "Run Away",
+			"description": "Enables a sure getaway from wild Pokemon."
 		},
 		"sandforce": {
 			"name": "Sand Force",
@@ -545,6 +785,10 @@ window.KMCalculatorTooltipData.swsh = {
 		"sandstream": {
 			"name": "Sand Stream",
 			"description": "The Pokemon summons a sandstorm when it enters a battle."
+		},
+		"sandveil": {
+			"name": "Sand Veil",
+			"description": "Boosts the Pokemon’s evasiveness in a sandstorm."
 		},
 		"sapsipper": {
 			"name": "Sap Sipper",
@@ -566,6 +810,10 @@ window.KMCalculatorTooltipData.swsh = {
 			"name": "Serene Grace",
 			"description": "Boosts the likelihood of additional effects occurring when attacking."
 		},
+		"shadowshield": {
+			"name": "Shadow Shield",
+			"description": "Reduces the amount of damage the Pokemon takes while its HP is full."
+		},
 		"shadowtag": {
 			"name": "Shadow Tag",
 			"description": "This Pokemon steps on the opposing Pokemon’s shadow to prevent it from escaping."
@@ -585,6 +833,10 @@ window.KMCalculatorTooltipData.swsh = {
 		"shielddust": {
 			"name": "Shield Dust",
 			"description": "This Pokemon’s dust blocks the additional effects of attacks taken."
+		},
+		"shieldsdown": {
+			"name": "Shields Down",
+			"description": "When its HP becomes half or less, the Pokemon’s shell breaks and it becomes aggressive."
 		},
 		"simple": {
 			"name": "Simple",
@@ -638,6 +890,10 @@ window.KMCalculatorTooltipData.swsh = {
 			"name": "Stakeout",
 			"description": "Doubles the damage dealt to the target’s replacement if the target switches out."
 		},
+		"stall": {
+			"name": "Stall",
+			"description": "The Pokemon moves after all other Pokemon do."
+		},
 		"stalwart": {
 			"name": "Stalwart",
 			"description": "Ignores the effects of opposing Pokemon’s Abilities and moves that draw in moves."
@@ -670,6 +926,14 @@ window.KMCalculatorTooltipData.swsh = {
 			"name": "Steely Spirit",
 			"description": "Powers up ally Pokemon’s Steel-type moves."
 		},
+		"stench": {
+			"name": "Stench",
+			"description": "By releasing stench when attacking, this Pokemon may cause the target to flinch."
+		},
+		"stickyhold": {
+			"name": "Sticky Hold",
+			"description": "Items held by the Pokemon are stuck fast and cannot be removed by other Pokemon."
+		},
 		"stormdrain": {
 			"name": "Storm Drain",
 			"description": "Draws in all Water-type moves. Instead of being hit by Water-type moves, it boosts its Sp. Atk."
@@ -681,6 +945,10 @@ window.KMCalculatorTooltipData.swsh = {
 		"sturdy": {
 			"name": "Sturdy",
 			"description": "It cannot be knocked out with one hit. One-hit KO moves cannot knock it out, either."
+		},
+		"suctioncups": {
+			"name": "Suction Cups",
+			"description": "This Pokemon uses suction cups to stay in one spot to negate all moves and items that force switching out."
 		},
 		"superluck": {
 			"name": "Super Luck",
@@ -702,9 +970,17 @@ window.KMCalculatorTooltipData.swsh = {
 			"name": "Swift Swim",
 			"description": "Boosts the Pokemon’s Speed stat in rain."
 		},
+		"symbiosis": {
+			"name": "Symbiosis",
+			"description": "The Pokemon passes its item to an ally that has used up an item."
+		},
 		"synchronize": {
 			"name": "Synchronize",
 			"description": "The attacker will receive the same status condition if it inflicts a burn, poison, or paralysis to the Pokemon."
+		},
+		"tangledfeet": {
+			"name": "Tangled Feet",
+			"description": "Raises evasiveness if the Pokemon is confused."
 		},
 		"tanglinghair": {
 			"name": "Tangling Hair",
@@ -717,6 +993,10 @@ window.KMCalculatorTooltipData.swsh = {
 		"telepathy": {
 			"name": "Telepathy",
 			"description": "Anticipates an ally’s attack and dodges it."
+		},
+		"teravolt": {
+			"name": "Teravolt",
+			"description": "Moves can be used on the target regardless of its Abilities."
 		},
 		"thickfat": {
 			"name": "Thick Fat",
@@ -734,6 +1014,10 @@ window.KMCalculatorTooltipData.swsh = {
 			"name": "Tough Claws",
 			"description": "Powers up moves that make direct contact."
 		},
+		"toxicboost": {
+			"name": "Toxic Boost",
+			"description": "Powers up physical attacks when the Pokemon is poisoned."
+		},
 		"trace": {
 			"name": "Trace",
 			"description": "When it enters a battle, the Pokemon copies an opposing Pokemon’s Ability."
@@ -749,6 +1033,10 @@ window.KMCalculatorTooltipData.swsh = {
 		"truant": {
 			"name": "Truant",
 			"description": "The Pokemon can’t use a move if it had used a move on the previous turn."
+		},
+		"turboblaze": {
+			"name": "Turboblaze",
+			"description": "Moves can be used on the target regardless of its Abilities."
 		},
 		"unaware": {
 			"name": "Unaware",
@@ -769,6 +1057,10 @@ window.KMCalculatorTooltipData.swsh = {
 		"victorystar": {
 			"name": "Victory Star",
 			"description": "Boosts the accuracy of its allies and itself."
+		},
+		"vitalspirit": {
+			"name": "Vital Spirit",
+			"description": "The Pokemon is full of vitality, and that prevents it from falling asleep."
 		},
 		"voltabsorb": {
 			"name": "Volt Absorb",
@@ -802,9 +1094,21 @@ window.KMCalculatorTooltipData.swsh = {
 			"name": "White Smoke",
 			"description": "The Pokemon is protected by its white smoke, which prevents other Pokemon from lowering its stats."
 		},
+		"wimpout": {
+			"name": "Wimp Out",
+			"description": "The Pokemon cowardly switches out when its HP becomes half or less."
+		},
 		"wonderguard": {
 			"name": "Wonder Guard",
 			"description": "Its mysterious power only lets supereffective moves hit the Pokemon."
+		},
+		"wonderskin": {
+			"name": "Wonder Skin",
+			"description": "Makes status moves more likely to miss."
+		},
+		"zenmode": {
+			"name": "Zen Mode",
+			"description": "Changes the Pokemon’s shape when HP is half or less."
 		}
 	},
 	"items": {

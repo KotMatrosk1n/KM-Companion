@@ -67,9 +67,25 @@ function setResultMoveLabel(location, label) {
 		.attr("title", getResultMoveTitle(label));
 }
 
-function syncDoublesTargetControls() {
-	var isDoubles = typeof isDoublesFormatSelected === "function" && isDoublesFormatSelected();
-	$(".doubles-target-control").prop("hidden", !isDoubles);
+function syncDoublesTargetControls(panels) {
+	$(".doubles-target-control").prop("hidden", !panels);
+	if (!panels) return;
+
+	// Use the same forms as the damage results, keeping the selected target tied to its slot.
+	var names = {player: {}, opponent: {}};
+	panels.forEach(function (panel) {
+		names[panel.attackerSide][panel.attackerSlot] = panel.attacker ? panel.attacker.name : "Empty";
+	});
+	$(".slot-target-selector").each(function () {
+		var side = this.dataset.attackerSide;
+		var slot = Number(this.dataset.attackerSlot);
+		Array.prototype.forEach.call(this.options, function (option) {
+			var target = resolveDoublesTarget(side, slot, option.value);
+			var relation = target.relation === "ally" ? "Ally" : "Foe";
+			var label = names[target.side][target.slot] + " (" + relation + " " + target.slot + ")";
+			if (option.textContent !== label) option.textContent = label;
+		});
+	});
 }
 
 function getOpposingSide(side) {
@@ -81,7 +97,10 @@ function getDoublesTarget(attackerSide, attackerSlot) {
 		return {relation: "foe", side: getOpposingSide(attackerSide), slot: 1};
 	}
 	var selector = $(".slot-target-selector[data-attacker-side='" + attackerSide + "'][data-attacker-slot='" + attackerSlot + "']");
-	var value = selector.val() || "foe:1";
+	return resolveDoublesTarget(attackerSide, attackerSlot, selector.val() || "foe:1");
+}
+
+function resolveDoublesTarget(attackerSide, attackerSlot, value) {
 	var parts = value.split(":");
 	var relation = parts[0] === "ally" ? "ally" : "foe";
 	var targetSlot = ~~parts[1] === 2 ? 2 : 1;
@@ -361,10 +380,10 @@ function renderDoublesSlot2Results(playerInfo, opponentInfo) {
 		["Choose Slot 2 Pokemon", "Choose Slot 2 Pokemon"]
 	);
 	chooseResultMove(bestResult, mainResultTargets.slot2, "Choose Slot 2 attackers and targets to calculate.");
+	return panels;
 }
 
 function performCalculations() {
-	syncDoublesTargetControls();
 	var p1info = $("#p1");
 	var p2info = $("#p2");
 	var visibleP1 = createPokemon(p1info);
@@ -396,9 +415,11 @@ function performCalculations() {
 		stickyMoves.setSelectedMove(bestResult.prop("id"));
 	}
 	chooseResultMove(bestResult, mainResultTargets.slot1, "Choose Slot 1 attackers and targets to calculate.");
+	var slot2Panels = null;
 	if (typeof isDoublesFormatSelected === "function" && isDoublesFormatSelected()) {
-		renderDoublesSlot2Results(p1info, p2info);
+		slot2Panels = renderDoublesSlot2Results(p1info, p2info);
 	}
+	syncDoublesTargetControls(slot2Panels ? panels.concat(slot2Panels) : null);
 }
 
 function getDamageRoll(damage, highRoll) {
