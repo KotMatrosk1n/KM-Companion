@@ -55,6 +55,12 @@ export interface RawDesc {
   isDefenderDynamaxed?: boolean | 'gmax';
 }
 
+function displayDamageRange(defender: Pokemon, min: number, max: number, notation: string) {
+  // Percentages describe the HP left to lose. The 48 pixel scale uses the full bar.
+  const hp = notation === '%' ? defender.curHP() : defender.maxHP();
+  return `${toDisplay(notation, min, hp)} - ${toDisplay(notation, max, hp)}${notation}`;
+}
+
 export function display(
   gen: Generation,
   attacker: Pokemon,
@@ -66,13 +72,10 @@ export function display(
   notation = '%',
   err = true
 ) {
+  if (defender.curHP() === 0) return `${defender.name} is at 0 HP`;
   const [min, max] = damageRange(damage);
-
-  const minDisplay = toDisplay(notation, min, defender.maxHP());
-  const maxDisplay = toDisplay(notation, max, defender.maxHP());
-
   const desc = buildDescription(rawDesc, attacker, defender);
-  const damageText = `${min}-${max} (${minDisplay} - ${maxDisplay}${notation})`;
+  const damageText = `${min}-${max} (${displayDamageRange(defender, min, max, notation)})`;
 
   if (gen.game === 'royal-sword' && move.bp === 1) {
     // These effects cannot be projected as repeated rolls of the same damage.
@@ -94,15 +97,14 @@ export function displayMove(
   damage: Damage,
   notation = '%'
 ) {
+  if (defender.curHP() === 0) return 'Target at 0 HP';
   const [min, max] = damageRange(damage);
-
-  const minDisplay = toDisplay(notation, min, defender.maxHP());
-  const maxDisplay = toDisplay(notation, max, defender.maxHP());
+  const damageText = displayDamageRange(defender, min, max, notation);
 
   const recoveryText = getRecovery(gen, attacker, defender, move, damage, notation).text;
   const recoilText = getRecoil(gen, attacker, defender, move, damage, notation).text;
 
-  return `${minDisplay} - ${maxDisplay}${notation}${recoveryText &&
+  return `${damageText}${recoveryText &&
     ` (${recoveryText})`}${recoilText && ` (${recoilText})`}`;
 }
 

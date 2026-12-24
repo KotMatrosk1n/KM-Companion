@@ -106,7 +106,7 @@ window.KMCalculatorReferenceData = {
 			{"areas":["area-10"],"allowances":[{"id":"encounter","label":"Encounter","limit":1}]},
 			{"areas":["area-11"],"allowances":[{"id":"encounter","label":"Encounter","limit":1,"methods":["Fixed overworld"]},{"id":"trade","label":"NPC trade","limit":1,"methods":["Trade"]}]},
 			{"areas":["area-12","area-13"],"allowances":[{"id":"encounter","label":"Shared catches","limit":6}]},
-			{"areas":["area-14"],"allowances":[{"id":"encounter","label":"Encounter or gift","limit":1}]},
+			{"areas":["area-14"],"allowances":[{"id":"encounter","label":"Encounter","limit":1},{"id":"gift","label":"Gift","limit":1,"pokemon":["Togepi"]}]},
 			{"areas":["area-15"],"allowances":[{"id":"fishing","label":"Fishing encounter","limit":1,"methods":["Fishing"]},{"id":"trade","label":"NPC trade","limit":1,"methods":["Trade"]}]},
 			{"areas":["area-16","area-17"],"allowances":[{"id":"encounter","label":"Shared catches","limit":6}]},
 			{"areas":["area-18"],"allowances":[{"id":"encounter","label":"Encounter or static","limit":1}]},

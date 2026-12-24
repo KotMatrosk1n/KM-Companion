@@ -93,8 +93,8 @@ export class Pokemon implements State.Pokemon {
       this.stats[stat] = val;
     }
 
-    const curHP = options.curHP || options.originalCurHP;
-    this.originalCurHP = curHP && curHP <= this.rawStats.hp ? curHP : this.rawStats.hp;
+    const curHP = options.curHP ?? options.originalCurHP ?? this.rawStats.hp;
+    this.originalCurHP = curHP >= 0 && curHP <= this.rawStats.hp ? curHP : this.rawStats.hp;
     this.status = options.status || '';
     this.toxicCounter = options.toxicCounter || 0;
     this.moves = options.moves || [];
@@ -115,7 +115,7 @@ export class Pokemon implements State.Pokemon {
       return Math.ceil((this.originalCurHP * (150 + 5 * this.dynamaxLevel!)) / 100);
     }
 
-    return this.originalCurHP;
+    return Math.ceil(this.originalCurHP);
   }
 
   hasAbility(...abilities: string[]) {
