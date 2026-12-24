@@ -43,7 +43,7 @@ The resolved versions and license evidence come from the committed manifests and
 
 ## Locked NPM License Categories
 
-The three npm lockfiles contain 475 dependency locations and 369 distinct package/version identities. The summary and complete inventory below include every resolved lockfile identity, including optional packages retained for other operating systems. Consequently, this is intentionally broader than the set installed on any one machine or copied into any one binary.
+The three npm lockfiles contain 473 dependency locations and 367 distinct package/version identities. The summary and complete inventory below include every resolved lockfile identity, including optional packages retained for other operating systems. Consequently, this is intentionally broader than the set installed on any one machine or copied into any one binary.
 
 License strings are reproduced from installed package metadata when available and from lockfile metadata otherwise. Compound expressions are preserved instead of being simplified to one license.
 
@@ -56,7 +56,7 @@ License strings are reproduced from installed package metadata when available an
 | `BSD-2-Clause` | 13 |
 | `BSD-3-Clause` | 11 |
 | `BlueOak-1.0.0` | 10 |
-| `ISC` | 37 |
+| `ISC` | 35 |
 | `MIT` | 277 |
 | `Python-2.0` | 1 |
 | `WTFPL` | 1 |
@@ -139,7 +139,7 @@ Tags use `root`, `calc`, or `import` for the dependency tree; `prod` or `dev` re
 - `sax@1.6.0` — root:prod
 - `tar@8.1.5` — root:dev
 
-### ISC (37)
+### ISC (35)
 
 - `@ungap/structured-clone@1.2.0` — root:dev
 - `@ungap/structured-clone@1.4.0` — calc:dev
@@ -165,11 +165,9 @@ Tags use `root`, `calc`, or `import` for the dependency tree; `prod` or `dev` re
 - `proc-log@7.0.0` — root:dev
 - `rimraf@2.6.3` — root:dev
 - `rimraf@3.0.2` — calc:dev, root:dev
-- `semver@5.7.2` — root:dev
-- `semver@6.3.1` — root:dev
-- `semver@7.7.4` — root:dev, root:prod
-- `semver@7.8.5` — calc:dev
-- `semver@7.8.6` — root:dev
+- `semver@5.7.3` — root:dev
+- `semver@6.3.2` — root:dev
+- `semver@7.8.6` — calc:dev, root:prod
 - `signal-exit@3.0.7` — root:dev
 - `which@2.0.2` — calc:dev, root:dev
 - `which@5.0.0` — root:dev
