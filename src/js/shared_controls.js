@@ -3822,8 +3822,8 @@ function createPokemon(pokeInfo, form) {
 		pokeInfo.isDynamaxed = isDynamaxed;
 		calcHP(pokeInfo);
 		var curHP = ~~pokeInfo.find(".current-hp").val();
-		// FIXME the Pokemon constructor expects non-dynamaxed HP
-		if (isDynamaxed) curHP = Math.floor(curHP / 2);
+		// Keep half points until the engine restores the exact HP shown during Dynamax.
+		if (isDynamaxed && baseStats.hp !== 1) curHP /= 2;
 		var types = [pokeInfo.find(".type1").val(), pokeInfo.find(".type2").val()];
 		return createProfilePokemon(name, {
 			level: ~~pokeInfo.find(".level").val(),
@@ -4069,7 +4069,8 @@ function calcHP(poke) {
 	$maxHP.attr('data-prev', total);
 
 	var newCurrentHP = calcCurrentHP(poke, total, prevPercentHP);
-	calcPercentHP(poke, total, newCurrentHP);
+	// Rounding back from whole HP can replace the first digit while typing a percentage.
+	if (!poke.find(".percent-hp").is(":focus")) calcPercentHP(poke, total, newCurrentHP, true);
 
 	$currentHP.attr('data-set', true);
 }

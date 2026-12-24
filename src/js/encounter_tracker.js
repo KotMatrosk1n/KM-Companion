@@ -34,18 +34,20 @@
 			var isTrade = record.source === "Trade" || record.method === "Trade";
 			var trade = rule.allowances.find(function (item) { return item.id === "trade"; });
 			if (isTrade && trade) return trade;
+			// Older runs counted the Nursery gift as a regular encounter.
+			var special = rule.allowances.find(function (item) {
+				return item.pokemon && item.pokemon.some(function (name) { return family(name) === family(record.pokemon); });
+			});
+			if (special) return special;
 			if (record.allowance) {
 				var saved = rule.allowances.filter(function (item) { return item.id === record.allowance; })[0];
 				if (saved) return saved;
 			}
 			if (rule.allowances.length === 1 && !rule.allowances[0].methods) return rule.allowances[0];
-			var special = rule.allowances.filter(function (item) {
-				return item.pokemon && item.pokemon.some(function (name) { return family(name) === family(record.pokemon); });
-			})[0];
-			if (special) return special;
 			if (isTrade) return null;
 			return rule.allowances.filter(function (item) {
-				if (!item.methods || item.id === "trade") return false;
+				if (item.id === "trade" || item.pokemon) return false;
+				if (!item.methods) return true;
 				if (item.methods.indexOf(record.method || record.source) !== -1 || record.source === "Wild") return true;
 				var area = reference.areas.filter(function (entry) { return entry.id === record.area; })[0];
 				return area.groups.some(function (group) {

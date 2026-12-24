@@ -277,7 +277,7 @@ function getRoyalSwordFullDesc(result) {
 }
 
 function renderMainResult(result, targets) {
-	if (result.damageRequirement) {
+	if (result.damageRequirement || result.defender.curHP() === 0) {
 		setMainResultText(targets, result.fullDesc());
 		return;
 	}
@@ -426,10 +426,12 @@ function performCalculations() {
 	syncDoublesTargetControls(slot2Panels ? panels.concat(slot2Panels) : null);
 }
 
-function getDamagePercent(result, move, defender, highRoll) {
-	if (!result || !move || !defender || !defender.stats || !defender.stats.hp) return 0;
+function getDamagePercent(result, highRoll) {
+	if (!result) return 0;
+	var hp = result.defender.curHP();
+	if (!hp) return 0;
 	var damage = result.range()[highRoll ? 1 : 0];
-	return damage / defender.stats.hp * 100;
+	return damage / hp * 100;
 }
 
 function createColorCodePokemon(pokeInfo) {
@@ -458,13 +460,6 @@ function calculateColorCodeMoves(generation, p1, p1field, p2, p2field) {
 	return results;
 }
 
-function getFirstResultAttacker(results, fallbackPokemon) {
-	for (var i = 0; i < results.length; i++) {
-		if (results[i] && results[i].attacker) return results[i].attacker;
-	}
-	return fallbackPokemon;
-}
-
 function getColorCodeSpeed(pokemon, results, field, side) {
 	for (var i = 0; i < results.length; i++) {
 		if (results[i] && results[i].attacker && results[i].attacker.stats && typeof results[i].attacker.stats.spe === "number") {
@@ -481,9 +476,6 @@ function calculationsColors(p1info) {
 	var p1field = createField();
 	var p2field = p1field.clone().swap();
 	var colorDamageResults = calculateColorCodeMoves(getActiveCalcGeneration(), p1, p1field, p2, p2field);
-	var p1Color = getFirstResultAttacker(colorDamageResults[0], p1);
-	var p2Color = getFirstResultAttacker(colorDamageResults[1], p2);
-
 	var p1Speed = getColorCodeSpeed(p1, colorDamageResults[0], p1field, p1field.attackerSide);
 	var p2Speed = getColorCodeSpeed(p2, colorDamageResults[1], p2field, p2field.attackerSide);
 	var fastest = p1Speed > p2Speed ? "F" : p1Speed < p2Speed ? "S" : "T";
@@ -493,8 +485,8 @@ function calculationsColors(p1info) {
 	var p2HighestDamage = 0;
 	for (var i = 0; i < 4; i++) {
 		var p1Result = colorDamageResults[0][i];
-		var p1LowestRoll = getDamagePercent(p1Result, p1.moves[i], p2Color, false);
-		var p1HighestRoll = getDamagePercent(p1Result, p1.moves[i], p2Color, true);
+		var p1LowestRoll = getDamagePercent(p1Result, false);
+		var p1HighestRoll = getDamagePercent(p1Result, true);
 		p1HighestDamage = Math.max(p1HighestDamage, p1HighestRoll);
 		if (p1LowestRoll >= 100) {
 			p1KO = 1;
@@ -503,8 +495,8 @@ function calculationsColors(p1info) {
 		}
 
 		var p2Result = colorDamageResults[1][i];
-		var p2LowestRoll = getDamagePercent(p2Result, p2.moves[i], p1Color, false);
-		var p2HighestRoll = getDamagePercent(p2Result, p2.moves[i], p1Color, true);
+		var p2LowestRoll = getDamagePercent(p2Result, false);
+		var p2HighestRoll = getDamagePercent(p2Result, true);
 		p2HighestDamage = Math.max(p2HighestDamage, p2HighestRoll);
 		if (p2LowestRoll >= 100) {
 			p2KO = 4;
@@ -644,6 +636,7 @@ $(document).ready(function () {
 	}
 
 	$(".calc-trigger").bind("change keyup", PC_HANDLER);
+	$(".current-hp, .percent-hp").on("input", PC_HANDLER);
 	$(".slot-target-selector").change(PC_HANDLER);
 	performCalculations();
 });
