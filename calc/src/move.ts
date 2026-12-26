@@ -17,6 +17,7 @@ export class Move implements State.Move {
   overrides?: Partial<I.Move>;
 
   hits: number;
+  conditions: NonNullable<State.Move['conditions']>;
   timesUsed?: number;
   timesUsedWithMetronome?: number;
   bp: number;
@@ -43,6 +44,7 @@ export class Move implements State.Move {
   isZ: boolean;
   isMax: boolean;
   multiaccuracy: boolean;
+  swsh?: I.Move['swsh'];
 
   constructor(
     gen: I.Generation,
@@ -114,6 +116,7 @@ export class Move implements State.Move {
       this.timesUsedWithMetronome = options.timesUsedWithMetronome;
     }
     this.gen = gen;
+    this.conditions = this.gen.game === 'royal-sword' && !data.isMax ? {...options.conditions} : {};
     this.name = data.name;
     this.ability = options.ability;
     this.item = options.item;
@@ -164,6 +167,7 @@ export class Move implements State.Move {
     this.isZ = !!data.isZ;
     this.isMax = !!data.isMax;
     this.multiaccuracy = !!data.multiaccuracy;
+    this.swsh = data.swsh;
 
     if (!this.bp) {
       // Assume max happiness for these moves because the calc doesn't support happiness
@@ -191,6 +195,7 @@ export class Move implements State.Move {
       isCrit: this.isCrit,
       isStellarFirstUse: this.isStellarFirstUse,
       hits: this.hits,
+      conditions: this.conditions,
       timesUsed: this.timesUsed,
       timesUsedWithMetronome: this.timesUsedWithMetronome,
       overrides: this.overrides,

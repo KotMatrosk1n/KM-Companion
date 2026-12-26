@@ -526,6 +526,9 @@ body.km-app .poke-info [class^="move"] > .select2-container { flex: 1 1 100px; m
 body.km-app .poke-info .move-type { width: 71px; padding: 4px 2px; }
 body.km-app .poke-info .move-cat { width: 78px; padding: 4px 2px; }
 body.km-app .poke-info input.move-bp { width: 35px; padding: 4px 2px; }
+body.km-app .poke-info .move-condition { width: 97px; padding: 4px; font-size: 11px; }
+body.km-app .poke-info input.move-condition { width: 68px; }
+body.km-app .poke-info .move-hits { width: 68px; padding: 4px; }
 body.km-app .poke-info .crit-btn, body.km-app .poke-info .z-btn, body.km-app .poke-info .max-btn, body.km-app .poke-info .stellar-btn { height: 30px; width: auto; padding: 5px 4px; margin: 0; font-size: 11px; }
 body.km-app .doubles-slot-summary { gap: 6px; margin: 6px 0; }
 body.km-app .doubles-slot-card { display: flex; flex: 1 1 0; align-items: center; gap: 6px; min-width: 0; max-width: none; height: 48px; min-height: 48px; max-height: none; padding: 4px 6px; overflow: visible; }

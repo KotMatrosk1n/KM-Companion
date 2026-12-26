@@ -9,6 +9,7 @@ export namespace State {
     isDynamaxed?: boolean | 'gmax';
     dynamaxLevel?: number;
     alliesFainted?: number;
+    isGlaiveRushExposed?: boolean;
     boostedStat?: I.StatIDExceptHP | 'auto';
     item?: I.ItemName;
     gender?: I.GenderName;
@@ -26,6 +27,17 @@ export namespace State {
 
   export interface Move {
     name: I.MoveName;
+    conditions?: {
+      hitsTaken?: number;
+      chargeBoostApplied?: boolean;
+      alliesFainted?: number;
+      priorDamage?: number;
+      previousMoveFailed?: boolean;
+      allHeads?: boolean;
+      consecutiveUse?: number;
+      defenseCurl?: boolean;
+      targetReady?: boolean;
+    };
     useZ?: boolean;
     useMax?: boolean | 'gmax';
     isCrit?: boolean;

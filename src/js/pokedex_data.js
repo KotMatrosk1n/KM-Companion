@@ -23,6 +23,11 @@
 			power = "Varies";
 			if (["Fissure", "Guillotine", "Horn Drill", "Sheer Cold"].indexOf(move.name) !== -1) power = "OHKO";
 			if (move.name === "Present") power = "40/80/120";
+			if (move.name === "Sonic Boom") power = "20 HP";
+			if (move.name === "Dragon Rage") power = "40 HP";
+			if (move.name === "Ruination") power = "Half HP";
+		} else if (move.name === "Population Bomb") {
+			accuracy += " per hit";
 		} else if (move.name === "Triple Axel" || move.name === "Triple Kick") {
 			power = [power, power * 2, power * 3].join("/");
 			accuracy += " per hit";

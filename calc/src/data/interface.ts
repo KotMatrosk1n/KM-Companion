@@ -104,6 +104,7 @@ export interface SelfOrSecondaryEffect {
 }
 
 export interface Move extends Data<MoveName> {
+  readonly swsh?: {id: number; effect: number; target: number; critStage: number};
   readonly kind: 'Move';
   readonly basePower: number;
   readonly type: TypeName;
