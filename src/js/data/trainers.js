@@ -71,7 +71,7 @@ var TRAINERDEX = [
 				"ability": "Swift Swim",
 				"nature": "Modest",
 				"moves": [
-					"Water Gun",
+					"Bubble",
 					"Struggle Bug",
 					"Quick Attack",
 					"Sticky Web"
@@ -147,7 +147,7 @@ var TRAINERDEX = [
 				"item": "Lum Berry",
 				"nature": "Careful",
 				"moves": [
-					"Gust",
+					"Wing Attack",
 					"Quick Attack",
 					"Growl",
 					"Roost"
@@ -224,7 +224,7 @@ var TRAINERDEX = [
 				"item": "Lum Berry",
 				"nature": "Careful",
 				"moves": [
-					"Gust",
+					"Wing Attack",
 					"Quick Attack",
 					"Growl",
 					"Roost"
@@ -301,7 +301,7 @@ var TRAINERDEX = [
 				"item": "Lum Berry",
 				"nature": "Careful",
 				"moves": [
-					"Gust",
+					"Wing Attack",
 					"Quick Attack",
 					"Growl",
 					"Roost"
@@ -357,7 +357,7 @@ var TRAINERDEX = [
 					"Bite",
 					"Howl",
 					"Quick Attack",
-					"Leer"
+					"Snarl"
 				],
 				"ivs": {
 					"hp": 31,
@@ -386,7 +386,7 @@ var TRAINERDEX = [
 					"Snarl",
 					"Quick Attack",
 					"Hone Claws",
-					"Tail Whip"
+					"Thief"
 				],
 				"ivs": {
 					"hp": 31,
@@ -437,7 +437,7 @@ var TRAINERDEX = [
 				"moves": [
 					"Ember",
 					"Snarl",
-					"Smog",
+					"Will-O-Wisp",
 					"Protect"
 				],
 				"ivs": {
@@ -514,7 +514,7 @@ var TRAINERDEX = [
 				"moves": [
 					"Shock Wave",
 					"Thunder Wave",
-					"Tackle",
+					"Volt Switch",
 					"Cotton Spore"
 				],
 				"ivs": {
@@ -660,7 +660,7 @@ var TRAINERDEX = [
 				"moves": [
 					"Shock Wave",
 					"Thunder Wave",
-					"Tackle",
+					"Volt Switch",
 					"Cotton Spore"
 				],
 				"ivs": {
@@ -806,7 +806,7 @@ var TRAINERDEX = [
 				"moves": [
 					"Shock Wave",
 					"Thunder Wave",
-					"Tackle",
+					"Volt Switch",
 					"Cotton Spore"
 				],
 				"ivs": {
@@ -904,7 +904,7 @@ var TRAINERDEX = [
 				"nature": "Naive",
 				"moves": [
 					"Ember",
-					"Mud-Slap",
+					"Mud Bomb",
 					"Flame Charge",
 					"Amnesia"
 				],
@@ -933,7 +933,7 @@ var TRAINERDEX = [
 				"item": "Oran Berry",
 				"nature": "Adamant",
 				"moves": [
-					"Arm Thrust",
+					"Force Palm",
 					"Fake Out",
 					"Knock Off",
 					"Low Sweep"
@@ -988,7 +988,7 @@ var TRAINERDEX = [
 				"moves": [
 					"Sunny Day",
 					"Magical Leaf",
-					"Gust",
+					"Air Slash",
 					"Helping Hand"
 				],
 				"ivs": {
@@ -1069,7 +1069,7 @@ var TRAINERDEX = [
 				"item": "Sharp Beak",
 				"nature": "Bold",
 				"moves": [
-					"Gust",
+					"Wing Attack",
 					"Quick Attack",
 					"Twister",
 					"Feather Dance"
@@ -1122,7 +1122,7 @@ var TRAINERDEX = [
 				"item": "Eviolite",
 				"nature": "Modest",
 				"moves": [
-					"Water Gun",
+					"Bubble",
 					"Struggle Bug",
 					"Quick Attack",
 					"Protect"
@@ -1230,7 +1230,7 @@ var TRAINERDEX = [
 				"moves": [
 					"Low Sweep",
 					"Brick Break",
-					"Fury Swipes",
+					"Karate Chop",
 					"Taunt"
 				],
 				"ivs": {
@@ -1510,7 +1510,7 @@ var TRAINERDEX = [
 				"nature": "Jolly",
 				"moves": [
 					"Air Cutter",
-					"Bug Bite",
+					"Silver Wind",
 					"U-turn",
 					"Tailwind"
 				],
@@ -1615,7 +1615,7 @@ var TRAINERDEX = [
 				"item": "Oran Berry",
 				"nature": "Adamant",
 				"moves": [
-					"Fairy Wind",
+					"Play Rough",
 					"Bite",
 					"Headbutt",
 					"Baby-Doll Eyes"
@@ -1694,7 +1694,7 @@ var TRAINERDEX = [
 					"Fake Out",
 					"Rain Dance",
 					"Giga Drain",
-					"Water Pulse"
+					"Scald"
 				],
 				"ivs": {
 					"hp": 31,
@@ -1768,8 +1768,8 @@ var TRAINERDEX = [
 				"nature": "Rash",
 				"moves": [
 					"Thunder Wave",
-					"Pin Missile",
-					"Quick Attack",
+					"Shadow Ball",
+					"Volt Switch",
 					"Thunderbolt"
 				],
 				"ivs": {
@@ -1820,7 +1820,7 @@ var TRAINERDEX = [
 				"item": "Miracle Seed",
 				"nature": "Careful",
 				"moves": [
-					"Razor Leaf",
+					"Trailblaze",
 					"Reflect",
 					"Poison Powder",
 					"Helping Hand"
@@ -1973,7 +1973,7 @@ var TRAINERDEX = [
 				"nature": "Sassy",
 				"moves": [
 					"Gyro Ball",
-					"Bullet Seed",
+					"Power Whip",
 					"Knock Off",
 					"Leech Seed"
 				],
@@ -2004,7 +2004,7 @@ var TRAINERDEX = [
 				"moves": [
 					"Sunny Day",
 					"Tailwind",
-					"Fake Tears",
+					"Encore",
 					"Energy Ball"
 				],
 				"ivs": {
@@ -2229,7 +2229,7 @@ var TRAINERDEX = [
 					"Icy Wind",
 					"Scald",
 					"Thunderbolt",
-					"Eerie Impulse"
+					"Electric Terrain"
 				],
 				"ivs": {
 					"hp": 31,
@@ -2327,7 +2327,7 @@ var TRAINERDEX = [
 				"moves": [
 					"Aurora Veil",
 					"Freeze-Dry",
-					"Ice Beam",
+					"Blizzard",
 					"Icy Wind"
 				],
 				"ivs": {
@@ -2425,7 +2425,7 @@ var TRAINERDEX = [
 				"nature": "Timid",
 				"moves": [
 					"Air Slash",
-					"Struggle Bug",
+					"Bug Buzz",
 					"Tailwind",
 					"U-turn"
 				],
@@ -2569,7 +2569,7 @@ var TRAINERDEX = [
 				"item": "Black Belt",
 				"nature": "Adamant",
 				"moves": [
-					"Detect",
+					"Mach Punch",
 					"Fake Out",
 					"Rapid Spin",
 					"Triple Kick"
@@ -2625,7 +2625,7 @@ var TRAINERDEX = [
 					"Fake Out",
 					"Torment",
 					"Snarl",
-					"Assurance"
+					"Knock Off"
 				],
 				"ivs": {
 					"hp": 31,
@@ -2669,7 +2669,7 @@ var TRAINERDEX = [
 				"nature": "Adamant",
 				"moves": [
 					"Toxic",
-					"Smokescreen",
+					"Taunt",
 					"Venoshock",
 					"Sucker Punch"
 				],
@@ -2746,8 +2746,8 @@ var TRAINERDEX = [
 				"moves": [
 					"Taunt",
 					"Rock Tomb",
-					"Razor Shell",
-					"Night Slash"
+					"Crabhammer",
+					"Knock Off"
 				],
 				"ivs": {
 					"hp": 31,
@@ -2938,7 +2938,7 @@ var TRAINERDEX = [
 				"moves": [
 					"Scald",
 					"Draining Kiss",
-					"Aqua Jet",
+					"Chilling Water",
 					"Encore"
 				],
 				"ivs": {
@@ -3082,7 +3082,7 @@ var TRAINERDEX = [
 				"item": "Eviolite",
 				"nature": "Adamant",
 				"moves": [
-					"Seed Bomb",
+					"Trailblaze",
 					"Stomping Tantrum",
 					"Leech Seed",
 					"Reflect"
@@ -3481,7 +3481,7 @@ var TRAINERDEX = [
 				"moves": [
 					"Flip Turn",
 					"Aqua Jet",
-					"Liquidation",
+					"Wave Crash",
 					"Crunch"
 				],
 				"ivs": {
@@ -3603,7 +3603,7 @@ var TRAINERDEX = [
 				"moves": [
 					"Surf",
 					"Ice Beam",
-					"Body Slam",
+					"Freeze-Dry",
 					"Yawn"
 				],
 				"ivs": {
@@ -3679,7 +3679,7 @@ var TRAINERDEX = [
 				"moves": [
 					"Hydro Pump",
 					"Ice Beam",
-					"Psychic",
+					"Energy Ball",
 					"Focus Energy"
 				],
 				"ivs": {
@@ -3903,7 +3903,7 @@ var TRAINERDEX = [
 				"moves": [
 					"Psyshock",
 					"Calm Mind",
-					"Drain Punch",
+					"Draining Kiss",
 					"Disable"
 				],
 				"ivs": {
@@ -4049,7 +4049,7 @@ var TRAINERDEX = [
 					"Bulldoze",
 					"Rock Tomb",
 					"Sucker Punch",
-					"Sand Tomb"
+					"Earthquake"
 				],
 				"ivs": {
 					"hp": 31,
@@ -4239,7 +4239,7 @@ var TRAINERDEX = [
 				"moves": [
 					"Flash Cannon",
 					"Volt Switch",
-					"Tri Attack",
+					"Thunderbolt",
 					"Thunder Wave"
 				],
 				"ivs": {
@@ -4315,7 +4315,7 @@ var TRAINERDEX = [
 				"moves": [
 					"Poison Jab",
 					"Glare",
-					"Night Slash",
+					"Knock Off",
 					"Protect"
 				],
 				"ivs": {
@@ -4385,7 +4385,7 @@ var TRAINERDEX = [
 					"Crunch",
 					"Taunt",
 					"Sucker Punch",
-					"Protect"
+					"Play Rough"
 				],
 				"ivs": {
 					"hp": 31,
@@ -4483,7 +4483,7 @@ var TRAINERDEX = [
 				"moves": [
 					"Strange Steam",
 					"Sludge Bomb",
-					"Smokescreen",
+					"Clear Smog",
 					"Will-O-Wisp"
 				],
 				"ivs": {
@@ -4557,7 +4557,7 @@ var TRAINERDEX = [
 				"item": "Silk Scarf",
 				"nature": "Adamant",
 				"moves": [
-					"Headbutt",
+					"Body Slam",
 					"Crunch",
 					"Baby-Doll Eyes",
 					"Stomping Tantrum"
@@ -4606,7 +4606,7 @@ var TRAINERDEX = [
 					"Tail Slap",
 					"Bullet Seed",
 					"Rock Blast",
-					"Encore"
+					"Tidy Up"
 				],
 				"ivs": {
 					"hp": 31,
@@ -4748,7 +4748,7 @@ var TRAINERDEX = [
 				"item": "Sharp Beak",
 				"nature": "Jolly",
 				"moves": [
-					"Drill Peck",
+					"Brave Bird",
 					"Quick Attack",
 					"Low Kick",
 					"Tailwind"
@@ -4772,7 +4772,7 @@ var TRAINERDEX = [
 				"nature": "Jolly",
 				"moves": [
 					"Dual Wingbeat",
-					"Crush Claw",
+					"Facade",
 					"Tailwind",
 					"Roost"
 				],
@@ -4849,7 +4849,7 @@ var TRAINERDEX = [
 				"moves": [
 					"Crunch",
 					"Seed Bomb",
-					"Parting Shot",
+					"U-turn",
 					"Aura Wheel"
 				],
 				"ivs": {
@@ -4947,7 +4947,7 @@ var TRAINERDEX = [
 				"item": "Shuca Berry",
 				"nature": "Modest",
 				"moves": [
-					"Ember",
+					"Incinerate",
 					"Clear Smog",
 					"Helping Hand",
 					"Protect"
@@ -4978,7 +4978,7 @@ var TRAINERDEX = [
 				"item": "Sitrus Berry",
 				"nature": "Impish",
 				"moves": [
-					"Ember",
+					"Fire Fang",
 					"Howl",
 					"Helping Hand",
 					"Protect"
@@ -5009,8 +5009,8 @@ var TRAINERDEX = [
 				"item": "Passho Berry",
 				"nature": "Modest",
 				"moves": [
-					"Ember",
-					"Mud-Slap",
+					"Incinerate",
+					"Mud Bomb",
 					"Amnesia",
 					"Protect"
 				],
@@ -5039,7 +5039,7 @@ var TRAINERDEX = [
 				"item": "Air Balloon",
 				"nature": "Bold",
 				"moves": [
-					"Rest",
+					"Yawn",
 					"Iron Defense",
 					"Body Press",
 					"Burning Jealousy"
@@ -5109,7 +5109,7 @@ var TRAINERDEX = [
 				"nature": "Timid",
 				"moves": [
 					"Toxic",
-					"Knock Off",
+					"Fake Out",
 					"Fire Blast",
 					"Sludge Bomb"
 				],
@@ -5236,7 +5236,7 @@ var TRAINERDEX = [
 					"Shadow Ball",
 					"Mystical Fire",
 					"Taunt",
-					"Hex"
+					"Will-O-Wisp"
 				],
 				"ivs": {
 					"hp": 31,
@@ -5358,7 +5358,7 @@ var TRAINERDEX = [
 					"Night Slash",
 					"Ice Shard",
 					"Low Kick",
-					"Hone Claws"
+					"Ice Spinner"
 				],
 				"ivs": {
 					"hp": 31,
@@ -5478,7 +5478,7 @@ var TRAINERDEX = [
 				"nature": "Timid",
 				"moves": [
 					"Psychic",
-					"Weather Ball",
+					"Alluring Voice",
 					"Morning Sun",
 					"Calm Mind"
 				],
@@ -5578,7 +5578,7 @@ var TRAINERDEX = [
 				"moves": [
 					"Sludge Bomb",
 					"Acid Spray",
-					"Venoshock",
+					"Chilling Water",
 					"Clear Smog"
 				],
 				"ivs": {
@@ -5624,7 +5624,7 @@ var TRAINERDEX = [
 				"moves": [
 					"Life Dew",
 					"Soft-Boiled",
-					"Solar Beam",
+					"Ice Beam",
 					"Thunder Wave"
 				],
 				"ivs": {
@@ -5769,7 +5769,7 @@ var TRAINERDEX = [
 				"moves": [
 					"Earthquake",
 					"Rock Slide",
-					"X-Scissor",
+					"Ice Spinner",
 					"Rapid Spin"
 				],
 				"ivs": {
@@ -5965,7 +5965,7 @@ var TRAINERDEX = [
 				"item": "Black Glasses",
 				"nature": "Naughty",
 				"moves": [
-					"Solar Blade",
+					"Leaf Blade",
 					"Sucker Punch",
 					"Heat Wave",
 					"Fake Out"
@@ -6133,7 +6133,7 @@ var TRAINERDEX = [
 				"item": "Never-Melt Ice",
 				"nature": "Adamant",
 				"moves": [
-					"Ice Punch",
+					"Ice Hammer",
 					"Drain Punch",
 					"Rock Tomb",
 					"Protect"
@@ -6187,7 +6187,7 @@ var TRAINERDEX = [
 				"item": "Wacan Berry",
 				"nature": "Bold",
 				"moves": [
-					"Attract",
+					"Tailwind",
 					"Roost",
 					"Surf",
 					"Air Slash"
@@ -6213,7 +6213,7 @@ var TRAINERDEX = [
 					"Ice Shard",
 					"Knock Off",
 					"Earthquake",
-					"Icicle Crash"
+					"Ice Spinner"
 				],
 				"ivs": {
 					"hp": 31,
@@ -6333,7 +6333,7 @@ var TRAINERDEX = [
 				"item": "Wacan Berry",
 				"nature": "Bold",
 				"moves": [
-					"Attract",
+					"Tailwind",
 					"Roost",
 					"Surf",
 					"Air Slash"
@@ -6449,7 +6449,7 @@ var TRAINERDEX = [
 				"nature": "Adamant",
 				"moves": [
 					"Seed Bomb",
-					"Stomping Tantrum",
+					"High Horsepower",
 					"Rock Slide",
 					"Leech Seed"
 				],
@@ -6479,7 +6479,7 @@ var TRAINERDEX = [
 				"item": "Wacan Berry",
 				"nature": "Bold",
 				"moves": [
-					"Attract",
+					"Tailwind",
 					"Roost",
 					"Surf",
 					"Air Slash"
@@ -6502,7 +6502,7 @@ var TRAINERDEX = [
 				"item": "Choice Specs",
 				"nature": "Modest",
 				"moves": [
-					"Hex",
+					"Overdrive",
 					"Sludge Bomb",
 					"Boomburst",
 					"Snarl"
@@ -6596,7 +6596,7 @@ var TRAINERDEX = [
 				"moves": [
 					"Flamethrower",
 					"Earth Power",
-					"Snarl",
+					"Infernal Parade",
 					"Will-O-Wisp"
 				],
 				"ivs": {
@@ -6672,7 +6672,7 @@ var TRAINERDEX = [
 				"moves": [
 					"Psycho Cut",
 					"Sacred Sword",
-					"Night Slash",
+					"Aqua Cutter",
 					"Leaf Blade"
 				],
 				"ivs": {
@@ -6769,7 +6769,7 @@ var TRAINERDEX = [
 				"item": "Sitrus Berry",
 				"nature": "Adamant",
 				"moves": [
-					"Ice Punch",
+					"Ice Hammer",
 					"Drain Punch",
 					"Thunder Punch",
 					"Mach Punch"
@@ -6939,7 +6939,7 @@ var TRAINERDEX = [
 				"moves": [
 					"Close Combat",
 					"Megahorn",
-					"Rock Slide",
+					"Stone Edge",
 					"Throat Chop"
 				],
 				"ivs": {
@@ -7014,7 +7014,7 @@ var TRAINERDEX = [
 				"nature": "Adamant",
 				"moves": [
 					"Drain Punch",
-					"Shadow Claw",
+					"Rage Fist",
 					"Bulk Up",
 					"Taunt"
 				],
@@ -7083,7 +7083,7 @@ var TRAINERDEX = [
 				"nature": "Adamant",
 				"moves": [
 					"Leaf Blade",
-					"Low Sweep",
+					"Triple Arrows",
 					"Shadow Sneak",
 					"U-turn"
 				],
@@ -7186,7 +7186,7 @@ var TRAINERDEX = [
 				"nature": "Adamant",
 				"moves": [
 					"Earthquake",
-					"Shadow Punch",
+					"Poltergeist",
 					"Drain Punch",
 					"Ice Punch"
 				],
@@ -7232,7 +7232,7 @@ var TRAINERDEX = [
 				"nature": "Timid",
 				"moves": [
 					"Flamethrower",
-					"Hex",
+					"Infernal Parade",
 					"Aura Sphere",
 					"Energy Ball"
 				],
@@ -7333,7 +7333,7 @@ var TRAINERDEX = [
 				"moves": [
 					"Power Whip",
 					"Anchor Shot",
-					"Shadow Claw",
+					"Poltergeist",
 					"Brick Break"
 				],
 				"ivs": {
@@ -7356,7 +7356,7 @@ var TRAINERDEX = [
 				"moves": [
 					"Flare Blitz",
 					"Shadow Bone",
-					"Bonemerang",
+					"Bone Club",
 					"Protect"
 				],
 				"ivs": {
@@ -7602,7 +7602,7 @@ var TRAINERDEX = [
 				"moves": [
 					"Liquidation",
 					"Aqua Jet",
-					"Poltergeist",
+					"Last Respects",
 					"Protect"
 				],
 				"ivs": {
@@ -7748,7 +7748,7 @@ var TRAINERDEX = [
 				"item": "Focus Sash",
 				"nature": "Timid",
 				"moves": [
-					"Psychic",
+					"Expanding Force",
 					"Dazzling Gleam",
 					"Energy Ball",
 					"Encore"
@@ -7871,7 +7871,7 @@ var TRAINERDEX = [
 				"item": "Sitrus Berry",
 				"nature": "Jolly",
 				"moves": [
-					"Seed Bomb",
+					"Power Whip",
 					"Shadow Sneak",
 					"Will-O-Wisp",
 					"Trick-or-Treat"
@@ -7951,7 +7951,7 @@ var TRAINERDEX = [
 					"Fake Out",
 					"Leaf Blade",
 					"Knock Off",
-					"Snarl"
+					"Tailwind"
 				],
 				"ivs": {
 					"hp": 31,
@@ -7994,7 +7994,7 @@ var TRAINERDEX = [
 				"item": "Wise Glasses",
 				"nature": "Quiet",
 				"moves": [
-					"Psychic",
+					"Psychic Noise",
 					"Dazzling Gleam",
 					"Mystical Fire",
 					"Life Dew"
@@ -8142,7 +8142,7 @@ var TRAINERDEX = [
 				"moves": [
 					"Expanding Force",
 					"Hyper Voice",
-					"Shadow Ball",
+					"Twin Beam",
 					"Nasty Plot"
 				],
 				"ivs": {
@@ -8163,7 +8163,7 @@ var TRAINERDEX = [
 				"item": "Colbur Berry",
 				"nature": "Modest",
 				"moves": [
-					"Psychic",
+					"Psychic Noise",
 					"Fake Tears",
 					"Thunderbolt",
 					"Rest"
@@ -8237,12 +8237,12 @@ var TRAINERDEX = [
 				"gender": "M",
 				"level": 43,
 				"ability": "Sap Sipper",
-				"item": "Assault Vest",
+				"item": "Sitrus Berry",
 				"nature": "Quiet",
 				"moves": [
 					"Draco Meteor",
 					"Flash Cannon",
-					"Muddy Water",
+					"Shelter",
 					"Body Press"
 				],
 				"ivs": {
@@ -8388,7 +8388,7 @@ var TRAINERDEX = [
 				"nature": "Timid",
 				"moves": [
 					"Moonblast",
-					"Struggle Bug",
+					"Bug Buzz",
 					"Sticky Web",
 					"Pollen Puff"
 				],
@@ -8514,7 +8514,7 @@ var TRAINERDEX = [
 					"Hyper Voice",
 					"Moonblast",
 					"Aqua Jet",
-					"Sing"
+					"Ice Beam"
 				],
 				"ivs": {
 					"hp": 31,
@@ -8592,7 +8592,7 @@ var TRAINERDEX = [
 					"Play Rough",
 					"Shadow Claw",
 					"Shadow Sneak",
-					"Hone Claws"
+					"Swords Dance"
 				],
 				"ivs": {
 					"hp": 31,
@@ -8690,7 +8690,7 @@ var TRAINERDEX = [
 				"nature": "Quiet",
 				"moves": [
 					"Trick Room",
-					"Moonblast",
+					"Springtide Storm",
 					"Earth Power",
 					"Iron Defense"
 				],
@@ -8863,7 +8863,7 @@ var TRAINERDEX = [
 				"nature": "Modest",
 				"moves": [
 					"Hydro Pump",
-					"Dragon Pulse",
+					"Draco Meteor",
 					"Hurricane",
 					"Flash Cannon"
 				],
@@ -9058,7 +9058,7 @@ var TRAINERDEX = [
 					"Seed Bomb",
 					"Earthquake",
 					"Synthesis",
-					"Rock Slide"
+					"Stone Edge"
 				],
 				"ivs": {
 					"hp": 31,
@@ -9203,7 +9203,7 @@ var TRAINERDEX = [
 				"nature": "Modest",
 				"moves": [
 					"Flamethrower",
-					"Shadow Ball",
+					"Infernal Parade",
 					"Scorching Sands",
 					"Will-O-Wisp"
 				],
@@ -9233,7 +9233,7 @@ var TRAINERDEX = [
 				"item": "Toxic Orb",
 				"nature": "Jolly",
 				"moves": [
-					"Slash",
+					"Facade",
 					"Quick Attack",
 					"Knock Off",
 					"Protect"
@@ -9472,7 +9472,7 @@ var TRAINERDEX = [
 				"nature": "Adamant",
 				"moves": [
 					"Flare Blitz",
-					"Rock Slide",
+					"Head Smash",
 					"Close Combat",
 					"Extreme Speed"
 				],
@@ -9617,7 +9617,7 @@ var TRAINERDEX = [
 				"item": "Life Orb",
 				"nature": "Modest",
 				"moves": [
-					"Psychic",
+					"Psychic Noise",
 					"Focus Blast",
 					"Shadow Ball",
 					"Recover"
@@ -9740,7 +9740,7 @@ var TRAINERDEX = [
 				"item": "Sharp Beak",
 				"nature": "Jolly",
 				"moves": [
-					"Acrobatics",
+					"Dual Wingbeat",
 					"Rock Slide",
 					"Dragon Claw",
 					"U-turn"
@@ -9909,7 +9909,7 @@ var TRAINERDEX = [
 				"item": "Sitrus Berry",
 				"nature": "Modest",
 				"moves": [
-					"Psychic",
+					"Psychic Noise",
 					"Power Gem",
 					"Thunder Wave",
 					"Snarl"
@@ -10010,7 +10010,7 @@ var TRAINERDEX = [
 				"nature": "Jolly",
 				"moves": [
 					"Leaf Blade",
-					"X-Scissor",
+					"Lunge",
 					"Helping Hand",
 					"Protect"
 				],
@@ -10055,7 +10055,7 @@ var TRAINERDEX = [
 				"item": "Mental Herb",
 				"nature": "Sassy",
 				"moves": [
-					"Psychic",
+					"Expanding Force",
 					"Instruct",
 					"Foul Play",
 					"Trick Room"
@@ -10109,7 +10109,7 @@ var TRAINERDEX = [
 				"item": "Expert Belt",
 				"nature": "Jolly",
 				"moves": [
-					"Thunder Punch",
+					"Supercell Slam",
 					"Ice Punch",
 					"Cross Chop",
 					"High Horsepower"
@@ -10202,7 +10202,7 @@ var TRAINERDEX = [
 				"nature": "Adamant",
 				"moves": [
 					"Iron Head",
-					"Knock Off",
+					"Kowtow Cleave",
 					"Sucker Punch",
 					"Low Kick"
 				],
@@ -10371,7 +10371,7 @@ var TRAINERDEX = [
 				"nature": "Adamant",
 				"moves": [
 					"Electric Terrain",
-					"Thunder Punch",
+					"Supercell Slam",
 					"Rock Slide",
 					"Earthquake"
 				],
@@ -10519,7 +10519,7 @@ var TRAINERDEX = [
 					"Rock Slide",
 					"Zen Headbutt",
 					"Brick Break",
-					"Rock Tomb"
+					"Earthquake"
 				],
 				"ivs": {
 					"hp": 31,
@@ -10642,7 +10642,7 @@ var TRAINERDEX = [
 					"Heavy Slam",
 					"Rock Slide",
 					"Body Press",
-					"Metal Sound"
+					"Iron Defense"
 				],
 				"ivs": {
 					"hp": 31,
@@ -10740,7 +10740,7 @@ var TRAINERDEX = [
 				"nature": "Adamant",
 				"moves": [
 					"Waterfall",
-					"Rock Slide",
+					"Head Smash",
 					"Yawn",
 					"Protect"
 				],
@@ -10786,7 +10786,7 @@ var TRAINERDEX = [
 				"nature": "Adamant",
 				"moves": [
 					"Rock Slide",
-					"Thunder Punch",
+					"Supercell Slam",
 					"Bulldoze",
 					"Protect"
 				],
@@ -10840,7 +10840,7 @@ var TRAINERDEX = [
 				"nature": "Quiet",
 				"moves": [
 					"Substitute",
-					"Focus Blast",
+					"Earth Power",
 					"Dark Pulse",
 					"Flamethrower"
 				],
@@ -10931,7 +10931,7 @@ var TRAINERDEX = [
 				"item": "Sitrus Berry",
 				"nature": "Jolly",
 				"moves": [
-					"Rock Slide",
+					"Mighty Cleave",
 					"Psychic Fangs",
 					"Close Combat",
 					"Quick Guard"
@@ -11228,7 +11228,7 @@ var TRAINERDEX = [
 				"nature": "Adamant",
 				"moves": [
 					"Earthquake",
-					"Icicle Crash",
+					"Ice Spinner",
 					"Ice Shard",
 					"Knock Off"
 				],
@@ -11451,7 +11451,7 @@ var TRAINERDEX = [
 				"nature": "Jolly",
 				"moves": [
 					"Icicle Crash",
-					"Crunch",
+					"Ruination",
 					"Sacred Sword",
 					"Ice Shard"
 				],
@@ -11496,7 +11496,7 @@ var TRAINERDEX = [
 				"item": "Choice Band",
 				"nature": "Adamant",
 				"moves": [
-					"Ice Punch",
+					"Ice Hammer",
 					"Close Combat",
 					"Thunder Punch",
 					"Mach Punch"
@@ -11985,7 +11985,7 @@ var TRAINERDEX = [
 				"nature": "Adamant",
 				"moves": [
 					"Wood Hammer",
-					"High Horsepower",
+					"Headlong Rush",
 					"Stone Edge",
 					"Synthesis"
 				],
@@ -12132,7 +12132,7 @@ var TRAINERDEX = [
 				"nature": "Modest",
 				"moves": [
 					"Fire Blast",
-					"Hex",
+					"Infernal Parade",
 					"Will-O-Wisp",
 					"Earth Power"
 				],
@@ -12186,7 +12186,7 @@ var TRAINERDEX = [
 				"nature": "Jolly",
 				"moves": [
 					"Razor Shell",
-					"Night Slash",
+					"Ceaseless Edge",
 					"Aqua Jet",
 					"Taunt"
 				],
@@ -12277,7 +12277,7 @@ var TRAINERDEX = [
 				"item": "Mystic Water",
 				"nature": "Modest",
 				"moves": [
-					"Surf",
+					"Water Spout",
 					"Dark Pulse",
 					"Ice Beam",
 					"Rapid Spin"
@@ -12333,7 +12333,7 @@ var TRAINERDEX = [
 				"moves": [
 					"Close Combat",
 					"Triple Axel",
-					"Rapid Spin",
+					"Upper Hand",
 					"Sucker Punch"
 				],
 				"ivs": {
@@ -12523,7 +12523,7 @@ var TRAINERDEX = [
 				"item": "Black Sludge",
 				"nature": "Adamant",
 				"moves": [
-					"Poison Jab",
+					"Barb Barrage",
 					"Liquidation",
 					"Crunch",
 					"Toxic Spikes"
@@ -12548,7 +12548,7 @@ var TRAINERDEX = [
 				"moves": [
 					"Brave Bird",
 					"Sucker Punch",
-					"Snarl",
+					"Pursuit",
 					"Roost"
 				],
 				"ivs": {
@@ -12600,7 +12600,7 @@ var TRAINERDEX = [
 				"item": "Black Sludge",
 				"nature": "Jolly",
 				"moves": [
-					"Poison Jab",
+					"Barb Barrage",
 					"Liquidation",
 					"Toxic Spikes",
 					"Taunt"
@@ -12693,7 +12693,7 @@ var TRAINERDEX = [
 				"nature": "Modest",
 				"moves": [
 					"Freeze-Dry",
-					"Hydro Pump",
+					"Whirlpool",
 					"Ice Shard",
 					"Perish Song"
 				],
@@ -12747,7 +12747,7 @@ var TRAINERDEX = [
 				"nature": "Jolly",
 				"moves": [
 					"Close Combat",
-					"High Jump Kick",
+					"Acrobatics",
 					"Blaze Kick",
 					"Stone Edge"
 				],
@@ -12818,7 +12818,7 @@ var TRAINERDEX = [
 					"Psycho Cut",
 					"Sacred Sword",
 					"Night Slash",
-					"Leaf Blade"
+					"Aqua Cutter"
 				],
 				"ivs": {
 					"hp": 31,
@@ -12839,7 +12839,7 @@ var TRAINERDEX = [
 				"nature": "Jolly",
 				"moves": [
 					"Close Combat",
-					"Shadow Claw",
+					"Rage Fist",
 					"U-turn",
 					"Rock Slide"
 				],
@@ -13007,7 +13007,7 @@ var TRAINERDEX = [
 				"item": "Mystic Water",
 				"nature": "Adamant",
 				"moves": [
-					"Razor Shell",
+					"Wave Crash",
 					"Aqua Jet",
 					"Megahorn",
 					"Taunt"
@@ -13064,7 +13064,7 @@ var TRAINERDEX = [
 					"Liquidation",
 					"Psycho Cut",
 					"Flip Turn",
-					"Protect"
+					"Ice Spinner"
 				],
 				"ivs": {
 					"hp": 31,
@@ -13231,7 +13231,7 @@ var TRAINERDEX = [
 				"nature": "Adamant",
 				"moves": [
 					"Leaf Blade",
-					"Low Sweep",
+					"Triple Arrows",
 					"Shadow Sneak",
 					"Roost"
 				],
@@ -13256,7 +13256,7 @@ var TRAINERDEX = [
 					"Aura Sphere",
 					"Flash Cannon",
 					"Vacuum Wave",
-					"Protect"
+					"Nasty Plot"
 				],
 				"ivs": {
 					"hp": 31,
@@ -13422,7 +13422,7 @@ var TRAINERDEX = [
 				"item": "Leftovers",
 				"nature": "Bold",
 				"moves": [
-					"Blizzard",
+					"Freeze-Dry",
 					"Surf",
 					"Encore",
 					"Aqua Ring"
@@ -13479,7 +13479,7 @@ var TRAINERDEX = [
 					"Thunderbolt",
 					"Volt Switch",
 					"Snarl",
-					"Quick Attack"
+					"Electroweb"
 				],
 				"ivs": {
 					"hp": 31,
@@ -13545,7 +13545,7 @@ var TRAINERDEX = [
 				"item": "Wise Glasses",
 				"nature": "Timid",
 				"moves": [
-					"Hurricane",
+					"Tailwind",
 					"Hyper Voice",
 					"Dragon Pulse",
 					"Taunt"
@@ -13622,7 +13622,7 @@ var TRAINERDEX = [
 				"item": "Silk Scarf",
 				"nature": "Adamant",
 				"moves": [
-					"Facade",
+					"Double-Edge",
 					"Crunch",
 					"Baby-Doll Eyes",
 					"Thunder Fang"
@@ -13737,7 +13737,7 @@ var TRAINERDEX = [
 				"item": "Hard Stone",
 				"nature": "Jolly",
 				"moves": [
-					"Rock Slide",
+					"Head Smash",
 					"Flare Blitz",
 					"Crunch",
 					"Extreme Speed"
@@ -13791,7 +13791,7 @@ var TRAINERDEX = [
 				"item": "Poison Barb",
 				"nature": "Jolly",
 				"moves": [
-					"Poison Jab",
+					"Barb Barrage",
 					"Crunch",
 					"Aqua Jet",
 					"Toxic Spikes"
@@ -13863,7 +13863,7 @@ var TRAINERDEX = [
 					"Swords Dance",
 					"Iron Head",
 					"Sucker Punch",
-					"Knock Off"
+					"Kowtow Cleave"
 				],
 				"ivs": {
 					"hp": 31,
@@ -13937,7 +13937,7 @@ var TRAINERDEX = [
 				"item": "Focus Sash",
 				"nature": "Adamant",
 				"moves": [
-					"Spikes",
+					"Ceaseless Edge",
 					"Razor Shell",
 					"Knock Off",
 					"Aqua Jet"
@@ -13963,7 +13963,7 @@ var TRAINERDEX = [
 					"Seed Bomb",
 					"Sucker Punch",
 					"Knock Off",
-					"Spikes"
+					"Swords Dance"
 				],
 				"ivs": {
 					"hp": 31,
@@ -14107,7 +14107,7 @@ var TRAINERDEX = [
 				"nature": "Jolly",
 				"moves": [
 					"Earthquake",
-					"Crunch",
+					"Knock Off",
 					"Rock Slide",
 					"Taunt"
 				],
@@ -14232,7 +14232,7 @@ var TRAINERDEX = [
 					"Drain Punch",
 					"Crunch",
 					"Snarl",
-					"Protect"
+					"Bulk Up"
 				],
 				"ivs": {
 					"hp": 31,
@@ -14447,7 +14447,7 @@ var TRAINERDEX = [
 					"Swords Dance",
 					"Iron Head",
 					"Sucker Punch",
-					"Knock Off"
+					"Kowtow Cleave"
 				],
 				"ivs": {
 					"hp": 31,
@@ -14467,7 +14467,7 @@ var TRAINERDEX = [
 				"item": "Black Sludge",
 				"nature": "Jolly",
 				"moves": [
-					"Poison Jab",
+					"Barb Barrage",
 					"Crunch",
 					"Aqua Jet",
 					"Taunt"
@@ -14524,7 +14524,7 @@ var TRAINERDEX = [
 					"Dark Pulse",
 					"Flamethrower",
 					"Taunt",
-					"Protect"
+					"U-turn"
 				],
 				"ivs": {
 					"hp": 31,
@@ -14567,7 +14567,7 @@ var TRAINERDEX = [
 				"item": "Life Orb",
 				"nature": "Adamant",
 				"moves": [
-					"Swords Dance",
+					"Kowtow Cleave",
 					"Iron Head",
 					"Sucker Punch",
 					"Protect"
@@ -14714,7 +14714,7 @@ var TRAINERDEX = [
 				"nature": "Calm",
 				"moves": [
 					"Giga Drain",
-					"Knock Off",
+					"Ruination",
 					"Leech Seed",
 					"Protect"
 				],
@@ -14956,10 +14956,10 @@ var TRAINERDEX = [
 				"gender": "F",
 				"level": 57,
 				"ability": "Shell Armor",
-				"item": "Assault Vest",
+				"item": "Leftovers",
 				"nature": "Quiet",
 				"moves": [
-					"Draco Meteor",
+					"Shelter",
 					"Flash Cannon",
 					"Muddy Water",
 					"Body Press"
@@ -15007,7 +15007,7 @@ var TRAINERDEX = [
 				"moves": [
 					"Helping Hand",
 					"Moonblast",
-					"Heal Bell",
+					"Dragon Cheer",
 					"Roost"
 				],
 				"ivs": {
@@ -15085,7 +15085,7 @@ var TRAINERDEX = [
 					"Tailwind",
 					"High Horsepower",
 					"Breaking Swipe",
-					"U-turn"
+					"Dragon Cheer"
 				],
 				"ivs": {
 					"hp": 31,
@@ -15129,7 +15129,7 @@ var TRAINERDEX = [
 				"nature": "Adamant",
 				"moves": [
 					"Icicle Crash",
-					"Dragon Claw",
+					"Glaive Rush",
 					"High Horsepower",
 					"Protect"
 				],
@@ -15274,9 +15274,9 @@ var TRAINERDEX = [
 				"item": "Shuca Berry",
 				"nature": "Modest",
 				"moves": [
-					"Dragon Pulse",
+					"Shelter",
 					"Flash Cannon",
-					"Muddy Water",
+					"Body Press",
 					"Protect"
 				],
 				"ivs": {
@@ -15300,7 +15300,7 @@ var TRAINERDEX = [
 					"Dragon Darts",
 					"Phantom Force",
 					"Will-O-Wisp",
-					"Ally Switch"
+					"Rain Dance"
 				],
 				"ivs": {
 					"hp": 31,
@@ -15346,7 +15346,7 @@ var TRAINERDEX = [
 					"Draco Meteor",
 					"Flash Cannon",
 					"Body Press",
-					"Meteor Beam"
+					"Electro Shot"
 				],
 				"ivs": {
 					"hp": 31,
@@ -15444,7 +15444,7 @@ var TRAINERDEX = [
 				"nature": "Timid",
 				"moves": [
 					"Psycho Shift",
-					"Psychic",
+					"Psychic Noise",
 					"Air Slash",
 					"Roost"
 				],
@@ -15586,7 +15586,7 @@ var TRAINERDEX = [
 				"item": "Glalitite",
 				"nature": "Jolly",
 				"moves": [
-					"Body Slam",
+					"Double-Edge",
 					"Ice Shard",
 					"Crunch",
 					"Spikes"
@@ -15732,7 +15732,7 @@ var TRAINERDEX = [
 				"item": "Toxic Orb",
 				"nature": "Jolly",
 				"moves": [
-					"Slash",
+					"Facade",
 					"Quick Attack",
 					"Knock Off",
 					"Protect"
@@ -15835,7 +15835,7 @@ var TRAINERDEX = [
 					"Belly Drum",
 					"Aqua Jet",
 					"Play Rough",
-					"Knock Off"
+					"Ice Spinner"
 				],
 				"ivs": {
 					"hp": 31,
@@ -16001,7 +16001,7 @@ var TRAINERDEX = [
 				"item": "Black Sludge",
 				"nature": "Adamant",
 				"moves": [
-					"Poison Jab",
+					"Barb Barrage",
 					"Crunch",
 					"Aqua Jet",
 					"Toxic Spikes"
@@ -16050,7 +16050,7 @@ var TRAINERDEX = [
 					"Trick Room",
 					"Future Sight",
 					"Scald",
-					"Slack Off"
+					"Chilly Reception"
 				],
 				"ivs": {
 					"hp": 31,
@@ -16073,7 +16073,7 @@ var TRAINERDEX = [
 					"Shadow Bone",
 					"Flare Blitz",
 					"Bonemerang",
-					"Swords Dance"
+					"Bone Club"
 				],
 				"ivs": {
 					"hp": 31,
@@ -16150,7 +16150,7 @@ var TRAINERDEX = [
 					"Sleep Powder",
 					"Leaf Storm",
 					"Sludge Bomb",
-					"Weather Ball"
+					"Focus Blast"
 				],
 				"ivs": {
 					"hp": 31,
@@ -16194,7 +16194,7 @@ var TRAINERDEX = [
 				"nature": "Adamant",
 				"moves": [
 					"Facade",
-					"High Horsepower",
+					"Headlong Rush",
 					"Crunch",
 					"Protect"
 				],
@@ -16340,7 +16340,7 @@ var TRAINERDEX = [
 				"nature": "Jolly",
 				"moves": [
 					"Drain Punch",
-					"Shadow Claw",
+					"Rage Fist",
 					"Bulk Up",
 					"Taunt"
 				],
@@ -16417,7 +16417,7 @@ var TRAINERDEX = [
 				"nature": "Timid",
 				"moves": [
 					"Heat Wave",
-					"Solar Beam",
+					"Energy Ball",
 					"Helping Hand",
 					"Will-O-Wisp"
 				],
@@ -16511,7 +16511,7 @@ var TRAINERDEX = [
 					"Thunder",
 					"Draco Meteor",
 					"Weather Ball",
-					"Volt Switch"
+					"Thunderclap"
 				],
 				"ivs": {
 					"hp": 31,
@@ -16563,7 +16563,7 @@ var TRAINERDEX = [
 				"nature": "Jolly",
 				"moves": [
 					"Knock Off",
-					"Shadow Claw",
+					"Close Combat",
 					"Sucker Punch",
 					"Swords Dance"
 				],
@@ -16712,7 +16712,7 @@ var TRAINERDEX = [
 				"item": "Life Orb",
 				"nature": "Timid",
 				"moves": [
-					"Thunderbolt",
+					"Wildbolt Storm",
 					"Volt Switch",
 					"Grass Knot",
 					"Focus Blast"
@@ -16783,7 +16783,7 @@ var TRAINERDEX = [
 				"moves": [
 					"Spikes",
 					"Iron Head",
-					"Drill Peck",
+					"Brave Bird",
 					"Body Press"
 				],
 				"ivs": {
@@ -16861,7 +16861,7 @@ var TRAINERDEX = [
 				"moves": [
 					"Meteor Mash",
 					"Zen Headbutt",
-					"Earthquake",
+					"High Horsepower",
 					"Bullet Punch"
 				],
 				"ivs": {
@@ -16952,7 +16952,7 @@ var TRAINERDEX = [
 				"nature": "Adamant",
 				"moves": [
 					"Wood Hammer",
-					"High Horsepower",
+					"Headlong Rush",
 					"Stone Edge",
 					"Synthesis"
 				],
@@ -17006,7 +17006,7 @@ var TRAINERDEX = [
 				"item": "Assault Vest",
 				"nature": "Modest",
 				"moves": [
-					"Thunderbolt",
+					"Thunderclap",
 					"Draco Meteor",
 					"Flamethrower",
 					"Volt Switch"
@@ -17077,7 +17077,7 @@ var TRAINERDEX = [
 				"moves": [
 					"Stealth Rock",
 					"Heavy Slam",
-					"Rock Tomb",
+					"Iron Defense",
 					"Body Press"
 				],
 				"ivs": {
@@ -17099,7 +17099,7 @@ var TRAINERDEX = [
 				"nature": "Modest",
 				"moves": [
 					"Overheat",
-					"Shadow Ball",
+					"Infernal Parade",
 					"Focus Blast",
 					"Will-O-Wisp"
 				],
@@ -17199,7 +17199,7 @@ var TRAINERDEX = [
 				"nature": "Brave",
 				"moves": [
 					"Facade",
-					"High Horsepower",
+					"Headlong Rush",
 					"Crunch",
 					"Protect"
 				],
@@ -17346,7 +17346,7 @@ var TRAINERDEX = [
 				"moves": [
 					"Flamethrower",
 					"Scorching Sands",
-					"Thunder Punch",
+					"Thunderbolt",
 					"Clear Smog"
 				],
 				"ivs": {
@@ -17368,7 +17368,7 @@ var TRAINERDEX = [
 				"nature": "Calm",
 				"moves": [
 					"Sludge Bomb",
-					"Psychic",
+					"Chilly Reception",
 					"Scald",
 					"Eerie Spell"
 				],
@@ -17424,7 +17424,7 @@ var TRAINERDEX = [
 					"Sticky Web",
 					"Reflect",
 					"Thunderbolt",
-					"Bug Buzz"
+					"Light Screen"
 				],
 				"ivs": {
 					"hp": 31,
@@ -17444,7 +17444,7 @@ var TRAINERDEX = [
 				"item": "Life Orb",
 				"nature": "Timid",
 				"moves": [
-					"Flash Cannon",
+					"Make It Rain",
 					"Shadow Ball",
 					"Recover",
 					"Nasty Plot"
@@ -17679,7 +17679,7 @@ var TRAINERDEX = [
 				"item": "Silk Scarf",
 				"nature": "Jolly",
 				"moves": [
-					"Body Slam",
+					"Giga Impact",
 					"Drain Punch",
 					"Knock Off",
 					"Taunt"
@@ -17759,7 +17759,7 @@ var TRAINERDEX = [
 				"moves": [
 					"Fake Out",
 					"Drain Punch",
-					"Thunder Punch",
+					"Supercell Slam",
 					"Protect"
 				],
 				"ivs": {
@@ -17780,7 +17780,7 @@ var TRAINERDEX = [
 				"item": "Expert Belt",
 				"nature": "Adamant",
 				"moves": [
-					"Wild Charge",
+					"Supercell Slam",
 					"Ice Punch",
 					"Cross Chop",
 					"High Horsepower"
@@ -17929,7 +17929,7 @@ var TRAINERDEX = [
 				"moves": [
 					"Stone Edge",
 					"Dual Wingbeat",
-					"Crunch",
+					"Tailwind",
 					"U-turn"
 				],
 				"ivs": {
@@ -18076,7 +18076,7 @@ var TRAINERDEX = [
 				"moves": [
 					"Psychic",
 					"Air Slash",
-					"Light Screen",
+					"Tailwind",
 					"Protect"
 				],
 				"ivs": {
@@ -18323,7 +18323,7 @@ var TRAINERDEX = [
 				"item": "Leftovers",
 				"nature": "Modest",
 				"moves": [
-					"Hyper Beam",
+					"Hyper Voice",
 					"Mystical Fire",
 					"Snarl",
 					"Substitute"
@@ -18395,7 +18395,7 @@ var TRAINERDEX = [
 					"Hyper Voice",
 					"Psyshock",
 					"Mystical Fire",
-					"Protect"
+					"Calm Mind"
 				],
 				"ivs": {
 					"hp": 31,
@@ -18518,7 +18518,7 @@ var TRAINERDEX = [
 				"item": "Swampertite",
 				"nature": "Adamant",
 				"moves": [
-					"Liquidation",
+					"Wave Crash",
 					"High Horsepower",
 					"Ice Punch",
 					"Protect"
@@ -18599,7 +18599,7 @@ var TRAINERDEX = [
 				"nature": "Adamant",
 				"moves": [
 					"Drain Punch",
-					"Shadow Claw",
+					"Rage Fist",
 					"Ice Punch",
 					"Protect"
 				],
@@ -18693,7 +18693,7 @@ var TRAINERDEX = [
 					"Fake Out",
 					"Fire Punch",
 					"Mach Punch",
-					"U-turn"
+					"Close Combat"
 				],
 				"ivs": {
 					"hp": 31,
@@ -18748,7 +18748,7 @@ var TRAINERDEX = [
 				"item": "Air Balloon",
 				"nature": "Timid",
 				"moves": [
-					"Flash Cannon",
+					"Make It Rain",
 					"Shadow Ball",
 					"Icy Wind",
 					"Protect"
@@ -18843,7 +18843,7 @@ var TRAINERDEX = [
 					"Dazzling Gleam",
 					"Shadow Ball",
 					"Mystical Fire",
-					"Moonblast"
+					"Psychic Noise"
 				],
 				"ivs": {
 					"hp": 31,
@@ -18897,7 +18897,7 @@ var TRAINERDEX = [
 				"nature": "Adamant",
 				"moves": [
 					"Icicle Crash",
-					"Dragon Claw",
+					"Glaive Rush",
 					"High Horsepower",
 					"Protect"
 				],
@@ -18942,7 +18942,7 @@ var TRAINERDEX = [
 					"Flash Cannon",
 					"Draco Meteor",
 					"Body Press",
-					"Thunderbolt"
+					"Electro Shot"
 				],
 				"ivs": {
 					"hp": 31,
@@ -18986,7 +18986,7 @@ var TRAINERDEX = [
 				"nature": "Adamant",
 				"moves": [
 					"Poltergeist",
-					"Dragon Claw",
+					"Rain Dance",
 					"Tailwind",
 					"Protect"
 				],
@@ -19091,7 +19091,7 @@ var TRAINERDEX = [
 					"Meteor Mash",
 					"Zen Headbutt",
 					"Bullet Punch",
-					"Protect"
+					"Ice Punch"
 				],
 				"ivs": {
 					"hp": 31,
@@ -19215,13 +19215,13 @@ var TRAINERDEX = [
 				"gender": "N",
 				"level": 85,
 				"ability": "Protosynthesis",
-				"item": "Choice Scarf",
+				"item": "Lum Berry",
 				"nature": "Jolly",
 				"moves": [
 					"Flare Blitz",
 					"Dragon Claw",
-					"Earthquake",
-					"Crunch"
+					"Dragon Dance",
+					"Burning Bulwark"
 				],
 				"ivs": {
 					"hp": 31,
@@ -19267,7 +19267,7 @@ var TRAINERDEX = [
 					"Steam Eruption",
 					"Flamethrower",
 					"Earth Power",
-					"Solar Beam"
+					"Sludge Bomb"
 				],
 				"ivs": {
 					"hp": 31,
@@ -19288,7 +19288,7 @@ var TRAINERDEX = [
 				"nature": "Timid",
 				"moves": [
 					"Flamethrower",
-					"Shadow Ball",
+					"Infernal Parade",
 					"Scorching Sands",
 					"Solar Beam"
 				],
@@ -19365,13 +19365,13 @@ var TRAINERDEX = [
 				"gender": "N",
 				"level": 85,
 				"ability": "Protosynthesis",
-				"item": "Choice Scarf",
+				"item": "Lum Berry",
 				"nature": "Jolly",
 				"moves": [
 					"Flare Blitz",
 					"Dragon Claw",
-					"Earthquake",
-					"Crunch"
+					"Dragon Dance",
+					"Burning Bulwark"
 				],
 				"ivs": {
 					"hp": 31,
@@ -19417,7 +19417,7 @@ var TRAINERDEX = [
 					"Steam Eruption",
 					"Flamethrower",
 					"Earth Power",
-					"Solar Beam"
+					"Sludge Bomb"
 				],
 				"ivs": {
 					"hp": 31,
@@ -19515,13 +19515,13 @@ var TRAINERDEX = [
 				"gender": "N",
 				"level": 85,
 				"ability": "Protosynthesis",
-				"item": "Choice Scarf",
+				"item": "Lum Berry",
 				"nature": "Jolly",
 				"moves": [
 					"Flare Blitz",
 					"Dragon Claw",
-					"Earthquake",
-					"Crunch"
+					"Dragon Dance",
+					"Burning Bulwark"
 				],
 				"ivs": {
 					"hp": 31,
@@ -19567,7 +19567,7 @@ var TRAINERDEX = [
 					"Steam Eruption",
 					"Flamethrower",
 					"Earth Power",
-					"Solar Beam"
+					"Sludge Bomb"
 				],
 				"ivs": {
 					"hp": 31,
@@ -19588,7 +19588,7 @@ var TRAINERDEX = [
 				"nature": "Adamant",
 				"moves": [
 					"Wood Hammer",
-					"High Horsepower",
+					"Headlong Rush",
 					"Stone Edge",
 					"Synthesis"
 				],
@@ -19668,7 +19668,7 @@ var TRAINERDEX = [
 				"item": "Life Orb",
 				"nature": "Timid",
 				"moves": [
-					"Thunderbolt",
+					"Wildbolt Storm",
 					"Volt Switch",
 					"Grass Knot",
 					"Focus Blast"
@@ -19907,7 +19907,7 @@ var TRAINERDEX = [
 				"nature": "Adamant",
 				"moves": [
 					"Wood Hammer",
-					"High Horsepower",
+					"Headlong Rush",
 					"Stone Edge",
 					"Synthesis"
 				],
@@ -19960,7 +19960,7 @@ var TRAINERDEX = [
 				"item": "Assault Vest",
 				"nature": "Modest",
 				"moves": [
-					"Thunderbolt",
+					"Thunderclap",
 					"Draco Meteor",
 					"Flamethrower",
 					"Volt Switch"
@@ -20053,7 +20053,7 @@ var TRAINERDEX = [
 				"nature": "Modest",
 				"moves": [
 					"Flamethrower",
-					"Shadow Ball",
+					"Infernal Parade",
 					"Focus Blast",
 					"Will-O-Wisp"
 				],
@@ -20083,7 +20083,7 @@ var TRAINERDEX = [
 				"item": "Focus Sash",
 				"nature": "Jolly",
 				"moves": [
-					"Spikes",
+					"Ceaseless Edge",
 					"Knock Off",
 					"Razor Shell",
 					"Aqua Jet"
@@ -20329,7 +20329,7 @@ var TRAINERDEX = [
 				"item": "Yache Berry",
 				"nature": "Adamant",
 				"moves": [
-					"Seed Bomb",
+					"Wood Hammer",
 					"High Horsepower",
 					"Crunch",
 					"Rock Slide"
@@ -20407,7 +20407,7 @@ var TRAINERDEX = [
 				"nature": "Modest",
 				"moves": [
 					"Heat Wave",
-					"Shadow Ball",
+					"Infernal Parade",
 					"Scorching Sands",
 					"Will-O-Wisp"
 				],
@@ -20553,7 +20553,7 @@ var TRAINERDEX = [
 				"nature": "Jolly",
 				"moves": [
 					"Razor Shell",
-					"Knock Off",
+					"Ceaseless Edge",
 					"Sacred Sword",
 					"Icy Wind"
 				],
@@ -20947,7 +20947,7 @@ var TRAINERDEX = [
 				"item": "Life Orb",
 				"nature": "Timid",
 				"moves": [
-					"Thunder",
+					"Wildbolt Storm",
 					"Volt Switch",
 					"Weather Ball",
 					"Focus Blast"
@@ -21117,8 +21117,8 @@ var TRAINERDEX = [
 				"nature": "Adamant",
 				"moves": [
 					"Shell Smash",
-					"Seed Bomb",
-					"High Horsepower",
+					"Wood Hammer",
+					"Headlong Rush",
 					"Stone Edge"
 				],
 				"ivs": {
@@ -21194,7 +21194,7 @@ var TRAINERDEX = [
 				"nature": "Adamant",
 				"moves": [
 					"Precipice Blades",
-					"Fire Punch",
+					"Heat Crash",
 					"Stone Edge",
 					"Stealth Rock"
 				],
@@ -21239,7 +21239,7 @@ var TRAINERDEX = [
 				"item": "Assault Vest",
 				"nature": "Modest",
 				"moves": [
-					"Thunderbolt",
+					"Thunderclap",
 					"Draco Meteor",
 					"Flamethrower",
 					"Volt Switch"
@@ -21264,7 +21264,7 @@ var TRAINERDEX = [
 				"moves": [
 					"Eruption",
 					"Flamethrower",
-					"Shadow Ball",
+					"Infernal Parade",
 					"Focus Blast"
 				],
 				"ivs": {
@@ -21340,7 +21340,7 @@ var TRAINERDEX = [
 				"nature": "Adamant",
 				"moves": [
 					"Cotton Guard",
-					"Reversal",
+					"Body Press",
 					"Body Slam",
 					"Zen Headbutt"
 				],
@@ -21416,7 +21416,7 @@ var TRAINERDEX = [
 				"item": "Soft Sand",
 				"nature": "Adamant",
 				"moves": [
-					"Seed Bomb",
+					"Wood Hammer",
 					"High Horsepower",
 					"Reflect",
 					"Rock Slide"
@@ -21440,7 +21440,7 @@ var TRAINERDEX = [
 				"nature": "Modest",
 				"moves": [
 					"Flamethrower",
-					"Shadow Ball",
+					"Infernal Parade",
 					"Snarl",
 					"Will-O-Wisp"
 				],
@@ -21645,7 +21645,7 @@ var TRAINERDEX = [
 					"Powder Snow",
 					"Water Gun",
 					"Yawn",
-					"Defense Curl"
+					"Ice Ball"
 				],
 				"ivs": {
 					"hp": 31,
@@ -21772,7 +21772,7 @@ var TRAINERDEX = [
 				"ability": "Honey Gather",
 				"nature": "Timid",
 				"moves": [
-					"Sweet Scent",
+					"Roost",
 					"Gust",
 					"Struggle Bug",
 					"Bug Bite"
@@ -21935,7 +21935,7 @@ var TRAINERDEX = [
 				"nature": "Jolly",
 				"moves": [
 					"Roost",
-					"Sand Attack",
+					"Tailwind",
 					"Thief",
 					"Sky Attack"
 				],
@@ -22028,7 +22028,7 @@ var TRAINERDEX = [
 				"nature": "Jolly",
 				"moves": [
 					"Roost",
-					"Sand Attack",
+					"Tailwind",
 					"Thief",
 					"Sky Attack"
 				],
@@ -22121,7 +22121,7 @@ var TRAINERDEX = [
 				"nature": "Jolly",
 				"moves": [
 					"Roost",
-					"Sand Attack",
+					"Tailwind",
 					"Thief",
 					"Sky Attack"
 				],
@@ -22207,7 +22207,7 @@ var TRAINERDEX = [
 				"moves": [
 					"Surf",
 					"Ice Beam",
-					"Body Slam",
+					"Chilling Water",
 					"Yawn"
 				],
 				"ivs": {
@@ -22275,7 +22275,7 @@ var TRAINERDEX = [
 				"nature": "Adamant",
 				"moves": [
 					"Seed Bomb",
-					"High Horsepower",
+					"Headlong Rush",
 					"Rock Slide",
 					"Leech Seed"
 				],
@@ -22329,7 +22329,7 @@ var TRAINERDEX = [
 				"nature": "Modest",
 				"moves": [
 					"Icy Wind",
-					"Round",
+					"Blizzard",
 					"Flash Cannon",
 					"Protect"
 				],
@@ -22436,7 +22436,7 @@ var TRAINERDEX = [
 				"moves": [
 					"Surf",
 					"Ice Beam",
-					"Body Slam",
+					"Chilling Water",
 					"Yawn"
 				],
 				"ivs": {
@@ -22490,7 +22490,7 @@ var TRAINERDEX = [
 				"moves": [
 					"Dazzling Gleam",
 					"Recover",
-					"Psychic",
+					"Decorate",
 					"Mystical Fire"
 				],
 				"ivs": {
@@ -22723,7 +22723,253 @@ var TRAINERDEX = [
 					"Thunderbolt",
 					"Dragon Pulse",
 					"Power Gem",
-					"Protect"
+					"Agility"
+				],
+				"ivs": {
+					"hp": 31,
+					"at": 31,
+					"df": 31,
+					"sa": 31,
+					"sd": 31,
+					"sp": 31
+				}
+			}
+		]
+	},
+	{
+		"id": "trainer-sword-197",
+		"area": "Motostoke Hotel",
+		"trainer": "Hop Inn Partner (Turtwig starter)",
+		"battleType": "Double",
+		"pokemon": [
+			{
+				"slot": 1,
+				"species": "Wooloo",
+				"gender": "M",
+				"level": 12,
+				"ability": "Bulletproof",
+				"nature": "Adamant",
+				"moves": [
+					"Helping Hand",
+					"Counter",
+					"Stomp",
+					"Swagger"
+				],
+				"ivs": {
+					"hp": 31,
+					"at": 31,
+					"df": 31,
+					"sa": 31,
+					"sd": 31,
+					"sp": 31
+				},
+				"evs": {
+					"hp": 0,
+					"at": 49,
+					"df": 0,
+					"sa": 0,
+					"sd": 0,
+					"sp": 49
+				}
+			},
+			{
+				"slot": 2,
+				"species": "Starly",
+				"gender": "M",
+				"level": 12,
+				"ability": "Keen Eye",
+				"nature": "Careful",
+				"moves": [
+					"Wing Attack",
+					"Quick Attack",
+					"Growl",
+					"Roost"
+				],
+				"ivs": {
+					"hp": 31,
+					"at": 31,
+					"df": 31,
+					"sa": 31,
+					"sd": 31,
+					"sp": 31
+				}
+			},
+			{
+				"slot": 3,
+				"species": "Popplio",
+				"gender": "F",
+				"level": 12,
+				"ability": "Torrent",
+				"nature": "Modest",
+				"moves": [
+					"Water Gun",
+					"Disarming Voice",
+					"Pound",
+					"Growl"
+				],
+				"ivs": {
+					"hp": 31,
+					"at": 31,
+					"df": 31,
+					"sa": 31,
+					"sd": 31,
+					"sp": 31
+				}
+			}
+		]
+	},
+	{
+		"id": "trainer-sword-198",
+		"area": "Motostoke Hotel",
+		"trainer": "Hop Inn Partner (Cyndaquil starter)",
+		"battleType": "Double",
+		"pokemon": [
+			{
+				"slot": 1,
+				"species": "Wooloo",
+				"gender": "M",
+				"level": 12,
+				"ability": "Bulletproof",
+				"nature": "Adamant",
+				"moves": [
+					"Helping Hand",
+					"Counter",
+					"Stomp",
+					"Swagger"
+				],
+				"ivs": {
+					"hp": 31,
+					"at": 31,
+					"df": 31,
+					"sa": 31,
+					"sd": 31,
+					"sp": 31
+				},
+				"evs": {
+					"hp": 0,
+					"at": 49,
+					"df": 0,
+					"sa": 0,
+					"sd": 0,
+					"sp": 49
+				}
+			},
+			{
+				"slot": 2,
+				"species": "Starly",
+				"gender": "M",
+				"level": 12,
+				"ability": "Keen Eye",
+				"nature": "Careful",
+				"moves": [
+					"Wing Attack",
+					"Quick Attack",
+					"Growl",
+					"Roost"
+				],
+				"ivs": {
+					"hp": 31,
+					"at": 31,
+					"df": 31,
+					"sa": 31,
+					"sd": 31,
+					"sp": 31
+				}
+			},
+			{
+				"slot": 3,
+				"species": "Turtwig",
+				"gender": "M",
+				"level": 12,
+				"ability": "Shell Armor",
+				"nature": "Adamant",
+				"moves": [
+					"Leafage",
+					"Bite",
+					"Tackle",
+					"Withdraw"
+				],
+				"ivs": {
+					"hp": 31,
+					"at": 31,
+					"df": 31,
+					"sa": 31,
+					"sd": 31,
+					"sp": 31
+				}
+			}
+		]
+	},
+	{
+		"id": "trainer-sword-199",
+		"area": "Motostoke Hotel",
+		"trainer": "Hop Inn Partner (Popplio starter)",
+		"battleType": "Double",
+		"pokemon": [
+			{
+				"slot": 1,
+				"species": "Wooloo",
+				"gender": "M",
+				"level": 12,
+				"ability": "Bulletproof",
+				"nature": "Adamant",
+				"moves": [
+					"Helping Hand",
+					"Counter",
+					"Stomp",
+					"Swagger"
+				],
+				"ivs": {
+					"hp": 31,
+					"at": 31,
+					"df": 31,
+					"sa": 31,
+					"sd": 31,
+					"sp": 31
+				},
+				"evs": {
+					"hp": 0,
+					"at": 49,
+					"df": 0,
+					"sa": 0,
+					"sd": 0,
+					"sp": 49
+				}
+			},
+			{
+				"slot": 2,
+				"species": "Starly",
+				"gender": "M",
+				"level": 12,
+				"ability": "Keen Eye",
+				"nature": "Careful",
+				"moves": [
+					"Wing Attack",
+					"Quick Attack",
+					"Growl",
+					"Roost"
+				],
+				"ivs": {
+					"hp": 31,
+					"at": 31,
+					"df": 31,
+					"sa": 31,
+					"sd": 31,
+					"sp": 31
+				}
+			},
+			{
+				"slot": 3,
+				"species": "Cyndaquil",
+				"gender": "M",
+				"level": 12,
+				"ability": "Blaze",
+				"nature": "Modest",
+				"moves": [
+					"Ember",
+					"Quick Attack",
+					"Tackle",
+					"Leer"
 				],
 				"ivs": {
 					"hp": 31,

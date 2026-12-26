@@ -64,11 +64,24 @@ function speciesData(base: I.Species): I.Specie[] {
   });
 }
 
+// Sword assigns Max power per move, including restored attacks with variable power.
+const maxPower: Record<string, number> = {
+  dynamaxcannon: 140, populationbomb: 150, tripledive: 130, ruination: 90,
+  twinbeam: 130, comeuppance: 90, tachyoncutter: 130, hardpress: 90, nihillight: 150,
+};
+const restoredTargets: Record<number, I.MoveTarget> = {
+  0: 'any', 3: 'adjacentFoe', 5: 'allAdjacentFoes', 6: 'allies',
+  7: 'self', 9: 'randomNormal', 13: 'scripted',
+};
+
 function moveData(base: I.Moves): I.Move[] {
+  const restored = Generations.get(9).moves;
   return MOVE_DATA.flatMap(row => {
     const [name, type, category, power, accuracy, pp, priority, usable, status, stat] = row;
+    const native = row[10];
     const id = toID(name);
-    const original = base.get(id);
+    // Reuse hit counts, recoil, drain and flags only for moves in this profile.
+    const original = base.get(id) || (usable ? restored.get(id) : undefined);
     if (!original && !usable) return [];
     return [{
       ...original,
@@ -82,7 +95,13 @@ function moveData(base: I.Moves): I.Move[] {
       accuracy: accuracy > 100 ? true : accuracy,
       pp,
       priority,
-      ...(id === 'dynamaxcannon' && {maxMove: {basePower: 140}}),
+      ...(usable && category === 'Status' && {maxMove: {basePower: 0}}),
+      ...(maxPower[id] && {maxMove: {basePower: maxPower[id]}}),
+      ...(native && {
+        target: restoredTargets[native[2]],
+        swsh: {id: native[0], effect: native[1], target: native[2], critStage: native[3]},
+      }),
+      ...(id === 'mightycleave' && {breaksProtect: true}),
       ...(status !== null && {statusChance: status}),
       ...(stat !== null && {statChance: stat}),
     }];

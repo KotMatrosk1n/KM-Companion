@@ -636,6 +636,7 @@ $(document).ready(function () {
 	}
 
 	$(".calc-trigger").bind("change keyup", PC_HANDLER);
+	$(".poke-info").on("input change", ".move-condition", PC_HANDLER);
 	$(".current-hp, .percent-hp").on("input", PC_HANDLER);
 	$(".slot-target-selector").change(PC_HANDLER);
 	performCalculations();

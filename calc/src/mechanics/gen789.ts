@@ -14,6 +14,7 @@ import type {Field} from '../field';
 import type {Move} from '../move';
 import type {Pokemon} from '../pokemon';
 import {Result} from '../result';
+import {Stats} from '../stats';
 import {
   chainMods,
   checkAirLock,
@@ -87,7 +88,7 @@ export function calculateSMSSSV(
   checkWindRider(attacker, field.attackerSide);
   checkWindRider(defender, field.defenderSide);
 
-  if (move.named('Meteor Beam', 'Electro Shot')) {
+  if (move.named('Meteor Beam', 'Electro Shot') && !move.conditions.chargeBoostApplied) {
     attacker.boosts.spa +=
       attacker.hasAbility('Simple') ? 2
       : attacker.hasAbility('Contrary') ? -1
@@ -125,6 +126,16 @@ export function calculateSMSSSV(
   }
 
   const result = new Result(gen, attacker, defender, move, field, 0, desc);
+
+  if (gen.game === 'royal-sword') {
+    if (move.named('Double Shock') && !attacker.hasType('Electric')) return result;
+    if (move.named('Thunderclap', 'Upper Hand') && move.conditions.targetReady === false) {
+      return result;
+    }
+    if (move.named('Blood Moon', 'Gigaton Hammer') && (move.conditions.consecutiveUse || 1) > 1) {
+      return result;
+    }
+  }
 
   if (move.category === 'Status' && !move.named('Nature Power')) {
     return result;
@@ -238,7 +249,10 @@ export function calculateSMSSSV(
     move.timesUsed === 1;
 
   let type = move.type;
-  if (move.originalName === 'Weather Ball') {
+  if (gen.game === 'royal-sword' && move.named('Hidden Power')) {
+    type = Stats.getHiddenPower(gen, attacker.ivs).type;
+    desc.moveType = type;
+  } else if (move.originalName === 'Weather Ball') {
     const holdingUmbrella = attacker.hasItem('Utility Umbrella');
     const megaSol = hasMegaSol(attacker);
     type =
@@ -299,7 +313,7 @@ export function calculateSMSSSV(
   } else if (move.named('Aura Wheel') && attacker.named('Morpeko-Hangry')) {
     type = 'Dark';
   } else if (move.named('Raging Bull')) {
-    if (attacker.named('Tauros')) {
+    if (gen.game === 'royal-sword' || attacker.named('Tauros')) {
       type = 'Normal';
     } else if (attacker.named('Tauros-Paldea-Aqua')) {
       type = 'Water';
@@ -312,7 +326,7 @@ export function calculateSMSSSV(
     field.defenderSide.isReflect = false;
     field.defenderSide.isLightScreen = false;
     field.defenderSide.isAuroraVeil = false;
-  } else if (move.named('Ivy Cudgel')) {
+  } else if (move.named('Ivy Cudgel') && gen.game !== 'royal-sword') {
     if (attacker.named('Ogerpon') || attacker.name.includes('Ogerpon-Teal')) {
       type = 'Grass';
     } else if (attacker.name.includes('Ogerpon-Cornerstone')) {
@@ -528,7 +542,7 @@ export function calculateSMSSSV(
       }
       return result;
     }
-    if (move.named('Super Fang', "Nature's Madness")) {
+    if (move.named('Super Fang', "Nature's Madness", 'Ruination')) {
       result.damage = Math.max(1, Math.floor(defender.curHP(true) / 2));
       return result;
     }
@@ -536,8 +550,15 @@ export function calculateSMSSSV(
       result.damage = Math.max(0, defender.curHP(true) - attacker.curHP());
       return result;
     }
-    if (move.named('Counter', 'Mirror Coat', 'Metal Burst')) {
-      result.damageRequirement = 'prior damage';
+    if (move.named('Counter', 'Mirror Coat', 'Metal Burst', 'Comeuppance')) {
+      const prior = move.conditions.priorDamage;
+      if (prior === undefined) {
+        result.damageRequirement = 'prior damage';
+      } else {
+        const ratio = move.named('Counter', 'Mirror Coat') ? 2 : 1.5;
+        result.damage = Math.floor(Math.max(0, prior) * ratio);
+      }
+      return result;
     } else if (move.named('Beat Up')) {
       result.damageRequirement = 'party stats';
     } else if (move.named('Spit Up')) {
@@ -824,6 +845,31 @@ export function calculateBasePowerSMSSSV(
   let basePower: number;
 
   switch (move.name) {
+  case 'Last Respects':
+  case 'Rage Fist': {
+    const rage = move.named('Rage Fist');
+    const count = rage ? move.conditions.hitsTaken
+      : move.conditions.alliesFainted ?? attacker.alliesFainted;
+    const stacks = Math.min(rage ? 6 : 100, Math.max(0, Math.trunc(count || 0)));
+    basePower = gen.game === 'royal-sword' ? move.bp * (1 + stacks) : move.bp;
+    desc.moveBP = basePower;
+    break;
+  }
+  case 'Ice Ball':
+  case 'Rollout': {
+    const turn = Math.max(1, Math.min(5, move.conditions.consecutiveUse || 1));
+    basePower = move.bp * 2 ** (turn - 1) * (move.conditions.defenseCurl ? 2 : 1);
+    desc.moveBP = basePower;
+    break;
+  }
+  case 'Temper Flare':
+  case 'Fickle Beam': {
+    const boosted = move.named('Temper Flare') ? move.conditions.previousMoveFailed
+      : move.conditions.allHeads;
+    basePower = move.bp * (boosted ? 2 : 1);
+    desc.moveBP = basePower;
+    break;
+  }
   case 'Payback':
     basePower = move.bp * (turnOrder === 'last' ? 2 : 1);
     desc.moveBP = basePower;
@@ -1138,7 +1184,7 @@ export function calculateBPModsSMSSSV(
     bpMods.push(2048);
     desc.moveBP = basePower / 2;
     desc.weather = field.weather;
-  } else if (move.named('Collision Course', 'Electro Drift')) {
+  } else if (gen.game !== 'royal-sword' && move.named('Collision Course', 'Electro Drift')) {
     const isGhostRevealed =
       attacker.hasAbility('Scrappy') || attacker.hasAbility('Mind\'s Eye') ||
       field.defenderSide.isForesight;
@@ -1235,7 +1281,8 @@ export function calculateBPModsSMSSSV(
   // Sheer Force does not power up max moves or remove the effects (SadisticMystic)
   if (
     (attacker.hasAbility('Sheer Force') &&
-      (move.secondaries || move.named('Electro Shot', 'Order Up')) && !move.isMax) ||
+      (move.secondaries || (gen.game !== 'royal-sword' &&
+      move.named('Electro Shot', 'Order Up'))) && !move.isMax) ||
     (attacker.hasAbility('Sand Force') &&
       field.hasWeather('Sand') && move.hasType('Rock', 'Ground', 'Steel')) ||
     (attacker.hasAbility('Analytic') &&
@@ -1712,7 +1759,8 @@ function calculateBaseDamageSMSSSV(
   }
 
   if (
-    field.hasWeather('Sun') && move.named('Hydro Steam') && !attacker.hasItem('Utility Umbrella')
+    gen.game !== 'royal-sword' && field.hasWeather('Sun') && move.named('Hydro Steam') &&
+    !attacker.hasItem('Utility Umbrella')
   ) {
     baseDamage = pokeRound(OF32(baseDamage * 6144) / 4096);
     desc.weather = field.weather;
@@ -1757,6 +1805,20 @@ export function calculateFinalModsSMSSSV(
   hitCount = 0
 ) {
   const finalMods = [];
+
+  // The restored Sword effects modify damage after weather and type effectiveness.
+  if (gen.game === 'royal-sword') {
+    if (move.named('Hydro Steam') && field.hasWeather('Sun') &&
+        !attacker.hasItem('Utility Umbrella')) {
+      finalMods.push(12288);
+    }
+    if (move.named('Collision Course', 'Electro Drift') && typeEffectiveness > 1) {
+      finalMods.push(5461);
+    }
+    if (defender.isGlaiveRushExposed) {
+      finalMods.push(8192);
+    }
+  }
 
   if (field.defenderSide.isReflect && move.category === 'Physical' &&
       !isCritical && !field.defenderSide.isAuroraVeil) {

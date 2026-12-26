@@ -455,11 +455,106 @@ $(".teraType").change(function () {
 });
 
 var lockerMove = "";
+
+// A forced critical hit belongs to the original attack, not its Max move.
+$(".max").change(function () {
+	if (!isRoyalSwordProfileActive()) return;
+	var dynamaxed = this.checked;
+	$(this).closest(".poke-info").find(".move-selector").each(function () {
+		if (moves[this.value] && moves[this.value].willCrit) {
+			$(this).siblings(".move-crit").prop("checked", !dynamaxed);
+		}
+	});
+});
+
+// Keep turn history local to the selected move. The same side can have two
+// active pokemon with different histories in a double battle.
+function showMoveConditions(group, name) {
+	group.children(".move-condition").remove();
+	if (!isRoyalSwordProfileActive()) return;
+	var choices;
+	var label;
+	switch (name) {
+	case "Rage Fist":
+		label = "Hits taken by the user";
+		choices = ["0 hits taken", "1 hit taken", "2 hits taken", "3 hits taken", "4 hits taken", "5 hits taken", "6+ hits taken"];
+		break;
+	case "Last Respects":
+		label = "Ally faints including repeats after revival";
+		choices = Array.from({length: 101}, function (_, i) { return i + (i === 1 ? " faint" : " faints"); });
+		break;
+	case "Fickle Beam":
+		label = "Beam power and chance";
+		choices = ["80 (70%)", "160 (30%)"];
+		break;
+	case "Temper Flare":
+		label = "Did the previous move fail?";
+		choices = ["Normal", "After failure"];
+		break;
+	case "Glaive Rush":
+		label = "Incoming damage until the user's next turn";
+		choices = ["Normal", "Exposed x2"];
+		break;
+	case "Power Shift":
+		label = "Swap Attack and Defense as with Power Trick";
+		choices = ["Normal", "Swapped"];
+		break;
+	case "Ice Ball":
+	case "Rollout":
+		label = "Turn in the sequence. Curl includes Defense Curl";
+		choices = ["Turn 1", "Turn 2", "Turn 3", "Turn 4", "Turn 5", "Curl 1", "Curl 2", "Curl 3", "Curl 4", "Curl 5"];
+		break;
+	case "Thunderclap":
+	case "Upper Hand":
+		label = "Target's pending move";
+		choices = [name === "Upper Hand" ? "Priority" : "Attacking", "Other"];
+		break;
+	case "Gigaton Hammer":
+	case "Blood Moon":
+		label = "Was this move just used?";
+		choices = ["Ready", "Repeat"];
+		break;
+	case "Comeuppance":
+	case "Counter":
+	case "Mirror Coat":
+	case "Metal Burst":
+		label = name === "Counter" ? "Physical damage taken" : name === "Mirror Coat" ? "Special damage taken" : "Damage from the last hit";
+		break;
+	default:
+		return;
+	}
+	var control = choices ? $("<select>") : $("<input>", {type: "number", min: 0, step: 1, placeholder: "HP lost"});
+	if (choices) choices.forEach(function (text, i) { control.append($("<option>", {value: i, text: text})); });
+	control.addClass("move-condition").attr({title: label, "aria-label": name + " " + label, "data-move": name}).appendTo(group);
+}
+
+function readMoveConditions(group, name) {
+	var value = group.children(".move-condition").val();
+	if (!value) return;
+	var index = Math.max(0, Math.floor(Number(value)));
+	switch (name) {
+	case "Rage Fist": return {hitsTaken: index};
+	case "Last Respects": return {alliesFainted: index};
+	case "Fickle Beam": return {allHeads: !!index};
+	case "Temper Flare": return {previousMoveFailed: !!index};
+	case "Glaive Rush": return;
+	case "Power Shift": return;
+	case "Ice Ball":
+	case "Rollout": return {consecutiveUse: index % 5 + 1, defenseCurl: index >= 5};
+	case "Thunderclap":
+	case "Upper Hand": return {targetReady: !index};
+	case "Gigaton Hammer":
+	case "Blood Moon": return {consecutiveUse: index + 1};
+	default: return {priorDamage: index};
+	}
+}
+
 // auto-update move details on select
 $(".move-selector").change(function () {
 	var moveName = $(this).val();
 	var move = moves[moveName] || moves['(No Move)'];
 	var moveGroupObj = $(this).parent();
+	showMoveConditions(moveGroupObj, moveName);
 	var powerInput = moveGroupObj.children(".move-bp");
 	var power = moveName === 'Present' ? 40 : move.bp;
 	var royal = isRoyalSwordProfileActive();
@@ -511,8 +606,12 @@ $(".move-selector").change(function () {
 	}
 	$(this).attr('data-prev', moveName);
 	moveGroupObj.children(".move-type").val(move.type);
+	var category = moveGroupObj.children(".move-cat");
+	category.children("option[value='Status']").remove();
+	if (royal && move.category === "Status") category.append($("<option>", {value: "Status", text: "Status"}));
 	moveGroupObj.children(".move-cat").val(move.category);
-	moveGroupObj.children(".move-crit").prop("checked", move.willCrit === true);
+	var isMax = royal && $(this).closest(".poke-info").find(".max").prop("checked");
+	moveGroupObj.children(".move-crit").prop("checked", move.willCrit === true && !isMax);
 	moveGroupObj.children(".move-times").val(1);
 	moveGroupObj.children(".move-times").hide();
 
@@ -3814,6 +3913,7 @@ function createPokemon(pokeInfo, form) {
 			ability: ability,
 			item: item,
 			gender: gender,
+			ivs: ivs,
 			isDynamaxed: isDynamaxed,
 			teraType: teraType,
 			overrideMove: overrideMove,
@@ -3837,6 +3937,7 @@ function createPokemon(pokeInfo, form) {
 			isDynamaxed: isDynamaxed,
 			overrideMove: overrideMove,
 			alliesFainted: parseInt(pokeInfo.find(".alliesFainted").val()),
+			isGlaiveRushExposed: pokeInfo.find(".move-condition[data-move='Glaive Rush']").val() === "1",
 			boostedStat: pokeInfo.find(".boostedStat").val() || undefined,
 			teraType: teraType,
 			boosts: boosts,
@@ -3892,6 +3993,10 @@ function getMoveDetails(moveInfo, opts) {
 	var timesUsedWithMetronome = moveInfo.find(".metronome").is(':visible') ? +moveInfo.find(".metronome").val() : 1;
 	var power = moveInfo.find(".move-bp");
 	var overrides = {type: moveInfo.find(".move-type").val()};
+	if (moveName === "Hidden Power" && opts.ivs && isRoyalSwordProfileActive()) {
+		overrides.type = opts.isDynamaxed ? "Normal" : calc.Stats.getHiddenPower(getActiveCalcGeneration(), opts.ivs).type;
+		moveInfo.find(".move-type").val(overrides.type);
+	}
 	// Clearing a manual override restores the move's own damage rule.
 	if (power.val() !== "" || !power.attr("placeholder")) overrides.basePower = +power.val();
 	if (moveName === 'Tera Blast') {
@@ -3901,6 +4006,7 @@ function getMoveDetails(moveInfo, opts) {
 	}
 	if (gen >= 4) overrides.category = moveInfo.find(".move-cat").val();
 	return new calc.Move(getActiveCalcGeneration(), moveName, {
+		conditions: readMoveConditions(moveInfo, moveName),
 		ability: opts.ability, item: opts.item, useZ: isZMove, species: opts.species, isCrit: isCrit, hits: hits,
 		isStellarFirstUse: isStellarFirstUse, timesUsed: timesUsed, timesUsedWithMetronome: timesUsedWithMetronome,
 		overrides: overrides, useMax: opts.isDynamaxed, overrideMove: opts.overrideMove
@@ -3941,7 +4047,8 @@ function createField() {
 	var isHelpingHand = [$("#helpingHandL").prop("checked"), $("#helpingHandR").prop("checked")];
 	var isTailwind = [$("#tailwindL").prop("checked"), $("#tailwindR").prop("checked")];
 	var isFlowerGift = [$("#flowerGiftL").prop("checked"), $("#flowerGiftR").prop("checked")];
-	var isPowerTrick = [$("#powerTrickL").prop("checked"), $("#powerTrickR").prop("checked")];
+	var isPowerTrick = [$("#powerTrickL").prop("checked") || $("#p1 .move-condition[data-move='Power Shift']").val() === "1",
+		$("#powerTrickR").prop("checked") || $("#p2 .move-condition[data-move='Power Shift']").val() === "1"];
 	var isSteelySpirit = [$("#steelySpiritL").prop("checked"), $("#steelySpiritR").prop("checked")];
 	var isFriendGuard = [$("#friendGuardL").prop("checked"), $("#friendGuardR").prop("checked")];
 	var isAuroraVeil = [$("#auroraVeilL").prop("checked"), $("#auroraVeilR").prop("checked")];
@@ -4257,6 +4364,7 @@ $(".gen").change(function () {
 		$(".imported-sets-only").prop("checked", false);
 		loadDefaultLists();
 	}
+	$("#snow, #saltCureL, #saltCureR").closest(".gen-specific").toggleClass("g8", isRoyalSwordProfileActive());
 	$(".gen-specific.g" + gen).show();
 	$(".gen-specific").not(".g" + gen).hide();
 	updateProfileEVControls();

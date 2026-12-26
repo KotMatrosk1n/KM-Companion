@@ -1,5 +1,5 @@
 /*global addTrainerPokemonToDex, calc, checkStatBoost, createField, createPokemon, createPokemonSprite, createPokemonSpriteFallbackName,
-GENERATION,
+GENERATION, Map,
 getTrainerEntry, getTrainerPokemon, getTrainerPokemonButtonLabel, getTrainerPokemonLabel,
 getActiveCalcGeneration, getEelevateBoostStat, getTrainerPokemonSpecies, isDoublesFormatSelected */
 
@@ -150,6 +150,10 @@ var BATTLE_SCRIPT_CHARGE_MOVES = {
 	"Geomancy": {},
 	"Ice Burn": {},
 	"Meteor Beam": {
+		startEffects: [{kind: "boost", target: "attacker", stat: "spa", amount: 1, chance: 100}]
+	},
+	"Electro Shot": {
+		skipChargeWeather: ["Rain", "Heavy Rain"],
 		startEffects: [{kind: "boost", target: "attacker", stat: "spa", amount: 1, chance: 100}]
 	},
 	"Phantom Force": {
@@ -523,6 +527,13 @@ var BATTLE_SCRIPT_HAZARD_KEYS = ["spikes", "toxicspikes", "stealthrock", "sticky
 var BATTLE_SCRIPT_SCREEN_KEYS = ["reflect", "lightscreen", "auroraveil"];
 var BATTLE_SCRIPT_DEFOG_SIDE_KEYS = BATTLE_SCRIPT_SCREEN_KEYS.concat(["mist", "safeguard"]);
 var BATTLE_SCRIPT_FIELD_MOVE_EFFECTS = {
+	"Stone Axe": [{kind: "sideCondition", target: "defenderSide", condition: "stealthrock"}],
+	"Ceaseless Edge": [{kind: "sideCondition", target: "defenderSide", condition: "spikes", addLayer: true}],
+	"Raging Bull": [{kind: "clearSideConditions", target: "defenderSide", conditions: BATTLE_SCRIPT_SCREEN_KEYS}],
+	"Chilly Reception": [{kind: "weather", weather: "Snow"}],
+	"Ice Spinner": [{kind: "clearTerrain"}],
+	"Mortal Spin": [{kind: "clearSideConditions", target: "attackerSide", conditions: BATTLE_SCRIPT_HAZARD_KEYS}],
+	"Tidy Up": [{kind: "clearSideConditions", target: "bothSides", conditions: BATTLE_SCRIPT_HAZARD_KEYS}],
 	"Aurora Veil": [{kind: "sideCondition", target: "attackerSide", condition: "auroraveil"}],
 	"Brick Break": [{kind: "clearSideConditions", target: "defenderSide", conditions: BATTLE_SCRIPT_SCREEN_KEYS}],
 	"Court Change": [{kind: "swapSideConditions"}],
@@ -562,8 +573,16 @@ var BATTLE_SCRIPT_MOVE_EFFECTS = {
 	"Acid": [{kind: "boost", target: "defender", stat: "spd", amount: -1, chance: 10}],
 	"Ancient Power": [{kind: "boost", target: "attacker", stat: "atk", amount: 1, chance: 10}, {kind: "boost", target: "attacker", stat: "def", amount: 1, chance: 10}, {kind: "boost", target: "attacker", stat: "spa", amount: 1, chance: 10}, {kind: "boost", target: "attacker", stat: "spd", amount: 1, chance: 10}, {kind: "boost", target: "attacker", stat: "spe", amount: 1, chance: 10}],
 	"Apple Acid": [{kind: "boost", target: "defender", stat: "spd", amount: -1, chance: 100}],
+	"Aqua Step": [{kind: "boost", target: "attacker", stat: "spe", amount: 1, chance: 100}],
+	"Armor Cannon": [{kind: "boost", target: "attacker", stat: "def", amount: -1, chance: 100}, {kind: "boost", target: "attacker", stat: "spd", amount: -1, chance: 100}],
 	"Attract": [{kind: "volatile", target: "defender", volatile: "infatuation", chance: 100, requiresOppositeGender: true}],
 	"Aurora Beam": [{kind: "boost", target: "defender", stat: "atk", amount: -1, chance: 10}],
+	"Axe Kick": [{kind: "volatile", target: "defender", volatile: "confusion", chance: 30}],
+	"Barb Barrage": [{kind: "status", target: "defender", status: "psn", chance: 50}],
+	"Bitter Malice": [{kind: "boost", target: "defender", stat: "atk", amount: -1, chance: 100}],
+	"Blazing Torque": [{kind: "status", target: "defender", status: "brn", chance: 30}],
+	"Bleakwind Storm": [{kind: "boost", target: "defender", stat: "spe", amount: -1, chance: 30}],
+	"Bone Club": [{kind: "volatile", target: "defender", volatile: "flinch", chance: 10}],
 	"Captivate": [{kind: "boost", target: "defender", stat: "spa", amount: -2, chance: 100, requiresOppositeGender: true}],
 	"Baby-Doll Eyes": [{kind: "boost", target: "defender", stat: "atk", amount: -1, chance: 100}],
 	"Blaze Kick": [{kind: "status", target: "defender", status: "brn", chance: 10}],
@@ -578,9 +597,11 @@ var BATTLE_SCRIPT_MOVE_EFFECTS = {
 	"Bulldoze": [{kind: "boost", target: "defender", stat: "spe", amount: -1, chance: 100}],
 	"Charge Beam": [{kind: "boost", target: "attacker", stat: "spa", amount: 1, chance: 70}],
 	"Charm": [{kind: "boost", target: "defender", stat: "atk", amount: -2, chance: 100}],
+	"Chilling Water": [{kind: "boost", target: "defender", stat: "atk", amount: -1, chance: 100}],
 	"Clanging Scales": [{kind: "boost", target: "attacker", stat: "def", amount: -1, chance: 100}],
 	"Close Combat": [{kind: "boost", target: "attacker", stat: "def", amount: -1, chance: 100}, {kind: "boost", target: "attacker", stat: "spd", amount: -1, chance: 100}],
 	"Coil": [{kind: "boost", target: "attacker", stat: "atk", amount: 1, chance: 100}, {kind: "boost", target: "attacker", stat: "def", amount: 1, chance: 100}, {kind: "accuracy", target: "attacker", amount: 1, chance: 100}],
+	"Combat Torque": [{kind: "status", target: "defender", status: "par", chance: 30}],
 	"Confide": [{kind: "boost", target: "defender", stat: "spa", amount: -1, chance: 100}],
 	"Confusion": [{kind: "volatile", target: "defender", volatile: "confusion", chance: 10}],
 	"Constrict": [{kind: "boost", target: "defender", stat: "spe", amount: -1, chance: 10}],
@@ -588,6 +609,8 @@ var BATTLE_SCRIPT_MOVE_EFFECTS = {
 	"Crunch": [{kind: "boost", target: "defender", stat: "def", amount: -1, chance: 20}],
 	"Crush Claw": [{kind: "boost", target: "defender", stat: "def", amount: -1, chance: 50}],
 	"Dark Pulse": [{kind: "volatile", target: "defender", volatile: "flinch", chance: 20}],
+	"Dark Void": [{kind: "status", target: "defender", status: "slp", chance: 100}],
+	"Dire Claw": [{kind: "secondary", target: "defender", text: "poison, paralysis or sleep", chance: 50}],
 	"Dragon Ascent": [{kind: "boost", target: "attacker", stat: "def", amount: -1, chance: 100}, {kind: "boost", target: "attacker", stat: "spd", amount: -1, chance: 100}],
 	"Dragon Breath": [{kind: "status", target: "defender", status: "par", chance: 30}],
 	"Dragon Rush": [{kind: "volatile", target: "defender", volatile: "flinch", chance: 20}],
@@ -598,10 +621,12 @@ var BATTLE_SCRIPT_MOVE_EFFECTS = {
 	"Electroweb": [{kind: "boost", target: "defender", stat: "spe", amount: -1, chance: 100}],
 	"Ember": [{kind: "status", target: "defender", status: "brn", chance: 10}],
 	"Energy Ball": [{kind: "boost", target: "defender", stat: "spd", amount: -1, chance: 10}],
+	"Esper Wing": [{kind: "boost", target: "attacker", stat: "spe", amount: 1, chance: 100}],
 	"Fake Out": [{kind: "volatile", target: "defender", volatile: "flinch", chance: 100}],
 	"Fake Tears": [{kind: "boost", target: "defender", stat: "spd", amount: -2, chance: 100}],
 	"Feather Dance": [{kind: "boost", target: "defender", stat: "atk", amount: -2, chance: 100}],
 	"Fiery Dance": [{kind: "boost", target: "attacker", stat: "spa", amount: 1, chance: 50}],
+	"Fillet Away": [{kind: "boost", target: "attacker", stat: "atk", amount: 2, chance: 100}, {kind: "boost", target: "attacker", stat: "spa", amount: 2, chance: 100}, {kind: "boost", target: "attacker", stat: "spe", amount: 2, chance: 100}],
 	"Fire Blast": [{kind: "status", target: "defender", status: "brn", chance: 10}],
 	"Fire Fang": [{kind: "status", target: "defender", status: "brn", chance: 10}, {kind: "volatile", target: "defender", volatile: "flinch", chance: 10}],
 	"Fire Lash": [{kind: "boost", target: "defender", stat: "def", amount: -1, chance: 100}],
@@ -623,15 +648,19 @@ var BATTLE_SCRIPT_MOVE_EFFECTS = {
 	"Gunk Shot": [{kind: "status", target: "defender", status: "psn", chance: 30}],
 	"Hammer Arm": [{kind: "boost", target: "attacker", stat: "spe", amount: -1, chance: 100}],
 	"Headbutt": [{kind: "volatile", target: "defender", volatile: "flinch", chance: 30}],
+	"Headlong Rush": [{kind: "boost", target: "attacker", stat: "def", amount: -1, chance: 100}, {kind: "boost", target: "attacker", stat: "spd", amount: -1, chance: 100}],
 	"Heat Wave": [{kind: "status", target: "defender", status: "brn", chance: 10}],
 	"Hone Claws": [{kind: "boost", target: "attacker", stat: "atk", amount: 1, chance: 100}, {kind: "accuracy", target: "attacker", amount: 1, chance: 100}],
 	"Hurricane": [{kind: "volatile", target: "defender", volatile: "confusion", chance: 30}],
 	"Hyper Fang": [{kind: "volatile", target: "defender", volatile: "flinch", chance: 10}],
+	"Hyperspace Fury": [{kind: "boost", target: "attacker", stat: "def", amount: -1, chance: 100}],
 	"Hypnosis": [{kind: "status", target: "defender", status: "slp", chance: 100}],
 	"Ice Beam": [{kind: "status", target: "defender", status: "frz", chance: 10}],
 	"Ice Fang": [{kind: "status", target: "defender", status: "frz", chance: 10}, {kind: "volatile", target: "defender", volatile: "flinch", chance: 10}],
+	"Ice Hammer": [{kind: "boost", target: "attacker", stat: "spe", amount: -1, chance: 100}],
 	"Ice Punch": [{kind: "status", target: "defender", status: "frz", chance: 10}],
 	"Icy Wind": [{kind: "boost", target: "defender", stat: "spe", amount: -1, chance: 100}],
+	"Infernal Parade": [{kind: "status", target: "defender", status: "brn", chance: 30}],
 	"Iron Head": [{kind: "volatile", target: "defender", volatile: "flinch", chance: 30}],
 	"Iron Tail": [{kind: "boost", target: "defender", stat: "def", amount: -1, chance: 30}],
 	"Kinesis": [{kind: "accuracy", target: "defender", amount: -1, chance: 100}],
@@ -640,8 +669,14 @@ var BATTLE_SCRIPT_MOVE_EFFECTS = {
 	"Leer": [{kind: "boost", target: "defender", stat: "def", amount: -1, chance: 100}],
 	"Lick": [{kind: "status", target: "defender", status: "par", chance: 30}],
 	"Low Sweep": [{kind: "boost", target: "defender", stat: "spe", amount: -1, chance: 100}],
+	"Lumina Crash": [{kind: "boost", target: "defender", stat: "spd", amount: -2, chance: 100}],
 	"Lunge": [{kind: "boost", target: "defender", stat: "atk", amount: -1, chance: 100}],
 	"Luster Purge": [{kind: "boost", target: "defender", stat: "spd", amount: -1, chance: 50}],
+	"Magical Torque": [{kind: "volatile", target: "defender", volatile: "confusion", chance: 30}],
+	"Make It Rain": [{kind: "boost", target: "attacker", stat: "spa", amount: -1, chance: 100}],
+	"Malignant Chain": [{kind: "status", target: "defender", status: "tox", chance: 50}],
+	"Matcha Gotcha": [{kind: "status", target: "defender", status: "brn", chance: 20}],
+	"Meditate": [{kind: "boost", target: "attacker", stat: "atk", amount: 1, chance: 100}],
 	"Metal Claw": [{kind: "boost", target: "attacker", stat: "atk", amount: 1, chance: 10}],
 	"Metal Sound": [{kind: "boost", target: "defender", stat: "spd", amount: -2, chance: 100}],
 	"Meteor Mash": [{kind: "boost", target: "attacker", stat: "atk", amount: 1, chance: 20}],
@@ -649,12 +684,16 @@ var BATTLE_SCRIPT_MOVE_EFFECTS = {
 	"Mist Ball": [{kind: "boost", target: "defender", stat: "spa", amount: -1, chance: 50}],
 	"Mirror Shot": [{kind: "accuracy", target: "defender", amount: -1, chance: 30}],
 	"Moonblast": [{kind: "boost", target: "defender", stat: "spa", amount: -1, chance: 30}],
+	"Mortal Spin": [{kind: "status", target: "defender", status: "psn", chance: 100}],
+	"Mountain Gale": [{kind: "volatile", target: "defender", volatile: "flinch", chance: 30}],
 	"Mud Bomb": [{kind: "accuracy", target: "defender", amount: -1, chance: 30}],
 	"Mud Shot": [{kind: "boost", target: "defender", stat: "spe", amount: -1, chance: 100}],
 	"Mud-Slap": [{kind: "accuracy", target: "defender", amount: -1, chance: 100}],
 	"Muddy Water": [{kind: "accuracy", target: "defender", amount: -1, chance: 30}],
 	"Mystical Fire": [{kind: "boost", target: "defender", stat: "spa", amount: -1, chance: 100}],
+	"Mystical Power": [{kind: "boost", target: "attacker", stat: "spa", amount: 1, chance: 100}],
 	"Noble Roar": [{kind: "boost", target: "defender", stat: "atk", amount: -1, chance: 100}, {kind: "boost", target: "defender", stat: "spa", amount: -1, chance: 100}],
+	"Noxious Torque": [{kind: "status", target: "defender", status: "psn", chance: 30}],
 	"Nuzzle": [{kind: "status", target: "defender", status: "par", chance: 100}],
 	"Octazooka": [{kind: "accuracy", target: "defender", amount: -1, chance: 50}],
 	"Ominous Wind": [{kind: "boost", target: "attacker", stat: "atk", amount: 1, chance: 10}, {kind: "boost", target: "attacker", stat: "def", amount: 1, chance: 10}, {kind: "boost", target: "attacker", stat: "spa", amount: 1, chance: 10}, {kind: "boost", target: "attacker", stat: "spd", amount: 1, chance: 10}, {kind: "boost", target: "attacker", stat: "spe", amount: 1, chance: 10}],
@@ -668,22 +707,28 @@ var BATTLE_SCRIPT_MOVE_EFFECTS = {
 	"Poison Powder": [{kind: "status", target: "defender", status: "psn", chance: 100}],
 	"Poison Sting": [{kind: "status", target: "defender", status: "psn", chance: 30}],
 	"Poison Tail": [{kind: "status", target: "defender", status: "psn", chance: 10}],
+	"Pounce": [{kind: "boost", target: "defender", stat: "spe", amount: -1, chance: 100}],
 	"Powder Snow": [{kind: "status", target: "defender", status: "frz", chance: 10}],
 	"Power-Up Punch": [{kind: "boost", target: "attacker", stat: "atk", amount: 1, chance: 100}],
 	"Psybeam": [{kind: "volatile", target: "defender", volatile: "confusion", chance: 10}],
 	"Psychic": [{kind: "boost", target: "defender", stat: "spd", amount: -1, chance: 10}],
 	"Psycho Boost": [{kind: "boost", target: "attacker", stat: "spa", amount: -2, chance: 100}],
+	"Psyshield Bash": [{kind: "boost", target: "attacker", stat: "def", amount: 1, chance: 100}],
+	"Relic Song": [{kind: "status", target: "defender", status: "slp", chance: 10}],
 	"Rock Climb": [{kind: "volatile", target: "defender", volatile: "confusion", chance: 20}],
 	"Rock Smash": [{kind: "boost", target: "defender", stat: "def", amount: -1, chance: 50}],
 	"Rock Slide": [{kind: "volatile", target: "defender", volatile: "flinch", chance: 30}],
 	"Rock Tomb": [{kind: "boost", target: "defender", stat: "spe", amount: -1, chance: 100}],
 	"Sacred Fire": [{kind: "status", target: "defender", status: "brn", chance: 50}],
 	"Sand Attack": [{kind: "accuracy", target: "defender", amount: -1, chance: 100}],
+	"Sandsear Storm": [{kind: "status", target: "defender", status: "brn", chance: 20}],
 	"Scald": [{kind: "status", target: "defender", status: "brn", chance: 30}],
 	"Scary Face": [{kind: "boost", target: "defender", stat: "spe", amount: -2, chance: 100}],
 	"Screech": [{kind: "boost", target: "defender", stat: "def", amount: -2, chance: 100}],
 	"Seed Flare": [{kind: "boost", target: "defender", stat: "spd", amount: -2, chance: 40}],
 	"Shadow Ball": [{kind: "boost", target: "defender", stat: "spd", amount: -1, chance: 20}],
+	"Sharpen": [{kind: "boost", target: "attacker", stat: "atk", amount: 1, chance: 100}],
+	"Shelter": [{kind: "boost", target: "attacker", stat: "def", amount: 2, chance: 100}],
 	"Signal Beam": [{kind: "volatile", target: "defender", volatile: "confusion", chance: 10}],
 	"Silver Wind": [{kind: "boost", target: "attacker", stat: "atk", amount: 1, chance: 10}, {kind: "boost", target: "attacker", stat: "def", amount: 1, chance: 10}, {kind: "boost", target: "attacker", stat: "spa", amount: 1, chance: 10}, {kind: "boost", target: "attacker", stat: "spd", amount: 1, chance: 10}, {kind: "boost", target: "attacker", stat: "spe", amount: 1, chance: 10}],
 	"Sky Attack": [{kind: "volatile", target: "defender", volatile: "flinch", chance: 30}],
@@ -693,15 +738,20 @@ var BATTLE_SCRIPT_MOVE_EFFECTS = {
 	"Smog": [{kind: "status", target: "defender", status: "psn", chance: 40}],
 	"Snarl": [{kind: "boost", target: "defender", stat: "spa", amount: -1, chance: 100}],
 	"Spark": [{kind: "status", target: "defender", status: "par", chance: 30}],
+	"Spicy Extract": [{kind: "boost", target: "defender", stat: "atk", amount: 2, chance: 100}, {kind: "boost", target: "defender", stat: "def", amount: -2, chance: 100}],
+	"Spin Out": [{kind: "boost", target: "attacker", stat: "spe", amount: -2, chance: 100}],
 	"Spirit Break": [{kind: "boost", target: "defender", stat: "spa", amount: -1, chance: 100}],
 	"Spore": [{kind: "status", target: "defender", status: "slp", chance: 100}],
+	"Springtide Storm": [{kind: "boost", target: "defender", stat: "atk", amount: -1, chance: 30}],
 	"Steam Eruption": [{kind: "status", target: "defender", status: "brn", chance: 30}],
 	"Steel Wing": [{kind: "boost", target: "attacker", stat: "def", amount: 1, chance: 10}],
 	"Stomp": [{kind: "volatile", target: "defender", volatile: "flinch", chance: 30}],
 	"String Shot": [{kind: "boost", target: "defender", stat: "spe", amount: -2, chance: 100}],
 	"Struggle Bug": [{kind: "boost", target: "defender", stat: "spa", amount: -1, chance: 100}],
 	"Superpower": [{kind: "boost", target: "attacker", stat: "atk", amount: -1, chance: 100}, {kind: "boost", target: "attacker", stat: "def", amount: -1, chance: 100}],
+	"Tail Glow": [{kind: "boost", target: "attacker", stat: "spa", amount: 3, chance: 100}],
 	"Tail Whip": [{kind: "boost", target: "defender", stat: "def", amount: -1, chance: 100}],
+	"Take Heart": [{kind: "boost", target: "attacker", stat: "spa", amount: 1, chance: 100}, {kind: "boost", target: "attacker", stat: "spd", amount: 1, chance: 100}],
 	"Tearful Look": [{kind: "boost", target: "defender", stat: "atk", amount: -1, chance: 100}, {kind: "boost", target: "defender", stat: "spa", amount: -1, chance: 100}],
 	"Thunder": [{kind: "status", target: "defender", status: "par", chance: 30}],
 	"Thunder Fang": [{kind: "status", target: "defender", status: "par", chance: 10}, {kind: "volatile", target: "defender", volatile: "flinch", chance: 10}],
@@ -710,11 +760,20 @@ var BATTLE_SCRIPT_MOVE_EFFECTS = {
 	"Thunder Wave": [{kind: "status", target: "defender", status: "par", chance: 100}],
 	"Thunderbolt": [{kind: "status", target: "defender", status: "par", chance: 10}],
 	"Tickle": [{kind: "boost", target: "defender", stat: "atk", amount: -1, chance: 100}, {kind: "boost", target: "defender", stat: "def", amount: -1, chance: 100}],
+	"Tidy Up": [{kind: "boost", target: "attacker", stat: "atk", amount: 1, chance: 100}, {kind: "boost", target: "attacker", stat: "spe", amount: 1, chance: 100}],
+	"Torch Song": [{kind: "boost", target: "attacker", stat: "spa", amount: 1, chance: 100}],
 	"Toxic": [{kind: "status", target: "defender", status: "tox", chance: 100}],
+	"Toxic Thread": [{kind: "boost", target: "defender", stat: "spe", amount: -1, chance: 100}, {kind: "status", target: "defender", status: "psn", chance: 100}],
+	"Trailblaze": [{kind: "boost", target: "attacker", stat: "spe", amount: 1, chance: 100}],
 	"Tri Attack": [{kind: "status", target: "defender", status: "brn", chance: 6.67}, {kind: "status", target: "defender", status: "frz", chance: 6.67}, {kind: "status", target: "defender", status: "par", chance: 6.67}],
+	"Triple Arrows": [{kind: "boost", target: "defender", stat: "def", amount: -1, chance: 50}, {kind: "volatile", target: "defender", volatile: "flinch", chance: 30}],
 	"Twineedle": [{kind: "status", target: "defender", status: "psn", chance: 20}],
+	"Upper Hand": [{kind: "volatile", target: "defender", volatile: "flinch", chance: 100}],
 	"V-create": [{kind: "boost", target: "attacker", stat: "def", amount: -1, chance: 100}, {kind: "boost", target: "attacker", stat: "spd", amount: -1, chance: 100}, {kind: "boost", target: "attacker", stat: "spe", amount: -1, chance: 100}],
+	"Victory Dance": [{kind: "boost", target: "attacker", stat: "atk", amount: 1, chance: 100}, {kind: "boost", target: "attacker", stat: "def", amount: 1, chance: 100}, {kind: "boost", target: "attacker", stat: "spe", amount: 1, chance: 100}],
 	"Water Pulse": [{kind: "volatile", target: "defender", volatile: "confusion", chance: 20}],
+	"Wicked Torque": [{kind: "status", target: "defender", status: "slp", chance: 10}],
+	"Wildbolt Storm": [{kind: "status", target: "defender", status: "par", chance: 20}],
 	"Will-O-Wisp": [{kind: "status", target: "defender", status: "brn", chance: 100}],
 	"Zap Cannon": [{kind: "status", target: "defender", status: "par", chance: 100}]
 };
@@ -1173,6 +1232,13 @@ function getBattleScriptDamageRolls(result) {
 	return rolls;
 }
 
+function getBattleScriptFaintedAllies(state, side, user) {
+	var team = state && state.rosters && state.rosters[side];
+	return team ? team.filter(function (entry) {
+		return entry && entry !== user && entry.hp && entry.hp.max === 0;
+	}).length : 0;
+}
+
 function getBattleScriptMoveDamageResult(attackerSide, attackerState, defenderState, move, state, options) {
 	var blockedReason = getBattleScriptChargeBlockedReason(attackerState, defenderState, move, state);
 	var damageAttacker = attackerState;
@@ -1198,6 +1264,24 @@ function getBattleScriptMoveDamageResult(attackerSide, attackerState, defenderSt
 		damageAttacker = cloneBattleScriptRosterEntry(attackerState) || attackerState;
 		applyBattleScriptChargeStartEffects(damageAttacker, move);
 	}
+	// Add events from this line to the starting counts set in the calculator.
+	// Never mutate the move shared by the other candidate lines.
+	if (move.swsh && move.name === "Rage Fist") {
+		move = move.clone();
+		move.conditions.hitsTaken = (move.conditions.hitsTaken || 0) + (attackerState.hitsTaken || 0);
+	} else if (move.swsh && move.name === "Last Respects") {
+		move = move.clone();
+		move.conditions.alliesFainted = (move.conditions.alliesFainted || 0) +
+			getBattleScriptFaintedAllies(state, attackerSide, attackerState);
+	}
+	// A resolved charge already changed the battler's stage. The standalone
+	// calculator otherwise includes the charge boost in its damage preview.
+	if ((move.name === "Electro Shot" || move.name === "Meteor Beam") &&
+			(isBattleScriptChargeRelease(attackerState, move) ||
+			(options && (options.previewChargeStartEffects || options.chargeBoostApplied)))) {
+		move = move.clone();
+		move.conditions.chargeBoostApplied = true;
+	}
 	attackerHPValues = getBattleScriptHPValuesForDamage(damageAttacker);
 	defenderHPValues = getBattleScriptHPValuesForDamage(defenderState);
 	for (var attackerIndex = 0; attackerIndex < attackerHPValues.length; attackerIndex++) {
@@ -1215,27 +1299,24 @@ function getBattleScriptMoveDamageResult(attackerSide, attackerState, defenderSt
 	};
 }
 
-// Triple Kick and Triple Axel stop on a miss. Only require the checks up
-// to the hit that actually knocks out the target for each damage roll.
+// Merge paths with the same remaining HP after each hit. Enumerating all
+// 16 rolls for every hit of Population Bomb would require 16^10 paths.
 function getBattleScriptConsecutiveKO(hits, targetHP, accuracy, skillLink) {
-	var firstKO = hits.map(function () { return 0; });
-	function count(hit, hp, weight) {
-		var rolls = hits[hit];
-		var share = weight / rolls.length;
-		for (var i = 0; i < rolls.length; i++) {
-			if (rolls[i] >= hp) {
-				// Damage rolls are sorted, so all remaining rolls also knock out.
-				firstKO[hit] += share * (rolls.length - i);
-				break;
-			} else if (hit + 1 < hits.length) {
-				count(hit + 1, hp - rolls[i], share);
-			}
-		}
-	}
-	count(0, targetHP, 1);
+	var remaining = new Map([[targetHP, 1]]);
 	var damageChance = 0;
 	var totalChance = 0;
-	firstKO.forEach(function (chance, hit) {
+	hits.forEach(function (rolls, hit) {
+		var next = new Map();
+		var chance = 0;
+		remaining.forEach(function (weight, hp) {
+			var share = weight / rolls.length;
+			rolls.forEach(function (roll) {
+				var left = hp - roll;
+				if (left <= 0) chance += share;
+				else next.set(left, (next.get(left) || 0) + share);
+			});
+		});
+		remaining = next;
 		damageChance += chance;
 		totalChance += chance * Math.pow(accuracy, skillLink ? 1 : hit + 1);
 	});
@@ -1258,7 +1339,7 @@ function getBattleScriptKOChanceInfo(result, damage, targetState, attackerState,
 			riskText: ""
 		};
 	}
-	var consecutive = move && (move.name === "Triple Axel" || move.name === "Triple Kick") &&
+	var consecutive = move && (move.multiaccuracy || move.name === "Triple Axel" || move.name === "Triple Kick") &&
 		result && Array.isArray(result.damage) && Array.isArray(result.damage[0]);
 	var skillLink = consecutive && hasBattleScriptEffectiveAbility(attackerState, ["Skill Link"], {state: state});
 	if (consecutive) {
@@ -1574,6 +1655,10 @@ function applyBattleScriptFieldStateToField(field, state) {
 	field.terrain = getBattleScriptStateTerrain(state);
 	applyBattleScriptSideConditionsToCalcSide(field.attackerSide, state && state.sideConditions ? state.sideConditions.player : {});
 	applyBattleScriptSideConditionsToCalcSide(field.defenderSide, state && state.sideConditions ? state.sideConditions.opponent : {});
+	if (state && state.active) {
+		if (state.active.player && state.active.player.powerShift) field.attackerSide.isPowerTrick = !field.attackerSide.isPowerTrick;
+		if (state.active.opponent && state.active.opponent.powerShift) field.defenderSide.isPowerTrick = !field.defenderSide.isPowerTrick;
+	}
 	field.isGravity = !!(effects.gravity && effects.gravity.value);
 	field.isMagicRoom = !!(effects.magicroom && effects.magicroom.value);
 	field.isTrickRoom = !!(effects.trickroom && effects.trickroom.value);
@@ -1861,10 +1946,12 @@ function isBattleScriptSunWeather(state) {
 	return weather === "Sun" || weather === "Harsh Sunshine";
 }
 
-function doesBattleScriptWeatherSkipCharge(move, state) {
+function doesBattleScriptWeatherSkipCharge(move, state, entry) {
 	var info = getBattleScriptChargeMoveInfo(move);
 	var weather = getBattleScriptStateWeather(state);
 	if (!info || !info.skipChargeWeather || !info.skipChargeWeather.length) return false;
+	if (move.name === "Electro Shot" && (getBattleScriptHeldItemKey(entry, state) === "utilityumbrella" ||
+			isBattleScriptWeatherSuppressed(state))) return false;
 	return info.skipChargeWeather.indexOf(weather) !== -1 || (info.skipChargeWeather.indexOf("Sun") !== -1 && isBattleScriptSunWeather(state));
 }
 
@@ -1875,14 +1962,14 @@ function hasBattleScriptPowerHerb(entry) {
 function requiresBattleScriptChargeTurn(entry, move, state) {
 	if (!isBattleScriptChargeMove(move)) return false;
 	if (isBattleScriptChargeRelease(entry, move)) return false;
-	if (doesBattleScriptWeatherSkipCharge(move, state)) return false;
+	if (doesBattleScriptWeatherSkipCharge(move, state, entry)) return false;
 	if (hasBattleScriptPowerHerb(entry)) return false;
 	return true;
 }
 
 function doesBattleScriptPowerHerbResolveCharge(entry, move, state) {
 	return !!(isBattleScriptChargeMove(move) && !isBattleScriptChargeRelease(entry, move) &&
-		!doesBattleScriptWeatherSkipCharge(move, state) && hasBattleScriptPowerHerb(entry));
+		!doesBattleScriptWeatherSkipCharge(move, state, entry) && hasBattleScriptPowerHerb(entry));
 }
 
 function consumeBattleScriptPowerHerb(entry) {
@@ -2006,6 +2093,9 @@ function cloneBattleScriptMoveEffects(effects) {
 
 function getBattleScriptExplicitMoveEffects(move) {
 	var effects = [];
+	if (move && move.swsh && ["Power Shift", "Nightmare", "Lunar Blessing", "Take Heart"].indexOf(move.name) !== -1) {
+		effects.push({kind: "restoredStatus", target: move.name === "Nightmare" ? "defender" : "attacker"});
+	}
 	var moveEffects = move && move.name ? (BATTLE_SCRIPT_MOVE_EFFECTS[move.name] || null) : null;
 	var fieldEffects = move && move.name ? (BATTLE_SCRIPT_FIELD_MOVE_EFFECTS[move.name] || null) : null;
 	var fallbackBoosts = move && move.name ? (BATTLE_SCRIPT_TARGET_BOOST_MOVES[move.name] || null) : null;
@@ -2181,8 +2271,23 @@ function formatBattleScriptChanceValue(chance) {
 	return (percent % 1 === 0 ? Math.round(percent) : percent) + "%";
 }
 
+function isBattleScriptWeatherSuppressed(state) {
+	return ["player", "opponent"].some(function (side) {
+		var active = state && state.active && state.active[side];
+		return active && hasBattleScriptEffectiveAbility(active, ["Cloud Nine", "Air Lock"], {state: state});
+	});
+}
+
 function getBattleScriptEffectiveAccuracy(move, attackerState, defenderState, state) {
 	var profile = getBattleScriptMoveEffectProfile(move);
+	if (defenderState && defenderState.pokemon && defenderState.pokemon.isGlaiveRushExposed) {
+		return {chance: 1, text: "Glaive Rush"};
+	}
+	if (["Bleakwind Storm", "Wildbolt Storm", "Sandsear Storm"].indexOf(profile.name) !== -1 &&
+			["Rain", "Heavy Rain"].indexOf(getBattleScriptStateWeather(state)) !== -1 &&
+			!isBattleScriptWeatherSuppressed(state) && getBattleScriptHeldItemKey(attackerState, state) !== "utilityumbrella") {
+		return {chance: 1, text: "Rain"};
+	}
 	var attackerAccuracy = attackerState && attackerState.accuracyStage ? attackerState.accuracyStage : 0;
 	var defenderEvasion = defenderState && defenderState.evasionStage ? defenderState.evasionStage : 0;
 	var attackerItem = getBattleScriptHeldItemKey(attackerState, state);
@@ -2376,6 +2481,7 @@ function isBattleScriptBerryItemName(itemName) {
 }
 
 function getBattleScriptSwShMoveId(move) {
+	if (move && move.swsh) return move.swsh.id;
 	var data = window.SWSH_AI_DATA || null;
 	var key = normalizeBattleScriptText(move && move.name);
 	var record = key && data && data.moveIndex ? data.moveIndex[key] : null;
@@ -2438,12 +2544,20 @@ function getBattleScriptMoveLegalityBlockReason(entry, move, state) {
 	var item = getBattleScriptActiveHeldItem(entry, state);
 	var choiceReason = getBattleScriptChoiceLockReason(entry, move, state);
 	if (choiceReason) return choiceReason;
+	if (move && entry && entry.repeatBlock && entry.repeatBlock === move.name) return move.name + " cannot be used twice in a row";
+	if (move && move.name === "Fillet Away" && entry && entry.hp && entry.hp.max <= Math.floor(entry.maxHP / 2)) {
+		return "Fillet Away requires more than half HP";
+	}
 	if (item === "Assault Vest" && move && move.category === "Status") return "Assault Vest prevents status moves";
 	return "";
 }
 
-function commitBattleScriptMoveUse(entry) {
+function commitBattleScriptMoveUse(entry, move) {
 	if (!entry) return;
+	entry.repeatBlock = move && move.swsh && (move.name === "Gigaton Hammer" || move.name === "Blood Moon") ? move.name : "";
+	if (entry.pokemon && entry.pokemon.isGlaiveRushExposed && (!move || move.name !== "Glaive Rush")) {
+		entry.pokemon.isGlaiveRushExposed = false;
+	}
 	entry.custapReady = false;
 	entry.micleReady = false;
 }
@@ -2452,7 +2566,7 @@ function applyBattleScriptAfterMoveUseHeldItemEffects(attackerState, move, detai
 	var itemKey = getBattleScriptHeldItemKey(attackerState, state);
 	var change;
 	if (!attackerState || !move) return;
-	commitBattleScriptMoveUse(attackerState);
+	commitBattleScriptMoveUse(attackerState, move);
 	lockBattleScriptChoiceMove(attackerState, move, state);
 	if (itemKey === "throatspray" && isBattleScriptSoundMove(move)) {
 		consumeBattleScriptHeldItem(attackerState);
@@ -2464,6 +2578,16 @@ function applyBattleScriptAfterMoveUseHeldItemEffects(attackerState, move, detai
 
 function clearBattleScriptSwitchVolatileState(entry) {
 	if (!entry) return;
+	entry.repeatBlock = "";
+	entry.powerShift = entry.saltCured = entry.nightmare = false;
+	entry.syrupTurns = 0;
+	if (entry.pokemon) {
+		entry.pokemon.isGlaiveRushExposed = false;
+		if (entry.originalTypes) {
+			entry.pokemon.types = entry.pokemon.species.types = entry.originalTypes;
+			entry.originalTypes = null;
+		}
+	}
 	entry.choiceLockMove = "";
 	entry.choiceLockMoveId = 0;
 	entry.mustRecharge = false;
@@ -2879,6 +3003,8 @@ function formatBattleScriptEffectText(effect, targetState, change, applied) {
 function applyBattleScriptMoveEffects(attackerState, defenderState, move, options) {
 	var effects = getBattleScriptMoveEffects(move);
 	var details = [];
+	var hpCost = move.name === "Fillet Away" ? Math.floor(attackerState.maxHP / 2) : 0;
+	if (hpCost && attackerState.hp.max <= hpCost) return ["Fillet Away requires more than half HP."];
 	var applyChanceEffects = options && options.applyChanceEffects;
 	var skipDefender = options && options.skipDefender;
 	var attackerSide = options && options.attackerSide;
@@ -2921,6 +3047,28 @@ function applyBattleScriptMoveEffects(attackerState, defenderState, move, option
 			continue;
 		}
 		if (!targetState || (skipDefender && effect.target !== "attacker")) continue;
+		if (effect.kind === "restoredStatus") {
+			if (move.name === "Nightmare") {
+				if (targetState.pokemon.status === "slp" || hasBattleScriptEffectiveAbility(targetState, ["Comatose"], effectContext)) {
+					targetState.nightmare = true;
+					details.push(targetState.label + " has a nightmare.");
+				}
+			} else if (move.name === "Power Shift") {
+				targetState.powerShift = !targetState.powerShift;
+				details.push(targetState.label + " swapped Attack and Defense.");
+			} else {
+				if (move.name === "Lunar Blessing") {
+					details.push(healBattleScriptEntry(targetState, getBattleScriptFractionalHP(targetState, 1, 4), move.name));
+				}
+				if (targetState.pokemon.status) {
+					targetState.pokemon.status = "";
+					targetState.toxicCounter = 0;
+					targetState.nightmare = false;
+					details.push(targetState.label + " was cured.");
+				}
+			}
+			continue;
+		}
 		if (shouldApply && effect.requiresOppositeGender && !isBattleScriptOppositeGender(attackerState, targetState)) {
 			details.push(formatBattleScriptEffectText(effect, targetState, {changed: false, blocked: true, reason: "gender matchup"}, shouldApply));
 			continue;
@@ -2928,6 +3076,10 @@ function applyBattleScriptMoveEffects(attackerState, defenderState, move, option
 		if (shouldApply && effect.kind === "boost") {
 			var boostBlock = getBattleScriptStatEffectBlockReason(targetState, effect, effectContext);
 			change = boostBlock ? {changed: false, blocked: true, reason: boostBlock} : applyBattleScriptBoost(targetState, effect.stat, effect.amount, effectContext);
+			if (hpCost && change && change.changed) {
+				details.push(damageBattleScriptEntry(attackerState, hpCost, move.name));
+				hpCost = 0;
+			}
 		}
 		if (shouldApply && (effect.kind === "accuracy" || effect.kind === "evasion")) {
 			var stageBlock = getBattleScriptStatEffectBlockReason(targetState, effect, effectContext);
@@ -3121,6 +3273,7 @@ function isBattleScriptPriorityMove(move) {
 }
 
 function isBattleScriptHighCritMove(move) {
+	if (move && move.swsh) return !!(move.swsh.critStage || move.isCrit);
 	return !!(move && (move.isCrit || move.willCrit || move.flags && move.flags.highCrit ||
 		/Slash|Night Slash|Leaf Blade|Psycho Cut|Cross Poison|Stone Edge|Crabhammer|Razor Leaf|Air Cutter|Shadow Claw|Karate Chop|Drill Run|Attack Order|Spacial Rend|Razor Shell|Snipe Shot/i.test(move.name)));
 }
@@ -3576,6 +3729,9 @@ function applyBattleScriptDrainAndRecoil(attackerState, move, damage, details, s
 		if (!effect.ratio || (effect.kind !== "drain" && effect.kind !== "recoil")) continue;
 		ratio = $.isArray(effect.ratio) ? effect.ratio : [effect.ratio, 100];
 		range = getBattleScriptDamageRatioRange(damage, ratio[0], ratio[1]);
+		if (move.name === "Chloroblast" && effect.kind === "recoil") {
+			range.min = range.max = Math.ceil(attackerState.maxHP / 2);
+		}
 		if (effect.kind === "drain") {
 			if (attackerItemKey === "bigroot") {
 				range.min = Math.max(range.min ? 1 : 0, Math.floor(range.min * 13 / 10));
@@ -3729,6 +3885,18 @@ function applyBattleScriptPostDamageEffects(attackerState, defenderState, move, 
 	applyBattleScriptPostHitAbilityEffects(attackerState, defenderState, move, damage, before, details, state);
 	applyBattleScriptPostDamageHeldItemEffects(attackerState, defenderState, move, damage, before, details, state);
 	var gen = attackerState.pokemon && attackerState.pokemon.gen;
+	if (gen && gen.game === "royal-sword") {
+		defenderState.hitsTaken = Math.min(6, (defenderState.hitsTaken || 0) + (move.hits || 1));
+		if (move.name === "Salt Cure") defenderState.saltCured = true;
+		if (move.name === "Syrup Bomb") defenderState.syrupTurns = 3;
+		if (move.name === "Glaive Rush") attackerState.pokemon.isGlaiveRushExposed = true;
+		if (move.name === "Double Shock") {
+			var user = attackerState.pokemon;
+			attackerState.originalTypes = user.types.slice();
+			var types = user.types.filter(function (type) { return type && type !== "Electric"; });
+			user.types = user.species.types = types.length ? types : ["???"];
+		}
+	}
 	if (gen && gen.game === "royal-sword" && attackerState.hp.min > 0 &&
 			before && before.min > 0 && defenderState.hp.max === 0 && move.category !== "Status" &&
 			!isBattleScriptSelfFaintMove(move) && hasBattleScriptEffectiveAbility(attackerState, ["Eelevate"], {state: state})) {
@@ -3737,7 +3905,7 @@ function applyBattleScriptPostDamageEffects(attackerState, defenderState, move, 
 		var boost = applyBattleScriptBoost(attackerState, stat, 1, {state: state});
 		if (boost && boost.changed) details.push(attackerState.label + "'s Eelevate raised " + getBattleScriptBoostStageText(stat, boost.amount) + ".");
 	}
-	commitBattleScriptMoveUse(attackerState);
+	commitBattleScriptMoveUse(attackerState, move);
 	lockBattleScriptChoiceMove(attackerState, move, state);
 	return $.grep(details, function (detail) { return !!detail; });
 }
@@ -3832,6 +4000,13 @@ function cloneBattleScriptRosterEntry(entry) {
 	clonedEntry.focusEnergy = !!entry.focusEnergy;
 	clonedEntry.micleReady = !!entry.micleReady;
 	clonedEntry.toxicCounter = entry.toxicCounter || 0;
+	clonedEntry.hitsTaken = entry.hitsTaken || 0;
+	clonedEntry.repeatBlock = entry.repeatBlock || "";
+	clonedEntry.saltCured = !!entry.saltCured;
+	clonedEntry.syrupTurns = entry.syrupTurns || 0;
+	clonedEntry.nightmare = !!entry.nightmare;
+	clonedEntry.powerShift = !!entry.powerShift;
+	clonedEntry.originalTypes = entry.originalTypes && entry.originalTypes.slice();
 	clonedEntry.rechargeMove = entry.rechargeMove || "";
 	return clonedEntry;
 }
@@ -4147,7 +4322,7 @@ function applyBattleScriptEndTurnWeatherEffects(state, entry, details) {
 			!hasBattleScriptEffectiveAbility(entry, ["Overcoat", "Sand Force", "Sand Rush", "Sand Veil"], abilityContext)) {
 		details.push(damageBattleScriptEntry(entry, getBattleScriptFractionalHP(entry, 1, 16), "Sand"));
 	}
-	if ((weather === "Hail" || weather === "Snow") && canBattleScriptTakeIndirectDamage(entry, state) &&
+	if (weather === "Hail" && canBattleScriptTakeIndirectDamage(entry, state) &&
 			!safetyGoggles &&
 			!hasBattleScriptType(entry, "Ice") &&
 			!hasBattleScriptEffectiveAbility(entry, ["Overcoat", "Ice Body", "Snow Cloak"], abilityContext)) {
@@ -4241,6 +4416,30 @@ function applyBattleScriptEndTurnTerrainEffects(state, entry, details) {
 	details.push(healBattleScriptEntry(entry, getBattleScriptFractionalHP(entry, 1, 16), "Grassy Terrain"));
 }
 
+function applyBattleScriptRestoredEndTurnEffects(state, entry, details) {
+	if (entry.hp.max <= 0) return;
+	if (entry.saltCured && canBattleScriptTakeIndirectDamage(entry, state)) {
+		var weak = hasBattleScriptType(entry, "Water") || hasBattleScriptType(entry, "Steel");
+		details.push(damageBattleScriptEntry(entry, getBattleScriptFractionalHP(entry, 1, weak ? 4 : 8), "Salt Cure"));
+	}
+	if (entry.nightmare && entry.hp.max > 0) {
+		if (entry.pokemon.status !== "slp" && !hasBattleScriptEffectiveAbility(entry, ["Comatose"], {state: state})) {
+			entry.nightmare = false;
+		} else if (canBattleScriptTakeIndirectDamage(entry, state)) {
+			details.push(damageBattleScriptEntry(entry, getBattleScriptFractionalHP(entry, 1, 4), "Nightmare"));
+		}
+	}
+	if (entry.syrupTurns > 0 && entry.hp.max > 0) {
+		entry.syrupTurns--;
+		var context = {state: state, targetSide: entry.side, targetState: entry};
+		var effect = {kind: "boost", stat: "spe", amount: -1, target: "defender"};
+		if (!getBattleScriptStatEffectBlockReason(entry, effect, context)) {
+			var change = applyBattleScriptBoost(entry, "spe", -1, context);
+			if (change && change.changed) details.push(entry.label + " " + getBattleScriptBoostStageText("spe", change.amount) + " from Syrup Bomb.");
+		}
+	}
+}
+
 function applyBattleScriptEndTurnEffectsForEntry(state, side, entry, details) {
 	if (!entry || !entry.hp || entry.hp.max <= 0) return;
 	entry.side = side;
@@ -4248,6 +4447,7 @@ function applyBattleScriptEndTurnEffectsForEntry(state, side, entry, details) {
 	applyBattleScriptEndTurnTerrainEffects(state, entry, details);
 	applyBattleScriptEndTurnSideConditionEffects(state, entry, details);
 	applyBattleScriptEndTurnStatusEffects(state, entry, details);
+	applyBattleScriptRestoredEndTurnEffects(state, entry, details);
 	applyBattleScriptEndTurnHeldItemEffects(state, entry, details);
 }
 
@@ -4703,7 +4903,8 @@ function getBattleScriptChargeActionInfo(attackerState, move, state) {
 		release: release,
 		consumesPowerHerb: consumesPowerHerb,
 		startsCharge: startsCharge,
-		resolvesNow: !info || release || consumesPowerHerb || doesBattleScriptWeatherSkipCharge(move, state)
+		applyStartNow: consumesPowerHerb || (!release && !startsCharge && move.name === "Electro Shot"),
+		resolvesNow: !startsCharge
 	};
 }
 
@@ -5413,6 +5614,10 @@ function getBattleScriptCraftEntrySignature(entry) {
 		pokemon.ability || "",
 		pokemon.abilityOn ? "1" : "0",
 		pokemon.status || "",
+		entry.hitsTaken || 0,
+		entry.repeatBlock || "",
+		[+!!entry.saltCured, entry.syrupTurns || 0, +!!entry.nightmare, +!!entry.powerShift,
+			+!!entry.originalTypes, +!!pokemon.isGlaiveRushExposed].join(","),
 		entry.hp ? entry.hp.min + "-" + entry.hp.max : "",
 		entry.maxHP || 0,
 		["atk", "def", "spa", "spd", "spe"].map(function (stat) { return boosts[stat] || 0; }).join(","),
@@ -5473,7 +5678,10 @@ function getBattleScriptCraftDamageCacheKey(state, attackerSide, attackerState, 
 		"side=" + (attackerSide || ""),
 		"move=" + (move && move.name || ""),
 		"opts=" + JSON.stringify({
+			conditions: move && move.conditions,
+			fainted: move && move.name === "Last Respects" ? getBattleScriptFaintedAllies(state, attackerSide, attackerState) : 0,
 			forceChargeResolve: !!(options && options.forceChargeResolve),
+			chargeBoostApplied: !!(options && options.chargeBoostApplied),
 			previewChargeStartEffects: !!(options && options.previewChargeStartEffects)
 		}),
 		getBattleScriptFieldStateSignature(state),
@@ -5751,8 +5959,8 @@ function applyBattleScriptCraftTrainerAction(state, prediction) {
 		state.active.opponent.hasActed = true;
 		return;
 	}
-	if (chargeInfo.consumesPowerHerb) applyBattleScriptChargeStartEffects(state.active.opponent, prediction.move);
-	damage = getBattleScriptCraftMoveDamage(state, "opponent", state.active.opponent, state.active.player, prediction.move, {forceChargeResolve: chargeInfo.resolvesNow}) || prediction.damage;
+	if (chargeInfo.applyStartNow) applyBattleScriptChargeStartEffects(state.active.opponent, prediction.move);
+	damage = getBattleScriptCraftMoveDamage(state, "opponent", state.active.opponent, state.active.player, prediction.move, {forceChargeResolve: chargeInfo.resolvesNow, chargeBoostApplied: chargeInfo.applyStartNow}) || prediction.damage;
 	if (chargeInfo.consumesPowerHerb) consumeBattleScriptPowerHerb(state.active.opponent);
 	blockedReason = getBattleScriptChargeBlockedReason(state.active.opponent, state.active.player, prediction.move, state);
 	if (damage) updateBattleScriptCraftHP(state, state.active.player, damage, {
@@ -5814,9 +6022,9 @@ function applyBattleScriptCraftPlayerMove(state, move) {
 		state.active.player.hasActed = true;
 		return true;
 	}
-	if (chargeInfo.consumesPowerHerb) applyBattleScriptChargeStartEffects(state.active.player, move);
+	if (chargeInfo.applyStartNow) applyBattleScriptChargeStartEffects(state.active.player, move);
 	if (isBattleScriptDamagingMove(move)) {
-		damage = getBattleScriptCraftMoveDamage(state, "player", state.active.player, state.active.opponent, move, {forceChargeResolve: chargeInfo.resolvesNow});
+		damage = getBattleScriptCraftMoveDamage(state, "player", state.active.player, state.active.opponent, move, {forceChargeResolve: chargeInfo.resolvesNow, chargeBoostApplied: chargeInfo.applyStartNow});
 		if (!damage) return false;
 	} else if (!moveEffects.length && !chargeInfo.isChargeMove) {
 		return false;
@@ -8101,9 +8309,9 @@ function runBattleScriptMove(state, parsed, lineNumber) {
 		return;
 	}
 	blockedReason = getBattleScriptChargeBlockedReason(attacker, defender, move, state);
-	if (chargeInfo.consumesPowerHerb) {
+	if (chargeInfo.applyStartNow) {
 		chargeDetails = applyBattleScriptChargeStartEffects(attacker, move);
-		consumedPowerHerb = consumeBattleScriptPowerHerb(attacker);
+		consumedPowerHerb = chargeInfo.consumesPowerHerb ? consumeBattleScriptPowerHerb(attacker) : "";
 	} else {
 		chargeDetails = [];
 		consumedPowerHerb = "";
@@ -8140,6 +8348,7 @@ function runBattleScriptMove(state, parsed, lineNumber) {
 	try {
 		result = getBattleScriptMoveDamageResult(attackerSide, attacker, defender, move, state, {
 			forceChargeResolve: chargeInfo.resolvesNow,
+			chargeBoostApplied: chargeInfo.applyStartNow,
 			previewChargeStartEffects: false
 		});
 	} catch (e) {
@@ -8163,7 +8372,7 @@ function runBattleScriptMove(state, parsed, lineNumber) {
 		{label: "HP", value: defender.label + ": " + getBattleScriptHPText(before, defender.maxHP) + " -> " + getBattleScriptHPText(defender.hp, defender.maxHP)}
 	];
 	if (blockedReason) detail.push({label: "Miss", value: blockedReason + "."});
-	commitBattleScriptMoveUse(attacker);
+	commitBattleScriptMoveUse(attacker, move);
 	lockBattleScriptChoiceMove(attacker, move, state);
 	if (risk) detail.push({label: "Risk", value: risk});
 	if (before.survivalDetails && before.survivalDetails.length) {

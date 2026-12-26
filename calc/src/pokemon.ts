@@ -22,6 +22,7 @@ export class Pokemon implements State.Pokemon {
   isDynamaxed?: boolean | 'gmax';
   dynamaxLevel?: number;
   alliesFainted?: number;
+  isGlaiveRushExposed?: boolean;
   boostedStat?: I.StatIDExceptHP | 'auto';
   item?: I.ItemName;
   disabledItem?: I.ItemName;
@@ -66,6 +67,7 @@ export class Pokemon implements State.Pokemon {
       ? (options.dynamaxLevel === undefined ? 10 : options.dynamaxLevel) : undefined;
     this.weightkg = this.isDynamaxed ? 0 : this.species.weightkg;
     this.alliesFainted = options.alliesFainted;
+    this.isGlaiveRushExposed = options.isGlaiveRushExposed;
     this.boostedStat = options.boostedStat;
     this.teraType = options.teraType;
     this.item = options.item;
@@ -160,6 +162,7 @@ export class Pokemon implements State.Pokemon {
       isDynamaxed: this.isDynamaxed,
       dynamaxLevel: this.dynamaxLevel,
       alliesFainted: this.alliesFainted,
+      isGlaiveRushExposed: this.isGlaiveRushExposed,
       boostedStat: this.boostedStat,
       item: this.item,
       gender: this.gender,

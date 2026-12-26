@@ -174,6 +174,7 @@
 	}
 
 	function lookupMove(move) {
+		if (move && move.swsh) return move.swsh;
 		var key = normalizeName(move && move.name);
 		return data && data.moveIndex ? data.moveIndex[key] || null : null;
 	}
@@ -270,11 +271,12 @@
 		var type = profileMove ? typeId(profileMove.type) : vanilla ? vanilla.type : typeId(move && move.type);
 		var category = profileMove ? categoryId(profileMove.category) : vanilla ? vanilla.category : categoryId(move && move.category);
 		var power = profileMove ? profileMove.basePower : vanilla ? vanilla.power : (move && (move.bp || move.basePower) ? (move.bp || move.basePower) : 0);
-		var effect = vanilla ? vanilla.effect : 0;
+		var native = (profileMove && profileMove.swsh) || vanilla;
+		var effect = native ? native.effect : 0;
 		return {
 			slot: index,
-			move_id: vanilla ? vanilla.id : 0,
-			id: vanilla ? vanilla.id : 0,
+			move_id: native ? native.id : 0,
+			id: native ? native.id : 0,
 			name: move && move.name ? move.name : "",
 			type: typeof type === "number" ? type : 0,
 			move_type: typeof type === "number" ? type : 0,
@@ -285,7 +287,7 @@
 			effect_id: effect || 0,
 			effect: effect || 0,
 			priority: profileMove ? profileMove.priority : vanilla ? vanilla.priority : (move && move.priority ? move.priority : 0),
-			target_behavior: vanilla ? vanilla.target : 0,
+			target_behavior: native ? native.target : 0,
 			pp: 1,
 			can_use_move: isMoveUsableForEntry(entry, move)
 		};
