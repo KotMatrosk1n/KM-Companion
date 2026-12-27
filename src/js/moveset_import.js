@@ -4,6 +4,7 @@ var trainerDataRegistry = null;
 var importedTrainerProfileIds = {};
 var builtInTrainerDataInstalled = false;
 var trainerBattlefieldKey = null;
+var royalSwordBranches = null;
 
 function getMovesetImportStorage() {
 	if (typeof window.getKMCalculatorStorage === "function") return window.getKMCalculatorStorage();
@@ -470,7 +471,9 @@ function getTrainerEntries() {
 	initializeTrainerDataRegistry();
 	if (trainerDataRegistry) {
 		var binding = getActiveTrainerBinding();
-		return trainerDataRegistry.getTrainerEntries(getTrainerGeneration(), binding.profileId, binding.packId);
+		var entries = trainerDataRegistry.getTrainerEntries(getTrainerGeneration(), binding.profileId, binding.packId);
+		return binding.profileId === "pokemon-royal-sword" && window.KMRoyalSwordStory ?
+			window.KMRoyalSwordStory.calculatorEntries(entries) : entries;
 	}
 	return getRawTrainerEntries();
 }
@@ -494,18 +497,32 @@ function getSelectedTrainerBattleType() {
 	return isDoublesFormatSelected() ? "double" : "single";
 }
 
-function getFilteredTrainerEntryIds() {
+function getFilteredTrainerEntryIds(byId) {
 	var trainers = getTrainerEntries();
 	var battleType = getSelectedTrainerBattleType();
 	var ids = [];
 	for (var i = 0; i < trainers.length; i++) {
-		if (getTrainerBattleType(trainers[i]) === battleType) ids.push(trainers[i]._kmId || String(i));
+		if (royalSwordBranches && royalSwordBranches.has(trainers[i]._kmId)) continue;
+		if (getTrainerBattleType(trainers[i]) !== battleType) continue;
+		var id = trainers[i]._kmId || String(i);
+		if (byId) byId[id] = trainers[i];
+		ids.push(id);
 	}
 	return ids;
 }
 
 window.getTrainerEntries = getTrainerEntries;
 window.getTrainerEntry = getTrainerEntry;
+
+window.setRoyalSwordTrainerBranches = function (branches) {
+	royalSwordBranches = branches;
+	var selector = $("#trainer-selector");
+	if (!selector.length || !branches) return;
+	var current = selector.val();
+	// Keep an unrelated battle and its field settings intact when a catch changes.
+	var selected = rebuildTrainerSelectorOptions(selector, branches.get(current) || current);
+	if (selected && current !== selected) selector.change();
+};
 
 function selectCalculatorTrainer(profileId, trainerId, secondLeadIndex) {
 	var binding = getActiveTrainerBinding();
@@ -965,7 +982,9 @@ function initializeTrainerSelector(selector) {
 }
 
 function rebuildTrainerSelectorOptions(selector, preferredTrainerId) {
-	var trainerIds = getFilteredTrainerEntryIds();
+	// Reuse the same registry snapshot for all options during a starter switch.
+	var byId = Object.create(null);
+	var trainerIds = getFilteredTrainerEntryIds(byId);
 	var selectedId = trainerIds.indexOf(String(preferredTrainerId)) !== -1 ? String(preferredTrainerId) : trainerIds[0];
 	var hadSelect2 = !!selector.data("select2");
 	if (hadSelect2) selector.select2("destroy");
@@ -978,7 +997,7 @@ function rebuildTrainerSelectorOptions(selector, preferredTrainerId) {
 	var currentArea = "";
 	for (var i = 0; i < trainerIds.length; i++) {
 		var trainerId = trainerIds[i];
-		var entry = getTrainerEntry(trainerId);
+		var entry = byId[trainerId];
 		var area = getTrainerPackGroup(entry);
 		if (area !== currentArea) {
 			currentArea = area;

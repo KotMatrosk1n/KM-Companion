@@ -13,6 +13,7 @@
 	var profileLabel;
 	var sourceData;
 	var encounterTracker;
+	var royalStory;
 	var trainerProgress = {version: 1, beaten: []};
 	var trainerProfileId;
 	var itemProgress = {version: 1, pickedUp: []};
@@ -599,6 +600,7 @@
 		loadItemProgress(profile);
 		megaStoneView.refreshProgress();
 		if (encounterTracker) encounterTracker.setProfile(profile, sourceData);
+		refreshStory();
 		views.forEach(function (view) { render(view); });
 	}
 	function confirmResetRun(opener) {
@@ -688,9 +690,16 @@
 		browser.appendChild(detail);
 		panel.appendChild(browser);
 		var view = {kind: kind, panel: panel, filters: filters, search: search, note: note, status: status, list: list, detail: detail, selected: null, listPage: {}, detailPage: {}};
-		view.resizeList = referencePager(navigation, list, kind === "trainers" ? "Trainers" : title + " locations", view.listPage);
+		var resizePager = referencePager(navigation, list, kind === "trainers" ? "Trainers" : title + " locations", view.listPage);
+		view.resizeList = function () { if (!view.royalSplits) resizePager(); };
 		if (kind === "encounters") {
-			encounterTracker = window.KMEncounterTracker.create({panel: panel, heading: heading, note: note, onChange: function () { render(view); }});
+			encounterTracker = window.KMEncounterTracker.create({panel: panel, heading: heading, note: note, onChange: function () {
+				render(view);
+				if (royalStory && royalStory.starter !== encounterTracker.starter()) {
+					refreshStory();
+					render(views.find(function (entry) { return entry.kind === "trainers"; }));
+				}
+			}});
 			var help = el("div");
 			help.appendChild(note);
 			help.appendChild(el("p", "km-muted", "Shared land slots appear once in the Wild Area. Use Weather to show a complete pool. Choose Visible encounters for visible Pokemon, including surfing. Fishing and berry tree tables are available in any weather."));
@@ -704,12 +713,16 @@
 		view.resetButton.disabled = true;
 		view.resetButton.setAttribute("aria-haspopup", "dialog");
 		actions.appendChild(view.resetButton);
-		search.addEventListener("input", function () { render(view); });
+		search.addEventListener("input", function () {
+			if (view.royalSplits && kind !== "trainers") view.locationSplit = "";
+			render(view);
+		});
 		view.primary = makeFilter(view, kind === "encounters" ? "Encounter method" : kind === "items" ? "Acquisition" : "Story split", [{value: "", label: "All"}]);
 		if (kind === "encounters") view.secondary = makeFilter(view, "Weather", [{value: "", label: "All weather"}]);
 		if (kind === "trainers") view.secondary = makeFilter(view, "Battle format", [{value: "", label: "All formats"}, "Single", "Double", "Not listed"]);
 		filters.appendChild(button("Reset filters", function () {
 			view.search.value = "";
+			view.locationSplit = "";
 			view.primary.value = "";
 			if (view.secondary) view.secondary.value = "";
 			render(view);
@@ -796,10 +809,13 @@
 				return {id: area.id, name: area.name, expansion: area.expansion, groups: groups, count: groups.reduce(function (n, g) { return n + g.entries.length; }, 0)};
 			}).filter(function (area) { return area.groups.length; });
 		}
-		if (view.kind === "trainers") return sourceData.trainers.filter(function (trainer) {
+		if (view.kind === "trainers") return (royalStory || sourceData).trainers.filter(function (trainer) {
 			var format = trainerBattleType(trainer);
 			return (!filter || trainer.split === filter) && (!view.secondary.value || format === view.secondary.value) &&
-				(!query || textMatch([trainer.name, trainer.location, trainerSplitLabel(trainer.split), trainer.hopLead, trainer.wildLead, JSON.stringify(trainer.team)].join(" "), query));
+				(!query || textMatch([trainer.name, trainer.location, trainerSplitLabel(trainer.split), trainer.hopLead, trainer.wildLead, JSON.stringify(trainer.team)].join(" "), query) ||
+					(trainer.partners && trainer.partners.some(function (partner) {
+						return textMatch([partner.name, partner.starter, JSON.stringify(partner.team)].join(" "), query);
+					})));
 		});
 		var rows = sourceData.routeItems.filter(function (item) {
 			return (!filter || item.acquisition === filter) && (!query || textMatch([itemLocationName(item), item.location, item.items, item.directions].join(" "), query));
@@ -940,6 +956,190 @@
 		var format = /\[(Single|Double)\]/.exec(trainer.name);
 		return format ? format[1] : "Not listed";
 	}
+	function trainerName(trainer) {
+		return trainer.name.replace(/\s*\[[^\]]+\]/g, "").trim();
+	}
+	function trainerConditions(trainer) {
+		return (trainer.name.match(/\[[^\]]+\]/g) || []).filter(function (tag) {
+			return !/^\[(Single|Double)\]$/.test(tag);
+		}).map(function (tag) {
+			var text = tag.slice(1, -1);
+			if (sourceData.profileId !== "pokemon-royal-sword") return text;
+			return text.replace("MIGHT ATTACK YOU", "Might attack you").replace("NO TEAM ORDER SWITCH AFTER", "No team order switch after");
+		});
+	}
+	function trainerFormatTag(trainer) {
+		var format = trainerBattleType(trainer);
+		var tag = el("span", "km-tag km-battle-format", format === "Not listed" ? "Format not recorded" : format);
+		tag.setAttribute("data-format", format);
+		return tag;
+	}
+	function refreshStory() {
+		var previous = royalStory && royalStory.starter;
+		royalStory = sourceData && sourceData.profileId === "pokemon-royal-sword" ?
+			window.KMRoyalSwordStory.create(sourceData, encounterTracker.starter()) : null;
+		if (window.setRoyalSwordTrainerBranches && previous !== (royalStory && royalStory.starter)) {
+			window.setRoyalSwordTrainerBranches(royalStory && royalStory.redirects);
+		}
+		views.forEach(function (view) {
+			view.royalSplits = royalStory && storySplits(view.kind);
+			view.panel.classList.toggle("km-story-panel", !!royalStory);
+			view.partnerIndex = null;
+		});
+	}
+	function storySplits(kind) {
+		var splits = new Map();
+		royalStory.trainers.forEach(function (trainer) {
+			if (!splits.has(trainer.split)) {
+				splits.set(trainer.split, {key: trainer.split, name: trainerSplitLabel(trainer.split), level: trainer.levelCap,
+					kind: kind, trainers: [], locations: []});
+			}
+			splits.get(trainer.split).trainers.push(trainer);
+		});
+		if (kind !== "trainers") {
+			var locations = kind === "encounters" ? sourceData.areas : Array.from(new Set(sourceData.routeItems.map(itemLocationName)));
+			locations.forEach(function (location) {
+				var key = window.KMRoyalSwordStory.locationSplit(location.name || location);
+				splits.get(key).locations.push(location);
+			});
+			splits.forEach(function (group, key) { if (!group.locations.length) splits.delete(key); });
+		}
+		return splits;
+	}
+	function updateSplitProgress(progress, group) {
+		var rows = group.trainers, completed = function (trainer) { return trainerProgress.beaten.indexOf(trainer.id) !== -1; };
+		if (group.kind === "encounters") {
+			rows = group.locations;
+			completed = encounterTracker.locationComplete;
+		} else if (group.kind === "items") {
+			rows = group.locations.filter(function (name) { return locationPickups(name).length; });
+			completed = function (name) { return locationPickups(name).every(itemPickedUp); };
+		}
+		var total = rows.length, count = rows.filter(completed).length;
+		var label = count + " of " + total + (group.kind === "trainers" ? " beaten" : " locations");
+		progress.setAttribute("aria-valuemax", total);
+		progress.classList.toggle("km-split-complete", count === total);
+		progress.title = label;
+		progress.setAttribute("aria-valuenow", count);
+		progress.setAttribute("aria-valuetext", label);
+		progress.textContent = "";
+		var meter = el("span", "km-split-meter");
+		meter.setAttribute("aria-hidden", "true");
+		for (var i = 0; i < total; i++) meter.appendChild(el("span", i < count ? "km-split-filled" : ""));
+		progress.appendChild(meter);
+		progress.appendChild(el("span", "", progress.closest("button") ? count + "/" + total : label));
+	}
+	function addSplitProgress(parent, group) {
+		var progress = el("span", "km-split-progress");
+		progress.setAttribute("role", "progressbar");
+		progress.setAttribute("aria-label", group.name + " progress");
+		progress.setAttribute("data-split", group.key);
+		parent.appendChild(progress);
+		updateSplitProgress(progress, group);
+	}
+	function selectSplit(view, key) {
+		if (view.kind === "trainers") view.primary.value = key;
+		else view.locationSplit = key;
+		view.search.value = "";
+		render(view);
+	}
+	function splitHeading(group) {
+		var title = el("strong");
+		var slash = group.name.indexOf("/");
+		if (slash < 0) title.textContent = group.name;
+		else title.append(group.name.slice(0, slash + 1), el("wbr"), group.name.slice(slash + 1));
+		return title;
+	}
+	function splitCard(view, group) {
+		var card = button("", function () {
+			view.splitScroll = card.parentNode.scrollTop;
+			selectSplit(view, group.key);
+		}, "km-split-card");
+		var copy = el("span", "km-split-copy");
+		copy.appendChild(splitHeading(group));
+		copy.appendChild(el("span", "", "Max level: " + group.level));
+		card.appendChild(copy);
+		// The closing trainer represents the split, even when a filter hides that battle.
+		var portrait = el("span", "km-split-portrait");
+		portrait.setAttribute("aria-hidden", "true");
+		var closing = group.trainers[group.trainers.length - 1];
+		var leaders = [closing];
+		if (group.key.indexOf("/") !== -1) {
+			var ids = window.KMRoyalSwordStory.linkedIds(closing.id);
+			leaders = group.trainers.filter(function (trainer) { return ids.indexOf(trainer.id) !== -1; });
+			portrait.classList.add("km-split-pair");
+		}
+		leaders.forEach(function (leader) { renderTrainerModels(portrait, leader); });
+		card.appendChild(portrait);
+		addSplitProgress(card, group);
+		return card;
+	}
+	function splitControls(view, group) {
+		var bar = el("div", "km-split-controls");
+		var keys = Array.from(view.royalSplits.keys());
+		bar.appendChild(button("All splits", function () { selectSplit(view, ""); }, "km-split-back"));
+		[-1, 1].forEach(function (step) {
+			var index = keys.indexOf(group.key) + step;
+			var arrow = button("", function () { selectSplit(view, keys[index]); }, "km-split-arrow");
+			arrow.title = step < 0 ? "Previous split" : "Next split";
+			arrow.setAttribute("aria-label", arrow.title);
+			arrow.disabled = index < 0 || index >= keys.length;
+			bar.appendChild(arrow);
+		});
+		view.list.appendChild(bar);
+		var title = el("div", "km-split-title");
+		title.appendChild(splitHeading(group));
+		title.appendChild(el("span", "", "Max level: " + group.level));
+		view.list.appendChild(title);
+	}
+	function entrySplit(entry) {
+		return entry.split || window.KMRoyalSwordStory.locationSplit(entry.name);
+	}
+	function renderSplitCards(view, results, returnTo) {
+		var scroll = el("div", "km-split-scroll km-split-grid");
+		view.list.appendChild(scroll);
+		var matches = new Set(results.map(entrySplit));
+		var focusCard;
+		view.royalSplits.forEach(function (split, key) {
+			if (!matches.has(key)) return;
+			var card = splitCard(view, split);
+			scroll.appendChild(card);
+			if (split === returnTo) focusCard = card;
+		});
+		scroll.scrollTop = view.splitScroll || 0;
+		if (focusCard) {
+			focusCard.scrollIntoView({block: "nearest"});
+			focusCard.focus({preventScroll: true});
+		}
+	}
+	function renderStoryList(view, results, selected, group) {
+		if (group) splitControls(view, group);
+		var scroll = el("div", "km-split-scroll");
+		view.list.appendChild(scroll);
+		results.forEach(function (trainer) {
+			if (view.kind !== "trainers") {
+				scroll.appendChild(locationButton(view, trainer));
+				return;
+			}
+			var row = button("", function () { view.selected = trainer.id; render(view); }, "km-location-button km-split-trainer");
+			row.setAttribute("data-page-key", trainer.id);
+			row.setAttribute("aria-current", String(trainer === selected));
+			row.classList.toggle("km-trainer-beaten", trainerProgress.beaten.indexOf(trainer.id) !== -1);
+			var name = el("span", "km-split-trainer-name", trainerName(trainer));
+			var conditions = trainerConditions(trainer);
+			if (conditions.length) {
+				var warning = el("span", "km-split-warning", "\u26a0");
+				warning.title = conditions.join(", ");
+				warning.setAttribute("aria-label", warning.title);
+				name.appendChild(warning);
+			}
+			row.appendChild(name);
+			row.appendChild(trainerFormatTag(trainer));
+			scroll.appendChild(row);
+		});
+		if (group) addSplitProgress(view.list, group);
+		return scroll;
+	}
 	function loadTrainerProgress(profile) {
 		trainerProfileId = profile && profile.id;
 		trainerProgress = {version: 1, beaten: []};
@@ -950,12 +1150,16 @@
 				trainerProgress.beaten = saved.beaten.filter(function (id, index, ids) {
 					return ids.indexOf(id) === index && sourceData.trainers.some(function (trainer) { return trainer.id === id; });
 				});
+				if (trainerProfileId === "pokemon-royal-sword") {
+					trainerProgress.beaten = Array.from(new Set(trainerProgress.beaten.flatMap(window.KMRoyalSwordStory.linkedIds)));
+				}
 			}
 		} catch (error) { /* Missing or unreadable progress leaves trainers unchecked. */ }
 	}
 	function markTrainerBeaten(trainer, checked) {
-		var next = {version: 1, beaten: trainerProgress.beaten.filter(function (id) { return id !== trainer.id; })};
-		if (checked) next.beaten.push(trainer.id);
+		var ids = royalStory ? window.KMRoyalSwordStory.linkedIds(trainer.id) : [trainer.id];
+		var next = {version: 1, beaten: trainerProgress.beaten.filter(function (id) { return ids.indexOf(id) === -1; })};
+		if (checked) next.beaten = next.beaten.concat(ids);
 		var serialized = JSON.stringify(next), key = "km-calculator.trainers.v1." + trainerProfileId;
 		try {
 			window.kmCalculatorStorage.setItem(key, serialized);
@@ -966,8 +1170,11 @@
 		}
 		trainerProgress = next;
 		views.filter(function (view) { return view.kind === "trainers"; }).forEach(function (view) {
-			Array.prototype.forEach.call(view.list.children, function (node) {
+			Array.prototype.forEach.call(view.list.querySelectorAll("[data-page-key]"), function (node) {
 				node.classList.toggle("km-trainer-beaten", trainerProgress.beaten.indexOf(node.getAttribute("data-page-key")) !== -1);
+			});
+			Array.prototype.forEach.call(view.list.querySelectorAll(".km-split-progress"), function (progress) {
+				if (progress.getAttribute("data-split") === trainer.split) updateSplitProgress(progress, view.royalSplits.get(trainer.split));
 			});
 		});
 		return true;
@@ -1045,7 +1252,7 @@
 			return typeof id === "string" && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(id) && Object.prototype.hasOwnProperty.call(catalog, id) && typeof catalog[id] === "string";
 		}) : [];
 		if (!models.length) return;
-		var portraits = el("div", "km-trainer-models");
+		var portraits = el("span", "km-trainer-models");
 		models.forEach(function (id) {
 			var image = el("img", "km-trainer-model");
 			image.src = "./img/trainers/" + id + ".png";
@@ -1084,7 +1291,35 @@
 			return {name: party.name, team: team, leadCount: 1};
 		});
 	}
-	function renderTrainer(container, trainer) {
+	function trainerActions(view, battle, partner, beaten) {
+		var actions = el("div", "km-trainer-actions");
+		actions.appendChild(beaten);
+		if (!battle.partners) return actions;
+		function showPartner(index, focus) {
+			view.partnerIndex = index;
+			render(view);
+			view.detail.querySelector(focus).focus({preventScroll: true});
+		}
+		actions.appendChild(button(partner ? "Back to trainer" : "Partner team", function () {
+			showPartner(partner ? null : 0, ".km-partner-team");
+		}, "km-action km-partner-team"));
+		if (partner && battle.partners.length > 1) {
+			var choices = el("select", "km-partner-starter");
+			choices.setAttribute("aria-label", "Preview partner team by player starter");
+			battle.partners.forEach(function (team) {
+				choices.appendChild(el("option", "", team.starter + " starter"));
+			});
+			choices.selectedIndex = view.partnerIndex;
+			choices.addEventListener("change", function () { showPartner(choices.selectedIndex, ".km-partner-starter"); });
+			actions.appendChild(choices);
+		}
+		return actions;
+	}
+	function renderTrainer(view, battle, split) {
+		var container = view.detail;
+		var partner = battle.partners && battle.partners[view.partnerIndex];
+		var trainer = partner || battle;
+		var wild = !partner && battle.wildLead && battle.partners;
 		if (window.KMTrainerTooltips) window.KMTrainerTooltips.hide();
 		var selection = el("div", "km-trainer-selection");
 		function tooltip(target, kind, name, pokemon) {
@@ -1097,32 +1332,41 @@
 		renderTrainerModels(summary, trainer);
 		summary.appendChild(info);
 		var heading = el("div", "km-trainer-heading");
-		var format = trainerBattleType(trainer);
-		var notes = (trainer.name.match(/\[[^\]]+\]/g) || []).filter(function (note) { return !/^\[(Single|Double)\]$/.test(note); });
-		heading.appendChild(el("h2", "", trainer.name.replace(/\s*\[[\s\S]*$/, "")));
-		heading.appendChild(el("span", "km-tag", format === "Not listed" ? "Format not recorded" : format));
+		var notes = trainerConditions(trainer);
+		heading.appendChild(el("h2", "", split ? trainerName(trainer) : trainer.name.replace(/\s*\[[\s\S]*$/, "")));
+		heading.appendChild(trainerFormatTag(battle));
+		if (partner) heading.appendChild(el("span", "km-tag km-partner-tag", "Partner team"));
+		if (split) notes.forEach(function (note) { heading.appendChild(el("span", "km-tag km-battle-rule", note)); });
 		var beaten = el("label", "km-trainer-beaten-control"), check = el("input"); check.type = "checkbox";
-		check.checked = trainerProgress.beaten.indexOf(trainer.id) !== -1;
+		check.checked = trainerProgress.beaten.indexOf(battle.id) !== -1;
+		if (battle.partners) check.setAttribute("aria-label", trainerName(battle) + " beaten");
 		check.addEventListener("change", function () {
-			if (!markTrainerBeaten(trainer, check.checked)) check.checked = !check.checked;
+			if (!markTrainerBeaten(battle, check.checked)) check.checked = !check.checked;
 		});
-		beaten.appendChild(check); beaten.appendChild(document.createTextNode(" Beaten")); heading.appendChild(beaten); info.appendChild(heading);
+		beaten.appendChild(check); beaten.appendChild(document.createTextNode(" Beaten"));
+		if (!split) heading.appendChild(beaten);
+		info.appendChild(heading);
 		var storyCap = (sourceData.storyCaps || []).find(function (cap) { return cap.split === trainer.split; });
-		var capText = storyCap ? "Story level cap " + storyCap.level : trainer.levelCap ? "Level cap " + trainer.levelCap : "";
-		info.appendChild(el("p", "km-muted", [trainerSplitLabel(trainer.split), trainer.location, capText].filter(Boolean).join(" · ")));
-		if (notes.length) info.appendChild(el("p", "km-trainer-notes km-muted", notes.map(function (note) { return note.slice(1, -1); }).join(" · ")));
+		var capText = split ? "Max level: " + split.level : storyCap ? "Story level cap " + storyCap.level : trainer.levelCap ? "Level cap " + trainer.levelCap : "";
+		info.appendChild(el("p", "km-muted", [trainerSplitLabel(battle.split), battle.location, capText].filter(Boolean).join(" · ")));
+		if (partner) {
+			var starter = partner.starter && battle.partners.length === 1 ? " · " + partner.starter + " starter" : "";
+			info.appendChild(el("p", "km-muted", "Partner for " + trainerName(battle) + starter));
+		}
+		if (!split && notes.length) info.appendChild(el("p", "km-trainer-notes km-muted", notes.join(" · ")));
 		var parties = trainerParties(trainer);
 		var leads = parties.flatMap(function (party) {
 			return party.team.slice(0, party.leadCount);
 		});
 		var opening = [];
-		if (leads.length) opening.push((trainer.ally ? "Ally lead " : leads.length === 1 ? "Lead " : "Leads ") +
+		if (!wild && leads.length) opening.push((trainer.ally ? "Ally lead " : leads.length === 1 ? "Lead " : "Leads ") +
 			leads.map(function (pokemon) { return pokemon.pokemon; }).join(" and "));
 		if (trainer.hopLead) opening.push("Hop leads with " + trainer.hopLead);
-		if (trainer.wildLead) opening.push("Wild Pokemon " + trainer.wildLead);
+		if (wild) opening.push("Partner: " + trainerName(battle.partners[0]) + " (might attack you)");
 		if (opening.length) info.appendChild(el("p", "km-trainer-leads km-muted", opening.join(" · ")));
 		var prizePool = trainer.rewards && sourceData.trainerPrizePools && sourceData.trainerPrizePools[trainer.rewards.prizePool];
-		info.appendChild(el("p", "km-trainer-rewards km-muted", trainerRewards(trainer, prizePool)));
+		if (!partner && !wild) info.appendChild(el("p", "km-trainer-rewards km-muted", trainerRewards(trainer, prizePool)));
+		if (split) info.appendChild(trainerActions(view, battle, partner, beaten));
 		if (prizePool) renderTrainerPrizeOdds(info, prizePool);
 		var questions = sourceData.trainerQuizzes && sourceData.trainerQuizzes[trainer.id];
 		if (questions && questions.length) renderTrainerQuiz(summary, questions);
@@ -1136,7 +1380,7 @@
 			activateTab(0, true);
 		}, "km-action km-trainer-add");
 		addToCalculator.disabled = !trainer.calculatorTrainerId;
-		summary.appendChild(addToCalculator);
+		if (!wild) summary.appendChild(addToCalculator);
 		selection.appendChild(summary);
 		var grid = el("div", "km-trainer-roster");
 		var roster = parties.flatMap(function (party) {
@@ -1182,7 +1426,7 @@
 				if (pair[0] === "Item") tooltip(value, "items", pair[1]);
 				dl.appendChild(el("dt", "", pair[0])); dl.appendChild(value);
 			});
-			identity.appendChild(dl);
+			if (!wild) identity.appendChild(dl);
 			var types = trainerPokemonTypes(pokemon);
 			var maxForm = member.slotNumber === member.lastSlot && pokemon.dynamax;
 			if (types.length || maxForm) {
@@ -1200,6 +1444,10 @@
 				identity.appendChild(markers);
 			}
 			card.appendChild(identity);
+			if (wild) {
+				grid.appendChild(card);
+				return;
+			}
 			var moves = el("ul", "km-move-list");
 			pokemon.moves.forEach(function (move) {
 				var entry = el("li", "", move); tooltip(entry, "moves", move); moves.appendChild(entry);
@@ -1281,14 +1529,21 @@
 	function refreshRouteItemCompletion() {
 		views.forEach(function (view) {
 			if (view.kind !== "items") return;
-			Array.prototype.forEach.call(view.list.children, function (node) { decorateItemLocation(node, node.getAttribute("data-page-key")); });
+			view.list.querySelectorAll("[data-page-key]").forEach(function (node) { decorateItemLocation(node, node.getAttribute("data-page-key")); });
+			view.list.querySelectorAll(".km-split-progress").forEach(function (progress) {
+				updateSplitProgress(progress, view.royalSplits.get(progress.getAttribute("data-split")));
+			});
 			var heading = view.detail.querySelector(".km-item-location-heading");
 			if (heading) decorateItemLocation(heading, view.selected);
 		});
 	}
+	function locationPickups(name) {
+		return sourceData.routeItems.filter(function (item) { return itemLocationName(item) === name && item.liveSource !== "Shop"; });
+	}
+	function itemPickedUp(item) { return itemProgress.pickedUp.indexOf(item.id) !== -1; }
 	function decorateItemLocation(node, name) {
-		var items = sourceData.routeItems.filter(function (item) { return itemLocationName(item) === name && item.liveSource !== "Shop"; });
-		var complete = items.length > 0 && items.every(function (item) { return itemProgress.pickedUp.indexOf(item.id) !== -1; });
+		var items = locationPickups(name);
+		var complete = items.length > 0 && items.every(itemPickedUp);
 		node.classList.toggle("km-item-location-complete", complete);
 		if (complete) node.setAttribute("aria-label", name + ", all items picked up");
 		else node.removeAttribute("aria-label");
@@ -1339,9 +1594,25 @@
 			grid.appendChild(card);
 		});
 	}
+	function locationButton(view, entry) {
+		var b = button("", function () { view.selected = entry.id; render(view); }, "km-location-button");
+		b.setAttribute("data-page-key", entry.id);
+		b.appendChild(el("span", "", entry.name));
+		b.appendChild(el("small", "", view.kind === "trainers" ? trainerSplitLabel(entry.split) + " · " + entry.team.length + " Pokemon" : entry.count + (view.kind === "items" ? " item" : " encounter") + (entry.count === 1 ? "" : "s")));
+		if (view.kind === "encounters") encounterTracker.decorateLocation(b, entry);
+		if (view.kind === "trainers") b.classList.toggle("km-trainer-beaten", trainerProgress.beaten.indexOf(entry.id) !== -1);
+		if (view.kind === "items") decorateItemLocation(b, entry.name);
+		b.setAttribute("aria-current", String(entry.id === view.selected));
+		return b;
+	}
 	function render(view) {
 		var results = getResults(view);
+		if (view.royalSplits && view.locationSplit) {
+			results = results.filter(function (entry) { return entrySplit(entry) === view.locationSplit; });
+		}
 		var restoreFocus = view.list.contains(document.activeElement);
+		var previousList = view.royalSplits && view.list.querySelector(".km-split-scroll");
+		var previousScroll = previousList ? previousList.scrollTop : 0;
 		var previousSelection = view.renderedSelection;
 		var encounterContent = view.detail.querySelector(".km-encounter-content");
 		var fixedSpawns = encounterContent && encounterContent.querySelector('[data-encounter-disclosure="fixed"]');
@@ -1349,41 +1620,63 @@
 		var scrollTop = encounterContent ? encounterContent.scrollTop : 0;
 		view.list.textContent = "";
 		view.detail.textContent = "";
-		var selected = results.filter(function (entry) { return entry.id === view.selected; })[0] || results[0];
+		view.resizeDetail = null;
+		view.status.textContent = results.length + (view.kind === "trainers" ? " trainer" : " location") + (results.length === 1 ? "" : "s") + " found";
+		var previousGroup = view.openSplit;
+		view.openSplit = view.royalSplits && view.royalSplits.get(view.kind === "trainers" ? view.primary.value : view.locationSplit);
+		var searching = !!view.search.value.trim();
+		view.status.hidden = !!view.royalSplits && !searching && !(view.secondary && view.secondary.value) && (view.kind === "trainers" || !view.primary.value);
+		view.detail.hidden = !!view.royalSplits && !view.openSplit && !searching;
+		if (view.detail.hidden) {
+			view.selected = null;
+			view.renderedSelection = null;
+			view.partnerIndex = null;
+			view.filterKey = null;
+			if (previousList && previousList.classList.contains("km-split-grid")) view.splitScroll = previousScroll;
+			if (view.kind === "trainers" && window.KMTrainerTooltips) window.KMTrainerTooltips.hide();
+			renderSplitCards(view, results, restoreFocus && previousGroup);
+			return;
+		}
+		var selected = results.find(function (entry) { return entry.id === view.selected; });
+		if (!selected && royalStory && royalStory.starter && view.kind === "trainers" && view.selected) {
+			var linked = window.KMRoyalSwordStory.linkedIds(view.selected);
+			selected = results.find(function (entry) { return linked.length === 3 && linked.indexOf(entry.id) !== -1; });
+		}
+		if (!selected && view.royalSplits && view.kind === "trainers" && view.primary.value) {
+			selected = results.find(function (trainer) { return trainerProgress.beaten.indexOf(trainer.id) === -1; });
+		}
+		selected = selected || results[0];
 		view.selected = selected ? selected.id : null;
 		var resultKey = results.map(function (entry) { return entry.id; }).join("|");
 		if (view.resultKey !== resultKey) { view.listPage.anchor = view.selected; view.listPage.page = 0; view.resultKey = resultKey; }
-		var filterKey = [view.search.value, view.primary.value, view.secondary && view.secondary.value].join("|");
+		var filterKey = [view.search.value, view.primary.value, view.secondary && view.secondary.value, view.locationSplit].join("|");
 		if (previousSelection !== view.selected || view.filterKey !== filterKey) {
+			view.partnerIndex = null;
 			view.detailPage.anchor = null;
 			view.detailPage.page = 0;
 			if (view.kind === "trainers") view.detail.scrollTop = 0;
 			fixedExpanded = undefined;
 			scrollTop = 0;
 		}
+		var sameFilter = view.filterKey === filterKey;
 		view.renderedSelection = view.selected; view.filterKey = filterKey;
-		view.resizeDetail = null;
-		view.status.textContent = results.length + (view.kind === "trainers" ? " trainer" : " location") + (results.length === 1 ? "" : "s") + " found";
+		if (view.royalSplits) {
+			var scroll = renderStoryList(view, results, selected, view.openSplit);
+			if (sameFilter) scroll.scrollTop = previousScroll;
+			var active = scroll.querySelector('[aria-current="true"]');
+			if (active && !view.panel.hidden) active.scrollIntoView({block: "nearest"});
+			if (restoreFocus && !active) (view.list.querySelector(".km-split-back") || view.primary).focus();
+		}
 		if (!results.length) {
 			view.resizeList();
 			empty(view.detail, sourceData ? "No matches" : "No reference data for this profile", sourceData ? "Try another search or reset the filters." : "Reference tables are specific to each ROM hack. Switch profiles to browse its available data.");
 			return;
 		}
-		results.forEach(function (entry) {
-			var b = button("", function () { view.selected = entry.id; render(view); }, "km-location-button");
-			b.setAttribute("data-page-key", entry.id);
-			b.appendChild(el("span", "", entry.name));
-			b.appendChild(el("small", "", view.kind === "trainers" ? trainerSplitLabel(entry.split) + " · " + entry.team.length + " Pokemon" : entry.count + (view.kind === "items" ? " item" : " encounter") + (entry.count === 1 ? "" : "s")));
-			if (view.kind === "encounters") encounterTracker.decorateLocation(b, entry);
-			if (view.kind === "trainers") b.classList.toggle("km-trainer-beaten", trainerProgress.beaten.indexOf(entry.id) !== -1);
-			if (view.kind === "items") decorateItemLocation(b, entry.name);
-			b.setAttribute("aria-current", String(entry.id === view.selected));
-			view.list.appendChild(b);
-		});
+		if (!view.royalSplits) results.forEach(function (entry) { view.list.appendChild(locationButton(view, entry)); });
 		if (view.kind === "encounters") {
 			view.resizeDetail = renderEncounters(view.detail, selected, fixedExpanded, !!(view.search.value.trim() || view.primary.value || view.secondary.value));
 		} else if (view.kind === "trainers") {
-			view.resizeDetail = renderTrainer(view.detail, selected);
+			view.resizeDetail = renderTrainer(view, selected, view.royalSplits && view.royalSplits.get(selected.split));
 		} else {
 			renderItems(view.detail, selected);
 			var grid = view.detail.querySelector(".km-item-grid");
@@ -1494,9 +1787,14 @@
 		loadItemProgress(profile);
 		megaStoneView.setData(sourceData && sourceData.megaStones);
 		if (encounterTracker) encounterTracker.setProfile(profile, sourceData);
+		refreshStory();
 		profileLabel.textContent = profile ? profile.shortName + " / Generation " + profile.baseGeneration : "Choose a ROM hack";
 		views.forEach(function (view) {
 			view.resetButton.disabled = !profile || !sourceData;
+			view.splitScroll = 0;
+			view.locationSplit = "";
+			view.status.hidden = false;
+			view.panel.classList.toggle("km-royal-trainers", !!royalStory && view.kind === "trainers");
 			view.selected = null; view.search.value = ""; view.listPage.anchor = null; view.listPage.page = 0; view.detailPage.anchor = null; view.detailPage.page = 0;
 			var options = [], weatherOptions = [];
 			if (sourceData) {
@@ -1507,7 +1805,7 @@
 						if (group.tableId && group.weather && weatherOptions.indexOf(group.weather) === -1) weatherOptions.push(group.weather);
 					});
 				});
-				else (view.kind === "items" ? sourceData.routeItems : sourceData.trainers).forEach(function (entry) {
+				else (view.kind === "items" ? sourceData.routeItems : (royalStory || sourceData).trainers).forEach(function (entry) {
 					var value = view.kind === "items" ? entry.acquisition : entry.split;
 					if (options.indexOf(value) === -1) options.push(value);
 				});
