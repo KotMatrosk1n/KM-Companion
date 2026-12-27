@@ -123,6 +123,7 @@ const srcRuntimeFiles = new Set([
 	'img/trainers/swsh-youngster.png',
 	'js/app_runtime_index.js',
 	'js/app_workspace.js',
+	'js/royal_sword_story.js',
 	'js/royal_sword_manager.js',
 	'js/pokedex.js',
 	'js/pokedex_data.js',

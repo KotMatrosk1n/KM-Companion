@@ -107,7 +107,95 @@ body.km-app .km-trainer-model { display: block; width: 96px; height: 128px; obje
 .km-trainer-heading h2 { font-size: 20px; line-height: 1.3; margin: 0; }
 .km-trainer-beaten-control { display: inline-flex; align-items: center; gap: 5px; font-size: 13px; cursor: pointer; }
 .km-trainer-beaten-control input { width: 16px; height: 16px; margin: 0; accent-color: var(--km-accent); }
-.km-trainer-beaten > span { text-decoration: line-through; color: var(--km-muted); }
+.km-trainer-beaten > span:first-child { text-decoration: line-through; color: var(--km-muted); }
+.km-trainer-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; }
+body.km-app .km-trainer-actions :is(.km-partner-team, .km-partner-starter) { height: 28px; min-height: 28px; margin: 0; font-size: 12px; }
+body.km-app .km-trainer-actions .km-partner-team, .km-royal-trainers .km-partner-tag { color: #a4f3df; background: #103c36; border-color: #3a9986; }
+body.km-app .km-trainer-actions .km-partner-team:hover { background: #19584f; }
+.km-royal-trainers .km-reference-note, .km-story-panel .km-location-list .km-pagination { display: none; }
+.km-royal-trainers .km-reference-browser { margin-top: 8px; }
+@media (min-width: 1024px) {
+	.km-trainers-panel.km-royal-trainers .km-reference-browser { grid-template-columns: clamp(332px, 23%, 376px) minmax(0, 1fr); }
+}
+.km-story-panel .km-location-list { container: split-panel / inline-size; min-width: 0; }
+.km-story-panel .km-location-options { height: 100%; gap: 6px; overflow: auto; }
+.km-story-panel .km-location-options > :not(.km-split-scroll) { flex-shrink: 0; }
+body.km-app .km-story-panel .km-split-scroll button.km-location-button { overflow-wrap: normal; }
+.km-split-scroll {
+	flex: 1 1 0; min-height: 48px; overflow: auto; overscroll-behavior: contain; scrollbar-width: thin;
+	display: flex; flex-direction: column; gap: 3px; padding: 3px;
+}
+.km-split-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: max-content; align-content: start; gap: 8px; }
+body.km-app .km-split-grid button.km-split-card {
+	position: relative; display: flex; flex-direction: column; justify-content: space-between;
+	gap: 6px; min-width: 0; height: auto; margin: 0; padding: 0; overflow: hidden;
+	background: linear-gradient(110deg, var(--km-raised), var(--km-panel)); border: 1px solid var(--km-line);
+	border-radius: 8px; line-height: 1.3; text-align: left; white-space: normal; font-size: 13px;
+}
+body.km-app .km-split-grid button.km-split-card:hover { border-color: var(--km-highlight); background: var(--km-hover); }
+.km-split-copy { display: grid; align-content: center; gap: 5px; padding: 10px 49px 0 9px; min-height: 55px; }
+.km-split-copy strong { font-size: 14px; font-weight: 650; }
+.km-split-copy > span, .km-split-title span { font-size: 12px; color: var(--km-muted); }
+.km-split-portrait {
+	position: absolute; inset: 0 0 23px auto; width: 49px; overflow: hidden; pointer-events: none;
+	background: radial-gradient(circle at 75% 72%, var(--km-sheen) 0 61%, transparent 63%);
+	mask-image: linear-gradient(black 66%, transparent);
+}
+body.km-app .km-split-portrait .km-trainer-model { position: absolute; top: 0; left: 50%; transform: translateX(-50%); width: 96px; height: 128px; }
+body.km-app .km-split-pair .km-trainer-model { left: 26%; width: 72px; height: 96px; }
+body.km-app .km-split-pair .km-trainer-models:last-child .km-trainer-model { left: 74%; }
+@container split-panel (min-width: 200px) and (max-width: 289px) {
+	.km-split-pair { width: 65px; }
+	.km-split-copy:has(+ .km-split-pair) { padding-right: 65px; }
+}
+.km-split-portrait .km-trainer-model-fallback { display: none; }
+.km-split-progress {
+	display: flex; align-items: center; gap: 8px; font-size: 12px; font-variant-numeric: tabular-nums;
+	color: var(--km-soft); line-height: 16px;
+}
+.km-split-card .km-split-progress { align-self: stretch; margin: 0 9px 7px; font-weight: 600; }
+.km-split-meter { flex: 1; display: flex; gap: 2px; height: 4px; }
+.km-split-meter > span { flex: 1; border-radius: 3px; background: color-mix(in srgb, var(--km-muted) 35%, var(--km-panel)); }
+.km-split-meter .km-split-filled { background: var(--km-gold); }
+.km-split-complete { color: var(--km-success); }
+.km-split-complete .km-split-filled { background: var(--km-success); }
+.km-location-options > .km-split-progress { flex-direction: row-reverse; border-top: 1px solid var(--km-line); padding: 9px 4px 3px; }
+.km-split-controls, .km-split-title { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; padding: 0 3px; }
+.km-split-title { justify-content: space-between; border-bottom: 1px solid var(--km-line); padding-block: 3px 9px; font-size: 16px; }
+body.km-app .km-split-controls button { display: inline-flex; align-items: center; justify-content: center; margin: 0; width: 28px; height: 28px; padding: 0; }
+body.km-app button.km-split-back { margin-right: auto; width: auto; background: none; border-color: transparent; box-shadow: none; color: var(--km-gold); font-weight: 600; }
+.km-split-controls button::before { content: ""; width: 7px; height: 7px; border: solid currentColor; border-width: 0 0 2px 2px; transform: rotate(45deg); margin-left: 3px; }
+.km-split-controls .km-split-back::before { margin-right: 6px; }
+.km-split-controls .km-split-arrow:last-child::before { transform: rotate(225deg); margin: 0 3px 0 0; }
+body.km-app button.km-split-trainer {
+	flex-direction: row; align-items: center; justify-content: space-between; gap: 6px;
+	padding: 7px 8px; min-height: 40px; overflow-wrap: normal;
+}
+.km-split-trainer-name { min-width: 0; }
+.km-split-warning { display: inline-block; margin-left: 5px; color: var(--km-warning); }
+.km-royal-trainers .km-tag { font-size: 12px; line-height: 1.3; font-weight: 650; }
+.km-royal-trainers .km-split-trainer .km-tag { min-width: 51px; padding: 3px 5px; font-size: 11px; text-align: center; }
+.km-royal-trainers .km-battle-format[data-format="Single"] { background: #143449; border-color: #377ba2; color: #96ddff; }
+.km-royal-trainers .km-battle-format[data-format="Double"] { background: #33214b; border-color: #8859b3; color: #dfbfff; }
+.km-royal-trainers .km-battle-rule { background: #412e12; border-color: #996f30; color: #ffda8b; }
+@container split-panel (min-width: 290px) and (max-width: 334px) {
+	.km-split-copy { padding-left: 7px; padding-right: 45px; }
+	.km-split-copy strong { font-size: 13px; }
+	.km-split-portrait { width: 45px; }
+}
+@container split-panel (max-width: 289px) {
+	.km-split-grid { grid-template-columns: minmax(0, 1fr); gap: 5px; }
+	.km-split-copy { min-height: 46px; padding-top: 5px; gap: 2px; }
+	body.km-app button.km-split-trainer { flex-wrap: wrap; padding: 5px; gap: 3px; }
+	.km-split-trainer-name { flex: 1 1 98px; }
+	.km-split-title { font-size: 14px; padding-block: 0 4px; }
+}
+@container split-panel (max-width: 145px) {
+	.km-split-copy { padding-right: 5px; }
+	.km-split-portrait { display: none; }
+	.km-split-controls { justify-content: space-between; }
+	body.km-app button.km-split-back { width: 100%; }
+}
 .km-trainer-rewards, .km-trainer-notes, .km-trainer-leads { font-size: 12px; line-height: 1.5; }
 .km-trainer-card { container: km-trainer-card / inline-size; padding: 10px; overflow-wrap: normal; }
 .km-trainer-party { margin: 3px 0 0; font-size: 11px; line-height: 1.35; }
@@ -722,8 +810,24 @@ body.km-app .km-reference-panel { display: flex; flex-direction: column; height:
 	body.km-app:has(> .km-reference-panel:not([hidden])) { display: flex; flex-direction: column; block-size: calc(100dvh / var(--km-scale)); }
 	body.km-app > .km-reference-panel { flex: 1; height: auto; }
 }
-body.km-app:has(> :is(.km-mega-stones-panel, .km-trainers-panel):not([hidden])) { display: flex; flex-direction: column; block-size: calc(100dvh / var(--km-scale)); }
-body.km-app .km-reference-panel:is(.km-mega-stones-panel, .km-trainers-panel) { flex: 1; height: auto; }
+body.km-app:has(> :is(.km-mega-stones-panel, .km-trainers-panel, .km-story-panel):not([hidden])) { display: flex; flex-direction: column; block-size: calc(100dvh / var(--km-scale)); }
+body.km-app .km-reference-panel:is(.km-mega-stones-panel, .km-trainers-panel, .km-story-panel) { flex: 1; height: auto; }
+.km-story-panel .km-reference-detail > .km-page-viewport { overflow: auto; }
+@media (max-width: 800px), (max-height: 500px) {
+	body.km-app:has(> .km-story-panel:not(.km-royal-trainers, [hidden])) {
+		--km-scale: clamp(.65, min(100vw / 725px, 100dvh / 385px), 1);
+	}
+	.km-story-panel:not(.km-royal-trainers) { padding: 6px 8px; }
+	.km-story-panel:not(.km-royal-trainers) .km-page-heading { flex-direction: row; align-items: center; gap: 5px; margin-bottom: 5px; }
+	.km-story-panel:not(.km-royal-trainers) .km-reference-browser { grid-template: minmax(0, 1fr) / clamp(185px, 25%, 240px) minmax(0, 1fr); gap: 8px; }
+	.km-story-panel :is(.km-encounter-content, .km-royal-gift-grid) { overflow-y: auto; }
+	.km-story-panel:not(.km-royal-trainers) .km-reference-filters { padding: 4px; gap: 6px; margin-bottom: 5px; }
+	.km-story-panel:not(.km-royal-trainers) .km-filter { flex-direction: row; align-items: center; }
+	.km-story-panel:not(.km-royal-trainers) .km-filter span { white-space: nowrap; }
+	.km-story-panel:not(.km-royal-trainers) .km-location-list { padding: 4px; }
+	.km-story-panel .km-reference-detail .km-pagination { margin-top: 0; padding-top: 4px; }
+	.km-story-panel > .km-reference-note { display: none; }
+}
 .km-reference-panel > :not(.km-reference-browser) { flex-shrink: 0; }
 .km-reference-browser { flex: 1; min-height: 0; }
 .km-page-viewport { flex: 1; min-height: 0; }

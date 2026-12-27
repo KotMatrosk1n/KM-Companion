@@ -466,6 +466,20 @@
 		}
 		function openLog() { feedback.textContent = ""; renderLog(); dialog.showModal(); pokemonInput.focus(); }
 		var tracker = {
+			starter: function () {
+				if (!data) return null;
+				var area = data.areas.find(function (entry) { return entry.name === "Starter"; });
+				if (!area) return null;
+				var choices = area.groups.flatMap(function (group) {
+					return group.entries.filter(function (entry) { return matchingCatches(area, group, entry).length; });
+				});
+				// Unlimited mode can contain more than one starter. Avoid guessing a branch.
+				return choices.length === 1 ? choices[0].pokemon : null;
+			},
+			locationComplete: function (area) {
+				var status = rules.describe(area, state);
+				return mode === "normal" ? status.allowances.some(function (item) { return item.count > 0; }) : status.closed;
+			},
 			setProfile: function (profile, reference) {
 				if (dialog.open) dialog.close();
 				if (tradeDialog.open) tradeDialog.close();
