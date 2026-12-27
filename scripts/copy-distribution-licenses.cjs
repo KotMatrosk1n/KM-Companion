@@ -13,12 +13,12 @@ const noticeFiles = [
 ];
 
 function copyDistributionLicenses(root, destination) {
-  const copy = relative => {
-    const target = path.join(destination, relative);
+  const copy = (relative, output = relative) => {
+    const target = path.join(destination, output);
     fs.mkdirSync(path.dirname(target), {recursive: true});
     fs.copyFileSync(path.join(root, relative), target);
   };
-  noticeFiles.forEach(copy);
+  noticeFiles.forEach(file => copy(file));
   // calc/LICENSE is a Git symlink. Windows checkouts may materialize its target
   // as a text file; always ship the full retained MIT text, not that path string.
   fs.copyFileSync(path.join(root, "LICENSES", "MIT-legacy.txt"),
@@ -28,6 +28,10 @@ function copyDistributionLicenses(root, destination) {
   }
 
   const lock = JSON.parse(fs.readFileSync(path.join(root, "package-lock.json"), "utf8"));
+  // The MSI identifies components by installed path. Keep the 0.0.7 notice
+  // location when npm hoists semver, unless a second runtime copy owns it.
+  const semverPath = "node_modules/electron-updater/node_modules/semver";
+  const nestedSemver = lock.packages[semverPath];
   const packages = [];
   for (const [location, entry] of Object.entries(lock.packages)) {
     if (!location || entry.dev) continue;
@@ -49,9 +53,12 @@ function copyDistributionLicenses(root, destination) {
       }
       notices.push("package.json");
     }
-    // Preserve names, nested dependency identity, and the complete original texts.
-    notices.forEach(name => copy(location + "/" + name));
-    packages.push({name: pkg.name, version: pkg.version, license: pkg.license, location, notices});
+    const noticePath = location === "node_modules/semver" && (!nestedSemver || nestedSemver.dev)
+      ? semverPath : location;
+    notices.forEach(name => copy(location + "/" + name, noticePath + "/" + name));
+    const dependency = {name: pkg.name, version: pkg.version, license: pkg.license, location: noticePath, notices};
+    if (noticePath !== location) dependency.sourceLocation = location;
+    packages.push(dependency);
   }
   fs.writeFileSync(path.join(destination, "production-dependencies.json"),
     JSON.stringify(packages, null, 2) + "\n");
