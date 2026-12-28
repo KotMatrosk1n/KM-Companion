@@ -1,0 +1,7 @@
+{
+  "name": "@km-companion/temp-cleanup",
+  "version": "1.0.0",
+  "private": true,
+  "license": "GPL-3.0-only",
+  "main": "index.cjs"
+}

@@ -3936,7 +3936,7 @@ function createPokemon(pokeInfo, form) {
 			evs: evs,
 			isDynamaxed: isDynamaxed,
 			overrideMove: overrideMove,
-			alliesFainted: parseInt(pokeInfo.find(".alliesFainted").val()),
+			alliesFainted: parseInt(pokeInfo.find(".alliesFainted").val(), 10),
 			isGlaiveRushExposed: pokeInfo.find(".move-condition[data-move='Glaive Rush']").val() === "1",
 			boostedStat: pokeInfo.find(".boostedStat").val() || undefined,
 			teraType: teraType,

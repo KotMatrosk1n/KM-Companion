@@ -1245,13 +1245,13 @@ function getStats(currentPoke, rows, x) {
 
 		switch (currentRow[0]) {
 		case 'Level':
-			currentPoke.level = parseInt(currentRow[1].trim());
+			currentPoke.level = parseInt(currentRow[1].trim(), 10);
 			break;
 		case 'EVs':
 			for (j = 1; j < currentRow.length; j++) {
 				currentEV = currentRow[j].trim().split(/\s+/);
 				currentEV[1] = statToLegacyStat((currentEV[1] || "").toLowerCase());
-				if (currentEV[1]) evs[currentEV[1]] = parseInt(currentEV[0]);
+				if (currentEV[1]) evs[currentEV[1]] = parseInt(currentEV[0], 10);
 			}
 			currentPoke.evs = window.areEVInputsDisabled && window.areEVInputsDisabled() ?
 				getZeroEVs() : evs;
@@ -1260,7 +1260,7 @@ function getStats(currentPoke, rows, x) {
 			for (j = 1; j < currentRow.length; j++) {
 				currentIV = currentRow[j].trim().split(" ");
 				currentIV[1] = statToLegacyStat(currentIV[1].toLowerCase());
-				ivs[currentIV[1]] = parseInt(currentIV[0]);
+				ivs[currentIV[1]] = parseInt(currentIV[0], 10);
 			}
 			if (gen < 3) {
 				currentPoke.dvs = {};

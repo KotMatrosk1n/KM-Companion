@@ -122,7 +122,7 @@ function collectLockedPackages(loadedScopes) {
     for (const [lockPath, lockEntry] of Object.entries(scope.lock.packages)) {
       if (!lockPath.includes("node_modules/")) continue;
 
-      const name = packageNameFromLockPath(lockPath);
+      const name = lockEntry.name || packageNameFromLockPath(lockPath);
       const version = lockEntry.version;
       if (!version) throw new Error(`${scope.id}: ${lockPath} has no locked version`);
       const identity = `${name}@${version}`;
