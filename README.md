@@ -71,7 +71,7 @@ Saves and trainer files are processed locally. Teams, boxes, notes, inventory, a
 
 The app checks for updates after launch. **Settings → Updates** also offers a manual check, release notes, and installation after confirmation.
 
-KM Companion can use a smaller Windows patch when you have the immediately preceding release and your installation qualifies. For 0.0.8, that means updating from 0.0.7
+KM Companion can use a smaller Windows patch when you have the immediately preceding release and your installation qualifies. For 0.0.9, that means updating from 0.0.8
 
 If you skip a version or no compatible patch is available, the updater downloads the full setup
 
