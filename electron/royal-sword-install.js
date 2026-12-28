@@ -2,14 +2,12 @@ const fs = require("node:fs/promises");
 const fsSync = require("node:fs");
 const path = require("node:path");
 const performance = require("node:perf_hooks").performance;
-const stream = require("node:stream");
-const pipeline = require("node:stream/promises").pipeline;
-const delay = require("node:timers/promises").setTimeout;
 const sourceFiles = require("./royal-sword-source");
 const VERSION_FILE = sourceFiles.VERSION_FILE;
 
 const TITLE_ID = "0100ABF008968000";
 const WORK_DIRECTORY = ".km-royal-sword-work";
+const DOWNLOAD_DIRECTORY = ".km-royal-sword-download";
 const WORK_FORMAT = "km-royal-sword-work-v1";
 const RECEIPT_LIMIT = 32 * 1024 * 1024;
 const EMULATORS = {
@@ -132,7 +130,7 @@ function compareRelease(receipt, catalog) {
 	return {versionChanged: versionChanged || previous.size > 0, previous};
 }
 
-async function planInstall(root, catalog, progress = () => {}) {
+async function planInstall(root, catalog, progress = () => {}, resume) {
 	await directory(root);
 	const receipt = await installedReceipt(root);
 	const release = compareRelease(receipt, catalog);
@@ -156,7 +154,10 @@ async function planInstall(root, catalog, progress = () => {}) {
 		checking(file);
 		const info = await fileInfo(root, file.path);
 		if (info) existing++;
-		if (!await matches(root, file, info)) changes.push({path: file.path, snapshot: info, file});
+		if (!await matches(root, file, info)) {
+			const staged = resume && await resume(file, changes.length);
+			changes.push({path: file.path, snapshot: info, file, staged});
+		}
 		completed++;
 	}
 	for (const file of previous.values()) {
@@ -232,7 +233,7 @@ async function removeWork(work) {
 		}
 		await fs.rmdir(folder);
 	}
-	for (const name of ["journal.tmp", "journal.json", "committed", "owner.json"]) await fs.rm(path.join(work, name), {force: true});
+	for (const name of ["journal.tmp", "journal.json", "committed", "downloads.json", "owner.json"]) await fs.rm(path.join(work, name), {force: true});
 	await fs.rmdir(work);
 }
 
@@ -289,28 +290,83 @@ async function recoverPrevious(root) {
 	await rollback(root);
 }
 
-async function stageFile(source, catalog, file, destination, onChunk) {
-	const response = await source.download(catalog.commit, file);
-	const hash = sourceFiles.gitBlobHash(file.size);
-	const preview = [];
-	let bytes = 0;
-	const verify = new stream.Transform({
-		transform(chunk, encoding, callback) {
-			bytes += chunk.length;
-			if (bytes > file.size) return callback(new Error("GitHub sent an unexpected file size for " + file.path + "."));
-			hash.update(chunk);
-			onChunk(chunk.length);
-			if (file.size <= 1024) preview.push(chunk);
-			callback(null, chunk);
-		}
-	});
-	await pipeline(stream.Readable.fromWeb(response.body), verify, fsSync.createWriteStream(destination, {flags: "wx", mode: 0o600}));
-	if (bytes !== file.size || hash.digest("hex") !== file.sha) throw new Error("Could not verify " + file.path + ".");
-	if (preview.length && Buffer.concat(preview).toString("utf8").startsWith("version https://git-lfs.github.com/spec/v1\n")) {
+function rejectPointer(data) {
+	if (data.toString("utf8").startsWith("version https://git-lfs.github.com/spec/v1\n")) {
 		throw new Error("The Royal Sword branch contains a Git LFS pointer where a mod file was expected.");
 	}
-	const handle = await fs.open(destination, "r+");
+}
+
+// A paused download contains only staging files. Never trust a cached filename
+// or move anything into the live mod until the normal transaction commits it.
+async function planDownload(root, catalog, work, progress) {
+	const cache = path.join(root, DOWNLOAD_DIRECTORY);
+	if (!await directory(cache, false, root)) return planInstall(root, catalog, progress);
+	const owner = await loadJson(cache, "owner.json");
+	const saved = await loadJson(cache, "downloads.json");
+	if (owner?.format !== WORK_FORMAT || saved?.format !== WORK_FORMAT || !Array.isArray(saved.hashes) ||
+		!saved.hashes.every(sha => sha === null || (typeof sha === "string" && sourceFiles.HASH.test(sha))) ||
+		(await fs.readdir(cache)).some(name => !["owner.json", "downloads.json", "new"].includes(name))) {
+		throw new Error("An unexpected folder is blocking Royal Sword download recovery.");
+	}
+	const indexes = new Map();
+	saved.hashes.forEach((sha, index) => {
+		if (!sha) return;
+		if (!indexes.has(sha)) indexes.set(sha, []);
+		indexes.get(sha).push(index);
+	});
+	const plan = await planInstall(root, catalog, progress, async (file, index) => {
+		const previous = indexes.get(file.sha)?.pop();
+		if (previous === undefined) return false;
+		const name = "new/" + previous;
+		const info = await fileInfo(cache, name);
+		if (info?.nlink !== 1 || !await matches(cache, {...file, path: name}, info)) return false;
+		const from = path.join(cache, name);
+		if (file.size <= 1024) rejectPointer(await fs.readFile(from));
+		if (!sameSnapshot(info, await fileInfo(cache, name))) return false;
+		await fs.rename(from, path.join(work, "new", String(index)));
+		return true;
+	});
+	await removeWork(cache);
+	return plan;
+}
+
+async function stageFile(source, catalog, file, destination, progress) {
+	const handle = await fs.open(destination, "wx+", 0o600);
+	let offset = 0;
+	let whole = file.parts ? sourceFiles.gitBlobHash(file.size) : null;
 	try {
+		for (const part of file.parts || [file]) {
+			// A retry overwrites only this part. Previous parts have already passed verification.
+			await sourceFiles.retryDownload(async () => {
+				progress.start(offset);
+				const response = await source.download(catalog.commit, part);
+				const hash = sourceFiles.gitBlobHash(part.size);
+				const combined = whole?.copy();
+				let bytes = 0;
+				for await (const chunk of sourceFiles.responseStream(response)) {
+					if (bytes + chunk.length > part.size) throw new Error("GitHub sent an unexpected file size for " + file.path + ".");
+					hash.update(chunk);
+					combined?.update(chunk);
+					progress.receive(chunk.length);
+					for (let pos = 0; pos < chunk.length;) {
+						const bytesWritten = (await handle.write(chunk, pos, chunk.length - pos, offset + bytes + pos)).bytesWritten;
+						if (!bytesWritten) throw new Error("Could not write " + file.path + ".");
+						pos += bytesWritten;
+					}
+					bytes += chunk.length;
+				}
+				if (bytes !== part.size) throw sourceFiles.interrupted();
+				if (hash.digest("hex") !== part.sha) {
+					throw new Error("Could not verify " + (file.parts ? "a file chunk for " : "") + file.path + ".");
+				}
+				whole = combined;
+				offset += bytes;
+			}, () => progress.retry(offset));
+		}
+		if (offset !== file.size || (whole && whole.digest("hex") !== file.sha)) {
+			throw new Error("Could not verify " + file.path + ".");
+		}
+		if (file.size <= 1024) rejectPointer(await handle.readFile());
 		await handle.sync();
 	} finally {
 		await handle.close();
@@ -318,12 +374,16 @@ async function stageFile(source, catalog, file, destination, onChunk) {
 }
 
 async function stageFiles(source, catalog, work, changes, progress) {
-	const tasks = changes.map((entry, index) => ({entry, index})).filter(task => task.entry.file);
+	const tasks = changes.map((entry, index) => ({entry, index})).filter(task => task.entry.file && !task.entry.staged);
 	if (!tasks.length) return;
+	// Start the large sound bank early so its last parts do not run alone at the end.
+	tasks.sort((a, b) => b.entry.file.size - a.entry.file.size);
 	const totalBytes = tasks.reduce((sum, task) => sum + task.entry.file.size, 0);
 	const active = new Map();
 	const samples = [];
 	let next = 0;
+	let end = tasks.length;
+	let slowDown = false;
 	let completed = 0;
 	let verifiedBytes = 0;
 	let transferred = 0;
@@ -349,45 +409,56 @@ async function stageFiles(source, catalog, work, changes, progress) {
 		}
 	}
 
-	async function stageWithRetry(task) {
+	async function stage(task) {
 		const destination = path.join(work, "new", String(task.index));
 		const file = task.entry.file;
-		for (let attempt = 0; ; attempt++) {
-			active.set(file.path, 0);
-			try {
-				await stageFile(source, catalog, file, destination, size => {
-					// Retries consume bandwidth, but only the current attempt counts toward completion.
+		active.set(file.path, 0);
+		try {
+			await stageFile(source, catalog, file, destination, {
+				start: offset => active.set(file.path, offset),
+				receive(size) {
 					transferred += size;
 					active.set(file.path, active.get(file.path) + size);
-				});
-				active.delete(file.path);
-				verifiedBytes += file.size;
-				completed++;
-				return;
-			} catch (error) {
-				active.delete(file.path);
-				const code = error.cause?.code || error.code;
-				let wait = error.downloadRetryDelay;
-				if (["UND_ERR_SOCKET", "ECONNRESET", "EPIPE", "ETIMEDOUT"].includes(code) || error.name === "TimeoutError") wait ||= 1000;
-				if (failure || !wait || attempt >= 2) throw error;
+				},
+				retry(offset) {
+					if (failure) throw failure;
+					slowDown = true;
+					if (offset) active.set(file.path, offset);
+					else active.delete(file.path);
+				}
+			});
+			task.entry.staged = true;
+			verifiedBytes += file.size;
+			completed++;
+		} catch (error) {
+			if (error.downloadRetryDelay || error.rateLimited) {
 				await fs.rm(destination, {force: true});
-				await delay(wait * (attempt + 1));
+				if (error !== failure) error.message = "Could not download " + file.path.split("/").pop() + ". " + error.message;
 			}
+			throw error;
+		} finally {
+			active.delete(file.path);
 		}
 	}
-	async function worker() {
-		while (!failure && next < tasks.length) {
-			const task = tasks[next++];
+
+	async function worker(smallOnly) {
+		while (!failure && next < end) {
+			if (smallOnly && (slowDown || tasks[end - 1].entry.file.size > 65536)) return;
+			const task = smallOnly ? tasks[--end] : tasks[next++];
 			try {
-				await stageWithRetry(task);
+				await stage(task);
 			} catch (error) {
 				failure ||= error;
 			}
 		}
 	}
-	const workers = Array.from({length: Math.min(8, tasks.length)}, worker);
+	// Overlap request latency for small files on bulk downloads. Retire the extra
+	// workers on the first retry, without interrupting files already in flight.
+	const workers = Array.from({length: Math.min(8, tasks.length)}, () => worker(false));
+	if (tasks.length >= 128) {
+		for (let i = 0; i < 8; i++) workers.push(worker(true));
+	}
 	report();
-	// Bound IPC traffic even when eight streams deliver chunks at once. Idle ticks let the rate drop to zero.
 	const timer = setInterval(report, 200);
 	try {
 		await Promise.all(workers);
@@ -412,19 +483,31 @@ async function applyInstall(source, root, progress) {
 	const work = workPath(root);
 	await fs.mkdir(work, {mode: 0o700});
 	let journalReady = false;
+	let paused = false;
 	let result;
 	try {
 		await writeDurable(path.join(work, "owner.json"), JSON.stringify({format: WORK_FORMAT, pid: process.pid}));
-		const plan = await planInstall(root, catalog, progress);
+		await fs.mkdir(path.join(work, "new"));
+		const plan = await planDownload(root, catalog, work, progress);
 		if (!plan.changes.length && !plan.writeReceipt) {
 			await removeWork(work);
 			return summary(plan);
 		}
-		await fs.mkdir(path.join(work, "new"));
-		await fs.mkdir(path.join(work, "old"));
 		const changes = plan.changes;
 		const receiptInfo = await fileInfo(root, VERSION_FILE);
-		await stageFiles(source, catalog, work, changes, progress);
+		try {
+			await stageFiles(source, catalog, work, changes, progress);
+		} catch (error) {
+			if ((error.downloadRetryDelay || error.rateLimited) && changes.some(entry => entry.staged)) {
+				const hashes = changes.map(entry => entry.staged ? entry.file.sha : null);
+				await writeDurable(path.join(work, "downloads.json"), JSON.stringify({format: WORK_FORMAT, hashes}));
+				await fs.rename(work, path.join(root, DOWNLOAD_DIRECTORY));
+				paused = true;
+				error.message += " Select Download again to resume. Completed files were saved.";
+			}
+			throw error;
+		}
+		await fs.mkdir(path.join(work, "old"));
 		const data = Buffer.from(JSON.stringify({format: 1, ...catalog}) + "\n");
 		const file = {path: VERSION_FILE, size: data.length, sha: sourceFiles.gitBlobHash(data.length).update(data).digest("hex")};
 		await writeDurable(path.join(work, "new", String(changes.length)), data);
@@ -459,6 +542,7 @@ async function applyInstall(source, root, progress) {
 		await writeDurable(path.join(work, "committed"), "");
 		result = {...summary(plan), status: "done"};
 	} catch (error) {
+		if (paused) throw error;
 		try {
 			if (journalReady) await rollback(root);
 			else await removeWork(work);

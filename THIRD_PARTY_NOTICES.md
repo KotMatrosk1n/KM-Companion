@@ -23,27 +23,31 @@ The resolved versions and license evidence come from the committed manifests and
 
 | Tree | Manifest role | Direct project | Requested | Resolved | Declared license | Local license evidence |
 | --- | --- | --- | --- | --- | --- | --- |
+| calc | development dependency | [`@eslint/js`](https://github.com/eslint/eslint) | `^10.0.1` | `10.0.1` | `MIT` | package metadata; `LICENSE` |
 | calc | development dependency | [`@pkmn/eslint-config`](https://github.com/pkmn/eslint-config) | `^2.15.0` | `2.16.0` | `MIT` | package metadata; `LICENSE` |
-| calc | development dependency | [`@stylistic/eslint-plugin-ts`](https://github.com/eslint-stylistic/eslint-stylistic) | `^2.13.0` | `2.13.0` | `MIT` | package metadata; `LICENSE` |
+| calc | development dependency | [`@stylistic/eslint-plugin`](https://github.com/eslint-stylistic/eslint-stylistic) | `^6.1.1` | `6.1.1` | `MIT` | package metadata; `LICENSE` |
 | calc | development dependency | [`@typescript-eslint/eslint-plugin`](https://github.com/typescript-eslint/typescript-eslint) | `^8.72.0` | `8.72.0` | `MIT` | package metadata; `LICENSE` |
 | calc | development dependency | [`@typescript-eslint/parser`](https://github.com/typescript-eslint/typescript-eslint) | `^8.72.0` | `8.72.0` | `MIT` | package metadata; `LICENSE` |
-| calc | development dependency | [`eslint`](https://github.com/eslint/eslint) | `^8.57.1` | `8.57.1` | `MIT` | package metadata; `LICENSE` |
+| calc | development dependency | [`eslint`](https://github.com/eslint/eslint) | `^10.17.0` | `10.17.0` | `MIT` | package metadata; `LICENSE` |
 | calc | development dependency | [`eslint-plugin-jest`](https://github.com/jest-community/eslint-plugin-jest) | `^29.17.0` | `29.17.0` | `MIT` | package metadata; `LICENSE` |
+| calc | development dependency | [`globals`](https://github.com/sindresorhus/globals) | `^17.15.1` | `17.15.1` | `MIT` | package metadata; `license` |
 | calc | development dependency | [`typescript`](https://github.com/Microsoft/TypeScript) | `^4.9.5` | `4.9.5` | `Apache-2.0` | package metadata; `LICENSE.txt` |
 | import | development dependency | [`typescript`](https://github.com/microsoft/TypeScript) | `^5.8.3` | `5.8.3` | `Apache-2.0` | package metadata; `LICENSE.txt` |
 | root | dependency | [`builder-util-runtime`](https://github.com/electron-userland/electron-builder) | `9.7.0` | `9.7.0` | `MIT` | package metadata; `LICENSE` |
 | root | dependency | [`electron-updater`](https://github.com/electron-userland/electron-builder) | `^6.8.9` | `6.8.9` | `MIT` | package metadata; `LICENSE` |
+| root | development dependency | [`@eslint/js`](https://github.com/eslint/eslint) | `^10.0.1` | `10.0.1` | `MIT` | package metadata; `LICENSE` |
 | root | development dependency | [`ajv`](https://github.com/ajv-validator/ajv) | `6.15.0` | `6.15.0` | `MIT` | package metadata; `LICENSE` |
 | root | development dependency | [`electron`](https://github.com/electron/electron) | `^45.3.1` | `45.3.1` | `MIT` | package metadata; `LICENSE` |
 | root | development dependency | [`electron-builder`](https://github.com/electron-userland/electron-builder) | `^26.15.0` | `26.15.3` | `MIT` | package metadata; `LICENSE` |
 | root | development dependency | [`electron-winstaller`](https://github.com/electron/windows-installer) | `5.4.4` | `5.4.4` | `MIT` | package metadata; `LICENSE` |
-| root | development dependency | [`eslint`](https://github.com/eslint/eslint) | `^8.57.0` | `8.57.0` | `MIT` | package metadata; `LICENSE` |
+| root | development dependency | [`eslint`](https://github.com/eslint/eslint) | `^10.17.0` | `10.17.0` | `MIT` | package metadata; `LICENSE` |
+| root | development dependency | [`globals`](https://github.com/sindresorhus/globals) | `^17.15.1` | `17.15.1` | `MIT` | package metadata; `license` |
 | root | development dependency | [`js-yaml`](https://github.com/nodeca/js-yaml) | `4.3.2` | `4.3.2` | `MIT` | package metadata; `LICENSE` |
 | root | development dependency | [`subpkg`](https://github.com/scheibo/subpkg) | `^4.1.0` | `4.1.0` | `MIT` | package metadata; `LICENSE` |
 
 ## Locked NPM License Categories
 
-The three npm lockfiles contain 473 dependency locations and 367 distinct package/version identities. The summary and complete inventory below include every resolved lockfile identity, including optional packages retained for other operating systems. Consequently, this is intentionally broader than the set installed on any one machine or copied into any one binary.
+The three npm lockfiles contain 452 dependency locations and 352 distinct package/version identities. The summary and complete inventory below include every resolved lockfile identity, including optional packages retained for other operating systems. Consequently, this is intentionally broader than the set installed on any one machine or copied into any one binary.
 
 License strings are reproduced from installed package metadata when available and from lockfile metadata otherwise. Compound expressions are preserved instead of being simplified to one license.
 
@@ -52,12 +56,13 @@ License strings are reproduced from installed package metadata when available an
 | `(MIT OR CC0-1.0)` | 1 |
 | `(WTFPL OR MIT)` | 1 |
 | `0BSD` | 1 |
-| `Apache-2.0` | 15 |
-| `BSD-2-Clause` | 13 |
-| `BSD-3-Clause` | 11 |
+| `Apache-2.0` | 20 |
+| `BSD-2-Clause` | 11 |
+| `BSD-3-Clause` | 8 |
 | `BlueOak-1.0.0` | 10 |
-| `ISC` | 35 |
-| `MIT` | 277 |
+| `GPL-3.0-only` | 1 |
+| `ISC` | 28 |
+| `MIT` | 268 |
 | `Python-2.0` | 1 |
 | `WTFPL` | 1 |
 | `WTFPL OR ISC` | 1 |
@@ -68,7 +73,7 @@ Tags use `root`, `calc`, or `import` for the dependency tree; `prod` or `dev` re
 
 ### (MIT OR CC0-1.0) (1)
 
-- `type-fest@0.20.2` — calc:dev, root:dev
+- `type-fest@0.20.2` — root:dev:optional
 
 ### (WTFPL OR MIT) (1)
 
@@ -78,17 +83,22 @@ Tags use `root`, `calc`, or `import` for the dependency tree; `prod` or `dev` re
 
 - `tslib@2.8.1` — root:dev
 
-### Apache-2.0 (15)
+### Apache-2.0 (20)
 
-- `@humanwhocodes/config-array@0.11.14` — root:dev
-- `@humanwhocodes/config-array@0.13.0` — calc:dev
+- `@eslint/config-array@0.23.7` — calc:dev, root:dev
+- `@eslint/config-helpers@0.7.0` — calc:dev, root:dev
+- `@eslint/core@1.2.1` — calc:dev, root:dev
+- `@eslint/object-schema@3.0.5` — calc:dev, root:dev
+- `@eslint/plugin-kit@0.7.3` — calc:dev, root:dev
+- `@humanfs/core@0.19.2` — calc:dev, root:dev
+- `@humanfs/node@0.16.8` — calc:dev, root:dev
+- `@humanfs/types@0.15.0` — calc:dev, root:dev
 - `@humanwhocodes/module-importer@1.0.1` — calc:dev, root:dev
+- `@humanwhocodes/retry@0.4.3` — calc:dev, root:dev
 - `@malept/cross-spawn-promise@2.0.0` — root:dev
-- `doctrine@3.0.0` — calc:dev, root:dev
 - `ejs@3.1.10` — root:dev
 - `eslint-visitor-keys@3.4.3` — calc:dev, root:dev
-- `eslint-visitor-keys@4.2.1` — calc:dev
-- `eslint-visitor-keys@5.0.1` — calc:dev
+- `eslint-visitor-keys@5.0.1` — calc:dev, root:dev
 - `exponential-backoff@3.1.3` — root:dev
 - `filelist@1.0.6` — root:dev
 - `jake@10.9.4` — root:dev
@@ -96,31 +106,26 @@ Tags use `root`, `calc`, or `import` for the dependency tree; `prod` or `dev` re
 - `typescript@4.9.5` — calc:dev
 - `typescript@5.8.3` — import:dev
 
-### BSD-2-Clause (13)
+### BSD-2-Clause (11)
 
 - `@electron-internal/extract-zip@1.0.5` — root:dev
 - `@electron/osx-sign@1.3.3` — root:dev
 - `@electron/windows-sign@1.2.2` — root:dev:optional
 - `dotenv@16.6.1` — root:dev
 - `dotenv-expand@11.0.7` — root:dev
-- `eslint-scope@7.2.2` — calc:dev, root:dev
-- `espree@10.4.0` — calc:dev
-- `espree@9.6.1` — calc:dev, root:dev
-- `esrecurse@4.3.0` — calc:dev, root:dev
+- `eslint-scope@9.1.3` — calc:dev, root:dev
+- `espree@11.2.0` — calc:dev, root:dev
 - `estraverse@5.3.0` — calc:dev, root:dev
 - `esutils@2.0.3` — calc:dev, root:dev
 - `http-cache-semantics@4.3.0` — root:dev
 - `uri-js@4.4.1` — calc:dev, root:dev
 
-### BSD-3-Clause (11)
+### BSD-3-Clause (8)
 
-- `@humanwhocodes/object-schema@2.0.2` — root:dev
-- `@humanwhocodes/object-schema@2.0.3` — calc:dev
 - `asn1js@3.0.10` — root:dev
 - `bytestreamjs@2.0.1` — root:dev
 - `duplexer2@0.1.4` — root:dev
-- `esquery@1.4.2` — root:dev
-- `esquery@1.7.0` — calc:dev
+- `esquery@1.7.0` — calc:dev, root:dev
 - `fast-uri@3.1.9` — root:dev
 - `global-agent@4.1.3` — root:dev:optional
 - `pkijs@3.4.0` — root:dev
@@ -129,27 +134,26 @@ Tags use `root`, `calc`, or `import` for the dependency tree; `prod` or `dev` re
 ### BlueOak-1.0.0 (10)
 
 - `@isaacs/nonrecursive-glob-match@1.1.0` — calc:dev, root:dev
-- `glob@14.0.6` — calc:dev, root:dev
+- `glob@14.0.6` — root:dev
 - `isexe@3.1.5` — root:dev
 - `isexe@4.0.0` — root:dev
-- `lru-cache@11.6.0` — calc:dev, root:dev
+- `lru-cache@11.6.0` — root:dev
 - `minimatch@11.0.12` — calc:dev, root:dev
-- `minipass@7.1.3` — calc:dev, root:dev
-- `path-scurry@3.0.3` — calc:dev, root:dev
+- `minipass@7.1.3` — root:dev
+- `path-scurry@3.0.3` — root:dev
 - `sax@1.6.0` — root:prod
 - `tar@8.1.5` — root:dev
 
-### ISC (35)
+### GPL-3.0-only (1)
 
-- `@ungap/structured-clone@1.2.0` — root:dev
-- `@ungap/structured-clone@1.4.0` — calc:dev
+- `@km-companion/temp-cleanup@1.0.0` — root:dev
+
+### ISC (28)
+
 - `abbrev@5.0.0` — root:dev
 - `at-least-node@1.0.0` — root:dev
 - `cliui@8.0.1` — root:dev
-- `fastq@1.15.0` — root:dev
-- `fastq@1.20.3` — calc:dev
-- `flatted@3.4.2` — root:dev
-- `flatted@3.4.4` — calc:dev
+- `flatted@3.6.1` — calc:dev, root:dev
 - `get-caller-file@2.0.5` — root:dev
 - `glob-parent@6.0.2` — calc:dev, root:dev
 - `graceful-fs@4.2.11` — root:prod
@@ -157,14 +161,12 @@ Tags use `root`, `calc`, or `import` for the dependency tree; `prod` or `dev` re
 - `inherits@2.0.4` — root:dev
 - `isexe@2.0.0` — calc:dev, root:dev
 - `lru-cache@6.0.0` — root:dev
-- `minimatch@3.1.5` — calc:dev, root:dev
+- `minimatch@3.1.5` — root:dev
 - `minimatch@5.1.9` — root:dev
 - `nopt@10.0.1` — root:dev
 - `once@1.4.0` — root:dev
 - `picocolors@1.1.1` — root:dev
 - `proc-log@7.0.0` — root:dev
-- `rimraf@2.6.3` — root:dev
-- `rimraf@3.0.2` — calc:dev, root:dev
 - `semver@5.7.3` — root:dev
 - `semver@6.3.2` — root:dev
 - `semver@7.8.6` — calc:dev, root:prod
@@ -177,9 +179,10 @@ Tags use `root`, `calc`, or `import` for the dependency tree; `prod` or `dev` re
 - `yallist@4.0.0` — root:dev
 - `yargs-parser@21.1.1` — root:dev
 
-### MIT (277)
+### MIT (268)
 
-- `@aashutoshrathi/word-wrap@1.2.6` — root:dev
+- `@cacheable/memory@2.2.2` — calc:dev, root:dev
+- `@cacheable/utils@2.5.2` — calc:dev, root:dev
 - `@electron/asar@4.3.4` — root:dev
 - `@electron/fuses@1.8.0` — root:dev
 - `@electron/get@3.1.0` — root:dev
@@ -187,31 +190,29 @@ Tags use `root`, `calc`, or `import` for the dependency tree; `prod` or `dev` re
 - `@electron/notarize@2.5.0` — root:dev
 - `@electron/rebuild@4.2.0` — root:dev
 - `@electron/universal@2.0.3` — root:dev
-- `@eslint-community/eslint-utils@4.10.1` — calc:dev
-- `@eslint-community/eslint-utils@4.4.0` — root:dev
-- `@eslint-community/regexpp@4.10.0` — root:dev
+- `@eslint-community/eslint-utils@4.10.1` — calc:dev, root:dev
 - `@eslint-community/regexpp@4.12.2` — calc:dev
-- `@eslint/eslintrc@2.1.4` — calc:dev, root:dev
-- `@eslint/js@8.57.0` — root:dev
-- `@eslint/js@8.57.1` — calc:dev
+- `@eslint-community/regexpp@4.12.4` — root:dev
+- `@eslint/js@10.0.1` — calc:dev, root:dev
+- `@keyv/bigmap@1.3.1` — calc:dev, root:dev
+- `@keyv/serialize@1.1.1` — calc:dev, root:dev
 - `@malept/flatpak-bundler@0.4.0` — root:dev
 - `@noble/hashes@1.4.0` — root:dev
 - `@noble/hashes@2.3.0` — root:dev
-- `@nodelib/fs.scandir@2.1.5` — calc:dev, root:dev
-- `@nodelib/fs.stat@2.0.5` — calc:dev, root:dev
-- `@nodelib/fs.walk@1.2.8` — calc:dev, root:dev
 - `@peculiar/asn1-schema@2.8.0` — root:dev
 - `@peculiar/json-schema@1.1.12` — root:dev
 - `@peculiar/utils@2.0.3` — root:dev
 - `@peculiar/webcrypto@1.7.1` — root:dev
 - `@pkmn/eslint-config@2.16.0` — calc:dev
 - `@sindresorhus/is@4.6.0` — root:dev
-- `@stylistic/eslint-plugin-ts@2.13.0` — calc:dev
+- `@stylistic/eslint-plugin@6.1.1` — calc:dev
 - `@szmarczak/http-timer@4.0.6` — root:dev
 - `@types/cacheable-request@6.0.3` — root:dev
 - `@types/debug@4.1.13` — root:dev
+- `@types/estree@1.0.11` — calc:dev, root:dev
 - `@types/fs-extra@9.0.13` — root:dev
 - `@types/http-cache-semantics@4.2.0` — root:dev
+- `@types/json-schema@7.0.15` — calc:dev, root:dev
 - `@types/keyv@3.1.4` — root:dev
 - `@types/ms@2.1.0` — root:dev
 - `@types/node@24.13.0` — root:dev
@@ -223,50 +224,54 @@ Tags use `root`, `calc`, or `import` for the dependency tree; `prod` or `dev` re
 - `@typescript-eslint/tsconfig-utils@8.72.0` — calc:dev
 - `@typescript-eslint/type-utils@8.72.0` — calc:dev
 - `@typescript-eslint/types@8.72.0` — calc:dev
+- `@typescript-eslint/types@8.77.0` — calc:dev
 - `@typescript-eslint/typescript-estree@8.72.0` — calc:dev
 - `@typescript-eslint/utils@8.72.0` — calc:dev
 - `@typescript-eslint/visitor-keys@8.72.0` — calc:dev
+- `@typescript-eslint/visitor-keys@8.77.0` — calc:dev
 - `@xmldom/xmldom@0.8.15` — root:dev
-- `acorn@8.17.0` — root:dev
 - `acorn@8.19.0` — calc:dev
+- `acorn@8.19.2` — root:dev
 - `acorn-jsx@5.3.2` — calc:dev, root:dev
 - `agent-base@7.1.4` — root:dev
-- `ajv@6.15.0` — calc:dev, root:dev
+- `ajv@6.15.0` — root:dev
+- `ajv@6.15.1` — calc:dev
 - `ajv@8.20.0` — root:dev
-- `ansi-regex@5.0.1` — calc:dev, root:dev
-- `ansi-styles@4.3.0` — calc:dev, root:dev
+- `ansi-regex@5.0.1` — root:dev
+- `ansi-styles@4.3.0` — root:dev
 - `app-builder-lib@26.15.3` — root:dev
 - `async@3.2.6` — root:dev
 - `async-exit-hook@2.0.1` — root:dev
 - `asynckit@0.4.0` — root:dev
 - `aws4@1.13.2` — root:dev
-- `balanced-match@1.0.2` — calc:dev, root:dev
+- `balanced-match@1.0.2` — root:dev
 - `balanced-match@4.0.4` — calc:dev, root:dev
 - `base64-js@1.5.1` — root:dev
 - `bluebird@3.7.2` — root:dev
-- `brace-expansion@1.1.21` — calc:dev, root:dev
+- `brace-expansion@1.1.21` — root:dev
 - `brace-expansion@2.1.7` — root:dev
 - `brace-expansion@5.0.12` — calc:dev, root:dev
 - `brace-expansion@5.0.13` — root:dev
 - `brace-expansion@5.1.4` — root:dev
+- `brace-expansion@5.1.6` — root:dev
 - `buffer-from@1.1.2` — root:dev
 - `builder-util@26.15.3` — root:dev
 - `builder-util-runtime@9.7.0` — root:prod
+- `cacheable@2.6.0` — calc:dev, root:dev
 - `cacheable-lookup@5.0.4` — root:dev
 - `cacheable-request@7.0.4` — root:dev
 - `call-bind-apply-helpers@1.0.2` — root:dev
-- `callsites@3.1.0` — calc:dev, root:dev
-- `chalk@4.1.2` — calc:dev, root:dev
+- `chalk@4.1.2` — root:dev
 - `chromium-pickle-js@0.2.0` — root:dev
 - `ci-info@4.3.1` — root:dev
 - `ci-info@4.4.0` — root:dev
 - `clone-response@1.0.3` — root:dev
-- `color-convert@2.0.1` — calc:dev, root:dev
-- `color-name@1.1.4` — calc:dev, root:dev
+- `color-convert@2.0.1` — root:dev
+- `color-name@1.1.4` — root:dev
 - `combined-stream@1.0.8` — root:dev
 - `commander@9.5.0` — root:dev:optional
 - `compare-version@0.1.2` — root:dev
-- `concat-map@0.0.1` — calc:dev, root:dev
+- `concat-map@0.0.1` — root:dev
 - `core-util-is@1.0.3` — root:dev
 - `cross-dirname@0.1.0` — root:dev:optional
 - `cross-spawn@7.1.2` — calc:dev, root:dev
@@ -298,17 +303,16 @@ Tags use `root`, `calc`, or `import` for the dependency tree; `prod` or `dev` re
 - `es-set-tostringtag@2.1.0` — root:dev
 - `escalade@3.2.0` — root:dev
 - `escape-string-regexp@4.0.0` — calc:dev, root:dev
-- `eslint@8.57.0` — root:dev
-- `eslint@8.57.1` — calc:dev
+- `eslint@10.17.0` — calc:dev, root:dev
 - `eslint-plugin-jest@29.17.0` — calc:dev
-- `fast-deep-equal@3.1.3` — calc:dev, root:dev
+- `fast-deep-equal@3.1.3` — root:dev
+- `fast-deep-equal@3.1.5` — calc:dev, root:prod
 - `fast-json-stable-stringify@2.1.0` — calc:dev, root:dev
 - `fast-levenshtein@2.0.6` — calc:dev, root:dev
 - `fdir@6.5.0` — calc:dev, root:dev
-- `file-entry-cache@6.0.1` — calc:dev, root:dev
+- `file-entry-cache@11.1.7` — calc:dev, root:dev
 - `find-up@5.0.0` — calc:dev, root:dev
-- `flat-cache@3.0.4` — root:dev
-- `flat-cache@3.2.0` — calc:dev
+- `flat-cache@6.1.25` — calc:dev, root:dev
 - `form-data@4.0.6` — root:dev
 - `fs-extra@10.1.0` — root:prod
 - `fs-extra@11.3.1` — root:dev
@@ -321,50 +325,47 @@ Tags use `root`, `calc`, or `import` for the dependency tree; `prod` or `dev` re
 - `get-intrinsic@1.3.0` — root:dev
 - `get-proto@1.0.1` — root:dev
 - `get-stream@5.2.0` — root:dev
-- `globals@13.19.0` — root:dev
-- `globals@13.24.0` — calc:dev, root:dev
+- `globals@17.15.1` — calc:dev, root:dev
 - `globalthis@1.0.4` — root:dev:optional
 - `gopd@1.2.0` — root:dev
 - `got@11.8.6` — root:dev
-- `graphemer@1.4.0` — calc:dev, root:dev
-- `has-flag@4.0.0` — calc:dev, root:dev
+- `has-flag@4.0.0` — root:dev
 - `has-property-descriptors@1.0.2` — root:dev:optional
 - `has-symbols@1.1.0` — root:dev
 - `has-tostringtag@1.0.2` — root:dev
+- `hashery@1.5.1` — calc:dev, root:dev
+- `hashery@3.0.6` — calc:dev, root:dev
 - `hasown@2.0.4` — root:dev
+- `hookified@1.15.1` — calc:dev, root:dev
+- `hookified@3.3.1` — calc:dev, root:dev
 - `http-proxy-agent@7.0.2` — root:dev
 - `http2-wrapper@1.0.3` — root:dev
 - `https-proxy-agent@7.0.6` — root:dev
-- `ignore@5.3.1` — root:dev
-- `ignore@5.3.2` — calc:dev
+- `ignore@5.3.2` — calc:dev, root:dev
 - `ignore@7.0.13` — calc:dev
-- `import-fresh@3.3.0` — root:dev
-- `import-fresh@3.3.1` — calc:dev
 - `imurmurhash@0.1.4` — calc:dev, root:dev
 - `is-extglob@2.1.1` — calc:dev, root:dev
 - `is-fullwidth-code-point@3.0.0` — root:dev
 - `is-glob@4.0.3` — calc:dev, root:dev
-- `is-path-inside@3.0.3` — calc:dev, root:dev
 - `isarray@1.0.0` — root:dev
 - `isbinaryfile@4.0.10` — root:dev
 - `isbinaryfile@5.0.7` — root:dev
 - `jiti@2.7.0` — root:dev
-- `js-yaml@4.3.2` — calc:dev, root:prod
-- `json-buffer@3.0.1` — calc:dev, root:dev
+- `js-yaml@4.3.2` — root:prod
+- `json-buffer@3.0.1` — root:dev
 - `json-schema-traverse@0.4.1` — calc:dev, root:dev
 - `json-schema-traverse@1.0.0` — root:dev
 - `json-stable-stringify-without-jsonify@1.0.1` — calc:dev, root:dev
 - `json5@2.2.3` — root:dev
 - `jsonfile@4.0.0` — root:dev
 - `jsonfile@6.2.1` — root:prod
-- `keyv@4.5.4` — calc:dev, root:dev
+- `keyv@4.5.4` — root:dev
+- `keyv@5.6.0` — calc:dev, root:dev
 - `lazy-val@1.0.5` — root:prod
 - `levn@0.4.1` — calc:dev, root:dev
 - `locate-path@6.0.0` — calc:dev, root:dev
 - `lodash@4.18.1` — root:dev
 - `lodash.escaperegexp@4.1.2` — root:prod
-- `lodash.isequal@4.5.0` — root:prod
-- `lodash.merge@4.6.2` — calc:dev, root:dev
 - `lowercase-keys@2.0.0` — root:dev
 - `matcher@4.0.0` — root:dev:optional
 - `math-intrinsics@1.1.0` — root:dev
@@ -384,12 +385,10 @@ Tags use `root`, `calc`, or `import` for the dependency tree; `prod` or `dev` re
 - `node-int64@0.4.0` — root:dev
 - `normalize-url@6.1.0` — root:dev
 - `object-keys@1.1.1` — root:dev:optional
-- `optionator@0.9.3` — root:dev
-- `optionator@0.9.4` — calc:dev
+- `optionator@0.9.4` — calc:dev, root:dev
 - `p-cancelable@2.1.1` — root:dev
 - `p-limit@3.1.0` — calc:dev, root:dev
 - `p-locate@5.0.0` — calc:dev, root:dev
-- `parent-module@1.0.1` — calc:dev, root:dev
 - `path-exists@4.0.0` — calc:dev, root:dev
 - `path-key@3.1.1` — calc:dev, root:dev
 - `pe-library@0.4.1` — root:dev
@@ -406,7 +405,7 @@ Tags use `root`, `calc`, or `import` for the dependency tree; `prod` or `dev` re
 - `punycode@2.3.1` — calc:dev, root:dev
 - `pvtsutils@1.3.6` — root:dev
 - `pvutils@1.2.0` — root:dev
-- `queue-microtask@1.2.3` — calc:dev, root:dev
+- `qified@0.13.4` — calc:dev, root:dev
 - `quick-lru@5.1.1` — root:dev
 - `read-binary-file-arch@1.0.6` — root:dev
 - `readable-stream@2.3.8` — root:dev
@@ -414,12 +413,8 @@ Tags use `root`, `calc`, or `import` for the dependency tree; `prod` or `dev` re
 - `require-from-string@2.0.2` — root:dev
 - `resedit@1.7.2` — root:dev
 - `resolve-alpn@1.2.1` — root:dev
-- `resolve-from@4.0.0` — calc:dev, root:dev
 - `responselike@2.0.1` — root:dev
 - `retry@0.12.0` — root:dev
-- `reusify@1.0.4` — root:dev
-- `reusify@1.1.0` — calc:dev
-- `run-parallel@1.2.0` — calc:dev, root:dev
 - `safe-buffer@5.1.2` — root:dev
 - `serialize-error@8.1.0` — root:dev:optional
 - `shebang-command@2.0.0` — calc:dev, root:dev
@@ -429,13 +424,11 @@ Tags use `root`, `calc`, or `import` for the dependency tree; `prod` or `dev` re
 - `stat-mode@1.0.0` — root:dev
 - `string-width@4.2.3` — root:dev
 - `string_decoder@1.1.1` — root:dev
-- `strip-ansi@6.0.1` — calc:dev, root:dev
-- `strip-json-comments@3.1.1` — calc:dev, root:dev
+- `strip-ansi@6.0.1` — root:dev
 - `subpkg@4.1.0` — root:dev
-- `supports-color@7.2.0` — calc:dev, root:dev
+- `supports-color@7.2.0` — root:dev
 - `temp@0.9.4` — root:dev
 - `temp-file@3.4.0` — root:dev
-- `text-table@0.2.0` — calc:dev, root:dev
 - `tiny-async-pool@1.3.0` — root:dev
 - `tiny-typed-emitter@2.1.0` — root:prod
 - `tinyglobby@0.2.17` — calc:dev, root:dev
@@ -451,7 +444,7 @@ Tags use `root`, `calc`, or `import` for the dependency tree; `prod` or `dev` re
 - `unzipper@0.12.5` — root:dev
 - `util-deprecate@1.0.2` — root:dev
 - `webcrypto-core@1.9.2` — root:dev
-- `word-wrap@1.2.5` — calc:dev
+- `word-wrap@1.2.5` — calc:dev, root:dev
 - `wrap-ansi@7.0.0` — root:dev
 - `xmlbuilder@15.1.1` — root:dev
 - `yargs@17.7.2` — root:dev
@@ -459,7 +452,7 @@ Tags use `root`, `calc`, or `import` for the dependency tree; `prod` or `dev` re
 
 ### Python-2.0 (1)
 
-- `argparse@2.0.1` — calc:dev, root:prod
+- `argparse@2.0.1` — root:prod
 
 ### WTFPL (1)
 

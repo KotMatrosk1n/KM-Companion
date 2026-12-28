@@ -72,6 +72,8 @@ The manager reads the `master` branch. Publish Royal Sword updates directly to t
 
 The download bar tracks bytes received across all active files. Speed is a rolling average in MB/s. The file count advances after each file passes verification, so a large file can move the bar while the count stays the same. Hover over the filename to see all active paths. **Applying changes** shows how many files have been installed or removed.
 
+If a connection drops, the manager automatically retries the affected file or part up to three times. If it says completed files were saved, select **Download** again for the same folder. The manager rechecks those files against the latest version and downloads anything still missing or damaged. An unfinished file starts over on a manual retry. Your installed files stay in place until the download passes verification.
+
 The manager compares Git file hashes from the selected commit with the installed files to determine what needs downloading. Each successful install records its version and file inventory beside `exefs/` and `romfs/`. Later updates can remove obsolete files that still match that inventory.
 
 ## Settings and run backups

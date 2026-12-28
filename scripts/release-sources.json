@@ -1,5 +1,6 @@
 {
   "compiledPackages": {
+    "fast-deep-equal@3.1.5": "fast-deep-equal",
     "builder-util-runtime@9.7.0": "electron-builder",
     "electron-updater@6.8.9": "electron-builder",
     "lazy-val@1.0.5": "lazy-val",
@@ -11,6 +12,12 @@
       "revision": "bed3a9c421a8a05c49f36a2af5d7ae3598cb1b95",
       "url": "https://codeload.github.com/electron-userland/electron-builder/zip/bed3a9c421a8a05c49f36a2af5d7ae3598cb1b95",
       "sha256": "32d3a080ebd1996314602332e59569fe543035b805a541d32b710aea2c0d74cf"
+    },
+    {
+      "id": "fast-deep-equal",
+      "revision": "3317885ecadeddb501c373187b6591f00778cc41",
+      "url": "https://codeload.github.com/epoberezkin/fast-deep-equal/legacy.zip/3317885ecadeddb501c373187b6591f00778cc41",
+      "sha256": "4dc82d23e4811825d3488473cf005e6feb9f3e3cb49580ba6f1689c490281c96"
     },
     {
       "id": "lazy-val",

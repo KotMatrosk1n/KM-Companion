@@ -1,5 +1,6 @@
 const crypto = require("node:crypto");
 const Readable = require("node:stream").Readable;
+const delay = require("node:timers/promises").setTimeout;
 
 const REPO = "KotMatrosk1n/Royal-Sword";
 const VERSION_FILE = "royal-sword-version.json";
@@ -15,6 +16,7 @@ const VERSION_LIMIT = 1024 * 1024;
 const TREE_LIMIT = 16 * 1024 * 1024;
 const BLOB_LIMIT = 100 * 1024 * 1024;
 const FILE_LIMIT = 8 * 1024 * 1024 * 1024;
+const IDLE_TIMEOUT = 60000;
 
 function validPayloadPath(name) {
 	return typeof name === "string" && name.length <= 2048 && PAYLOAD.test(name) && name.split("/").every(part =>
@@ -80,11 +82,51 @@ function resolveChunks(entries, rows) {
 	});
 }
 
+// Electron can report a dropped connection on the body stream after fetch succeeded.
+// Keep network diagnostics separate from filesystem errors and never expose request headers.
+function interrupted(cause) {
+	const code = /\bnet::(ERR_[A-Z0-9_]+)/.exec(cause?.message)?.[1] ||
+		cause?.cause?.code || cause?.code;
+	const reason = typeof code === "string" && /^[A-Z0-9_]{2,64}$/.test(code) ? " (" + code + ")" : "";
+	const error = new Error("Connection to GitHub interrupted" + reason + ".", {cause});
+	error.downloadRetryDelay = 1000;
+	return error;
+}
+
+async function retryDownload(action, onRetry) {
+	for (let attempt = 0; ; attempt++) {
+		try {
+			return await action();
+		} catch (error) {
+			if (!error.downloadRetryDelay || attempt >= 3) throw error;
+			if (onRetry) await onRetry();
+			await delay(Math.min(30000, error.downloadRetryDelay * 2 ** attempt));
+		}
+	}
+}
+
+async function* responseStream(response) {
+	if (!response.body) throw interrupted();
+	// Slow connections can take a long time to deliver a large file. Only time
+	// out a transfer when it stops delivering data.
+	const stream = Readable.fromWeb(response.body);
+	const idle = setTimeout(() => stream.destroy(interrupted()), IDLE_TIMEOUT);
+	try {
+		for await (const chunk of stream) {
+			idle.refresh();
+			yield chunk;
+		}
+	} catch (cause) {
+		throw interrupted(cause);
+	} finally {
+		clearTimeout(idle);
+	}
+}
+
 async function readBounded(response, limit) {
 	const chunks = [];
 	let size = 0;
-	if (!response.body) throw new Error("GitHub returned an empty response.");
-	for await (const chunk of Readable.fromWeb(response.body)) {
+	for await (const chunk of responseStream(response)) {
 		size += chunk.length;
 		if (size > limit) throw new Error("GitHub returned more data than expected.");
 		chunks.push(chunk);
@@ -97,7 +139,7 @@ function createSource(fetch, token) {
 		throw new Error("Enter a valid GitHub access token.");
 	}
 
-	async function request(url, accept, timeout, missingStatuses = []) {
+	async function request(url, accept, missingStatuses = []) {
 		const headers = {Accept: accept, "User-Agent": "KM-Companion"};
 		if (url.startsWith(API + "/") || url === API) {
 			headers["X-GitHub-Api-Version"] = "2022-11-28";
@@ -106,12 +148,14 @@ function createSource(fetch, token) {
 			headers.Authorization = "Bearer " + token;
 		}
 		let response;
+		const controller = new AbortController();
+		const timer = setTimeout(() => controller.abort(), IDLE_TIMEOUT);
 		try {
-			response = await fetch(url, {headers, redirect: "error", cache: "no-store", signal: AbortSignal.timeout(timeout)});
+			response = await fetch(url, {headers, redirect: "error", cache: "no-store", signal: controller.signal});
 		} catch (cause) {
-			const error = new Error("Could not connect to GitHub. Check your connection and try again.", {cause});
-			error.downloadRetryDelay = 1000;
-			throw error;
+			throw interrupted(cause);
+		} finally {
+			clearTimeout(timer);
 		}
 		if (response.ok) return response;
 		await response.body?.cancel().catch(() => {});
@@ -121,6 +165,7 @@ function createSource(fetch, token) {
 			(response.status === 403 && retryAfter)) {
 			const error = new Error("GitHub has limited these requests. Try again later.");
 			const wait = Number(retryAfter || 2);
+			error.rateLimited = true;
 			if (response.status === 429 && Number.isFinite(wait) && wait <= 30) error.downloadRetryDelay = Math.max(1000, wait * 1000);
 			throw error;
 		}
@@ -130,44 +175,24 @@ function createSource(fetch, token) {
 			throw error;
 		}
 		const error = new Error("GitHub could not provide the Royal Sword files (" + response.status + ").");
-		if (response.status >= 500) error.downloadRetryDelay = 1000;
+		if (response.status === 408 || response.status >= 500) error.downloadRetryDelay = 1000;
 		throw error;
 	}
 
 	async function json(suffix) {
-		const response = await request(API + suffix, "application/vnd.github+json", 45000);
-		return JSON.parse((await readBounded(response, TREE_LIMIT)).toString("utf8"));
+		return retryDownload(async () => {
+			const response = await request(API + suffix, "application/vnd.github+json");
+			return JSON.parse((await readBounded(response, TREE_LIMIT)).toString("utf8"));
+		});
 	}
 
 	async function downloadBlob(commit, file) {
 		const url = RAW + "/" + commit + "/" + file.path.split("/").map(encodeURIComponent).join("/");
-		let response = await request(url, "application/octet-stream", 15 * 60 * 1000, token ? [401, 403, 404] : []);
+		let response = await request(url, "application/octet-stream", token ? [401, 403, 404] : []);
 		if (!response) {
-			response = await request(API + "/git/blobs/" + file.sha, "application/vnd.github.raw+json", 15 * 60 * 1000);
+			response = await request(API + "/git/blobs/" + file.sha, "application/vnd.github.raw+json");
 		}
-		if (!response.body) throw new Error("GitHub returned an empty download.");
 		return response;
-	}
-
-	async function download(commit, file) {
-		if (!file.parts) return downloadBlob(commit, file);
-		async function* readParts() {
-			for (const part of file.parts) {
-				const response = await downloadBlob(commit, part);
-				const hash = gitBlobHash(part.size);
-				let bytes = 0;
-				for await (const chunk of Readable.fromWeb(response.body)) {
-					bytes += chunk.length;
-					if (bytes > part.size) throw new Error("GitHub returned an oversized file chunk for " + file.path + ".");
-					hash.update(chunk);
-					yield chunk;
-				}
-				if (bytes !== part.size || hash.digest("hex") !== part.sha) {
-					throw new Error("Could not verify a file chunk for " + file.path + ".");
-				}
-			}
-		}
-		return {body: Readable.toWeb(Readable.from(readParts(), {objectMode: false}))};
 	}
 
 	async function latest(installedCommit) {
@@ -203,8 +228,12 @@ function createSource(fetch, token) {
 		if (!payload.every(regularBlob) || !regularBlob(versionRow) || versionRow.size < 1 || versionRow.size > VERSION_LIMIT) {
 			throw new Error("Royal Sword contains unsupported files or version information.");
 		}
-		const content = await readBounded(await downloadBlob(commit, versionRow), versionRow.size);
-		if (content.length !== versionRow.size || gitBlobHash(content.length).update(content).digest("hex") !== versionRow.sha) {
+		const content = await retryDownload(async () => {
+			const data = await readBounded(await downloadBlob(commit, versionRow), versionRow.size);
+			if (data.length !== versionRow.size) throw interrupted();
+			return data;
+		});
+		if (gitBlobHash(content.length).update(content).digest("hex") !== versionRow.sha) {
 			throw new Error("The Royal Sword version file could not be verified.");
 		}
 		let metadata;
@@ -224,7 +253,8 @@ function createSource(fetch, token) {
 		return {version, commit, files};
 	}
 
-	return {latest, download};
+	return {latest, download: downloadBlob};
 }
 
-module.exports = {createSource, validPayloadPath, validFile, validateFiles, gitBlobHash, VERSION_FILE, VERSION, HASH};
+module.exports = {createSource, validPayloadPath, validFile, validateFiles, gitBlobHash, VERSION_FILE, VERSION, HASH,
+	responseStream, interrupted, retryDownload};

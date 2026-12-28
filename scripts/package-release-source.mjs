@@ -70,11 +70,12 @@ export async function packageReleaseSource(directory = root) {
       throw new Error("Update the WiX source archive for " + relative);
     }
   }
-  // Reviewed TypeScript sources must stay paired with the exact shipped packages.
+  // Match runtime packages by identity, including dependencies installed under npm aliases.
+  const runtimeIdentities = new Set(Object.entries(lock.packages)
+    .filter(([location, entry]) => location.startsWith("node_modules/") && !entry.dev)
+    .map(([location, entry]) => (entry.name || location.split("node_modules/").pop()) + "@" + entry.version));
   for (const identity of Object.keys(config.compiledPackages)) {
-    const split = identity.lastIndexOf("@");
-    const name = identity.slice(0, split);
-    if (lock.packages["node_modules/" + name]?.version !== identity.slice(split + 1)) {
+    if (!runtimeIdentities.has(identity)) {
       throw new Error("Update preferred-source mapping for " + identity);
     }
   }
