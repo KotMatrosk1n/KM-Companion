@@ -42,12 +42,12 @@ The resolved versions and license evidence come from the committed manifests and
 | root | development dependency | [`electron-winstaller`](https://github.com/electron/windows-installer) | `5.4.4` | `5.4.4` | `MIT` | package metadata; `LICENSE` |
 | root | development dependency | [`eslint`](https://github.com/eslint/eslint) | `^10.17.0` | `10.17.0` | `MIT` | package metadata; `LICENSE` |
 | root | development dependency | [`globals`](https://github.com/sindresorhus/globals) | `^17.15.1` | `17.15.1` | `MIT` | package metadata; `license` |
-| root | development dependency | [`js-yaml`](https://github.com/nodeca/js-yaml) | `4.3.2` | `4.3.2` | `MIT` | package metadata; `LICENSE` |
+| root | development dependency | [`js-yaml`](https://github.com/nodeca/js-yaml) | `4.3.3` | `4.3.3` | `MIT` | package metadata; `LICENSE` |
 | root | development dependency | [`subpkg`](https://github.com/scheibo/subpkg) | `^4.1.0` | `4.1.0` | `MIT` | package metadata; `LICENSE` |
 
 ## Locked NPM License Categories
 
-The three npm lockfiles contain 452 dependency locations and 352 distinct package/version identities. The summary and complete inventory below include every resolved lockfile identity, including optional packages retained for other operating systems. Consequently, this is intentionally broader than the set installed on any one machine or copied into any one binary.
+The three npm lockfiles contain 450 dependency locations and 347 distinct package/version identities. The summary and complete inventory below include every resolved lockfile identity, including optional packages retained for other operating systems. Consequently, this is intentionally broader than the set installed on any one machine or copied into any one binary.
 
 License strings are reproduced from installed package metadata when available and from lockfile metadata otherwise. Compound expressions are preserved instead of being simplified to one license.
 
@@ -59,10 +59,10 @@ License strings are reproduced from installed package metadata when available an
 | `Apache-2.0` | 20 |
 | `BSD-2-Clause` | 11 |
 | `BSD-3-Clause` | 8 |
-| `BlueOak-1.0.0` | 10 |
+| `BlueOak-1.0.0` | 8 |
 | `GPL-3.0-only` | 1 |
 | `ISC` | 28 |
-| `MIT` | 268 |
+| `MIT` | 265 |
 | `Python-2.0` | 1 |
 | `WTFPL` | 1 |
 | `WTFPL OR ISC` | 1 |
@@ -131,18 +131,16 @@ Tags use `root`, `calc`, or `import` for the dependency tree; `prod` or `dev` re
 - `pkijs@3.4.0` — root:dev
 - `source-map@0.6.1` — root:dev
 
-### BlueOak-1.0.0 (10)
+### BlueOak-1.0.0 (8)
 
-- `@isaacs/nonrecursive-glob-match@1.1.0` — calc:dev, root:dev
-- `glob@14.0.6` — root:dev
+- `@isaacs/nonrecursive-glob-match@1.1.15` — calc:dev, root:dev
+- `glob@15.0.20` — root:dev
 - `isexe@3.1.5` — root:dev
 - `isexe@4.0.0` — root:dev
-- `lru-cache@11.6.0` — root:dev
-- `minimatch@11.0.12` — calc:dev, root:dev
-- `minipass@7.1.3` — root:dev
-- `path-scurry@3.0.3` — root:dev
+- `minimatch@11.0.33` — calc:dev, root:dev
+- `path-scurry@4.1.8` — root:dev
 - `sax@1.6.0` — root:prod
-- `tar@8.1.5` — root:dev
+- `tar@8.2.3` — root:dev
 
 ### GPL-3.0-only (1)
 
@@ -179,7 +177,7 @@ Tags use `root`, `calc`, or `import` for the dependency tree; `prod` or `dev` re
 - `yallist@4.0.0` — root:dev
 - `yargs-parser@21.1.1` — root:dev
 
-### MIT (268)
+### MIT (265)
 
 - `@cacheable/memory@2.2.2` — calc:dev, root:dev
 - `@cacheable/utils@2.5.2` — calc:dev, root:dev
@@ -250,10 +248,7 @@ Tags use `root`, `calc`, or `import` for the dependency tree; `prod` or `dev` re
 - `bluebird@3.7.2` — root:dev
 - `brace-expansion@1.1.21` — root:dev
 - `brace-expansion@2.1.7` — root:dev
-- `brace-expansion@5.0.12` — calc:dev, root:dev
-- `brace-expansion@5.0.13` — root:dev
-- `brace-expansion@5.1.4` — root:dev
-- `brace-expansion@5.1.6` — root:dev
+- `brace-expansion@5.1.6` — calc:dev, root:dev
 - `buffer-from@1.1.2` — root:dev
 - `builder-util@26.15.3` — root:dev
 - `builder-util-runtime@9.7.0` — root:prod
@@ -351,7 +346,7 @@ Tags use `root`, `calc`, or `import` for the dependency tree; `prod` or `dev` re
 - `isbinaryfile@4.0.10` — root:dev
 - `isbinaryfile@5.0.7` — root:dev
 - `jiti@2.7.0` — root:dev
-- `js-yaml@4.3.2` — root:prod
+- `js-yaml@4.3.3` — root:prod
 - `json-buffer@3.0.1` — root:dev
 - `json-schema-traverse@0.4.1` — calc:dev, root:dev
 - `json-schema-traverse@1.0.0` — root:dev
