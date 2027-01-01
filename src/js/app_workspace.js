@@ -719,7 +719,7 @@
 		});
 		view.primary = makeFilter(view, kind === "encounters" ? "Encounter method" : kind === "items" ? "Acquisition" : "Story split", [{value: "", label: "All"}]);
 		if (kind === "encounters") view.secondary = makeFilter(view, "Weather", [{value: "", label: "All weather"}]);
-		if (kind === "trainers") view.secondary = makeFilter(view, "Battle format", [{value: "", label: "All formats"}, "Single", "Double", "Not listed"]);
+		if (kind === "trainers") view.secondary = makeFilter(view, "Battle format", [{value: "", label: "All formats"}]);
 		filters.appendChild(button("Reset filters", function () {
 			view.search.value = "";
 			view.locationSplit = "";
@@ -952,7 +952,7 @@
 		return name && !/\bsplit$/i.test(name) ? name + " Split" : name;
 	}
 	function trainerBattleType(trainer) {
-		if (trainer.battleType === "Single" || trainer.battleType === "Double") return trainer.battleType;
+		if (trainer.battleType === "Single" || trainer.battleType === "Double" || trainer.battleType === "Story raid") return trainer.battleType;
 		var format = /\[(Single|Double)\]/.exec(trainer.name);
 		return format ? format[1] : "Not listed";
 	}
@@ -1300,14 +1300,17 @@
 			render(view);
 			view.detail.querySelector(focus).focus({preventScroll: true});
 		}
-		actions.appendChild(button(partner ? "Back to trainer" : "Partner team", function () {
+		var back = battle.storyNote ? "Back to battle" : "Back to trainer";
+		actions.appendChild(button(partner ? back : "Partner team", function () {
 			showPartner(partner ? null : 0, ".km-partner-team");
 		}, "km-action km-partner-team"));
 		if (partner && battle.partners.length > 1) {
 			var choices = el("select", "km-partner-starter");
-			choices.setAttribute("aria-label", "Preview partner team by player starter");
+			choices.setAttribute("aria-label", "Choose a partner team");
 			battle.partners.forEach(function (team) {
-				choices.appendChild(el("option", "", team.starter + " starter"));
+				var name = trainerName(team);
+				if (team.starter) name = (battle.partnerIds ? name + " · " : "") + team.starter + " starter";
+				choices.appendChild(el("option", "", name));
 			});
 			choices.selectedIndex = view.partnerIndex;
 			choices.addEventListener("change", function () { showPartner(choices.selectedIndex, ".km-partner-starter"); });
@@ -1365,7 +1368,7 @@
 		if (wild) opening.push("Partner: " + trainerName(battle.partners[0]) + " (might attack you)");
 		if (opening.length) info.appendChild(el("p", "km-trainer-leads km-muted", opening.join(" · ")));
 		var prizePool = trainer.rewards && sourceData.trainerPrizePools && sourceData.trainerPrizePools[trainer.rewards.prizePool];
-		if (!partner && !wild) info.appendChild(el("p", "km-trainer-rewards km-muted", trainerRewards(trainer, prizePool)));
+		if (!partner && !wild) info.appendChild(el("p", "km-trainer-rewards km-muted", battle.storyNote || trainerRewards(trainer, prizePool)));
 		if (split) info.appendChild(trainerActions(view, battle, partner, beaten));
 		if (prizePool) renderTrainerPrizeOdds(info, prizePool);
 		var questions = sourceData.trainerQuizzes && sourceData.trainerQuizzes[trainer.id];
@@ -1380,7 +1383,7 @@
 			activateTab(0, true);
 		}, "km-action km-trainer-add");
 		addToCalculator.disabled = !trainer.calculatorTrainerId;
-		if (!wild) summary.appendChild(addToCalculator);
+		if (!wild && !trainer.storyNote) summary.appendChild(addToCalculator);
 		selection.appendChild(summary);
 		var grid = el("div", "km-trainer-roster");
 		var roster = parties.flatMap(function (party) {
@@ -1452,8 +1455,10 @@
 			pokemon.moves.forEach(function (move) {
 				var entry = el("li", "", move); tooltip(entry, "moves", move); moves.appendChild(entry);
 			});
-			card.appendChild(moves);
-			renderTrainerStats(card, pokemon);
+			if (pokemon.moves.length) card.appendChild(moves);
+			else if (trainer.storyNote) card.appendChild(el("p", "km-muted", "No fixed moveset"));
+			if (pokemon.ivSummary) card.appendChild(el("p", "km-muted", pokemon.ivSummary));
+			else renderTrainerStats(card, pokemon);
 			grid.appendChild(card);
 		});
 		selection.appendChild(grid);
@@ -1824,6 +1829,13 @@
 				var anyWeather = el("option", "", "All weather"); anyWeather.value = ""; view.secondary.appendChild(anyWeather);
 				weatherOptions.forEach(function (weather) { view.secondary.appendChild(el("option", "", weather)); });
 				view.secondary.parentNode.hidden = !weatherOptions.length;
+			}
+			if (view.kind === "trainers") {
+				view.secondary.options.length = 1;
+				var formats = new Set((royalStory || sourceData || {trainers: []}).trainers.map(trainerBattleType));
+				["Single", "Double", "Story raid", "Not listed"].forEach(function (format) {
+					if (formats.has(format)) view.secondary.appendChild(el("option", "", format));
+				});
 			}
 			if (view.secondary) view.secondary.value = "";
 			if (view.kind === "trainers") view.note.textContent = sourceData ? "Trainers are organized by story split. Check Beaten to record your progress." : "";

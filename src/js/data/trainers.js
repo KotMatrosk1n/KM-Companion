@@ -20224,7 +20224,7 @@ var TRAINERDEX = [
 				"slot": 1,
 				"species": "Corviknight",
 				"gender": "M",
-				"level": 88,
+				"level": 90,
 				"ability": "Mirror Armor",
 				"item": "Sitrus Berry",
 				"nature": "Careful",
@@ -20247,7 +20247,7 @@ var TRAINERDEX = [
 				"slot": 2,
 				"species": "Primarina",
 				"gender": "M",
-				"level": 88,
+				"level": 90,
 				"ability": "Torrent",
 				"item": "Assault Vest",
 				"nature": "Modest",
@@ -20270,7 +20270,7 @@ var TRAINERDEX = [
 				"slot": 3,
 				"species": "Staraptor-Mega",
 				"gender": "M",
-				"level": 88,
+				"level": 90,
 				"ability": "Contrary",
 				"item": "Staraptite",
 				"nature": "Jolly",
@@ -20301,7 +20301,7 @@ var TRAINERDEX = [
 				"slot": 1,
 				"species": "Corviknight",
 				"gender": "M",
-				"level": 88,
+				"level": 90,
 				"ability": "Mirror Armor",
 				"item": "Sitrus Berry",
 				"nature": "Careful",
@@ -20324,7 +20324,7 @@ var TRAINERDEX = [
 				"slot": 2,
 				"species": "Torterra",
 				"gender": "M",
-				"level": 88,
+				"level": 90,
 				"ability": "Shell Armor",
 				"item": "Yache Berry",
 				"nature": "Adamant",
@@ -20347,7 +20347,7 @@ var TRAINERDEX = [
 				"slot": 3,
 				"species": "Staraptor-Mega",
 				"gender": "M",
-				"level": 88,
+				"level": 90,
 				"ability": "Contrary",
 				"item": "Staraptite",
 				"nature": "Jolly",
@@ -20378,7 +20378,7 @@ var TRAINERDEX = [
 				"slot": 1,
 				"species": "Corviknight",
 				"gender": "M",
-				"level": 88,
+				"level": 90,
 				"ability": "Mirror Armor",
 				"item": "Sitrus Berry",
 				"nature": "Careful",
@@ -20401,7 +20401,7 @@ var TRAINERDEX = [
 				"slot": 2,
 				"species": "Typhlosion-Hisui",
 				"gender": "M",
-				"level": 88,
+				"level": 90,
 				"ability": "Blaze",
 				"item": "Charcoal",
 				"nature": "Modest",
@@ -20424,7 +20424,7 @@ var TRAINERDEX = [
 				"slot": 3,
 				"species": "Staraptor-Mega",
 				"gender": "M",
-				"level": 88,
+				"level": 90,
 				"ability": "Contrary",
 				"item": "Staraptite",
 				"nature": "Jolly",
@@ -21334,7 +21334,7 @@ var TRAINERDEX = [
 				"slot": 1,
 				"species": "Dubwool",
 				"gender": "M",
-				"level": 50,
+				"level": 70,
 				"ability": "Bulletproof",
 				"item": "Leftovers",
 				"nature": "Adamant",
@@ -21365,7 +21365,7 @@ var TRAINERDEX = [
 				"slot": 2,
 				"species": "Staraptor-Mega",
 				"gender": "M",
-				"level": 50,
+				"level": 70,
 				"ability": "Contrary",
 				"item": "Staraptite",
 				"nature": "Jolly",
@@ -21388,7 +21388,7 @@ var TRAINERDEX = [
 				"slot": 3,
 				"species": "Primarina",
 				"gender": "M",
-				"level": 50,
+				"level": 70,
 				"ability": "Torrent",
 				"item": "Mystic Water",
 				"nature": "Modest",
@@ -21411,7 +21411,7 @@ var TRAINERDEX = [
 				"slot": 4,
 				"species": "Torterra",
 				"gender": "M",
-				"level": 50,
+				"level": 70,
 				"ability": "Shell Armor",
 				"item": "Soft Sand",
 				"nature": "Adamant",
@@ -21434,7 +21434,7 @@ var TRAINERDEX = [
 				"slot": 5,
 				"species": "Typhlosion-Hisui",
 				"gender": "M",
-				"level": 50,
+				"level": 70,
 				"ability": "Blaze",
 				"item": "Spell Tag",
 				"nature": "Modest",
@@ -21898,7 +21898,7 @@ var TRAINERDEX = [
 				"slot": 1,
 				"species": "Dubwool",
 				"gender": "F",
-				"level": 31,
+				"level": 32,
 				"ability": "Fluffy",
 				"item": "Sitrus Berry",
 				"nature": "Adamant",
@@ -21929,7 +21929,7 @@ var TRAINERDEX = [
 				"slot": 2,
 				"species": "Corviknight",
 				"gender": "M",
-				"level": 31,
+				"level": 32,
 				"ability": "Big Pecks",
 				"item": "Power Herb",
 				"nature": "Jolly",
@@ -21960,7 +21960,7 @@ var TRAINERDEX = [
 				"slot": 3,
 				"species": "Primarina",
 				"gender": "M",
-				"level": 31,
+				"level": 32,
 				"ability": "Torrent",
 				"item": "Mystic Water",
 				"nature": "Modest",
@@ -21991,7 +21991,7 @@ var TRAINERDEX = [
 				"slot": 1,
 				"species": "Dubwool",
 				"gender": "F",
-				"level": 31,
+				"level": 32,
 				"ability": "Fluffy",
 				"item": "Sitrus Berry",
 				"nature": "Adamant",
@@ -22022,7 +22022,7 @@ var TRAINERDEX = [
 				"slot": 2,
 				"species": "Corviknight",
 				"gender": "M",
-				"level": 31,
+				"level": 32,
 				"ability": "Big Pecks",
 				"item": "Power Herb",
 				"nature": "Jolly",
@@ -22053,7 +22053,7 @@ var TRAINERDEX = [
 				"slot": 3,
 				"species": "Torterra",
 				"gender": "M",
-				"level": 31,
+				"level": 32,
 				"ability": "Shell Armor",
 				"item": "Soft Sand",
 				"nature": "Adamant",
@@ -22084,7 +22084,7 @@ var TRAINERDEX = [
 				"slot": 1,
 				"species": "Dubwool",
 				"gender": "F",
-				"level": 31,
+				"level": 32,
 				"ability": "Fluffy",
 				"item": "Sitrus Berry",
 				"nature": "Adamant",
@@ -22115,7 +22115,7 @@ var TRAINERDEX = [
 				"slot": 2,
 				"species": "Corviknight",
 				"gender": "M",
-				"level": 31,
+				"level": 32,
 				"ability": "Big Pecks",
 				"item": "Power Herb",
 				"nature": "Jolly",
@@ -22146,7 +22146,7 @@ var TRAINERDEX = [
 				"slot": 3,
 				"species": "Typhlosion-Hisui",
 				"gender": "M",
-				"level": 31,
+				"level": 32,
 				"ability": "Blaze",
 				"item": "Charcoal",
 				"nature": "Modest",
@@ -22746,7 +22746,7 @@ var TRAINERDEX = [
 				"slot": 1,
 				"species": "Wooloo",
 				"gender": "M",
-				"level": 12,
+				"level": 16,
 				"ability": "Bulletproof",
 				"nature": "Adamant",
 				"moves": [
@@ -22776,7 +22776,7 @@ var TRAINERDEX = [
 				"slot": 2,
 				"species": "Starly",
 				"gender": "M",
-				"level": 12,
+				"level": 16,
 				"ability": "Keen Eye",
 				"nature": "Careful",
 				"moves": [
@@ -22798,7 +22798,7 @@ var TRAINERDEX = [
 				"slot": 3,
 				"species": "Popplio",
 				"gender": "F",
-				"level": 12,
+				"level": 16,
 				"ability": "Torrent",
 				"nature": "Modest",
 				"moves": [
@@ -22828,7 +22828,7 @@ var TRAINERDEX = [
 				"slot": 1,
 				"species": "Wooloo",
 				"gender": "M",
-				"level": 12,
+				"level": 16,
 				"ability": "Bulletproof",
 				"nature": "Adamant",
 				"moves": [
@@ -22858,7 +22858,7 @@ var TRAINERDEX = [
 				"slot": 2,
 				"species": "Starly",
 				"gender": "M",
-				"level": 12,
+				"level": 16,
 				"ability": "Keen Eye",
 				"nature": "Careful",
 				"moves": [
@@ -22880,7 +22880,7 @@ var TRAINERDEX = [
 				"slot": 3,
 				"species": "Turtwig",
 				"gender": "M",
-				"level": 12,
+				"level": 16,
 				"ability": "Shell Armor",
 				"nature": "Adamant",
 				"moves": [
@@ -22910,7 +22910,7 @@ var TRAINERDEX = [
 				"slot": 1,
 				"species": "Wooloo",
 				"gender": "M",
-				"level": 12,
+				"level": 16,
 				"ability": "Bulletproof",
 				"nature": "Adamant",
 				"moves": [
@@ -22940,7 +22940,7 @@ var TRAINERDEX = [
 				"slot": 2,
 				"species": "Starly",
 				"gender": "M",
-				"level": 12,
+				"level": 16,
 				"ability": "Keen Eye",
 				"nature": "Careful",
 				"moves": [
@@ -22962,7 +22962,7 @@ var TRAINERDEX = [
 				"slot": 3,
 				"species": "Cyndaquil",
 				"gender": "M",
-				"level": 12,
+				"level": 16,
 				"ability": "Blaze",
 				"nature": "Modest",
 				"moves": [
@@ -22978,6 +22978,1308 @@ var TRAINERDEX = [
 					"sa": 31,
 					"sd": 31,
 					"sp": 31
+				}
+			}
+		]
+	},
+	{
+		"id": "trainer-sword-153",
+		"area": "Tower Summit",
+		"trainer": "Hop Eternamax Partner (Turtwig starter)",
+		"battleType": "Single",
+		"pokemon": [
+			{
+				"slot": 1,
+				"species": "Primarina",
+				"gender": "M",
+				"level": 85,
+				"ability": "Torrent",
+				"item": "Assault Vest",
+				"nature": "Modest",
+				"moves": [
+					"Scald",
+					"Moonblast",
+					"Energy Ball",
+					"Icy Wind"
+				],
+				"ivs": {
+					"hp": 31,
+					"at": 31,
+					"df": 31,
+					"sa": 31,
+					"sd": 31,
+					"sp": 31
+				}
+			},
+			{
+				"slot": 2,
+				"species": "Staraptor-Mega",
+				"gender": "M",
+				"level": 85,
+				"ability": "Contrary",
+				"item": "Staraptite",
+				"nature": "Jolly",
+				"moves": [
+					"Brave Bird",
+					"Superpower",
+					"Roost",
+					"U-turn"
+				],
+				"ivs": {
+					"hp": 31,
+					"at": 31,
+					"df": 31,
+					"sa": 31,
+					"sd": 31,
+					"sp": 31
+				}
+			},
+			{
+				"slot": 3,
+				"species": "Pincurchin",
+				"gender": "F",
+				"level": 85,
+				"ability": "Electric Surge",
+				"nature": "Quiet",
+				"moves": [
+					"Thunder",
+					"Toxic Spikes",
+					"Venoshock",
+					"Hex"
+				],
+				"ivs": {
+					"hp": 25,
+					"at": 25,
+					"df": 25,
+					"sa": 25,
+					"sd": 25,
+					"sp": 25
+				},
+				"evs": {
+					"hp": 0,
+					"at": 0,
+					"df": 193,
+					"sa": 193,
+					"sd": 0,
+					"sp": 0
+				}
+			},
+			{
+				"slot": 4,
+				"species": "Boltund",
+				"gender": "M",
+				"level": 85,
+				"ability": "Strong Jaw",
+				"nature": "Adamant",
+				"moves": [
+					"Psychic Fangs",
+					"Crunch",
+					"Thunder Fang",
+					"Ice Fang"
+				],
+				"ivs": {
+					"hp": 15,
+					"at": 15,
+					"df": 15,
+					"sa": 15,
+					"sd": 15,
+					"sp": 15
+				},
+				"evs": {
+					"hp": 0,
+					"at": 193,
+					"df": 0,
+					"sa": 0,
+					"sd": 0,
+					"sp": 193
+				}
+			},
+			{
+				"slot": 5,
+				"species": "Snorlax",
+				"gender": "M",
+				"level": 85,
+				"ability": "Thick Fat",
+				"nature": "Adamant",
+				"moves": [
+					"Earthquake",
+					"Flamethrower",
+					"Surf",
+					"Psychic"
+				],
+				"ivs": {
+					"hp": 15,
+					"at": 15,
+					"df": 15,
+					"sa": 15,
+					"sd": 15,
+					"sp": 15
+				},
+				"evs": {
+					"hp": 0,
+					"at": 193,
+					"df": 0,
+					"sa": 0,
+					"sd": 193,
+					"sp": 0
+				}
+			},
+			{
+				"slot": 6,
+				"species": "Dubwool",
+				"gender": "M",
+				"level": 85,
+				"ability": "Bulletproof",
+				"nature": "Adamant",
+				"moves": [
+					"Cotton Guard",
+					"Reversal",
+					"Body Slam",
+					"Zen Headbutt"
+				],
+				"ivs": {
+					"hp": 31,
+					"at": 31,
+					"df": 31,
+					"sa": 31,
+					"sd": 31,
+					"sp": 31
+				},
+				"evs": {
+					"hp": 0,
+					"at": 193,
+					"df": 193,
+					"sa": 0,
+					"sd": 0,
+					"sp": 0
+				}
+			}
+		]
+	},
+	{
+		"id": "trainer-sword-154",
+		"area": "Tower Summit",
+		"trainer": "Hop Eternamax Partner (Cyndaquil starter)",
+		"battleType": "Single",
+		"pokemon": [
+			{
+				"slot": 1,
+				"species": "Torterra",
+				"gender": "M",
+				"level": 85,
+				"ability": "Shell Armor",
+				"item": "Yache Berry",
+				"nature": "Adamant",
+				"moves": [
+					"Wood Hammer",
+					"High Horsepower",
+					"Crunch",
+					"Rock Slide"
+				],
+				"ivs": {
+					"hp": 31,
+					"at": 31,
+					"df": 31,
+					"sa": 31,
+					"sd": 31,
+					"sp": 31
+				}
+			},
+			{
+				"slot": 2,
+				"species": "Staraptor-Mega",
+				"gender": "M",
+				"level": 85,
+				"ability": "Contrary",
+				"item": "Staraptite",
+				"nature": "Jolly",
+				"moves": [
+					"Brave Bird",
+					"Superpower",
+					"Roost",
+					"U-turn"
+				],
+				"ivs": {
+					"hp": 31,
+					"at": 31,
+					"df": 31,
+					"sa": 31,
+					"sd": 31,
+					"sp": 31
+				}
+			},
+			{
+				"slot": 3,
+				"species": "Pincurchin",
+				"gender": "F",
+				"level": 85,
+				"ability": "Electric Surge",
+				"nature": "Quiet",
+				"moves": [
+					"Thunder",
+					"Toxic Spikes",
+					"Venoshock",
+					"Hex"
+				],
+				"ivs": {
+					"hp": 25,
+					"at": 25,
+					"df": 25,
+					"sa": 25,
+					"sd": 25,
+					"sp": 25
+				},
+				"evs": {
+					"hp": 0,
+					"at": 0,
+					"df": 193,
+					"sa": 193,
+					"sd": 0,
+					"sp": 0
+				}
+			},
+			{
+				"slot": 4,
+				"species": "Boltund",
+				"gender": "M",
+				"level": 85,
+				"ability": "Strong Jaw",
+				"nature": "Adamant",
+				"moves": [
+					"Psychic Fangs",
+					"Crunch",
+					"Thunder Fang",
+					"Ice Fang"
+				],
+				"ivs": {
+					"hp": 15,
+					"at": 15,
+					"df": 15,
+					"sa": 15,
+					"sd": 15,
+					"sp": 15
+				},
+				"evs": {
+					"hp": 0,
+					"at": 193,
+					"df": 0,
+					"sa": 0,
+					"sd": 0,
+					"sp": 193
+				}
+			},
+			{
+				"slot": 5,
+				"species": "Snorlax",
+				"gender": "M",
+				"level": 85,
+				"ability": "Thick Fat",
+				"nature": "Adamant",
+				"moves": [
+					"Earthquake",
+					"Flamethrower",
+					"Surf",
+					"Psychic"
+				],
+				"ivs": {
+					"hp": 15,
+					"at": 15,
+					"df": 15,
+					"sa": 15,
+					"sd": 15,
+					"sp": 15
+				},
+				"evs": {
+					"hp": 0,
+					"at": 193,
+					"df": 0,
+					"sa": 0,
+					"sd": 193,
+					"sp": 0
+				}
+			},
+			{
+				"slot": 6,
+				"species": "Dubwool",
+				"gender": "M",
+				"level": 85,
+				"ability": "Bulletproof",
+				"nature": "Adamant",
+				"moves": [
+					"Cotton Guard",
+					"Reversal",
+					"Body Slam",
+					"Zen Headbutt"
+				],
+				"ivs": {
+					"hp": 31,
+					"at": 31,
+					"df": 31,
+					"sa": 31,
+					"sd": 31,
+					"sp": 31
+				},
+				"evs": {
+					"hp": 0,
+					"at": 193,
+					"df": 193,
+					"sa": 0,
+					"sd": 0,
+					"sp": 0
+				}
+			}
+		]
+	},
+	{
+		"id": "trainer-sword-155",
+		"area": "Tower Summit",
+		"trainer": "Hop Eternamax Partner (Popplio starter)",
+		"battleType": "Single",
+		"pokemon": [
+			{
+				"slot": 1,
+				"species": "Typhlosion-Hisui",
+				"gender": "M",
+				"level": 85,
+				"ability": "Blaze",
+				"item": "Charcoal",
+				"nature": "Modest",
+				"moves": [
+					"Heat Wave",
+					"Infernal Parade",
+					"Scorching Sands",
+					"Will-O-Wisp"
+				],
+				"ivs": {
+					"hp": 31,
+					"at": 31,
+					"df": 31,
+					"sa": 31,
+					"sd": 31,
+					"sp": 31
+				}
+			},
+			{
+				"slot": 2,
+				"species": "Staraptor-Mega",
+				"gender": "M",
+				"level": 85,
+				"ability": "Contrary",
+				"item": "Staraptite",
+				"nature": "Jolly",
+				"moves": [
+					"Brave Bird",
+					"Superpower",
+					"Roost",
+					"U-turn"
+				],
+				"ivs": {
+					"hp": 31,
+					"at": 31,
+					"df": 31,
+					"sa": 31,
+					"sd": 31,
+					"sp": 31
+				}
+			},
+			{
+				"slot": 3,
+				"species": "Pincurchin",
+				"gender": "F",
+				"level": 85,
+				"ability": "Electric Surge",
+				"nature": "Quiet",
+				"moves": [
+					"Thunder",
+					"Toxic Spikes",
+					"Venoshock",
+					"Hex"
+				],
+				"ivs": {
+					"hp": 25,
+					"at": 25,
+					"df": 25,
+					"sa": 25,
+					"sd": 25,
+					"sp": 25
+				},
+				"evs": {
+					"hp": 0,
+					"at": 0,
+					"df": 193,
+					"sa": 193,
+					"sd": 0,
+					"sp": 0
+				}
+			},
+			{
+				"slot": 4,
+				"species": "Boltund",
+				"gender": "M",
+				"level": 85,
+				"ability": "Strong Jaw",
+				"nature": "Adamant",
+				"moves": [
+					"Psychic Fangs",
+					"Crunch",
+					"Thunder Fang",
+					"Ice Fang"
+				],
+				"ivs": {
+					"hp": 15,
+					"at": 15,
+					"df": 15,
+					"sa": 15,
+					"sd": 15,
+					"sp": 15
+				},
+				"evs": {
+					"hp": 0,
+					"at": 193,
+					"df": 0,
+					"sa": 0,
+					"sd": 0,
+					"sp": 193
+				}
+			},
+			{
+				"slot": 5,
+				"species": "Snorlax",
+				"gender": "M",
+				"level": 85,
+				"ability": "Thick Fat",
+				"nature": "Adamant",
+				"moves": [
+					"Earthquake",
+					"Flamethrower",
+					"Surf",
+					"Psychic"
+				],
+				"ivs": {
+					"hp": 15,
+					"at": 15,
+					"df": 15,
+					"sa": 15,
+					"sd": 15,
+					"sp": 15
+				},
+				"evs": {
+					"hp": 0,
+					"at": 193,
+					"df": 0,
+					"sa": 0,
+					"sd": 193,
+					"sp": 0
+				}
+			},
+			{
+				"slot": 6,
+				"species": "Dubwool",
+				"gender": "M",
+				"level": 85,
+				"ability": "Bulletproof",
+				"nature": "Adamant",
+				"moves": [
+					"Cotton Guard",
+					"Reversal",
+					"Body Slam",
+					"Zen Headbutt"
+				],
+				"ivs": {
+					"hp": 31,
+					"at": 31,
+					"df": 31,
+					"sa": 31,
+					"sd": 31,
+					"sp": 31
+				},
+				"evs": {
+					"hp": 0,
+					"at": 193,
+					"df": 193,
+					"sa": 0,
+					"sd": 0,
+					"sp": 0
+				}
+			}
+		]
+	},
+	{
+		"id": "trainer-sword-228",
+		"area": "Postgame stadiums",
+		"trainer": "Hop Stadium Partner (Turtwig starter)",
+		"battleType": "Single",
+		"pokemon": [
+			{
+				"slot": 1,
+				"species": "Staraptor-Mega",
+				"gender": "M",
+				"level": 90,
+				"ability": "Contrary",
+				"item": "Staraptite",
+				"nature": "Jolly",
+				"moves": [
+					"Brave Bird",
+					"Superpower",
+					"Roost",
+					"U-turn"
+				],
+				"ivs": {
+					"hp": 31,
+					"at": 31,
+					"df": 31,
+					"sa": 31,
+					"sd": 31,
+					"sp": 31
+				}
+			},
+			{
+				"slot": 2,
+				"species": "Hawlucha",
+				"gender": "M",
+				"level": 90,
+				"ability": "Unburden",
+				"item": "Power Herb",
+				"nature": "Adamant",
+				"moves": [
+					"Acrobatics",
+					"Sky Attack",
+					"High Jump Kick",
+					"Stone Edge"
+				],
+				"ivs": {
+					"hp": 31,
+					"at": 31,
+					"df": 31,
+					"sa": 31,
+					"sd": 31,
+					"sp": 31
+				},
+				"evs": {
+					"hp": 0,
+					"at": 252,
+					"df": 6,
+					"sa": 0,
+					"sd": 0,
+					"sp": 252
+				}
+			},
+			{
+				"slot": 3,
+				"species": "Primarina",
+				"gender": "M",
+				"level": 90,
+				"ability": "Torrent",
+				"item": "Assault Vest",
+				"nature": "Modest",
+				"moves": [
+					"Scald",
+					"Moonblast",
+					"Energy Ball",
+					"Icy Wind"
+				],
+				"ivs": {
+					"hp": 31,
+					"at": 31,
+					"df": 31,
+					"sa": 31,
+					"sd": 31,
+					"sp": 31
+				}
+			},
+			{
+				"slot": 4,
+				"species": "Boltund",
+				"gender": "M",
+				"level": 90,
+				"ability": "Strong Jaw",
+				"item": "Muscle Band",
+				"nature": "Adamant",
+				"moves": [
+					"Psychic Fangs",
+					"Crunch",
+					"Thunder Fang",
+					"Ice Fang"
+				],
+				"ivs": {
+					"hp": 31,
+					"at": 31,
+					"df": 31,
+					"sa": 31,
+					"sd": 31,
+					"sp": 31
+				},
+				"evs": {
+					"hp": 0,
+					"at": 219,
+					"df": 0,
+					"sa": 0,
+					"sd": 0,
+					"sp": 219
+				}
+			},
+			{
+				"slot": 5,
+				"species": "Dubwool",
+				"gender": "M",
+				"level": 90,
+				"ability": "Bulletproof",
+				"item": "Muscle Band",
+				"nature": "Adamant",
+				"moves": [
+					"Cotton Guard",
+					"Reversal",
+					"Body Slam",
+					"Zen Headbutt"
+				],
+				"ivs": {
+					"hp": 31,
+					"at": 31,
+					"df": 31,
+					"sa": 31,
+					"sd": 31,
+					"sp": 31
+				},
+				"evs": {
+					"hp": 0,
+					"at": 252,
+					"df": 252,
+					"sa": 0,
+					"sd": 6,
+					"sp": 0
+				}
+			},
+			{
+				"slot": 6,
+				"species": "Trevenant",
+				"gender": "M",
+				"level": 90,
+				"ability": "Natural Cure",
+				"item": "Muscle Band",
+				"nature": "Adamant",
+				"moves": [
+					"Phantom Force",
+					"Earthquake",
+					"Energy Ball",
+					"Psychic"
+				],
+				"ivs": {
+					"hp": 31,
+					"at": 31,
+					"df": 31,
+					"sa": 31,
+					"sd": 31,
+					"sp": 31
+				},
+				"evs": {
+					"hp": 0,
+					"at": 252,
+					"df": 6,
+					"sa": 0,
+					"sd": 252,
+					"sp": 0
+				}
+			}
+		]
+	},
+	{
+		"id": "trainer-sword-229",
+		"area": "Postgame stadiums",
+		"trainer": "Hop Stadium Partner (Cyndaquil starter)",
+		"battleType": "Single",
+		"pokemon": [
+			{
+				"slot": 1,
+				"species": "Staraptor-Mega",
+				"gender": "M",
+				"level": 90,
+				"ability": "Contrary",
+				"item": "Staraptite",
+				"nature": "Jolly",
+				"moves": [
+					"Brave Bird",
+					"Superpower",
+					"Roost",
+					"U-turn"
+				],
+				"ivs": {
+					"hp": 31,
+					"at": 31,
+					"df": 31,
+					"sa": 31,
+					"sd": 31,
+					"sp": 31
+				}
+			},
+			{
+				"slot": 2,
+				"species": "Hawlucha",
+				"gender": "M",
+				"level": 90,
+				"ability": "Unburden",
+				"item": "Power Herb",
+				"nature": "Adamant",
+				"moves": [
+					"Acrobatics",
+					"Sky Attack",
+					"High Jump Kick",
+					"Stone Edge"
+				],
+				"ivs": {
+					"hp": 31,
+					"at": 31,
+					"df": 31,
+					"sa": 31,
+					"sd": 31,
+					"sp": 31
+				},
+				"evs": {
+					"hp": 0,
+					"at": 252,
+					"df": 6,
+					"sa": 0,
+					"sd": 0,
+					"sp": 252
+				}
+			},
+			{
+				"slot": 3,
+				"species": "Torterra",
+				"gender": "M",
+				"level": 90,
+				"ability": "Shell Armor",
+				"item": "Yache Berry",
+				"nature": "Adamant",
+				"moves": [
+					"Wood Hammer",
+					"High Horsepower",
+					"Crunch",
+					"Rock Slide"
+				],
+				"ivs": {
+					"hp": 31,
+					"at": 31,
+					"df": 31,
+					"sa": 31,
+					"sd": 31,
+					"sp": 31
+				}
+			},
+			{
+				"slot": 4,
+				"species": "Boltund",
+				"gender": "M",
+				"level": 90,
+				"ability": "Strong Jaw",
+				"item": "Muscle Band",
+				"nature": "Adamant",
+				"moves": [
+					"Psychic Fangs",
+					"Crunch",
+					"Thunder Fang",
+					"Ice Fang"
+				],
+				"ivs": {
+					"hp": 31,
+					"at": 31,
+					"df": 31,
+					"sa": 31,
+					"sd": 31,
+					"sp": 31
+				},
+				"evs": {
+					"hp": 0,
+					"at": 219,
+					"df": 0,
+					"sa": 0,
+					"sd": 0,
+					"sp": 219
+				}
+			},
+			{
+				"slot": 5,
+				"species": "Dubwool",
+				"gender": "M",
+				"level": 90,
+				"ability": "Bulletproof",
+				"item": "Muscle Band",
+				"nature": "Adamant",
+				"moves": [
+					"Cotton Guard",
+					"Reversal",
+					"Body Slam",
+					"Zen Headbutt"
+				],
+				"ivs": {
+					"hp": 31,
+					"at": 31,
+					"df": 31,
+					"sa": 31,
+					"sd": 31,
+					"sp": 31
+				},
+				"evs": {
+					"hp": 0,
+					"at": 252,
+					"df": 252,
+					"sa": 0,
+					"sd": 6,
+					"sp": 0
+				}
+			},
+			{
+				"slot": 6,
+				"species": "Trevenant",
+				"gender": "M",
+				"level": 90,
+				"ability": "Natural Cure",
+				"item": "Muscle Band",
+				"nature": "Adamant",
+				"moves": [
+					"Phantom Force",
+					"Earthquake",
+					"Energy Ball",
+					"Psychic"
+				],
+				"ivs": {
+					"hp": 31,
+					"at": 31,
+					"df": 31,
+					"sa": 31,
+					"sd": 31,
+					"sp": 31
+				},
+				"evs": {
+					"hp": 0,
+					"at": 252,
+					"df": 6,
+					"sa": 0,
+					"sd": 252,
+					"sp": 0
+				}
+			}
+		]
+	},
+	{
+		"id": "trainer-sword-230",
+		"area": "Postgame stadiums",
+		"trainer": "Hop Stadium Partner (Popplio starter)",
+		"battleType": "Single",
+		"pokemon": [
+			{
+				"slot": 1,
+				"species": "Staraptor-Mega",
+				"gender": "M",
+				"level": 90,
+				"ability": "Contrary",
+				"item": "Staraptite",
+				"nature": "Jolly",
+				"moves": [
+					"Brave Bird",
+					"Superpower",
+					"Roost",
+					"U-turn"
+				],
+				"ivs": {
+					"hp": 31,
+					"at": 31,
+					"df": 31,
+					"sa": 31,
+					"sd": 31,
+					"sp": 31
+				}
+			},
+			{
+				"slot": 2,
+				"species": "Hawlucha",
+				"gender": "M",
+				"level": 90,
+				"ability": "Unburden",
+				"item": "Power Herb",
+				"nature": "Adamant",
+				"moves": [
+					"Acrobatics",
+					"Sky Attack",
+					"High Jump Kick",
+					"Stone Edge"
+				],
+				"ivs": {
+					"hp": 31,
+					"at": 31,
+					"df": 31,
+					"sa": 31,
+					"sd": 31,
+					"sp": 31
+				},
+				"evs": {
+					"hp": 0,
+					"at": 252,
+					"df": 6,
+					"sa": 0,
+					"sd": 0,
+					"sp": 252
+				}
+			},
+			{
+				"slot": 3,
+				"species": "Typhlosion-Hisui",
+				"gender": "M",
+				"level": 90,
+				"ability": "Blaze",
+				"item": "Charcoal",
+				"nature": "Modest",
+				"moves": [
+					"Heat Wave",
+					"Infernal Parade",
+					"Scorching Sands",
+					"Will-O-Wisp"
+				],
+				"ivs": {
+					"hp": 31,
+					"at": 31,
+					"df": 31,
+					"sa": 31,
+					"sd": 31,
+					"sp": 31
+				}
+			},
+			{
+				"slot": 4,
+				"species": "Boltund",
+				"gender": "M",
+				"level": 90,
+				"ability": "Strong Jaw",
+				"item": "Muscle Band",
+				"nature": "Adamant",
+				"moves": [
+					"Psychic Fangs",
+					"Crunch",
+					"Thunder Fang",
+					"Ice Fang"
+				],
+				"ivs": {
+					"hp": 31,
+					"at": 31,
+					"df": 31,
+					"sa": 31,
+					"sd": 31,
+					"sp": 31
+				},
+				"evs": {
+					"hp": 0,
+					"at": 219,
+					"df": 0,
+					"sa": 0,
+					"sd": 0,
+					"sp": 219
+				}
+			},
+			{
+				"slot": 5,
+				"species": "Dubwool",
+				"gender": "M",
+				"level": 90,
+				"ability": "Bulletproof",
+				"item": "Muscle Band",
+				"nature": "Adamant",
+				"moves": [
+					"Cotton Guard",
+					"Reversal",
+					"Body Slam",
+					"Zen Headbutt"
+				],
+				"ivs": {
+					"hp": 31,
+					"at": 31,
+					"df": 31,
+					"sa": 31,
+					"sd": 31,
+					"sp": 31
+				},
+				"evs": {
+					"hp": 0,
+					"at": 252,
+					"df": 252,
+					"sa": 0,
+					"sd": 6,
+					"sp": 0
+				}
+			},
+			{
+				"slot": 6,
+				"species": "Trevenant",
+				"gender": "M",
+				"level": 90,
+				"ability": "Natural Cure",
+				"item": "Muscle Band",
+				"nature": "Adamant",
+				"moves": [
+					"Phantom Force",
+					"Earthquake",
+					"Energy Ball",
+					"Psychic"
+				],
+				"ivs": {
+					"hp": 31,
+					"at": 31,
+					"df": 31,
+					"sa": 31,
+					"sd": 31,
+					"sp": 31
+				},
+				"evs": {
+					"hp": 0,
+					"at": 252,
+					"df": 6,
+					"sa": 0,
+					"sd": 252,
+					"sp": 0
+				}
+			}
+		]
+	},
+	{
+		"id": "trainer-sword-217",
+		"area": "Postgame stadiums",
+		"trainer": "Piers Stadium Partner",
+		"battleType": "Single",
+		"pokemon": [
+			{
+				"slot": 1,
+				"species": "Toxtricity-Low-Key",
+				"gender": "M",
+				"level": 90,
+				"ability": "Punk Rock",
+				"item": "Leftovers",
+				"nature": "Modest",
+				"moves": [
+					"Overdrive",
+					"Sludge Bomb",
+					"Toxic",
+					"Hex"
+				],
+				"ivs": {
+					"hp": 31,
+					"at": 31,
+					"df": 31,
+					"sa": 31,
+					"sd": 31,
+					"sp": 31
+				},
+				"evs": {
+					"hp": 252,
+					"at": 0,
+					"df": 0,
+					"sa": 252,
+					"sd": 0,
+					"sp": 6
+				},
+				"metadata": {
+					"gigantamax": true
+				}
+			}
+		]
+	},
+	{
+		"id": "trainer-sword-218",
+		"area": "Turffield Stadium",
+		"trainer": "Milo Stadium Partner",
+		"battleType": "Single",
+		"pokemon": [
+			{
+				"slot": 1,
+				"species": "Flapple",
+				"gender": "M",
+				"level": 90,
+				"ability": "Ripen",
+				"item": "Iapapa Berry",
+				"nature": "Brave",
+				"moves": [
+					"Grav Apple",
+					"Dragon Rush",
+					"Dragon Dance",
+					"Acrobatics"
+				],
+				"ivs": {
+					"hp": 31,
+					"at": 31,
+					"df": 31,
+					"sa": 31,
+					"sd": 31,
+					"sp": 31
+				},
+				"evs": {
+					"hp": 6,
+					"at": 252,
+					"df": 0,
+					"sa": 252,
+					"sd": 0,
+					"sp": 0
+				},
+				"metadata": {
+					"gigantamax": true
+				}
+			}
+		]
+	},
+	{
+		"id": "trainer-sword-219",
+		"area": "Hulbury Stadium",
+		"trainer": "Nessa Stadium Partner",
+		"battleType": "Single",
+		"pokemon": [
+			{
+				"slot": 1,
+				"species": "Drednaw",
+				"gender": "F",
+				"level": 90,
+				"ability": "Shell Armor",
+				"item": "Muscle Band",
+				"nature": "Adamant",
+				"moves": [
+					"Megahorn",
+					"High Horsepower",
+					"Razor Shell",
+					"Body Slam"
+				],
+				"ivs": {
+					"hp": 31,
+					"at": 31,
+					"df": 31,
+					"sa": 31,
+					"sd": 31,
+					"sp": 31
+				},
+				"evs": {
+					"hp": 0,
+					"at": 252,
+					"df": 252,
+					"sa": 0,
+					"sd": 0,
+					"sp": 6
+				},
+				"metadata": {
+					"gigantamax": true
+				}
+			}
+		]
+	},
+	{
+		"id": "trainer-sword-220",
+		"area": "Motostoke Stadium",
+		"trainer": "Kabu Stadium Partner",
+		"battleType": "Single",
+		"pokemon": [
+			{
+				"slot": 1,
+				"species": "Centiskorch",
+				"gender": "M",
+				"level": 90,
+				"ability": "Flame Body",
+				"item": "Assault Vest",
+				"nature": "Adamant",
+				"moves": [
+					"Fire Lash",
+					"Lunge",
+					"Crunch",
+					"Power Whip"
+				],
+				"ivs": {
+					"hp": 31,
+					"at": 31,
+					"df": 31,
+					"sa": 31,
+					"sd": 31,
+					"sp": 31
+				},
+				"evs": {
+					"hp": 0,
+					"at": 252,
+					"df": 0,
+					"sa": 0,
+					"sd": 252,
+					"sp": 6
+				},
+				"metadata": {
+					"gigantamax": true
+				}
+			}
+		]
+	},
+	{
+		"id": "trainer-story-15",
+		"area": "Tower Summit",
+		"trainer": "Zacian (Eternamax Partner)",
+		"battleType": "Single",
+		"pokemon": [
+			{
+				"slot": 1,
+				"species": "Zacian-Crowned",
+				"gender": "N",
+				"level": 85,
+				"ability": "Intrepid Sword",
+				"item": "Rusted Sword",
+				"nature": "Timid",
+				"moves": [
+					"Sacred Sword",
+					"Howl",
+					"Metal Claw",
+					"Behemoth Blade"
+				],
+				"ivs": {
+					"hp": 15,
+					"at": 15,
+					"df": 15,
+					"sa": 15,
+					"sd": 15,
+					"sp": 30
+				},
+				"evs": {
+					"hp": 0,
+					"at": 0,
+					"df": 0,
+					"sa": 0,
+					"sd": 0,
+					"sp": 212
+				}
+			}
+		]
+	},
+	{
+		"id": "trainer-story-16",
+		"area": "Tower Summit",
+		"trainer": "Zamazenta (Eternamax Partner)",
+		"battleType": "Single",
+		"pokemon": [
+			{
+				"slot": 1,
+				"species": "Zamazenta-Crowned",
+				"gender": "N",
+				"level": 85,
+				"ability": "Dauntless Shield",
+				"item": "Rusted Shield",
+				"nature": "Jolly",
+				"moves": [
+					"Crunch",
+					"Light Screen",
+					"Metal Claw",
+					"Behemoth Bash"
+				],
+				"ivs": {
+					"hp": 15,
+					"at": 15,
+					"df": 15,
+					"sa": 15,
+					"sd": 15,
+					"sp": 30
+				},
+				"evs": {
+					"hp": 0,
+					"at": 0,
+					"df": 0,
+					"sa": 0,
+					"sd": 0,
+					"sp": 212
 				}
 			}
 		]
