@@ -177,6 +177,7 @@ body.km-app button.km-split-trainer {
 .km-royal-trainers .km-split-trainer .km-tag { min-width: 51px; padding: 3px 5px; font-size: 11px; text-align: center; }
 .km-royal-trainers .km-battle-format[data-format="Single"] { background: #143449; border-color: #377ba2; color: #96ddff; }
 .km-royal-trainers .km-battle-format[data-format="Double"] { background: #33214b; border-color: #8859b3; color: #dfbfff; }
+.km-royal-trainers .km-battle-format[data-format="Story raid"] { background: #472330; border-color: #b95874; color: #ffbdd0; }
 .km-royal-trainers .km-battle-rule { background: #412e12; border-color: #996f30; color: #ffda8b; }
 @container split-panel (min-width: 290px) and (max-width: 334px) {
 	.km-split-copy { padding-left: 7px; padding-right: 45px; }

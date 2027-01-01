@@ -84,16 +84,17 @@
 		var records = new Map(reference.trainers.map(function (t) { return [t.id, t]; }));
 		var hidden = new Set();
 		var redirects = new Map();
-		function selectBranch(teams) {
-			if (choice === -1) return;
-			teams.forEach(function (team, index) {
-				if (index === choice) return;
-				redirects.set("pokemon-royal-sword:" + team.calculatorTrainerId, "pokemon-royal-sword:" + teams[choice].calculatorTrainerId);
+		function selectBranch(teams, selected) {
+			if (!selected) return;
+			teams.forEach(function (team) {
+				if (team === selected) return;
+				redirects.set("pokemon-royal-sword:" + team.calculatorTrainerId, "pokemon-royal-sword:" + selected.calculatorTrainerId);
 			});
 		}
 		if (choice !== -1) starterFights.forEach(function (fight) {
 			fight.forEach(function (id, index) { if (index !== choice) hidden.add(guideId(id)); });
-			selectBranch(fight.map(function (id) { return records.get(guideId(id)); }));
+			var teams = fight.map(function (id) { return records.get(guideId(id)); });
+			selectBranch(teams, teams[choice]);
 		});
 		var partners = new Map();
 		function hop(battle, ids) {
@@ -106,7 +107,7 @@
 				}
 				return partner;
 			});
-			selectBranch(teams);
+			selectBranch(teams, teams[choice]);
 			partners.set(guideId(battle), choice === -1 ? teams : [teams[choice]]);
 		}
 		hop(9, ["sword-197", "sword-198", "sword-199"]);
@@ -120,6 +121,14 @@
 			return !t.ally && !hidden.has(t.id);
 		}).map(function (record) {
 			var battle = Object.assign({}, record, {split: splitKey(record.split), partners: partners.get(record.id)});
+			if (record.partnerIds) {
+				// Story battles mix Hop's starter variants with allies shared by every run.
+				var allies = record.partnerIds.map(function (id) { return records.get(id); });
+				var variants = allies.filter(function (ally) { return ally.starter; });
+				var selected = variants.find(function (ally) { return ally.starter === starter; });
+				selectBranch(variants, selected);
+				battle.partners = allies.filter(function (ally) { return !selected || !ally.starter || ally === selected; });
+			}
 			if (record.wildLead && stadium) {
 				var wild = stadium.groups.flatMap(function (g) { return g.entries; }).find(function (entry) {
 					return entry.pokemon === record.wildLead;
